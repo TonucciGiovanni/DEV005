@@ -1,0 +1,8 @@
+{
+  "dataverseUrl": "https://YOUR_ORG.crm4.dynamics.com",
+  "tenantId": "YOUR_TENANT_ID",
+  "clientId": "YOUR_CLIENT_ID",
+  "clientSecret": "YOUR_CLIENT_SECRET",
+  "multistepFormName": "Operational Readiness Form_New"
+}
+

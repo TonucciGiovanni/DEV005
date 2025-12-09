@@ -1,0 +1,124 @@
+{
+  "formId": "contact",
+  "entityName": "contact",
+  "description": "Contact form - show/hide rules for personal and professional information",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule_employment_details",
+      "description": "Show employment details when job title is filled",
+      "trigger": {
+        "field": "jobtitle",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "jobtitle",
+        "operator": "isNotEmpty"
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "department", "visible": true },
+        { "type": "setFieldVisible", "target": "managername", "visible": true },
+        { "type": "setSectionVisible", "target": "section_professional", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_parent_account_fields",
+      "description": "Show parent account related fields when account is selected",
+      "trigger": {
+        "field": "parentcustomerid",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "parentcustomerid",
+        "operator": "isNotEmpty"
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "accountrolecode", "visible": true },
+        { "type": "setFieldVisible", "target": "parentcustomeridtype", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_preferred_contact_method",
+      "description": "Show contact method specific fields based on preference",
+      "trigger": {
+        "field": "preferredcontactmethodcode",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "preferredcontactmethodcode",
+        "operator": "equals",
+        "value": 1
+      },
+      "actions": [
+        { "type": "setFieldRequired", "target": "emailaddress1", "required": true },
+        { "type": "setFieldVisible", "target": "emailaddress2", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_phone_preferred",
+      "description": "Show phone fields when phone is preferred contact",
+      "trigger": {
+        "field": "preferredcontactmethodcode",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "preferredcontactmethodcode",
+        "operator": "equals",
+        "value": 2
+      },
+      "actions": [
+        { "type": "setFieldRequired", "target": "telephone1", "required": true },
+        { "type": "setFieldVisible", "target": "telephone2", "visible": true },
+        { "type": "setFieldVisible", "target": "telephone3", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_mailing_address",
+      "description": "Show full mailing address when do not send mail is unchecked",
+      "trigger": {
+        "field": "donotpostalmail",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "donotpostalmail",
+        "operator": "isFalse"
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_mailing_address", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_birthday_anniversary",
+      "description": "Show anniversary when birthday is filled",
+      "trigger": {
+        "field": "birthdate",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "birthdate",
+        "operator": "isNotEmpty"
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "anniversary", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_spouse_info",
+      "description": "Show spouse details based on family status",
+      "trigger": {
+        "field": "familystatuscode",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "familystatuscode",
+        "operator": "in",
+        "value": [1, 2]
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "spousesname", "visible": true },
+        { "type": "setFieldVisible", "target": "numberofchildren", "visible": true }
+      ]
+    }
+  ]
+}
+

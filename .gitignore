@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Configuration with secrets
+tools/config.json
+
+# Build outputs (optional - may want to commit these)
+# dist/
+
+# Extracted data (may contain sensitive info)
+extracted/*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*
+

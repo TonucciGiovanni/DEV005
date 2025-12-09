@@ -1,0 +1,35 @@
+{
+  "name": "d365-powerpages-showhide-sync",
+  "version": "1.0.0",
+  "description": "Unified show/hide logic framework for Dynamics 365 CRM and Power Pages forms",
+  "main": "src/core/index.js",
+  "scripts": {
+    "build": "node tools/build.js",
+    "build:crm": "node tools/build.js --target crm",
+    "build:portal": "node tools/build.js --target portal",
+    "build:all": "node tools/build.js --target all",
+    "validate": "node tools/validate-config.js",
+    "migrate": "node tools/migration-helper.js",
+    "test": "node tools/run-tests.js",
+    "watch": "node tools/build.js --watch"
+  },
+  "keywords": [
+    "dynamics365",
+    "crm",
+    "power-pages",
+    "portal",
+    "forms",
+    "show-hide",
+    "business-rules"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "terser": "^5.24.0",
+    "chokidar": "^3.5.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+

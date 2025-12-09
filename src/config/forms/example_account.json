@@ -1,0 +1,102 @@
+{
+  "formId": "account",
+  "entityName": "account",
+  "description": "Main Account form - show/hide rules for customer information",
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "rule_customer_type_credit",
+      "description": "Show credit section when account is a Customer type",
+      "trigger": {
+        "field": "customertypecode",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "customertypecode",
+        "operator": "equals",
+        "value": 3
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_credit_info", "visible": true },
+        { "type": "setFieldVisible", "target": "creditlimit", "visible": true },
+        { "type": "setFieldVisible", "target": "creditonhold", "visible": true },
+        { "type": "setFieldRequired", "target": "creditlimit", "required": true }
+      ],
+      "elseActions": [
+        { "type": "setSectionVisible", "target": "section_credit_info", "visible": false },
+        { "type": "setFieldVisible", "target": "creditlimit", "visible": false },
+        { "type": "setFieldVisible", "target": "creditonhold", "visible": false },
+        { "type": "setFieldRequired", "target": "creditlimit", "required": false }
+      ]
+    },
+    {
+      "id": "rule_payment_terms",
+      "description": "Show payment terms when revenue is above threshold",
+      "trigger": {
+        "field": "revenue",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "type": "and",
+        "conditions": [
+          { "field": "revenue", "operator": "isNotEmpty" },
+          { "field": "revenue", "operator": "greaterThan", "value": 100000 }
+        ]
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "paymenttermscode", "visible": true },
+        { "type": "setSectionVisible", "target": "section_billing", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_industry_specific",
+      "description": "Show industry-specific fields based on industry code",
+      "trigger": {
+        "field": "industrycode",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "industrycode",
+        "operator": "in",
+        "value": [1, 2, 3, 4]
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "sic", "visible": true },
+        { "type": "setFieldVisible", "target": "numberofemployees", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_primary_contact_required",
+      "description": "Make primary contact required for active accounts",
+      "trigger": {
+        "field": "statecode",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "statecode",
+        "operator": "equals",
+        "value": 0
+      },
+      "actions": [
+        { "type": "setFieldRequired", "target": "primarycontactid", "required": true }
+      ]
+    },
+    {
+      "id": "rule_address_expansion",
+      "description": "Show address line 2 and 3 when address 1 is filled",
+      "trigger": {
+        "field": "address1_line1",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "address1_line1",
+        "operator": "isNotEmpty"
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "address1_line2", "visible": true },
+        { "type": "setFieldVisible", "target": "address1_line3", "visible": true }
+      ]
+    }
+  ]
+}
+

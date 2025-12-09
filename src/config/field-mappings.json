@@ -1,0 +1,202 @@
+{
+  "_description": "Field name mappings between CRM and Power Pages. Use this when field IDs differ between platforms.",
+  "_format": "Key is the canonical/CRM field name, value contains platform-specific mappings",
+  
+  "account": {
+    "name": {
+      "crm": "name",
+      "portal": "name",
+      "label": "Account Name"
+    },
+    "accountnumber": {
+      "crm": "accountnumber",
+      "portal": "accountnumber",
+      "label": "Account Number"
+    },
+    "customertypecode": {
+      "crm": "customertypecode",
+      "portal": "customertypecode",
+      "label": "Relationship Type",
+      "optionSet": {
+        "1": "Competitor",
+        "2": "Consultant",
+        "3": "Customer",
+        "4": "Investor",
+        "5": "Partner",
+        "6": "Influencer",
+        "7": "Press",
+        "8": "Prospect",
+        "9": "Reseller",
+        "10": "Supplier",
+        "11": "Vendor",
+        "12": "Other"
+      }
+    },
+    "creditlimit": {
+      "crm": "creditlimit",
+      "portal": "creditlimit",
+      "label": "Credit Limit"
+    },
+    "creditonhold": {
+      "crm": "creditonhold",
+      "portal": "creditonhold",
+      "label": "Credit Hold"
+    },
+    "industrycode": {
+      "crm": "industrycode",
+      "portal": "industrycode",
+      "label": "Industry"
+    },
+    "revenue": {
+      "crm": "revenue",
+      "portal": "revenue",
+      "label": "Annual Revenue"
+    }
+  },
+
+  "contact": {
+    "firstname": {
+      "crm": "firstname",
+      "portal": "firstname",
+      "label": "First Name"
+    },
+    "lastname": {
+      "crm": "lastname",
+      "portal": "lastname",
+      "label": "Last Name"
+    },
+    "emailaddress1": {
+      "crm": "emailaddress1",
+      "portal": "emailaddress1",
+      "label": "Email"
+    },
+    "telephone1": {
+      "crm": "telephone1",
+      "portal": "telephone1",
+      "label": "Business Phone"
+    },
+    "mobilephone": {
+      "crm": "mobilephone",
+      "portal": "mobilephone",
+      "label": "Mobile Phone"
+    },
+    "jobtitle": {
+      "crm": "jobtitle",
+      "portal": "jobtitle",
+      "label": "Job Title"
+    },
+    "preferredcontactmethodcode": {
+      "crm": "preferredcontactmethodcode",
+      "portal": "preferredcontactmethodcode",
+      "label": "Preferred Contact Method",
+      "optionSet": {
+        "1": "Email",
+        "2": "Phone",
+        "3": "Fax",
+        "4": "Mail"
+      }
+    },
+    "familystatuscode": {
+      "crm": "familystatuscode",
+      "portal": "familystatuscode",
+      "label": "Marital Status",
+      "optionSet": {
+        "1": "Married",
+        "2": "Single",
+        "3": "Divorced",
+        "4": "Widowed"
+      }
+    }
+  },
+
+  "cr_application": {
+    "cr_applicanttype": {
+      "crm": "cr_applicanttype",
+      "portal": "cr_applicanttype",
+      "label": "Applicant Type",
+      "optionSet": {
+        "1": "Individual",
+        "2": "Business"
+      }
+    },
+    "cr_employmentstatus": {
+      "crm": "cr_employmentstatus",
+      "portal": "cr_employmentstatus",
+      "label": "Employment Status",
+      "optionSet": {
+        "1": "Employed",
+        "2": "Self-Employed",
+        "3": "Retired",
+        "4": "Student",
+        "5": "Unemployed"
+      }
+    },
+    "cr_loantype": {
+      "crm": "cr_loantype",
+      "portal": "cr_loantype",
+      "label": "Loan Type",
+      "optionSet": {
+        "1": "Personal Unsecured",
+        "2": "Auto Loan",
+        "3": "Home Equity",
+        "4": "Mortgage",
+        "5": "Business Loan"
+      }
+    },
+    "cr_collateraltype": {
+      "crm": "cr_collateraltype",
+      "portal": "cr_collateraltype",
+      "label": "Collateral Type",
+      "optionSet": {
+        "1": "Vehicle",
+        "2": "Real Estate",
+        "3": "Equipment",
+        "4": "Investment Account",
+        "5": "Other"
+      }
+    },
+    "cr_requestedamount": {
+      "crm": "cr_requestedamount",
+      "portal": "cr_requestedamount",
+      "label": "Requested Amount"
+    },
+    "cr_hascoapplicant": {
+      "crm": "cr_hascoapplicant",
+      "portal": "cr_hascoapplicant",
+      "label": "Has Co-Applicant"
+    }
+  },
+
+  "_commonFields": {
+    "statecode": {
+      "crm": "statecode",
+      "portal": "statecode",
+      "label": "Status",
+      "optionSet": {
+        "0": "Active",
+        "1": "Inactive"
+      }
+    },
+    "statuscode": {
+      "crm": "statuscode",
+      "portal": "statuscode",
+      "label": "Status Reason"
+    },
+    "ownerid": {
+      "crm": "ownerid",
+      "portal": "ownerid",
+      "label": "Owner"
+    },
+    "createdon": {
+      "crm": "createdon",
+      "portal": "createdon",
+      "label": "Created On"
+    },
+    "modifiedon": {
+      "crm": "modifiedon",
+      "portal": "modifiedon",
+      "label": "Modified On"
+    }
+  }
+}
+

@@ -1,0 +1,163 @@
+{
+  "_description": "Shared rules that can be referenced across multiple forms using the 'ref' property",
+  "_usage": "In form rules, use { \"ref\": \"rule_id\", \"trigger\": { \"field\": \"your_field\" } } to inherit",
+  
+  "common_address_expansion": {
+    "id": "common_address_expansion",
+    "description": "Standard pattern: Show additional address lines when first line is filled",
+    "condition": {
+      "field": "{{address_prefix}}_line1",
+      "operator": "isNotEmpty"
+    },
+    "actions": [
+      { "type": "setFieldVisible", "target": "{{address_prefix}}_line2", "visible": true },
+      { "type": "setFieldVisible", "target": "{{address_prefix}}_line3", "visible": true }
+    ]
+  },
+
+  "common_phone_secondary": {
+    "id": "common_phone_secondary",
+    "description": "Show secondary phone when primary is filled",
+    "condition": {
+      "field": "{{phone_primary}}",
+      "operator": "isNotEmpty"
+    },
+    "actions": [
+      { "type": "setFieldVisible", "target": "{{phone_secondary}}", "visible": true }
+    ]
+  },
+
+  "common_email_opt_in": {
+    "id": "common_email_opt_in",
+    "description": "Show email fields when email communication is allowed",
+    "condition": {
+      "field": "donotemail",
+      "operator": "isFalse"
+    },
+    "actions": [
+      { "type": "setFieldVisible", "target": "emailaddress2", "visible": true },
+      { "type": "setFieldVisible", "target": "emailaddress3", "visible": true }
+    ]
+  },
+
+  "common_active_record": {
+    "id": "common_active_record",
+    "description": "Standard pattern for active vs inactive records",
+    "condition": {
+      "field": "statecode",
+      "operator": "equals",
+      "value": 0
+    },
+    "actions": [
+      { "type": "setFieldDisabled", "target": "*", "disabled": false }
+    ],
+    "elseActions": [
+      { "type": "setFieldDisabled", "target": "*", "disabled": true }
+    ]
+  },
+
+  "common_revenue_tier": {
+    "id": "common_revenue_tier",
+    "description": "Show premium features for high-value records",
+    "condition": {
+      "type": "or",
+      "conditions": [
+        { "field": "revenue", "operator": "greaterThan", "value": 1000000 },
+        { "field": "cr_accounttier", "operator": "equals", "value": 1 }
+      ]
+    },
+    "actions": [
+      { "type": "setSectionVisible", "target": "section_premium_features", "visible": true },
+      { "type": "setTabVisible", "target": "tab_vip_services", "visible": true }
+    ]
+  },
+
+  "common_required_for_submit": {
+    "id": "common_required_for_submit",
+    "description": "Make core fields required when record is being submitted",
+    "condition": {
+      "field": "cr_status",
+      "operator": "equals",
+      "value": 2
+    },
+    "actions": [
+      { "type": "setFieldRequired", "target": "cr_approver", "required": true },
+      { "type": "setFieldRequired", "target": "cr_submittedon", "required": true }
+    ]
+  },
+
+  "common_date_range": {
+    "id": "common_date_range",
+    "description": "Show end date when start date is filled",
+    "condition": {
+      "field": "{{start_date}}",
+      "operator": "isNotEmpty"
+    },
+    "actions": [
+      { "type": "setFieldVisible", "target": "{{end_date}}", "visible": true },
+      { "type": "setFieldRequired", "target": "{{end_date}}", "required": true }
+    ]
+  },
+
+  "common_approval_workflow": {
+    "id": "common_approval_workflow",
+    "description": "Show approval fields when status is pending approval",
+    "condition": {
+      "field": "cr_approvalstatus",
+      "operator": "equals",
+      "value": 2
+    },
+    "actions": [
+      { "type": "setSectionVisible", "target": "section_approval", "visible": true },
+      { "type": "setFieldVisible", "target": "cr_approver", "visible": true },
+      { "type": "setFieldVisible", "target": "cr_approvaldate", "visible": true },
+      { "type": "setFieldVisible", "target": "cr_approvalcomments", "visible": true },
+      { "type": "setFieldRequired", "target": "cr_approver", "required": true }
+    ]
+  },
+
+  "common_rejection_reason": {
+    "id": "common_rejection_reason",
+    "description": "Show rejection reason when status is rejected",
+    "condition": {
+      "field": "cr_approvalstatus",
+      "operator": "equals",
+      "value": 3
+    },
+    "actions": [
+      { "type": "setFieldVisible", "target": "cr_rejectionreason", "visible": true },
+      { "type": "setFieldRequired", "target": "cr_rejectionreason", "required": true }
+    ]
+  },
+
+  "common_other_option": {
+    "id": "common_other_option",
+    "description": "Show 'Other' text field when 'Other' is selected in dropdown",
+    "condition": {
+      "field": "{{optionset_field}}",
+      "operator": "equals",
+      "value": 999999
+    },
+    "actions": [
+      { "type": "setFieldVisible", "target": "{{other_text_field}}", "visible": true },
+      { "type": "setFieldRequired", "target": "{{other_text_field}}", "required": true }
+    ]
+  },
+
+  "common_currency_fields": {
+    "id": "common_currency_fields",
+    "description": "Show currency selection when amount fields have values",
+    "condition": {
+      "type": "or",
+      "conditions": [
+        { "field": "revenue", "operator": "isNotEmpty" },
+        { "field": "creditlimit", "operator": "isNotEmpty" },
+        { "field": "cr_budgetamount", "operator": "isNotEmpty" }
+      ]
+    },
+    "actions": [
+      { "type": "setFieldVisible", "target": "transactioncurrencyid", "visible": true }
+    ]
+  }
+}
+

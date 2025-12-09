@@ -1,0 +1,250 @@
+{
+  "formId": "application_form",
+  "entityName": "cr_application",
+  "description": "Multi-step application form with complex conditional logic",
+  "version": "1.0.0",
+  "metadata": {
+    "isMultiStep": true,
+    "totalSteps": 5,
+    "stepNames": [
+      "Personal Information",
+      "Contact Details",
+      "Employment History",
+      "Financial Information",
+      "Review & Submit"
+    ]
+  },
+  "rules": [
+    {
+      "id": "rule_applicant_type",
+      "description": "Show different fields based on applicant type (Individual vs Business)",
+      "trigger": {
+        "field": "cr_applicanttype",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_applicanttype",
+        "operator": "equals",
+        "value": 1
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_individual_info", "visible": true },
+        { "type": "setSectionVisible", "target": "section_business_info", "visible": false },
+        { "type": "setFieldVisible", "target": "cr_firstname", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_lastname", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_dateofbirth", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_ssn", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_businessname", "visible": false },
+        { "type": "setFieldVisible", "target": "cr_ein", "visible": false },
+        { "type": "setFieldRequired", "target": "cr_firstname", "required": true },
+        { "type": "setFieldRequired", "target": "cr_lastname", "required": true },
+        { "type": "setFieldRequired", "target": "cr_businessname", "required": false }
+      ],
+      "elseActions": [
+        { "type": "setSectionVisible", "target": "section_individual_info", "visible": false },
+        { "type": "setSectionVisible", "target": "section_business_info", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_firstname", "visible": false },
+        { "type": "setFieldVisible", "target": "cr_lastname", "visible": false },
+        { "type": "setFieldVisible", "target": "cr_dateofbirth", "visible": false },
+        { "type": "setFieldVisible", "target": "cr_ssn", "visible": false },
+        { "type": "setFieldVisible", "target": "cr_businessname", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_ein", "visible": true },
+        { "type": "setFieldRequired", "target": "cr_firstname", "required": false },
+        { "type": "setFieldRequired", "target": "cr_lastname", "required": false },
+        { "type": "setFieldRequired", "target": "cr_businessname", "required": true }
+      ]
+    },
+    {
+      "id": "rule_us_citizen",
+      "description": "Show citizenship documentation when not a US citizen",
+      "trigger": {
+        "field": "cr_isuscitizen",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_isuscitizen",
+        "operator": "isFalse"
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "cr_citizenshipcountry", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_visatype", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_visaexpirationdate", "visible": true },
+        { "type": "setFieldRequired", "target": "cr_citizenshipcountry", "required": true }
+      ]
+    },
+    {
+      "id": "rule_income_source",
+      "description": "Show income details based on employment status",
+      "trigger": {
+        "field": "cr_employmentstatus",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_employmentstatus",
+        "operator": "equals",
+        "value": 1
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_employment_details", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_employername", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_jobtitle", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_employmentstarted", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_annualsalary", "visible": true },
+        { "type": "setFieldRequired", "target": "cr_employername", "required": true },
+        { "type": "setFieldRequired", "target": "cr_annualsalary", "required": true }
+      ]
+    },
+    {
+      "id": "rule_self_employed",
+      "description": "Show self-employment fields",
+      "trigger": {
+        "field": "cr_employmentstatus",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_employmentstatus",
+        "operator": "equals",
+        "value": 2
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_self_employment", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_businesstype", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_yearsoperated", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_annualbusinessrevenue", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_retired",
+      "description": "Show retirement income fields",
+      "trigger": {
+        "field": "cr_employmentstatus",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_employmentstatus",
+        "operator": "equals",
+        "value": 3
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_retirement", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_retirementincome", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_pensionsource", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_loan_amount_threshold",
+      "description": "Show additional documentation for high loan amounts",
+      "trigger": {
+        "field": "cr_requestedamount",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_requestedamount",
+        "operator": "greaterThan",
+        "value": 50000
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_additional_docs", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_taxreturns", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_bankstatements", "visible": true },
+        { "type": "setFieldRequired", "target": "cr_taxreturns", "required": true },
+        { "type": "showNotification", "message": "Loans over $50,000 require additional documentation", "level": "INFO", "notificationId": "high_amount_notice" }
+      ],
+      "elseActions": [
+        { "type": "hideNotification", "notificationId": "high_amount_notice" }
+      ]
+    },
+    {
+      "id": "rule_co_applicant",
+      "description": "Show co-applicant section when selected",
+      "trigger": {
+        "field": "cr_hascoapplicant",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_hascoapplicant",
+        "operator": "isTrue"
+      },
+      "actions": [
+        { "type": "setTabVisible", "target": "tab_coapplicant", "visible": true },
+        { "type": "setFieldRequired", "target": "cr_coapplicantname", "required": true },
+        { "type": "setFieldRequired", "target": "cr_coapplicantssn", "required": true }
+      ]
+    },
+    {
+      "id": "rule_collateral_required",
+      "description": "Show collateral fields for secured loans",
+      "trigger": {
+        "field": "cr_loantype",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_loantype",
+        "operator": "in",
+        "value": [2, 3, 4]
+      },
+      "actions": [
+        { "type": "setSectionVisible", "target": "section_collateral", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_collateraltype", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_collateralvalue", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_collateraldescription", "visible": true },
+        { "type": "setFieldRequired", "target": "cr_collateraltype", "required": true }
+      ]
+    },
+    {
+      "id": "rule_vehicle_collateral",
+      "description": "Show vehicle-specific fields when collateral is a vehicle",
+      "trigger": {
+        "field": "cr_collateraltype",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_collateraltype",
+        "operator": "equals",
+        "value": 1
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "cr_vehiclemake", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_vehiclemodel", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_vehicleyear", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_vin", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_property_collateral",
+      "description": "Show property fields when collateral is real estate",
+      "trigger": {
+        "field": "cr_collateraltype",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_collateraltype",
+        "operator": "equals",
+        "value": 2
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "cr_propertyaddress", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_propertytype", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_appraisedvalue", "visible": true },
+        { "type": "setFieldVisible", "target": "cr_mortgagebalance", "visible": true }
+      ]
+    },
+    {
+      "id": "rule_existing_customer",
+      "description": "Auto-fill and disable fields for existing customers",
+      "trigger": {
+        "field": "cr_isexistingcustomer",
+        "events": ["onload", "onchange"]
+      },
+      "condition": {
+        "field": "cr_isexistingcustomer",
+        "operator": "isTrue"
+      },
+      "actions": [
+        { "type": "setFieldVisible", "target": "cr_customerid", "visible": true },
+        { "type": "setFieldRequired", "target": "cr_customerid", "required": true }
+      ]
+    }
+  ]
+}
+
