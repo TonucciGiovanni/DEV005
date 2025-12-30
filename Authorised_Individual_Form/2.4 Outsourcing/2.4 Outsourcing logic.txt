@@ -1,0 +1,59 @@
+$(document).ready(function() {
+    // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(3/4 steps completed)</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+//Placeholder
+$('#dfsa_4_pleaseprovideanexplanationtodemonstrate').attr('placeholder', 'Please provide an explanation to demonstrate the competence and capability of the candidate');
+});
+
+$(document).ready(function () {
+
+    onChangeEventQ112();
+    $('#cr5f7_isthecandidateapplyingasanoutsourcedindivid').on("change", onChangeEventQ112);
+
+    onChangeEventQ113();
+    $('#cr5f7_nameofexternaloutsourcedserviceprovider').on("change", onChangeEventQ113);
+
+     onChangeEventQ115();
+    $('#cr5f7_isthecandidateapplyingasanoutsourcedindivid').on("change", onChangeEventQ115);
+
+});
+ 
+// function onChangeEventQ111() {
+//     var varChangeQ111 = $('#cr5f7_isthecandidateapplyingasanoutsourcedindivid').find("input[type='radio']:checked").val();
+//     if (varChangeQ111 == 1) {
+//        $("table[data-name='outsourcing'] tr:eq(1), table[data-name='outsourcing']  tr:eq(3)").show();
+//     }
+//     else {
+//        $("table[data-name='outsourcing'] tr:eq(1), table[data-name='outsourcing']  tr:eq(3)").hide();
+//     } 
+// };
+
+function onChangeEventQ112() {
+    var varChangeQ111 = $('#cr5f7_isthecandidateapplyingasanoutsourcedindivid').find("input[type='radio']:checked").val();
+    if (varChangeQ111 === '1') {
+       $("table[data-name='outsourcing'] tr:eq(1), table[data-name='outsourcing'] tr:eq(3)").show();
+    }
+    else {
+       $("table[data-name='outsourcing'] tr:eq(1), table[data-name='outsourcing'] tr:eq(3)").hide();
+    } 
+};
+
+function onChangeEventQ115() {
+    var varChangeQ111 = $('#cr5f7_isthecandidateapplyingasanoutsourcedindivid').find("input[type='radio']:checked").val();
+    if (varChangeQ111 === "1") {
+            $("tr").has("#dfsa_4_pleaseprovideanexplanationtodemonstrate").show();
+        } else {
+            $("tr").has("#dfsa_4_pleaseprovideanexplanationtodemonstrate").hide();
+        }
+};
+
+function onChangeEventQ113() {
+    var varChangeQ112 = $('#cr5f7_nameofexternaloutsourcedserviceprovider').val();
+ 
+    if (varChangeQ112 === "612320037") {
+        $("table[data-name='outsourcing'] tr:eq(2)").show();
+    } else {
+        $("table[data-name='outsourcing'] tr:eq(2)").hide();
+    }
+};

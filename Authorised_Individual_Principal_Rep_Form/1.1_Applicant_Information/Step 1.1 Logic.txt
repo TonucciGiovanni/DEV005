@@ -1,0 +1,190 @@
+$(document).ready(function() {
+    
+  $("table[data-name='career_history_matrix_1']").before("<div class='description desc-custom'><p><b>Please complete the information below using details provided in the principal passport used by the candidate.</b></p><p><ul><li>Senior Executive Officers, Compliance Officers, Money Laundering Reporting Officers and Principal Representatives must be UAE resident.  Please see GEN Rule 7.5.2 and REP Rule 4.2.2(1) for Principal Representatives.</li><li>The 'Name' field should be inputted exactly as shown in the principal passport.</li><li>'Other names' are those you may use/have used in the past i.e. pre marriage that are not shown in the principal passport.</li></ul></p></div>");
+
+  var tableSection = $("fieldset[aria-label='Please complete the information below using details provided in the principal passport used by the candidate. ']");
+  $("table[data-name='Information_about_the_candidate']").after(tableSection);
+
+  var fieldsetSection = $("fieldset[aria-label=' Please complete the table below for the citizenships held by the candidate:']");
+  $(tableSection).after(fieldsetSection);
+
+
+});
+
+$(document).ready(function () {
+    onChangeEventQ10();
+$('#dfsa_aiprf_iac_hasthecandidatepreviouslyheld').on("change", onChangeEventQ10);
+});
+ 
+function onChangeEventQ10() {
+    var varChangeQ10 = $('#dfsa_aiprf_iac_hasthecandidatepreviouslyheld').find("input[type='radio']:checked").val();
+    if (varChangeQ10 == 1) {
+       $('#dfsa_aiprf_iac_pleaseselectcadidatefromthelist').parent().parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_iac_pleaseselectcadidatefromthelist').parent().parent().hide();
+ 
+    } 
+};
+
+$(document).ready(function() {
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(0/1 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+});
+
+
+$(document).ready(function () {
+    onChangeEventQ11();
+$('#dfsa_aiprf_iac_hasthecandidatepreviouslyheld').on("change", onChangeEventQ11);
+});
+ 
+function onChangeEventQ11() {
+    var varChangeQ11 = $('#dfsa_aiprf_iac_hasthecandidatepreviouslyheld').find("input[type='radio']:checked").val();
+    if (varChangeQ11 == 1) {
+       $('#dfsa_aiprf_iac_pleaseselectcandidateup').parent().parent().show();
+       $('#dfsa_aiprf_iac_pleaseselectcandidateup_label').parent().parent().show();
+
+    }
+    else {
+       $('#dfsa_aiprf_iac_pleaseselectcandidateup').parent().parent().hide();
+       $('#dfsa_aiprf_iac_pleaseselectcandidateup_label').parent().parent().hide();
+ 
+    } 
+};
+
+$(document).ready(function () {
+    onChangeEventQ15();
+$('#dfsa_aiprf_iac_hasthecandidateeverusedother').on("change", onChangeEventQ15);
+});
+ 
+function onChangeEventQ15() {
+    var varChangeQ15 = $('#dfsa_aiprf_iac_hasthecandidateeverusedother').find("input[type='radio']:checked").val();
+    if (varChangeQ15 == 1) {
+       $('#dfsa_aiprf_iac_stateothernames').parent().parent().show();
+       $('#dfsa_aiprf_iac_datenamechanged').parent().parent().show();
+       $('#dfsa_aiprf_iac_reasonforchangeofname').parent().parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_iac_stateothernames').parent().parent().hide();
+       $('#dfsa_aiprf_iac_datenamechanged').parent().parent().hide();
+       $('#dfsa_aiprf_iac_reasonforchangeofname').parent().parent().hide();
+ 
+    } 
+};
+
+/*
+$(document).ready(function () {
+    onChangeEventQ19();
+$('#dfsa_aiprf_iac_forhowlonghasthecandidateresid').on("change", onChangeEventQ19);
+});
+ 
+function onChangeEventQ19() {
+    var varChangeQ19 = $('#dfsa_aiprf_iac_forhowlonghasthecandidateresid').find("input[type='radio']:checked").val();
+    if (varChangeQ19 == 1) {
+       $('#dfsa_aiprf_iac_buildingnamenumberpa').parent().parent().show();
+       $('#dfsa_aiprf_iac_streetnamepa').parent().parent().show();
+       $('#dfsa_aiprf_iac_districtpa').parent().parent().show();
+       $('#dfsa_aiprf_iac_citypa').parent().parent().show();
+       $('#dfsa_aiprf_iac_postcodepoboxpa').parent().parent().show();
+       $('#dfsa_countrypa').parent().parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_iac_buildingnamenumberpa').parent().parent().hide();
+       $('#dfsa_aiprf_iac_streetnamepa').parent().parent().hide();
+       $('#dfsa_aiprf_iac_districtpa').parent().parent().hide();
+       $('#dfsa_aiprf_iac_citypa').parent().parent().hide();
+       $('#dfsa_aiprf_iac_postcodepoboxpa').parent().parent().hide();
+       $('#dfsa_countrypa').parent().parent().hide();
+ 
+    } 
+};
+*/
+
+$(document).ready(function () {
+    onChangeEventQ18();
+$('#dfsa_aiprf_iac_forhowlonghasthecandidateresid').on("change", onChangeEventQ18);
+});
+ 
+function onChangeEventQ18() {
+    var varChangeQ18 = $('#dfsa_aiprf_iac_forhowlonghasthecandidateresid').find("input[type='radio']:checked").val();
+    if (varChangeQ18 == 0) {
+       $('#dfsa_aiprf_iac_fhlbuildingnamenumber').parent().parent().show();
+       $('#dfsa_aiprf_iac_fhlstreetname').parent().parent().show();
+       $('#dfsa_aiprf_iac_fhldistrict').parent().parent().show();
+	   $('#dfsa_aiprf_iac_fhlcity').parent().parent().show();
+	   $('#dfsa_aiprf_iac_fhlpostcodepobox').parent().parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_iac_fhlbuildingnamenumber').parent().parent().hide();
+       $('#dfsa_aiprf_iac_fhlstreetname').parent().parent().hide();
+       $('#dfsa_aiprf_iac_fhldistrict').parent().parent().hide();
+	   $('#dfsa_aiprf_iac_fhlcity').parent().parent().hide();
+       $('#dfsa_aiprf_iac_fhlpostcodepobox').parent().parent().hide();
+ 
+    } 
+};
+
+$(document).ready(function () {
+    onChangeEventQ27();
+$('#dfsa_aiprf_iac_doesthecandidateholdor').on("change", onChangeEventQ27);
+});
+ 
+function onChangeEventQ27() {
+    var varChangeQ27 = $('#dfsa_aiprf_iac_doesthecandidateholdor').find("input[type='radio']:checked").val();
+    if (varChangeQ27 == 1) {
+      $("table[data-name='career_history_matrix']").parent().show();
+    }
+    else {
+       $("table[data-name='career_history_matrix']").parent().hide();
+ 
+    } 
+};
+
+$(document).ready(function () {
+    onChangeEventQ22();
+    $('#dfsa_aiprf_iac_pleaseselectthelicensedfunction').on("change", onChangeEventQ22);
+});
+ 
+function onChangeEventQ22() {
+    var varChangeQ22 = $('#dfsa_aiprf_iac_pleaseselectthelicensedfunction').val();
+    
+    // Logique pour afficher ou masquer Q23
+    if (varChangeQ22 === "356960003") {
+       $('#dfsa_aiprf_iac_anameasitappearsinprincipal, #dfsa_aiprf_iac_bnameasitappearsinprincipal, #dfsa_aiprf_iac_cnameasitappearsinprincipal').parent().parent().show(); // Q23
+    } else {
+       $('#dfsa_aiprf_iac_anameasitappearsinprincipal, #dfsa_aiprf_iac_bnameasitappearsinprincipal, #dfsa_aiprf_iac_cnameasitappearsinprincipal').parent().parent().hide(); // Q23
+    }
+    
+    // Logique pour afficher ou masquer Q24
+    if (!varChangeQ22 || varChangeQ22 === "356960003") {
+       $('#dfsa_aiprf_iac_seniorexecutiveofficermlf, #dfsa_aiprf_iac_financeofficermlf, #dfsa_aiprf_iac_moneylaunderingreportingofficer, #dfsa_aiprf_iac_complianceofficermlf, #dfsa_aiprf_iac_nomandatoryfunctionmlf').parent().parent().hide(); // Q24
+    } else {
+       $('#dfsa_aiprf_iac_seniorexecutiveofficermlf, #dfsa_aiprf_iac_financeofficermlf, #dfsa_aiprf_iac_moneylaunderingreportingofficer, #dfsa_aiprf_iac_complianceofficermlf, #dfsa_aiprf_iac_nomandatoryfunctionmlf').parent().parent().show(); // Q24
+    }
+    
+    // Logique pour afficher ou masquer Q25
+    if (varChangeQ22 === "356960000" || varChangeQ22 === "356960001") {
+       $('#dfsa_aiprf_iac_willthecandidatebeanexecutive').parent().parent().show(); // Q25
+    } else {
+       $('#dfsa_aiprf_iac_willthecandidatebeanexecutive').parent().parent().hide(); // Q25
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ27();
+$('#dfsa_aiprf_iac_doesthecandidateholdor').on("change", onChangeEventQ27);
+});
+ 
+function onChangeEventQ27() {
+    var varChangeQ27 = $('#dfsa_aiprf_iac_doesthecandidateholdor').find("input[type='radio']:checked").val();
+    if (varChangeQ27 == 1) {
+       $('#dfsa_aiprf_iac_regulator').parent().parent().show();
+       $('#dfsa_aiprf_iac_datestarted').parent().parent().show();
+       $("table[data-name='career_history_matrix']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_iac_regulator').parent().parent().hide();
+       $('#dfsa_aiprf_iac_datestarted').parent().parent().hide();
+       $("table[data-name='career_history_matrix']").parent().hide();
+ 
+    } 
+};

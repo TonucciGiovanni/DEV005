@@ -1,0 +1,490 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 Advising & Arranging - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.4 Advising & Arranging <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> cr5f7_advisingarranging | <strong>Model-Driven Form:</strong> Advising</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>title introduction</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_newcolumn' name='cr5f7_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>Proposed Business</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_proposedbusiness'>AA_Map the proposed business model against the <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_proposedbusiness' name='cr5f7_proposedbusiness' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_proposedbusiness</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_advisingonfinancialproducts'>AA_Advising on financial products  </label>
+                <select class='field-input' id='dfsa_aa_advisingonfinancialproducts' name='dfsa_aa_advisingonfinancialproducts'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_advisingonfinancialproducts</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ana_explanation_advisingonfinancialproducts'>AnA_explanation_advising on Financial Products  </label>
+                <input type='text' class='field-input' id='dfsa_ana_explanation_advisingonfinancialproducts' name='dfsa_ana_explanation_advisingonfinancialproducts' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ana_explanation_advisingonfinancialproducts</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_arrangingdealsininvestments'>AA_Arranging deals in investments  </label>
+                <select class='field-input' id='dfsa_aa_arrangingdealsininvestments' name='dfsa_aa_arrangingdealsininvestments'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_arrangingdealsininvestments</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ana_explanation_arrangingdealsininvestments'>AnA_explanation_Arranging Deals in Investments  </label>
+                <input type='text' class='field-input' id='dfsa_ana_explanation_arrangingdealsininvestments' name='dfsa_ana_explanation_arrangingdealsininvestments' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ana_explanation_arrangingdealsininvestments</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleaseuploaddetailedorganisationandtransac'>AA_Please upload detailed organisation and transac  </label>
+                <input type='text' class='field-input' id='dfsa_aa_pleaseuploaddetailedorganisationandtransac' name='dfsa_aa_pleaseuploaddetailedorganisationandtransac' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleaseuploaddetailedorganisationandtransac</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleasereviewthetablebelowandticktherelevan'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='cr5f7_pleasereviewthetablebelowandticktherelevan' name='cr5f7_pleasereviewthetablebelowandticktherelevan'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>Buy side only</option>
+                    <option value='612320001'>Sell side only</option>
+                    <option value='612320002'>Both sides on the same transaction</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleasereviewthetablebelowandticktherelevan</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovideanexplanationofotherservices'>AA_Please provide an Explanation  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovideanexplanationofotherservices' name='cr5f7_pleaseprovideanexplanationofotherservices' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovideanexplanationofotherservices</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_whowilldevelopproductsthatwillbeoffered'>AA_ Who will develop products that will be offered  </label>
+                <select class='field-input' id='dfsa_aa_whowilldevelopproductsthatwillbeoffered' name='dfsa_aa_whowilldevelopproductsthatwillbeoffered'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_whowilldevelopproductsthatwillbeoffered</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_productsdevelopedinhousepleasedescribethe'> AA_Products developed in house: please describe  </label>
+                <input type='text' class='field-input' id='dfsa_productsdevelopedinhousepleasedescribethe' name='dfsa_productsdevelopedinhousepleasedescribethe' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_productsdevelopedinhousepleasedescribethe</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseticktoconfirmaproductserviceselection'>Please tick to confirm a product/service selection  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseticktoconfirmaproductserviceselection' name='dfsa_pleaseticktoconfirmaproductserviceselection'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseticktoconfirmaproductserviceselection</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_productsservicesdevelopedbyothersplease'>AA_ Products/services developed by others: please   </label>
+                <input type='text' class='field-input' id='dfsa_aa_productsservicesdevelopedbyothersplease' name='dfsa_aa_productsservicesdevelopedbyothersplease' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_productsservicesdevelopedbyothersplease</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseticktoconfirmaproductservice'>Please tick to confirm a product/service  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseticktoconfirmaproductservice' name='dfsa_pleaseticktoconfirmaproductservice'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseticktoconfirmaproductservice</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_corporatefinanceactivities'>AA_ Please describe the process for ongoing monito  </label>
+                <input type='text' class='field-input' id='cr5f7_corporatefinanceactivities' name='cr5f7_corporatefinanceactivities' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_corporatefinanceactivities</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleaseselectwhichofthefollowingcorporate'>AA_Please select which of the following corporate   </label>
+                <select class='field-input' id='dfsa_aa_pleaseselectwhichofthefollowingcorporate' name='dfsa_aa_pleaseselectwhichofthefollowingcorporate'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleaseselectwhichofthefollowingcorporate</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_provideanexplanationoftheothercoporatefi'>AA_Provide an Explanation of the other coporate fi  </label>
+                <input type='text' class='field-input' id='dfsa_aa_provideanexplanationoftheothercoporatefi' name='dfsa_aa_provideanexplanationoftheothercoporatefi' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_provideanexplanationoftheothercoporatefi</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Online Investment Platforms</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_onlineinvestmentplatforms'>AA_Will the applicant promote investment opportu  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_onlineinvestmentplatforms' name='cr5f7_onlineinvestmentplatforms'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_onlineinvestmentplatforms</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleaseconfirmthattheapplicantwillonlyoff'>AA_Please confirm that the applicant will only off  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_pleaseconfirmthattheapplicantwillonlyoff' name='dfsa_aa_pleaseconfirmthattheapplicantwillonlyoff'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleaseconfirmthattheapplicantwillonlyoff</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_doestheplatformincludeanyofthefollowing'>AA_Does the platform include any of the following   </label>
+                <select class='field-input' id='dfsa_aa_doestheplatformincludeanyofthefollowing' name='dfsa_aa_doestheplatformincludeanyofthefollowing'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_doestheplatformincludeanyofthefollowing</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_platformproductinclusions'>AA_Provide an Explanation  </label>
+                <input type='text' class='field-input' id='cr5f7_platformproductinclusions' name='cr5f7_platformproductinclusions' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_platformproductinclusions</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_provideanexplanation'>AA_How will the applicant ensure that its online  </label>
+                <input type='text' class='field-input' id='cr5f7_provideanexplanation' name='cr5f7_provideanexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_provideanexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleaseconfirmthattheonlineinvestmentpla'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_pleaseconfirmthattheonlineinvestmentpla' name='dfsa_aa_pleaseconfirmthattheonlineinvestmentpla'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleaseconfirmthattheonlineinvestmentpla</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleasestatebelowthetradinghoursofthep'>AA_Please state below the trading hours of the  </label>
+                <input type='text' class='field-input' id='cr5f7_pleasestatebelowthetradinghoursofthep' name='cr5f7_pleasestatebelowthetradinghoursofthep' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleasestatebelowthetradinghoursofthep</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Long Term Insurance</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_whichofthefollowingproductswillbeprovide'>[{"LCID":1033,"Value":""}]  </label>
+                <select class='field-input' id='dfsa_aa_whichofthefollowingproductswillbeprovide' name='dfsa_aa_whichofthefollowingproductswillbeprovide'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_whichofthefollowingproductswillbeprovide</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleasespecify'>AA_Please specify  </label>
+                <input type='text' class='field-input' id='dfsa_aa_pleasespecify' name='dfsa_aa_pleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_ltiproductsprovided'>AA_Will the applicant firm provide advising and  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_ltiproductsprovided' name='cr5f7_ltiproductsprovided'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_ltiproductsprovided</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_theproposedactivitiesmeetthedfsasdefinit'>AA_The proposed activities meet the DFSA’s definit  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_theproposedactivitiesmeetthedfsasdefinit' name='dfsa_aa_theproposedactivitiesmeetthedfsasdefinit'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_theproposedactivitiesmeetthedfsasdefinit</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_appropriatesuitabilityassessmentsandduedil'>AA_Appropriate suitability assessments and due dil  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_appropriatesuitabilityassessmentsandduedil' name='dfsa_aa_appropriatesuitabilityassessmentsandduedil'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_appropriatesuitabilityassessmentsandduedil</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_staffwillhavetherelevantknowledgeandexpe'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_staffwillhavetherelevantknowledgeandexpe' name='dfsa_aa_staffwillhavetherelevantknowledgeandexpe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_staffwillhavetherelevantknowledgeandexpe</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Structured Products</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_structuredproducts'>AA_Will you develop your own products to market   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_structuredproducts' name='cr5f7_structuredproducts'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_structuredproducts</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovidefurtherdetailsinrelationtoorig'>AA_Please provide further details in relation to  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovidefurtherdetailsinrelationtoorig' name='cr5f7_pleaseprovidefurtherdetailsinrelationtoorig' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovidefurtherdetailsinrelationtoorig</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleaseticktoconfirmthattheapplicantfirm'>AA_Please tick to confirm that the applicant firm   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_pleaseticktoconfirmthattheapplicantfirm' name='dfsa_aa_pleaseticktoconfirmthattheapplicantfirm'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleaseticktoconfirmthattheapplicantfirm</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willyoumarketproductsdevelopedbyotherprovid'>AA_Will you market products developed by other  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willyoumarketproductsdevelopedbyotherprovid' name='cr5f7_willyoumarketproductsdevelopedbyotherprovid'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willyoumarketproductsdevelopedbyotherprovid</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_theproposedactivitiesmeetthedfsasdefini2'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_theproposedactivitiesmeetthedfsasdefini2' name='dfsa_aa_theproposedactivitiesmeetthedfsasdefini2'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_theproposedactivitiesmeetthedfsasdefini2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_appropriatesuitabilityassessmentsandduedilige'>AA_Appropriate suitability assessments and due  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_appropriatesuitabilityassessmentsandduedilige' name='dfsa_appropriatesuitabilityassessmentsandduedilige'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_appropriatesuitabilityassessmentsandduedilige</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_thestaffwillhavetherelevantknowledgeand'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_thestaffwillhavetherelevantknowledgeand' name='dfsa_aa_thestaffwillhavetherelevantknowledgeand'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_thestaffwillhavetherelevantknowledgeand</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_rmthattheapplicantfirmwil'>cr5f7_rmthattheapplicantfirmwil  </label>
+                <input type='text' class='field-input' id='cr5f7_rmthattheapplicantfirmwil' name='cr5f7_rmthattheapplicantfirmwil' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_rmthattheapplicantfirmwil</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseensurethatthefundsprospectusincludes'>cr5f7_pleaseensurethatthefundsprospectusincludes  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseensurethatthefundsprospectusincludes' name='cr5f7_pleaseensurethatthefundsprospectusincludes' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseensurethatthefundsprospectusincludes</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Units</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willyoudevelopyourownproductstomarkettocl'>AA_Will the applicant firm market Funds?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willyoudevelopyourownproductstomarkettocl' name='cr5f7_willyoudevelopyourownproductstomarkettocl'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willyoudevelopyourownproductstomarkettocl</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantfirmmarketgroupfunds'>AA_Will the applicant firm market Group funds?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantfirmmarketgroupfunds' name='cr5f7_willtheapplicantfirmmarketgroupfunds'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantfirmmarketgroupfunds</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseselectthefundsyouwillmarket'>Please select the Funds you will market:  </label>
+                <select class='field-input' id='dfsa_pleaseselectthefundsyouwillmarket' name='dfsa_pleaseselectthefundsyouwillmarket'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseselectthefundsyouwillmarket</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantfirmmarketcreditfunds'>AA_Will the applicant firm market Credit Funds?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantfirmmarketcreditfunds' name='cr5f7_willtheapplicantfirmmarketcreditfunds'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantfirmmarketcreditfunds</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleaseensurethatthefundsprospectusinclud'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_pleaseensurethatthefundsprospectusinclud' name='dfsa_aa_pleaseensurethatthefundsprospectusinclud'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleaseensurethatthefundsprospectusinclud</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_hemarketedforeignfundscomplywiththedfsa'>AA_he marketed Foreign Funds comply with the DFSA’  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_hemarketedforeignfundscomplywiththedfsa' name='dfsa_aa_hemarketedforeignfundscomplywiththedfsa'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_hemarketedforeignfundscomplywiththedfsa</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_crossborderrequirementsinrespectofthemar'>AA_Cross-border requirements in respect of the mar  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_crossborderrequirementsinrespectofthemar' name='dfsa_aa_crossborderrequirementsinrespectofthemar'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_crossborderrequirementsinrespectofthemar</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Investment Research</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doestheapplicantfirmintendtoprepareand'>Does the applicant firm intend to prepare and  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_doestheapplicantfirmintendtoprepareand' name='cr5f7_doestheapplicantfirmintendtoprepareand'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_doestheapplicantfirmintendtoprepareand</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_pleaseticktoconfirmthattheapplicanthasp'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_pleaseticktoconfirmthattheapplicanthasp' name='dfsa_aa_pleaseticktoconfirmthattheapplicanthasp'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_pleaseticktoconfirmthattheapplicanthasp</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseticktoconfirmthattheapplicanthas'>cr5f7_pleaseticktoconfirmthattheapplicanthas  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseticktoconfirmthattheapplicanthas' name='cr5f7_pleaseticktoconfirmthattheapplicanthas' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseticktoconfirmthattheapplicanthas</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Additional Comments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa_doyouhaveanyadditionalcommentstomakeon'>AA_Do you have any additional comments to make on   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa_doyouhaveanyadditionalcommentstomakeon' name='dfsa_aa_doyouhaveanyadditionalcommentstomakeon'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa_doyouhaveanyadditionalcommentstomakeon</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleasenotebelowandbeginbyquotingthequestio'>AA_Please note below and begin by quoting the  </label>
+                <input type='text' class='field-input' id='cr5f7_pleasenotebelowandbeginbyquotingthequestio' name='cr5f7_pleasenotebelowandbeginbyquotingthequestio' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleasenotebelowandbeginbyquotingthequestio</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr24'>Data Sync - GR 2.4 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr24' name='dfsa_datasyncgr24'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr24</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr25visibility'>Data Sync - GR 2.5 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr25visibility' name='dfsa_datasyncgr25visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr25visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr26visibility'>Data Sync - GR 2.6 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr26visibility' name='dfsa_datasyncgr26visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr26visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr27visibility'>Data Sync - GR 2.7 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr27visibility' name='dfsa_datasyncgr27visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr27visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr210visibility'>Data Sync - GR 2.10 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr210visibility' name='dfsa_datasyncgr210visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr210visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr211visibility'>Data Sync - GR 2.11 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr211visibility' name='dfsa_datasyncgr211visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr211visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr213visibility'>Data Sync - GR 2.13 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr213visibility' name='dfsa_datasyncgr213visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr213visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214visibility'>dfsa_datasyncgr214visibility  </label>
+                <input type='text' class='field-input' id='dfsa_datasyncgr214visibility' name='dfsa_datasyncgr214visibility' />
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214visibility</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

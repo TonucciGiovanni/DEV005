@@ -1,0 +1,1084 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.3 Prudential Information - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #107c10; border-bottom: 2px solid #107c10; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #107c10; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #0078d4; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #f0fff0; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #107c10; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #107c10; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.3 Prudential Information <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (3.x Common Questions)</p>
+        <p><strong>Entity:</strong> cr5f7_prudentialinformation | <strong>Model-Driven Form:</strong> Prudential Information</p>
+        
+        <form id="WebFormPanel">
+            <h2>PINB-1.  Please complete the following table </h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_newcolumn' name='cr5f7_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_new_financialyearend'>New_Financial year end:  </label>
+                <input type='date' class='field-input' id='dfsa_new_financialyearend' name='dfsa_new_financialyearend' />
+                <div class='metadata-info'>Attribute: <code>dfsa_new_financialyearend</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantusetheinternationalfinancial'>Will the applicant use the International Financial  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantusetheinternationalfinancial' name='cr5f7_willtheapplicantusetheinternationalfinancial'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantusetheinternationalfinancial</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pi_pleasedescribethestresstestinghasbeencar'>[{"LCID":1033,"Value":""}]  </label>
+                <input type='text' class='field-input' id='cr5f7_pi_pleasedescribethestresstestinghasbeencar' name='cr5f7_pi_pleasedescribethestresstestinghasbeencar' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pi_pleasedescribethestresstestinghasbeencar</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 1 – DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_PIB1D1'>Subgrid_PIB1D1  </label>
+                <input type='text' class='field-input' id='Subgrid_PIB1D1' name='Subgrid_PIB1D1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_PIB1D1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib1d2financialprojectionsworkbook'>PIB1D-2.  Financial projections workbook  </label>
+                <input type='text' class='field-input' id='dfsa_pib1d2financialprojectionsworkbook' name='dfsa_pib1d2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib1d2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload122'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload122' name='cr5f7_fileupload122' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload122</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload15'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload15' name='cr5f7_fileupload15' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload15</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload222'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload222' name='cr5f7_fileupload222' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload222</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload312'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload312' name='cr5f7_fileupload312' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload312</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload36'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload36' name='cr5f7_fileupload36' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload36</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload111'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload111' name='cr5f7_fileupload111' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload111</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload311'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload311' name='cr5f7_fileupload311' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload311</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 1 – Non-DIFC entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib1b2financialprojectionsworkbook'>PIB1B-2.  Financial projections workbook  </label>
+                <input type='text' class='field-input' id='dfsa_pib1b2financialprojectionsworkbook' name='dfsa_pib1b2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib1b2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload322'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload322' name='cr5f7_fileupload322' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload322</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload412'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload412' name='cr5f7_fileupload412' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload412</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload422'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload422' name='cr5f7_fileupload422' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload422</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload611'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload611' name='cr5f7_fileupload611' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload611</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload711'>File upload 7  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload711' name='cr5f7_fileupload711' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload711</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_b010b_15000headofficeaccount'>Branch Category 1 financial projections workbook E  </label>
+                <input type='text' class='field-input' id='cr5f7_b010b_15000headofficeaccount' name='cr5f7_b010b_15000headofficeaccount' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_b010b_15000headofficeaccount</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 2 – DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_2'>Subgrid_new_2  </label>
+                <input type='text' class='field-input' id='Subgrid_new_2' name='Subgrid_new_2' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_2</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib2d2financialprojectionsworkbook'>PIB2D-2.  Financial projections workbook  </label>
+                <input type='text' class='field-input' id='dfsa_pib2d2financialprojectionsworkbook' name='dfsa_pib2d2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib2d2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_b040b_30007totalcomprehensiveincome'>B040B_30007 - Total Comprehensive Income  </label>
+                <input type='text' class='field-input' id='cr5f7_b040b_30007totalcomprehensiveincome' name='cr5f7_b040b_30007totalcomprehensiveincome' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_b040b_30007totalcomprehensiveincome</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload113'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload113' name='cr5f7_fileupload113' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload113</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload211'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload211' name='cr5f7_fileupload211' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload211</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload213'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload213' name='cr5f7_fileupload213' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload213</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload313'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload313' name='cr5f7_fileupload313' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload313</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload314'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload314' name='cr5f7_fileupload314' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload314</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload413'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload413' name='cr5f7_fileupload413' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload413</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 2 – Non-DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_3'>Subgrid_new_3  </label>
+                <input type='text' class='field-input' id='Subgrid_new_3' name='Subgrid_new_3' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_3</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib2b2financialprojectionsworkbook'>PIB2B-2.  Financial projections workbook   </label>
+                <input type='text' class='field-input' id='dfsa_pib2b2financialprojectionsworkbook' name='dfsa_pib2b2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib2b2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload411'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload411' name='cr5f7_fileupload411' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload411</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload414'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload414' name='cr5f7_fileupload414' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload414</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload511'>File upload 5  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload511' name='cr5f7_fileupload511' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload511</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload513'>File upload 5  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload513' name='cr5f7_fileupload513' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload513</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload514'>File upload 5  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload514' name='cr5f7_fileupload514' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload514</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload613'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload613' name='cr5f7_fileupload613' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload613</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload615'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload615' name='cr5f7_fileupload615' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload615</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3A – DIFC Entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_4'>Subgrid_new_4  </label>
+                <input type='text' class='field-input' id='Subgrid_new_4' name='Subgrid_new_4' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_4</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib3ad2financialprojectionsworkbook'>PIB3AD-2.  Financial projections workbook   </label>
+                <input type='text' class='field-input' id='dfsa_pib3ad2financialprojectionsworkbook' name='dfsa_pib3ad2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib3ad2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload713'>File upload 7  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload713' name='cr5f7_fileupload713' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload713</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload714'>File upload 7  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload714' name='cr5f7_fileupload714' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload714</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload811'>File upload 8  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload811' name='cr5f7_fileupload811' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload811</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload813'>File upload 8  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload813' name='cr5f7_fileupload813' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload813</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload114'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload114' name='cr5f7_fileupload114' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload114</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload214'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload214' name='cr5f7_fileupload214' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload214</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_field53'>File upload 5  </label>
+                <input type='text' class='field-input' id='cr5f7_field53' name='cr5f7_field53' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_field53</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3A – Non-DIFC Entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_5'>Subgrid_new_5  </label>
+                <input type='text' class='field-input' id='Subgrid_new_5' name='Subgrid_new_5' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_5</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib3ab2financialprojectionsworkbook'>PIB3AB-2.  Financial projections workbook  </label>
+                <input type='text' class='field-input' id='dfsa_pib3ab2financialprojectionsworkbook' name='dfsa_pib3ab2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib3ab2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload814'>File upload 8  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload814' name='cr5f7_fileupload814' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload814</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pi_marketriskpolicy'>PI_Market risk policy   </label>
+                <input type='text' class='field-input' id='cr5f7_pi_marketriskpolicy' name='cr5f7_pi_marketriskpolicy' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pi_marketriskpolicy</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_liquidityriskpolicy'>Liquidity risk policy   </label>
+                <input type='text' class='field-input' id='cr5f7_liquidityriskpolicy' name='cr5f7_liquidityriskpolicy' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_liquidityriskpolicy</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pi_operationalriskpolicy'>PI_Operational risk policy   </label>
+                <input type='text' class='field-input' id='cr5f7_pi_operationalriskpolicy' name='cr5f7_pi_operationalriskpolicy' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pi_operationalriskpolicy</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pi_quarterlycashflowforecast'>PI_Quarterly cash flow forecast   </label>
+                <input type='text' class='field-input' id='cr5f7_pi_quarterlycashflowforecast' name='cr5f7_pi_quarterlycashflowforecast' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pi_quarterlycashflowforecast</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pi_isae3400theexaminationofprospectivefina'>PI_ISAE 3400 – The Examination of Prospective Fina  </label>
+                <input type='text' class='field-input' id='cr5f7_pi_isae3400theexaminationofprospectivefina' name='cr5f7_pi_isae3400theexaminationofprospectivefina' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pi_isae3400theexaminationofprospectivefina</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pi_branchcategory3afinancialprojectionsworkbo'>PI_Branch Category 3A financial projections workbo  </label>
+                <input type='text' class='field-input' id='cr5f7_pi_branchcategory3afinancialprojectionsworkbo' name='cr5f7_pi_branchcategory3afinancialprojectionsworkbo' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pi_branchcategory3afinancialprojectionsworkbo</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3B – DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insurer'>PI_Insurer  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insurer' name='dfsa_pi_insurer' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insurer</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnitysingleclaimusd000'>PI_Level of indemnity (single claim) USD '000  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnitysingleclaimusd000' name='dfsa_pi_levelofindemnitysingleclaimusd000' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnitysingleclaimusd000</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnityaggregateusd000'>PI_Level of indemnity (aggregate) USD '000  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnityaggregateusd000' name='dfsa_pi_levelofindemnityaggregateusd000' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnityaggregateusd000</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_excessusd000'>PI_Excess USD '000  </label>
+                <input type='text' class='field-input' id='dfsa_pi_excessusd000' name='dfsa_pi_excessusd000' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_excessusd000</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doesinsurancecoverageincludecybersecurityrel'>Does insurance coverage include cyber-security rel  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doesinsurancecoverageincludecybersecurityrel' name='dfsa_doesinsurancecoverageincludecybersecurityrel'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doesinsurancecoverageincludecybersecurityrel</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_6'>Subgrid_new_6  </label>
+                <input type='text' class='field-input' id='Subgrid_new_6' name='Subgrid_new_6' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_6</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_7'>Subgrid_new_7  </label>
+                <input type='text' class='field-input' id='Subgrid_new_7' name='Subgrid_new_7' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_7</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_8'>Subgrid_new_8  </label>
+                <input type='text' class='field-input' id='Subgrid_new_8' name='Subgrid_new_8' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_8</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_pleaseexplainwhatcontingencyplansyouhave'>PI_Please explain what contingency plans you have   </label>
+                <input type='text' class='field-input' id='dfsa_pi_pleaseexplainwhatcontingencyplansyouhave' name='dfsa_pi_pleaseexplainwhatcontingencyplansyouhave' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_pleaseexplainwhatcontingencyplansyouhave</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_dfsa_pi_pleaseuploadthefollowingitemsaprofe'>dfsa_pi_pleaseuploadthefollowingitemsaprofe  </label>
+                <input type='text' class='field-input' id='dfsa_dfsa_pi_pleaseuploadthefollowingitemsaprofe' name='dfsa_dfsa_pi_pleaseuploadthefollowingitemsaprofe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_dfsa_pi_pleaseuploadthefollowingitemsaprofe</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_liquidityriskpolicy'>PI_Liquidity risk policy   </label>
+                <input type='text' class='field-input' id='dfsa_pi_liquidityriskpolicy' name='dfsa_pi_liquidityriskpolicy' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_liquidityriskpolicy</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_pleaseconfirmthatatpointofauthorisation'>PI_Please confirm that, at point of Authorisation,  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pi_pleaseconfirmthatatpointofauthorisation' name='dfsa_pi_pleaseconfirmthatatpointofauthorisation'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_pleaseconfirmthatatpointofauthorisation</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_quarterlycashflowforecast'>PI_Quarterly cash flow forecast   </label>
+                <input type='text' class='field-input' id='dfsa_pi_quarterlycashflowforecast' name='dfsa_pi_quarterlycashflowforecast' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_quarterlycashflowforecast</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3B – Non-DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insurer2'>PI_Insurer2  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insurer2' name='dfsa_pi_insurer2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insurer2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnitysingleclaim2'>PI_Level of indemnity (single claim) 2  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnitysingleclaim2' name='dfsa_pi_levelofindemnitysingleclaim2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnitysingleclaim2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnityaggregate2'>PI_Level of indemnity (aggregate)2  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnityaggregate2' name='dfsa_pi_levelofindemnityaggregate2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnityaggregate2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_excess2'>PI_Excess2  </label>
+                <input type='text' class='field-input' id='dfsa_pi_excess2' name='dfsa_pi_excess2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_excess2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_doesinsurancecoverageincludecybersecurity'>PI_Does insurance coverage include cyber-security   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pi_doesinsurancecoverageincludecybersecurity' name='dfsa_pi_doesinsurancecoverageincludecybersecurity'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_doesinsurancecoverageincludecybersecurity</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_9'>Subgrid_new_9  </label>
+                <input type='text' class='field-input' id='Subgrid_new_9' name='Subgrid_new_9' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_9</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_pleaseuploadthefollowingitemsaprofe'>PI_Please upload the following items:      A profe  </label>
+                <input type='text' class='field-input' id='dfsa_pi_pleaseuploadthefollowingitemsaprofe' name='dfsa_pi_pleaseuploadthefollowingitemsaprofe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_pleaseuploadthefollowingitemsaprofe</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_liquidityriskpolicy2'>PI_Liquidity risk policy2  </label>
+                <input type='text' class='field-input' id='dfsa_pi_liquidityriskpolicy2' name='dfsa_pi_liquidityriskpolicy2' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_liquidityriskpolicy2</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_operationalriskpolicy2'>PI_Operational risk policy2  </label>
+                <input type='text' class='field-input' id='dfsa_pi_operationalriskpolicy2' name='dfsa_pi_operationalriskpolicy2' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_operationalriskpolicy2</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_quarterlycashflowforecast2'>PI_Quarterly cash flow forecast2  </label>
+                <input type='text' class='field-input' id='dfsa_pi_quarterlycashflowforecast2' name='dfsa_pi_quarterlycashflowforecast2' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_quarterlycashflowforecast2</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3C – DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib3bb1pleaseprovidethefollowinginformatio'>PIB3BB-1.  Please provide the following informatio  </label>
+                <input type='text' class='field-input' id='dfsa_pib3bb1pleaseprovidethefollowinginformatio' name='dfsa_pib3bb1pleaseprovidethefollowinginformatio' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib3bb1pleaseprovidethefollowinginformatio</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_levelofindemnitysingleclaimusd000'>Level of indemnity (single claim) USD '000  </label>
+                <input type='text' class='field-input' id='dfsa_levelofindemnitysingleclaimusd000' name='dfsa_levelofindemnitysingleclaimusd000' />
+                <div class='metadata-info'>Attribute: <code>dfsa_levelofindemnitysingleclaimusd000</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_levelofindemnityaggregateusd000'>Level of indemnity (aggregate) USD '000  </label>
+                <input type='text' class='field-input' id='dfsa_levelofindemnityaggregateusd000' name='dfsa_levelofindemnityaggregateusd000' />
+                <div class='metadata-info'>Attribute: <code>dfsa_levelofindemnityaggregateusd000</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_excessusd000'>Excess USD '000  </label>
+                <input type='text' class='field-input' id='dfsa_excessusd000' name='dfsa_excessusd000' />
+                <div class='metadata-info'>Attribute: <code>dfsa_excessusd000</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_doesinsurancecoverageincludecybersecurity2'>PI_Does insurance coverage include cyber-security2  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pi_doesinsurancecoverageincludecybersecurity2' name='dfsa_pi_doesinsurancecoverageincludecybersecurity2'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_doesinsurancecoverageincludecybersecurity2</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_PIB3CD3'>Subgrid_PIB3CD3  </label>
+                <input type='text' class='field-input' id='Subgrid_PIB3CD3' name='Subgrid_PIB3CD3' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_PIB3CD3</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_10'>Subgrid_new_10  </label>
+                <input type='text' class='field-input' id='Subgrid_new_10' name='Subgrid_new_10' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_10</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_CRC'>Subgrid_CRC  </label>
+                <input type='text' class='field-input' id='Subgrid_CRC' name='Subgrid_CRC' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_CRC</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pib3bd6pleaseexplainwhatcontigencyplansyou'>PIB3BD-6 Please explain what contigency plans you   </label>
+                <input type='text' class='field-input' id='cr5f7_pib3bd6pleaseexplainwhatcontigencyplansyou' name='cr5f7_pib3bd6pleaseexplainwhatcontigencyplansyou' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pib3bd6pleaseexplainwhatcontigencyplansyou</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload11'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload11' name='cr5f7_fileupload11' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload11</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload22'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload22' name='cr5f7_fileupload22' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload22</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload33'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload33' name='cr5f7_fileupload33' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload33</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload42'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload42' name='cr5f7_fileupload42' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload42</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3C – Non-DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insurer4'>PI_Insurer4  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insurer4' name='dfsa_pi_insurer4' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insurer4</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_levelofindemnitysingleclaimusd0004'>Level of indemnity (single claim) USD '000 4  </label>
+                <input type='text' class='field-input' id='dfsa_levelofindemnitysingleclaimusd0004' name='dfsa_levelofindemnitysingleclaimusd0004' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_levelofindemnitysingleclaimusd0004</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnityaggregateusd0004'>PI_Level of indemnity (aggregate) USD '000 4  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnityaggregateusd0004' name='dfsa_pi_levelofindemnityaggregateusd0004' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnityaggregateusd0004</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_excessusd0004'>PI_Excess USD '000 4  </label>
+                <input type='text' class='field-input' id='dfsa_pi_excessusd0004' name='dfsa_pi_excessusd0004' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_excessusd0004</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pib3cb2doesinsurancecoverageincludecyberse'>PIB3CB-2. Does insurance coverage include cyber-se  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_pib3cb2doesinsurancecoverageincludecyberse' name='cr5f7_pib3cb2doesinsurancecoverageincludecyberse'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pib3cb2doesinsurancecoverageincludecyberse</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_PIB3CB3'>Subgrid_PIB3CB3  </label>
+                <input type='text' class='field-input' id='Subgrid_PIB3CB3' name='Subgrid_PIB3CB3' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_PIB3CB3</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_field5'>File upload 5  </label>
+                <input type='text' class='field-input' id='cr5f7_field5' name='cr5f7_field5' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_field5</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_field6'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_field6' name='cr5f7_field6' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_field6</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_field62'>File upload 7  </label>
+                <input type='text' class='field-input' id='cr5f7_field62' name='cr5f7_field62' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_field62</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_field8'>File 8  </label>
+                <input type='text' class='field-input' id='cr5f7_field8' name='cr5f7_field8' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_field8</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3D – DIFC entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insurer3'>dfsa_pi_insurer3  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insurer3' name='dfsa_pi_insurer3' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insurer3</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insuarance5'>PI_Insuarance5  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insuarance5' name='dfsa_pi_insuarance5' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insuarance5</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnitysingleclaimusd0005'>PI_Level of indemnity (single claim) USD '000 5  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnitysingleclaimusd0005' name='dfsa_pi_levelofindemnitysingleclaimusd0005' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnitysingleclaimusd0005</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnityaggregateusd0005'>PI_Level of indemnity (aggregate) USD '000 5  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnityaggregateusd0005' name='dfsa_pi_levelofindemnityaggregateusd0005' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnityaggregateusd0005</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_excessusd0005'>PI_Excess USD '000 5  </label>
+                <input type='text' class='field-input' id='dfsa_pi_excessusd0005' name='dfsa_pi_excessusd0005' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_excessusd0005</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib3dd2doesinsurancecoverageincludecybers'>PIB3DD-2.  Does insurance coverage include cyber-s  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pib3dd2doesinsurancecoverageincludecybers' name='dfsa_pib3dd2doesinsurancecoverageincludecybers'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pib3dd2doesinsurancecoverageincludecybers</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_11'>Subgrid_new_11  </label>
+                <input type='text' class='field-input' id='Subgrid_new_11' name='Subgrid_new_11' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_11</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_12'>Subgrid_new_12  </label>
+                <input type='text' class='field-input' id='Subgrid_new_12' name='Subgrid_new_12' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_12</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_PIB3DB33'>Subgrid_PIB3DB33  </label>
+                <input type='text' class='field-input' id='Subgrid_PIB3DB33' name='Subgrid_PIB3DB33' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_PIB3DB33</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pib3dd6pleaseexplainwhatcontingencyplansyo'>PIB3DD-6. Please explain what contingency plans yo  </label>
+                <input type='text' class='field-input' id='cr5f7_pib3dd6pleaseexplainwhatcontingencyplansyo' name='cr5f7_pib3dd6pleaseexplainwhatcontingencyplansyo' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pib3dd6pleaseexplainwhatcontingencyplansyo</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload3'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload3' name='cr5f7_fileupload3' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload3</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_b010a_00001totalassets'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_b010a_00001totalassets' name='cr5f7_b010a_00001totalassets' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_b010a_00001totalassets</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload21'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload21' name='cr5f7_fileupload21' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload21</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload4'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload4' name='cr5f7_fileupload4' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload4</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 3D – Non-DIFC entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insurer5'>PI_Insurer5  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insurer5' name='dfsa_pi_insurer5' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insurer5</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnitysingleclaimusd0006'>PI_Level of indemnity (single claim) USD '000 6  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnitysingleclaimusd0006' name='dfsa_pi_levelofindemnitysingleclaimusd0006' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnitysingleclaimusd0006</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnityaggregateusd0006'>PI_Level of indemnity (aggregate) USD '000 6  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnityaggregateusd0006' name='dfsa_pi_levelofindemnityaggregateusd0006' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnityaggregateusd0006</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pui_excessusd0004'>PUI_Excess USD '000 4  </label>
+                <input type='text' class='field-input' id='dfsa_pui_excessusd0004' name='dfsa_pui_excessusd0004' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pui_excessusd0004</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pib3db2doesinsurancecoverageincludecyberse'>PIB3DB-2. Does insurance coverage include cyber-se  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_pib3db2doesinsurancecoverageincludecyberse' name='cr5f7_pib3db2doesinsurancecoverageincludecyberse'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pib3db2doesinsurancecoverageincludecyberse</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_13'>Subgrid_new_13  </label>
+                <input type='text' class='field-input' id='Subgrid_new_13' name='Subgrid_new_13' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_13</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload5'>File upload 5  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload5' name='cr5f7_fileupload5' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload5</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload8'>File upload 8  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload8' name='cr5f7_fileupload8' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload8</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload62'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload62' name='cr5f7_fileupload62' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload62</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload7'>File upload 7  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload7' name='cr5f7_fileupload7' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload7</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 4 – DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insurer6'>PI_Insurer6  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insurer6' name='dfsa_pi_insurer6' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insurer6</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnitysingleclaimusd0007'>PI_Level of indemnity (single claim) USD '000 7  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnitysingleclaimusd0007' name='dfsa_pi_levelofindemnitysingleclaimusd0007' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnitysingleclaimusd0007</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnityaggregateusd0007'>PI_Level of indemnity (aggregate) USD '000 7  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnityaggregateusd0007' name='dfsa_pi_levelofindemnityaggregateusd0007' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnityaggregateusd0007</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_excessusd0006'>PI_Excess USD '000 6  </label>
+                <input type='text' class='field-input' id='dfsa_pi_excessusd0006' name='dfsa_pi_excessusd0006' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_excessusd0006</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pib4d2doesinsurancecoverageincludecybercyb'>PIB4D-2. Does insurance coverage include cyber cyb  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_pib4d2doesinsurancecoverageincludecybercyb' name='cr5f7_pib4d2doesinsurancecoverageincludecybercyb'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pib4d2doesinsurancecoverageincludecybercyb</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_15'>Subgrid_new_15  </label>
+                <input type='text' class='field-input' id='Subgrid_new_15' name='Subgrid_new_15' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_15</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_14'>Subgrid_new_14  </label>
+                <input type='text' class='field-input' id='Subgrid_new_14' name='Subgrid_new_14' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_14</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_16'>Subgrid_new_16  </label>
+                <input type='text' class='field-input' id='Subgrid_new_16' name='Subgrid_new_16' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_16</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pib3bd1pleaseprovidethefollowinginformation'>PIB3BD-1 Please provide the following information  </label>
+                <input type='text' class='field-input' id='cr5f7_pib3bd1pleaseprovidethefollowinginformation' name='cr5f7_pib3bd1pleaseprovidethefollowinginformation' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pib3bd1pleaseprovidethefollowinginformation</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseconfirmthatatpointofauthorisationan'>Please confirm that, at point of Authorisation, an  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_pleaseconfirmthatatpointofauthorisationan' name='cr5f7_pleaseconfirmthatatpointofauthorisationan'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseconfirmthatatpointofauthorisationan</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 4 – Non-DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_insurer8'>PI_Insurer8  </label>
+                <input type='text' class='field-input' id='dfsa_pi_insurer8' name='dfsa_pi_insurer8' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_insurer8</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_levelofindemnitysingleclaimusd0008'>PI_Level of indemnity (single claim) USD '000 8  </label>
+                <input type='text' class='field-input' id='dfsa_pi_levelofindemnitysingleclaimusd0008' name='dfsa_pi_levelofindemnitysingleclaimusd0008' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_levelofindemnitysingleclaimusd0008</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_levelofindemnityaggregateusd0008'>Level of indemnity (aggregate) USD '000 8  </label>
+                <input type='text' class='field-input' id='dfsa_levelofindemnityaggregateusd0008' name='dfsa_levelofindemnityaggregateusd0008' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_levelofindemnityaggregateusd0008</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pi_excessusd0008'>PI_Excess USD '000 8  </label>
+                <input type='text' class='field-input' id='dfsa_pi_excessusd0008' name='dfsa_pi_excessusd0008' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pi_excessusd0008</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pib4b2doesinsurancecoverageincludecybersecu'>PIB4B-2 Does insurance coverage include cyber-secu  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_pib4b2doesinsurancecoverageincludecybersecu' name='cr5f7_pib4b2doesinsurancecoverageincludecybersecu'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pib4b2doesinsurancecoverageincludecybersecu</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_18'>Subgrid_new_18  </label>
+                <input type='text' class='field-input' id='Subgrid_new_18' name='Subgrid_new_18' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_18</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload43'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload43' name='cr5f7_fileupload43' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload43</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload63'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload63' name='cr5f7_fileupload63' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload63</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload73'>File upload 7  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload73' name='cr5f7_fileupload73' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload73</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 5 – DIFC entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_19'>Subgrid_new_19  </label>
+                <input type='text' class='field-input' id='Subgrid_new_19' name='Subgrid_new_19' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_19</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib5d2financialprojectionsworkbook'>PIB5D-2.  Financial projections workbook  </label>
+                <input type='text' class='field-input' id='dfsa_pib5d2financialprojectionsworkbook' name='dfsa_pib5d2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib5d2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload83'>File upload 8  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload83' name='cr5f7_fileupload83' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload83</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload24'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload24' name='cr5f7_fileupload24' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload24</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_field14'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_field14' name='cr5f7_field14' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_field14</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fieldupload24'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fieldupload24' name='cr5f7_fieldupload24' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fieldupload24</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload44'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload44' name='cr5f7_fileupload44' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload44</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload54'>File upload 5  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload54' name='cr5f7_fileupload54' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload54</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload64'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload64' name='cr5f7_fileupload64' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload64</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Prudential Category 5 – Non-DIFC entity </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_20'>Subgrid_new_20  </label>
+                <input type='text' class='field-input' id='Subgrid_new_20' name='Subgrid_new_20' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_20</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pib5b2financialprojectionsworkbook'>PIB5B-2.  Financial projections workbook   </label>
+                <input type='text' class='field-input' id='dfsa_pib5b2financialprojectionsworkbook' name='dfsa_pib5b2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pib5b2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload74'>File upload 7  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload74' name='cr5f7_fileupload74' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload74</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload84'>File upload 8  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload84' name='cr5f7_fileupload84' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload84</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload45'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload45' name='cr5f7_fileupload45' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload45</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload25'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload25' name='cr5f7_fileupload25' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload25</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload35'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload35' name='cr5f7_fileupload35' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload35</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload16'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload16' name='cr5f7_fileupload16' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload16</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Insurance – DIFC entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_21'>Subgrid_new_21  </label>
+                <input type='text' class='field-input' id='Subgrid_new_21' name='Subgrid_new_21' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_21</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pind2financialprojectionsworkbook'>PIND-2.  Financial projections workbook  </label>
+                <input type='text' class='field-input' id='dfsa_pind2financialprojectionsworkbook' name='dfsa_pind2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pind2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload13'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload13' name='cr5f7_fileupload13' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload13</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload27'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload27' name='cr5f7_fileupload27' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload27</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload37'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload37' name='cr5f7_fileupload37' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload37</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload38'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload38' name='cr5f7_fileupload38' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload38</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload17'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload17' name='cr5f7_fileupload17' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload17</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload6'>File upload 6  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload6' name='cr5f7_fileupload6' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload6</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_isae3400theexaminationofprospectivefinanci'>ISAE 3400 – The Examination of Prospective Financi  </label>
+                <input type='text' class='field-input' id='dfsa_isae3400theexaminationofprospectivefinanci' name='dfsa_isae3400theexaminationofprospectivefinanci' />
+                <div class='metadata-info'>Attribute: <code>dfsa_isae3400theexaminationofprospectivefinanci</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload18'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload18' name='cr5f7_fileupload18' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload18</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload26'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload26' name='cr5f7_fileupload26' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload26</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Insurance – Non-DIFC entity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_22'>Subgrid_new_22  </label>
+                <input type='text' class='field-input' id='Subgrid_new_22' name='Subgrid_new_22' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_22</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pinb2financialprojectionsworkbook'>PINB-2.  Financial projections workbook   </label>
+                <input type='text' class='field-input' id='dfsa_pinb2financialprojectionsworkbook' name='dfsa_pinb2financialprojectionsworkbook' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pinb2financialprojectionsworkbook</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload28'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload28' name='cr5f7_fileupload28' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload28</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload39'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload39' name='cr5f7_fileupload39' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload39</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload49'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload49' name='cr5f7_fileupload49' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload49</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload10'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload10' name='cr5f7_fileupload10' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload10</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload20'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload20' name='cr5f7_fileupload20' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload20</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload30'>File upload 3  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload30' name='cr5f7_fileupload30' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload30</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload40'>File upload 4  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload40' name='cr5f7_fileupload40' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload40</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload121'>File upload 1  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload121' name='cr5f7_fileupload121' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload121</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fileupload212'>File upload 2  </label>
+                <input type='text' class='field-input' id='cr5f7_fileupload212' name='cr5f7_fileupload212' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fileupload212</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Additional Comments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doyouhaveanyadditionalcommentstomakeonany'>Do you have any additional comments to make on any  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doyouhaveanyadditionalcommentstomakeonany' name='dfsa_doyouhaveanyadditionalcommentstomakeonany'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doyouhaveanyadditionalcommentstomakeonany</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasenotebelowandbeginbyquotingthequestio'>Please note below and begin by quoting the questio  </label>
+                <input type='text' class='field-input' id='dfsa_pleasenotebelowandbeginbyquotingthequestio' name='dfsa_pleasenotebelowandbeginbyquotingthequestio' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasenotebelowandbeginbyquotingthequestio</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_additional_input_upload_33'>Additional_input_upload_3.3  </label>
+                <input type='text' class='field-input' id='dfsa_additional_input_upload_33' name='dfsa_additional_input_upload_33' />
+                <div class='metadata-info'>Attribute: <code>dfsa_additional_input_upload_33</code> | Type: FileType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

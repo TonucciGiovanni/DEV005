@@ -1,0 +1,568 @@
+$(document).ready(function () {
+  $("table[data-name='title_introduction']").before(
+    "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>"
+  );
+
+  // default hidding step..
+
+  $('#dfsa_ie_constitutionaldocumentsstatethattheentire')
+    .closest('tr')
+    .css('display', 'none');
+  $('#dfsa_ie_islamicfinancialbusinesscanbeauditedsepar')
+    .closest('tr')
+    .css('display', 'none');
+  $('#dfsa_ie_relevantdisclosureswillbemadeifislamicfu')
+    .closest('tr')
+    .css('display', 'none');
+  $('#dfsa_ie_systemsandcontrolswillbeinplacetosepara')
+    .closest('tr')
+    .css('display', 'none');
+
+  toggleRows();
+  $('#dfsa_ie_whattypeofislamicendorsementisrequired').on('change', toggleRows);
+
+  toggleRows2();
+  $('#dfsa_ie_doesthefirmorgrouphaveexperienceofcondu').on(
+    'change',
+    toggleRows2
+  );
+  toggleRows2();
+
+  onChangeEventQ118();
+  $('#dfsa_ie_willaconsultancyprovideashariasupervisor').on(
+    'change',
+    onChangeEventQ118
+  );
+
+  toggleRows3();
+  $('#dfsa_ie_hasadocumentedassessmentbeenundertakent').on(
+    'change',
+    toggleRows3
+  );
+
+  onChangeEventQ125();
+  $('#dfsa_ie_pleaseconfirmthatnomemberofthesharia').on(
+    'change',
+    onChangeEventQ125
+  );
+
+  // Hint texts
+  $('#dfsa_ie_pleaseprovideadetailedexplanationofhowis').attr(
+    'placeholder',
+    'Please provide a detailed explanation of how Islamic Financial Business will be managed without prior experience'
+  );
+  $('#dfsa_ie_pleaseprovideanoverviewofhowcompliancewi').attr(
+    'placeholder',
+    'Please provide an overview of how compliance with IFR Rule 3.4.1 will be maintained.'
+  );
+  $('#dfsa_ie_pleaseprovidedetailsoftheconsultancy').attr(
+    'placeholder',
+    'Please provide details of the consultancy.'
+  );
+  $('#dfsa_ie_pleaselistthenamesoftheproposedsharia').attr(
+    'placeholder',
+    "Please list the names of the proposed Shari'a"
+  );
+  $('#dfsa_ie_pleaseexplainwhythishasnotbeenconducted').attr(
+    'placeholder',
+    'Please explain why this has not been conducter'
+  );
+  $('#dfsa_ie_34_pleaseprovideadetailedexplanation').attr(
+    'placeholder',
+    'Please provide a detailed explanation'
+  );
+  $('#dfsa_ie_willwrittenpoliciesproceduresensuremar').attr(
+    'placeholder',
+    'Please provide a detailed explanation'
+  );
+  $('#dfsa_ie_hasthessbapprovedtheshariaaspectsoft').attr(
+    'placeholder',
+    'Please provide a detailed explanation'
+  );
+  $('#dfsa_ie_pleaseprovideadetailedexplanationoftheev').attr(
+    'placeholder',
+    'Please provide a detailed explanation'
+  );
+  $('#dfsa_ie_pleaseprovideadetailedexplanation_writtenp').attr(
+    'placeholder',
+    'Please provide a detailed explanation'
+  );
+  $('#dfsa_ie_pleasespecify_hasthessbapprovedthesharia').attr(
+    'placeholder',
+    'Please provide a detailed explanation'
+  );
+  $('#dfsa_ie_pleaseprovideanoverviewandfrequency').attr(
+    'placeholder',
+    'Please provide an overview and frequency'
+  );
+});
+
+function toggleRows() {
+  var selectedValue = $('#dfsa_ie_whattypeofislamicendorsementisrequired')
+    .find("input[type='radio']:checked")
+    .val();
+
+  // First, hide all rows to reset.
+  $('#dfsa_ie_constitutionaldocumentsstatethattheentire').closest('tr').hide();
+  $('#dfsa_ie_islamicfinancialbusinesscanbeauditedsepar').closest('tr').hide();
+  $('#dfsa_ie_relevantdisclosureswillbemadeifislamicfu').closest('tr').hide();
+  $('#dfsa_ie_systemsandcontrolswillbeinplacetosepara').closest('tr').hide();
+
+  // Show the relevant rows based on the selected radio button value
+  if (selectedValue === '356960000') {
+    // Show the first row for the selected value
+    $('#dfsa_ie_constitutionaldocumentsstatethattheentire')
+      .closest('tr')
+      .show();
+  } else if (selectedValue === '356960001') {
+    // Show the next set of rows for the selected value
+    $('#dfsa_ie_islamicfinancialbusinesscanbeauditedsepar')
+      .closest('tr')
+      .show();
+    $('#dfsa_ie_relevantdisclosureswillbemadeifislamicfu').closest('tr').show();
+    $('#dfsa_ie_systemsandcontrolswillbeinplacetosepara').closest('tr').show();
+  }
+}
+
+function toggleRows2() {
+  var selectedValue = $('#dfsa_ie_doesthefirmorgrouphaveexperienceofcondu')
+    .find("input[type='radio']:checked")
+    .val();
+  if (selectedValue == 1) {
+    $('tr').has('#dfsa_ie_howmanyyearsexperiencedoesthefirmorgrou').show();
+    $('tr').has('#dfsa_ie_pleaseprovideanoverviewofexperience').show();
+    $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanationofhowis').hide();
+  } else {
+    $('tr').has('#dfsa_ie_howmanyyearsexperiencedoesthefirmorgrou').hide();
+    $('tr').has('#dfsa_ie_pleaseprovideanoverviewofexperience').hide();
+    $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanationofhowis').show();
+  }
+}
+
+function onChangeEventQ118() {
+  var varChangeQ117 = $('#dfsa_ie_willaconsultancyprovideashariasupervisor')
+    .find("input[type='radio']:checked")
+    .val();
+  if (varChangeQ117 == 1) {
+    $('tr').has('#dfsa_ie_pleaseprovidedetailsoftheconsultancy').show();
+    $('tr').has('#dfsa_ie_pleaselistthenamesoftheproposedsharia').show();
+  } else {
+    $('tr').has('#dfsa_ie_pleaseprovidedetailsoftheconsultancy').hide();
+    $('tr').has('#dfsa_ie_pleaselistthenamesoftheproposedsharia').hide();
+  }
+}
+
+function toggleRows3() {
+  var selectedValue = $('#dfsa_ie_hasadocumentedassessmentbeenundertakent')
+    .find("input[type='radio']:checked")
+    .val();
+
+  if (selectedValue == 1) {
+    $('tr').has('#dfsa_ie_pleaseexplainwhythishasnotbeenconducted').hide();
+    $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanationthatshou').show();
+  } else if (selectedValue == 0) {
+    $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanationthatshou').hide();
+    $('tr').has('#dfsa_ie_pleaseexplainwhythishasnotbeenconducted').show();
+  } else {
+    $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanationthatshou').hide();
+    $('tr').has('#dfsa_ie_pleaseexplainwhythishasnotbeenconducted').hide();
+  }
+}
+
+function onChangeEventQ125() {
+  var varChangeQ117 = $('#dfsa_ie_pleaseconfirmthatnomemberofthesharia')
+    .find("input[type='radio']:checked")
+    .val();
+  if (varChangeQ117 == 1) {
+    $('tr').has('#dfsa_ie_34_pleaseprovideadetailedexplanation').hide();
+  } else {
+    $('tr').has('#dfsa_ie_34_pleaseprovideadetailedexplanation').show();
+  }
+}
+
+
+
+// General Section
+$(document).ready(function () {
+  $('#dfsa_ie_pleaseprovideanoverviewofexperience_label').append(`
+          <br>
+          The response should cover:
+          <ul>
+              <li>References to the business plan/strategy</li>
+              <li>Governance arrangements and allocated resources knowledge</li>
+              <li>Experience and competency in connection with Islamic Financial Business</li>
+              <li>Whether these services are regulated and whom the regulator is</li>
+          </ul>
+      `);
+
+  // show/hide with "Please confirm that at the point of licensing, the applicant will have..."  as trigger
+  // Initially check the selected radio button and hide/show the relevant row
+  togglePolicyManualRow();
+  toggleFrequencyRow();
+
+  // Listen for changes on the radio buttons
+  $(
+    "input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_ie_pleaseconfirmthatatthepointo']"
+  ).change(function () {
+    togglePolicyManualRow();
+  });
+  $(
+    "#dfsa_ie_willanyothermanagementinformationbecollec"
+  ).change(function () {
+    toggleFrequencyRow();
+  });
+
+  function togglePolicyManualRow() {
+    if ($('#dfsa_ie_pleaseconfirmthatatthepointo_1').prop('checked')) {
+      // If "Yes" is selected, hide the next <tr>
+      $('tr').has('#dfsa_ie_pleaseconfirmthatatthepointo').next('tr').hide();
+    } else {
+      // If "No" is selected, show the next <tr>
+      $('tr').has('#dfsa_ie_pleaseconfirmthatatthepointo').next('tr').show();
+    }
+  }
+
+  
+  function toggleFrequencyRow() {
+    if ($('#dfsa_ie_willanyothermanagementinformationbecollec_1').prop('checked')) {
+       $('tr').has('#dfsa_ie_pleaseprovideanexplanation_willanyotherma').show();
+     } else {
+       $('tr').has('#dfsa_ie_pleaseprovideanexplanation_willanyotherma').hide();
+    }
+  }
+});
+
+
+$(document).ready(function () {
+  // Initialize visibility based on default values
+  onChangeEventQ129(); // Make sure the page loads with the correct visibility state
+  // toggleInvolvementFields();  // Handle dropdown visibility based on selection
+
+  // Bind the change event for the "Will the Shari’a Supervisory Board have any involvement..." question (Yes/No)
+  $('#dfsa_ie_willtheshariasupervisoryboardhaveanyi').change(function () {
+    onChangeEventQ129(); // Reset and hide/show appropriate fields
+  });
+
+  // Bind the change event for the "Please select where the Shari’a Supervisory Board will have involvement" dropdown
+  $('#dfsa_ie_pleaseselectwheretheshariasupervisory_Container').change(
+    function () {
+      onChangeEventQ129(); // Show relevant fields based on dropdown selection
+    }
+  );
+
+  // Function to handle visibility of the rows based on the main question "Will the Shari’a Supervisory Board..."
+  function onChangeEventQ129() {
+    var isYesSelected = $(
+      '#dfsa_ie_willtheshariasupervisoryboardhaveanyi_1'
+    ).prop('checked');
+
+    if (isYesSelected) {
+      // If Yes is selected
+      $('tr').has('#dfsa_ie_pleaseselectwheretheshariasupervisory').show(); // Show the involvement dropdown
+
+      console.log('1');
+
+      var isOtherSelected = false;
+      var isWealthManagementSelected = false;
+
+      // Iterate over the checkboxes inside the container to check which options are selected
+      $(
+        '#dfsa_ie_pleaseselectwheretheshariasupervisory_Container input[type="checkbox"]'
+      ).each(function () {
+        if ($(this).is(':checked')) {
+          console.log('adsad');
+          // Check the value of the selected checkboxes
+          if ($(this).val() === '612320003') {
+            console.log('ds');
+            isOtherSelected = true; // "Other"
+          }
+          if ($(this).val() >= '612320000' && $(this).val() <= '612320002') {
+            console.log('q');
+            isWealthManagementSelected = true; // "Wealth management"
+          }
+        }
+      });
+
+      console.log(isOtherSelected, isWealthManagementSelected);
+
+      // Show the appropriate explanation field based on the selection..
+      if (isWealthManagementSelected) {
+        // If Clients, Products, or Distribution channels are selected
+        $('tr').has('#dfsa_ie_pleasedescribehowthisinvolvementwillbema').show(); // Show the "Please describe" field
+        console.log('2');
+      } else {
+        $('tr').has('#dfsa_ie_pleasedescribehowthisinvolvementwillbema').hide(); // Show the "Please describe" field
+        console.log('5');
+      }
+      if (isOtherSelected) {
+        // If "Other" is selected
+        $('tr').has('#dfsa_ie_pleaseexplain').show(); // Show the "Please explain" field
+        console.log('3');
+      } else {
+        $('tr').has('#dfsa_ie_pleaseexplain').hide(); // Show the "Please describe" field
+        console.log('6');
+      }
+    } else {
+      // If No is selected
+      // Hide the involvement dropdown and related text fields
+      $('tr').has('#dfsa_ie_pleaseselectwheretheshariasupervisory').hide(); // Hide the dropdown
+      $('tr').has('#dfsa_ie_pleaseexplain').hide(); // Hide "Please explain" field
+      $('tr').has('#dfsa_ie_pleasedescribehowthisinvolvementwillbema').hide(); // Hide "Please describe" field
+      console.log('4');
+    }
+  }
+});
+
+// $(document).ready(function () {
+//   // Define the function first
+//   function toggleBusinessStrategy() {
+//     var isOtherSelected = $(
+//       '#dfsa_ie_pleaseselectwheretheshariasupervisory_Container input[type="checkbox"][value="612320003"]'
+//     ).is(':checked');
+
+//     // Get the row associated with the "Please specify" field
+//     var $pleaseExplainRow = $('tr').has('#dfsa_ie_pleaseexplain');
+
+//     if (isOtherSelected) {
+//       $pleaseExplainRow.show(); // Show the row if "Other" is selected
+//     } else {
+//       $pleaseExplainRow.hide(); // Hide the row if "Other" is not selected
+//     }
+
+//     var isAnyOptionSelected =
+//       $(
+//         '#dfsa_ie_pleaseselectwheretheshariasupervisory_Container input[type="checkbox"]:checked'
+//       ).length > 0;
+
+//     // Get the row associated with the "Please describe how this involvement..." field
+//     var $describeInvolvementRow = $('tr').has(
+//       '#dfsa_ie_pleasedescribehowthisinvolvementwillbema'
+//     );
+
+//     if (isAnyOptionSelected) {
+//       $describeInvolvementRow.show(); // Show the row if any option is selected
+//     } else {
+//       $describeInvolvementRow.hide(); // Hide the row if no option is selected
+//     }
+//   }
+
+//   $(document).on(
+//     'change', // The event type
+//     '#dfsa_ie_pleaseselectwheretheshariasupervisory_Container input[type="checkbox"]', // The target elements within the delegated area
+//     function () {
+//       toggleBusinessStrategy(); // Call the function here
+//     }
+//   );
+
+//   toggleBusinessStrategy();
+// }); // End of $(document).ready()
+
+// Compliance Section
+$(document).ready(function () {
+  var disclosureText = `
+          <div class="table-info">
+              <label class="field-label">
+                  <p>Please upload examples (PDF format) of approved disclosures that will be made in respect of Shari'a compliant products.</p>
+                  <p>These will be in addition to those required for conventional products, including disclosures related to financial risks.</p>
+              </label>
+          </div>
+      `;
+
+  // Insert the content before the <tr> that contains the file upload field
+  $('tr').has('#dfsa_disclosures1').before(disclosureText);
+
+  // Initially check the selected radio buttons and hide/show the relevant rows
+  toggleMarketingPoliciesRows();
+  toggleSSBApprovalRows();
+  toggleComplianceIndividualRows();
+
+  // Listen for changes on the marketing policies question
+  $(
+    "input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_ie_willwrittenpoliciesproceduresensuremar']"
+  ).change(function () {
+    toggleMarketingPoliciesRows();
+  });
+
+  // Listen for changes on the SSB approval question
+  $(
+    "input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_ie_hasthessbapprovedtheshariaaspectsoft']"
+  ).change(function () {
+    toggleSSBApprovalRows();
+  });
+
+  // Listen for changes on the compliance individual question
+  $(
+    "input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_ie_pleaseconfirmthereisacomplianceindividu']"
+  ).change(function () {
+    toggleComplianceIndividualRows();
+  });
+
+  function toggleMarketingPoliciesRows() {
+    if (
+      $('#dfsa_ie_willwrittenpoliciesproceduresensuremar_1').prop('checked')
+    ) {
+      // If "Yes" is selected, show the next <tr> element
+      $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanation_writtenp').hide();
+    } else {
+      // If "No" is selected, hide the next <tr> element.
+      $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanation_writtenp').show();
+    }
+  }
+
+  function toggleSSBApprovalRows() {
+    if ($('#dfsa_ie_hasthessbapprovedtheshariaaspectsoft_1').prop('checked')) {
+      // If "Yes" is selected, hide the next <tr> element
+      $('tr').has('#dfsa_ie_pleasespecify_hasthessbapprovedthesharia').hide();
+    } else {
+      // If "No" is selected, show the next <tr> element.
+      $('tr').has('#dfsa_ie_pleasespecify_hasthessbapprovedthesharia').show();
+    }
+  }
+
+  function toggleComplianceIndividualRows() {
+    //  $('#dfsa_ie_pleaseprovideadetailedexplanationoftheev').closest('tr').css('display', 'none');
+    if (
+      $('#dfsa_ie_pleaseconfirmthereisacomplianceindividu_0').prop('checked')
+    ) {
+      // If "Yes" is selected, hide the next <tr> element
+      $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanationoftheev').show();
+    } else {
+      // If "No" is selected, show the next <tr> element
+      $('tr').has('#dfsa_ie_pleaseprovideadetailedexplanationoftheev').hide();
+    }
+  }
+});
+
+// Cross-section Conditional logic : Takaful Insuarance section
+$(document).ready(function () {
+  toggleTakafulInsuranceSection();
+
+  // Event listener for the checkbox container
+  $('#dfsa_ie_pleaseselectifanyofthespecificsectorsli_Container').on(
+    'change',
+    function () {
+      toggleTakafulInsuranceSection();
+    }
+  );
+
+  // Helper function to check if the specific value is selected
+  function isTakafulInsuranceSelected() {
+    return $(
+      '#dfsa_ie_pleaseselectifanyofthespecificsectorsli_Container input[type="checkbox"][value="612320001"]'
+    ).is(':checked');
+  }
+
+  // Main function to toggle visibility
+  function toggleTakafulInsuranceSection() {
+    var shouldShowTakaful = isTakafulInsuranceSelected();
+
+    $("fieldset[aria-label='Takaful Insurance']").toggle(shouldShowTakaful);
+    $('tr')
+      .has('#dfsa_is_thenatureofthecontractsbetweenthetakeful')
+      .toggle(shouldShowTakaful);
+    $('tr')
+      .has('#dfsa_is_themethodofcalculationofanyffesorshare')
+      .toggle(shouldShowTakaful);
+    $('tr')
+      .has('#dfsa_is_thebasisonwhichanysurplusesinthetakeful')
+      .toggle(shouldShowTakaful);
+    $('tr')
+      .has('#dfsa_pleaseattachaflowchartidentifyingtheunderlyi')
+      .toggle(shouldShowTakaful);
+  }
+});
+
+// Cross-section Conditional logic : Profit Sharing Section
+$(document).ready(function () {
+  toggleProfitSharingSection();
+
+  // Event listener for the checkbox container
+  $('#dfsa_ie_pleaseselectifanyofthespecificsectorsli_Container').on(
+    'change',
+    function () {
+      toggleProfitSharingSection();
+    }
+  );
+
+  // Helper function to check if the specific value is selected
+  function isProfitSharingSection() {
+    return $(
+      '#dfsa_ie_pleaseselectifanyofthespecificsectorsli_Container input[type="checkbox"][value="612320000"]'
+    ).is(':checked');
+  }
+
+  // Main function to toggle visibility
+  function toggleProfitSharingSection() {
+    var shouldShowProfitSharing = isProfitSharingSection();
+
+    $("fieldset[aria-label='Profit Sharing Investment Accounts​.']").toggle(
+      shouldShowProfitSharing
+    );
+    $('tr')
+      .has('#dfsa_ie_theauthorisedfirmwillpriortomanagingap')
+      .toggle(shouldShowProfitSharing);
+    $('tr')
+      .has('#dfsa_ie_inadditiontomattersreferredtoincobsecti')
+      .toggle(shouldShowProfitSharing);
+    $('tr')
+      .has('#dfsa_ie_inadditiontotherequirementsofcobsection')
+      .toggle(shouldShowProfitSharing);
+    $('tr')
+      .has('#dfsa_ie_whereanauthorisedfirmmanagesapsiaitsis')
+      .toggle(shouldShowProfitSharing);
+    $('tr')
+      .has('#dfsa_ie_unlessclearlyexpressedinthecontractbetwee')
+      .toggle(shouldShowProfitSharing);
+    $('tr')
+      .has('#dfsa_ie_pleaseattachaflowchartidentifyingtheunder')
+      .toggle(shouldShowProfitSharing);
+  }
+});
+
+// Cross-section Conditional logic : Asset Management Section
+$(document).ready(function () {
+  toggleAssetManagementSection();
+
+  // Event listener for the checkbox container
+  $('#dfsa_ie_pleaseselectifanyofthespecificsectorsli_Container').on(
+    'change',
+    function () {
+      toggleAssetManagementSection();
+    }
+  );
+
+  // Helper function to check if the specific value is selected
+  function isAssetManagementSection() {
+    return $(
+      '#dfsa_ie_pleaseselectifanyofthespecificsectorsli_Container input[type="checkbox"][value="612320002"]'
+    ).is(':checked');
+  }
+
+  // Main function to toggle visibility
+  function toggleAssetManagementSection() {
+    var shouldShowAssetManagement = isAssetManagementSection();
+
+    $("fieldset[aria-label='Asset Management​']").toggle(
+      shouldShowAssetManagement
+    );
+    // $('tr').has('#dfsa_ie_theinvestmentstrategyandselectionswillbe').toggle(shouldShowAssetManagement);
+    $('tr')
+      .has('#dfsa_theinvestmentstrategyandinvestmentselections')
+      .toggle(shouldShowAssetManagement);
+    $('tr')
+      .has('#dfsa_thefirmwillestablishandmaintainsystemsandc')
+      .toggle(shouldShowAssetManagement);
+  }
+});
+
+// Function to get query parameters from the URL
+function getQueryParam(param) {
+  var urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+}
+
+// Store record ID in url for use in basic forms
+$(document).ready(function () {
+  var entityId = getQueryParam('id'); // Get record ID from URL
+  localStorage.setItem('currentEntityId', entityId);
+});

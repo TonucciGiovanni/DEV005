@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.12 Fund Platform - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.12 Fund Platform <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> dfsa_221fundplatform | <strong>Model-Driven Form:</strong> Fund Platform</p>
+        
+        <form id="WebFormPanel">
+            <h2>Fund Platform</h2>
+            <div class='section'><strong>New Section</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_name' name='dfsa_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_name</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>Fund Platform</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_doesthefundmanagerintendtoestablish'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_doesthefundmanagerintendtoestablish' name='dfsa_fp_doesthefundmanagerintendtoestablish'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_doesthefundmanagerintendtoestablish</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseacknowledgethefollowingstatement'>FP_Please acknowledge the following statement <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_pleaseacknowledgethefollowingstatement' name='dfsa_fp_pleaseacknowledgethefollowingstatement'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseacknowledgethefollowingstatement</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_whatregulatorycategoryoffundisthefundma'>FP_What regulatory category of fund is the Fund Ma  </label>
+                <select class='field-input' id='dfsa_fp_whatregulatorycategoryoffundisthefundma' name='dfsa_fp_whatregulatorycategoryoffundisthefundma'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_whatregulatorycategoryoffundisthefundma</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_publicfund'>TBD_FP_Public Fund  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_publicfund' name='dfsa_fp_publicfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_publicfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_exemptfund'>FP_Exempt Fund  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_exemptfund' name='dfsa_fp_exemptfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_exemptfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_qualifiedinvestorfund'>FP_Qualified Investor Fund  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_qualifiedinvestorfund' name='dfsa_fp_qualifiedinvestorfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_qualifiedinvestorfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_whatspecialisttypeoffundisthefund'>FP_What specialist type of fund is the Fund  </label>
+                <select class='field-input' id='dfsa_fp_whatspecialisttypeoffundisthefund' name='dfsa_fp_whatspecialisttypeoffundisthefund'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_whatspecialisttypeoffundisthefund</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_peaseexplain'>FP_Pease explain  </label>
+                <input type='text' class='field-input' id='dfsa_fp_peaseexplain' name='dfsa_fp_peaseexplain' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_peaseexplain</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_whatrangeofservicesisthefundmanager2'>FP_What range of services is the Fund Manager2  </label>
+                <select class='field-input' id='dfsa_fp_whatrangeofservicesisthefundmanager2' name='dfsa_fp_whatrangeofservicesisthefundmanager2'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_whatrangeofservicesisthefundmanager2</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseprovidefurtherdetailsonthe'>FP_Please provide further details on the  </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseprovidefurtherdetailsonthe' name='dfsa_fp_pleaseprovidefurtherdetailsonthe'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseprovidefurtherdetailsonthe</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseprovidefurtherdetailsontheissuing'>FP_Please provide further details on the Issuing,   </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseprovidefurtherdetailsontheissuing' name='dfsa_fp_pleaseprovidefurtherdetailsontheissuing'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseprovidefurtherdetailsontheissuing</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseprovidefurtherdetailsinrelationtos'>FP_Please provide further details in relation to s  </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseprovidefurtherdetailsinrelationtos' name='dfsa_fp_pleaseprovidefurtherdetailsinrelationtos'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseprovidefurtherdetailsinrelationtos</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseprovidefurtherdetailsontheservice'>FP_Please provide further details on the service   </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseprovidefurtherdetailsontheservice' name='dfsa_fp_pleaseprovidefurtherdetailsontheservice'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseprovidefurtherdetailsontheservice</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseprovidefurtherdetailsontheservicefr'>FP_Please provide further details on the serviceFR  </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseprovidefurtherdetailsontheservicefr' name='dfsa_fp_pleaseprovidefurtherdetailsontheservicefr'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseprovidefurtherdetailsontheservicefr</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseprovidefurtherdetailsontheservicecc'>FP_Please provide further details on the serviceCC  </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseprovidefurtherdetailsontheservicecc' name='dfsa_fp_pleaseprovidefurtherdetailsontheservicecc'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseprovidefurtherdetailsontheservicecc</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseprovidefurtherdetails'>FP_Please provide further details.  </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseprovidefurtherdetails' name='dfsa_fp_pleaseprovidefurtherdetails'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseprovidefurtherdetails</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_afundmanagerusingafundplatformmustensur'>FP_A Fund Manager using a Fund Platform must ensur  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_afundmanagerusingafundplatformmustensur' name='dfsa_fp_afundmanagerusingafundplatformmustensur'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'> A majority of its Directors on the board of the ICC or the IC</option>
+                    <option value='356960001'>The power to veto decisions of that board</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_afundmanagerusingafundplatformmustensur</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_ensurethattheiccmaintainsproceduresandup'>FP_Ensure that the ICC maintains procedures and up  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_ensurethattheiccmaintainsproceduresandup' name='dfsa_fp_ensurethattheiccmaintainsproceduresandup'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_ensurethattheiccmaintainsproceduresandup</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_ensurethattheiccmaintainsproceduresand_2'>FP_Ensure that the ICC maintains procedures and_2  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_ensurethattheiccmaintainsproceduresand_2' name='dfsa_fp_ensurethattheiccmaintainsproceduresand_2'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_ensurethattheiccmaintainsproceduresand_2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_beabletodemonstrateforexamplethroughitsw'>FP_Be able to demonstrate (for example, through  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_beabletodemonstrateforexamplethroughitsw' name='dfsa_beabletodemonstrateforexamplethroughitsw'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_beabletodemonstrateforexamplethroughitsw</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseexplainindetailhowthefundmanager'>FP_Please explain in detail, how the Fund Manager   </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseexplainindetailhowthefundmanager' name='dfsa_fp_pleaseexplainindetailhowthefundmanager'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseexplainindetailhowthefundmanager</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseexplainindetailhowthefm'>FP_Please explain in detail, how the FM  </label>
+                <textarea class='field-input' id='dfsa_fp_pleaseexplainindetailhowthefm' name='dfsa_fp_pleaseexplainindetailhowthefm'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseexplainindetailhowthefm</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_maintainadequateinfrastructuretoprovid'>FP_Maintain adequate infrastructure to provid  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_maintainadequateinfrastructuretoprovid' name='dfsa_fp_maintainadequateinfrastructuretoprovid'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_maintainadequateinfrastructuretoprovid</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_notcarryonanyactivityinrelationtoafund'>FP_Not carry on any activity in relation to a Fund  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_notcarryonanyactivityinrelationtoafund' name='dfsa_fp_notcarryonanyactivityinrelationtoafund'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_notcarryonanyactivityinrelationtoafund</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_notprovideanyservicetoafundthatisnotani'>FP_Not provide any service to a Fund that is not  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_notprovideanyservicetoafundthatisnotani' name='dfsa_notprovideanyservicetoafundthatisnotani'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_notprovideanyservicetoafundthatisnotani</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_pleaseusetheuploadoptionbelowifyouwould'>FP_Please use the upload option below if you would  </label>
+                <input type='text' class='field-input' id='dfsa_fp_pleaseusetheuploadoptionbelowifyouwould' name='dfsa_fp_pleaseusetheuploadoptionbelowifyouwould' />
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_pleaseusetheuploadoptionbelowifyouwould</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_name'>FP_Name.  </label>
+                <input type='text' class='field-input' id='dfsa_fp_name' name='dfsa_fp_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_datereviewed'>TBD_FP_Date Reviewed  </label>
+                <input type='date' class='field-input' id='dfsa_fp_datereviewed' name='dfsa_fp_datereviewed' />
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_datereviewed</code> | Type: DateTimeType</div>
+            </div>
+            <div class='section'><strong>Declaration</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fp_ideclarethattothebestofmyknowledgeand'>FP_I declare that, to the best of my knowledge and  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fp_ideclarethattothebestofmyknowledgeand' name='dfsa_fp_ideclarethattothebestofmyknowledgeand'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fp_ideclarethattothebestofmyknowledgeand</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2 Declaration - Form Fields</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        .field-input:focus { border-color: #0078d4; outline: none; box-shadow: 0 0 0 2px rgba(0,120,212,0.2); }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .radio-option input, .checkbox-option input { margin: 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .section strong { color: #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.2 Declaration</h1>
+        <p><strong>Entity:</strong> dfsa_authorised_individual | <strong>Form:</strong> Authorised individual Form 3.2</p>
+        <p><strong>Picklist fields:</strong> 52 | <strong>Boolean fields:</strong> 51</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>general_information</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_name">Name  </label>                <input type='text' class='field-input' id='dfsa_name' name='dfsa_name' />
+                <div class="metadata-info">Attribute: <code>dfsa_name</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="ownerid">Owner <span class='required'>*</span> </label>                <input type='text' class='field-input' id='ownerid' name='ownerid' placeholder='Search...' />
+                <div class="metadata-info">Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>Candidate Declaration</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_ideclarethattothebestofmyknowledgeandb2">I declare that, to the best of my knowledge and b2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='cr5f7_ideclarethattothebestofmyknowledgeandb2' value='612320000' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>cr5f7_ideclarethattothebestofmyknowledgeandb2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_iunderstandthatitisanoffenceunderarticle2">I understand that it is an offence under Article2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_iunderstandthatitisanoffenceunderarticle2' value='356960000' /> I understand</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_iunderstandthatitisanoffenceunderarticle2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_ideclarethatiamfitandpropertoperform2">I declare that, I am fit and proper to perform2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_ideclarethatiamfitandpropertoperform2' value='612320000' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_ideclarethatiamfitandpropertoperform2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_ideclaremyunderstandingthatthedfsamayre2">I declare my understanding that the DFSA may re2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_ideclaremyunderstandingthatthedfsamayre2' value='612320000' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_ideclaremyunderstandingthatthedfsamayre2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_forthepurposesofcomplyingwithdifcdatapro2">For the purposes of complying with DIFC Data Pro2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_forthepurposesofcomplyingwithdifcdatapro2' value='612320000' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_forthepurposesofcomplyingwithdifcdatapro2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_iacknowledgethatarepresentativeofficeisper2">I acknowledge that a Representative office is per2  <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_iacknowledgethatarepresentativeofficeisper2' value='612320000' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_iacknowledgethatarepresentativeofficeisper2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_iacknowledgethatasaprincipalrepresentative2">I acknowledge that as a Principal Representative2  <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_iacknowledgethatasaprincipalrepresentative2' value='612320000' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_iacknowledgethatasaprincipalrepresentative2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_signatureofd1aif">Signature of D1 AIF  </label>                <textarea class='field-input' id='dfsa_signatureofd1aif' name='dfsa_signatureofd1aif'></textarea>
+                <div class="metadata-info">Attribute: <code>dfsa_signatureofd1aif</code> | Type: MemoType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_ifnoisselectedanelectronicsignaturemustbe">If no is selected, an electronic signature must be  <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_ifnoisselectedanelectronicsignaturemustbe' name='dfsa_ifnoisselectedanelectronicsignaturemustbe'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_ifnoisselectedanelectronicsignaturemustbe</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_uploadafilecandidate">Upload a file  </label>                <input type='text' class='field-input' id='dfsa_uploadafilecandidate' name='dfsa_uploadafilecandidate' />
+                <div class="metadata-info">Attribute: <code>dfsa_uploadafilecandidate</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Authorised Firm Declaration</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_nameofdesignatedindividualauthorisedtomaked">Name of designated individual authorised to make d <span class='required'>*</span> </label>                <input type='text' class='field-input' id='dfsa_nameofdesignatedindividualauthorisedtomaked' name='dfsa_nameofdesignatedindividualauthorisedtomaked' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>dfsa_nameofdesignatedindividualauthorisedtomaked</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_pleaseselectthebasisofyourauthoritytosign">Please select the basis of your authority to sign   <span class='options-count'>(5 options)</span></label>                <select class='field-input' id='dfsa_pleaseselectthebasisofyourauthoritytosign' name='dfsa_pleaseselectthebasisofyourauthoritytosign'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Proposed Director/Partner</option>
+                    <option value='356960001'>Proposed senior manager</option>
+                    <option value='356960002'>Director of head office/or controlling entity</option>
+                    <option value='356960003'>Senior manager of head office entity</option>
+                    <option value='356960004'>Other</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_pleaseselectthebasisofyourauthoritytosign</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_pleaseprovidedetails">Please provide details  </label>                <input type='text' class='field-input' id='dfsa_pleaseprovidedetails' name='dfsa_pleaseprovidedetails' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>dfsa_pleaseprovidedetails</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_ideclarethatcandidatecompe">I declare that candidate compe <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_ideclarethatcandidatecompe' value='356960000' /> I agree</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_ideclarethatcandidatecompe</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_ideclarethatthecandidatescompetencehasbee2">I declare that the candidate's competence has bee2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_ideclarethatthecandidatescompetencehasbee2' value='356960000' /> I agree</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_ideclarethatthecandidatescompetencehasbee2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_iunderstandthatitisanoffenceunderarticle22">I understand that it is an offence under Article22 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_iunderstandthatitisanoffenceunderarticle22' value='356960000' /> I understand</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_iunderstandthatitisanoffenceunderarticle22</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_ideclarethattothebestofmyknowledgeandb2">I declare that, to the best of my knowledge and b2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_ideclarethattothebestofmyknowledgeandb2' value='356960000' /> I agree</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_ideclarethattothebestofmyknowledgeandb2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_iconfirmthatihavetheauthoritytomake2">I confirm that I have the authority to make2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_iconfirmthatihavetheauthoritytomake2' value='612320000' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_iconfirmthatihavetheauthoritytomake2</code> | Type: PicklistType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_signatureofd2aif">Signature of D2 AIF  </label>                <textarea class='field-input' id='dfsa_signatureofd2aif' name='dfsa_signatureofd2aif'></textarea>
+                <div class="metadata-info">Attribute: <code>dfsa_signatureofd2aif</code> | Type: MemoType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_alternativelyisanuploaded">Alternatively, is an uploaded  <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_alternativelyisanuploaded' name='dfsa_alternativelyisanuploaded'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_alternativelyisanuploaded</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_uploadafilecandidate2">Upload a file (Candidate)2  </label>                <input type='text' class='field-input' id='dfsa_uploadafilecandidate2' name='dfsa_uploadafilecandidate2' />
+                <div class="metadata-info">Attribute: <code>dfsa_uploadafilecandidate2</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>New Section</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_ivereadandunderstoodtheinstructionsprovided">I've read and understood the instructions provided <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_ivereadandunderstoodtheinstructionsprovided' name='dfsa_ivereadandunderstoodtheinstructionsprovided'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>I understand</option>
+                    <option value='0'>I do not understand</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_ivereadandunderstoodtheinstructionsprovided</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,140 @@
+$(document).ready(function () {
+    // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(0/2 steps completed)</span></li><li class='stage'><span>Specific Information</span></li></ol></div>");
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage active'><span>General Requirements</span></li><li class='stage'><span>Specific Information</span></li></ol></div>");
+
+  // 1) Cache selectors
+  const $mainReasonRadios = $(
+    "input[name='ctl00$ContentContainer$WebFormControl_dabc70da57ceef118ee96045bd1480b0$EntityFormView$cr5f7_whatisthemainreasonforthisapplication']"
+  );
+  const $waiverYesNoRadios = $(
+    "input[name='ctl00$ContentContainer$WebFormControl_dabc70da57ceef118ee96045bd1480b0$EntityFormView$dfsa_aw_areyouapplyingforoneofthebelowwaivers']"
+  );
+  const $standardWaiverSelector = $("#dfsa_aw_whichstandardwaiverareyouapplyingfor");
+
+  // Rows that we show/hide
+  const $mainReasonNextRow = $("tr:has(#cr5f7_whatisthemainreasonforthisapplication)").next("tr");
+  const $desiredOutcomeNextRow = $("tr:has(#cr5f7_whatisthedesiredoutcomeofthisapplicati)").next("tr");
+  const $waiverQuestionNextRow = $("tr:has(#dfsa_aw_areyouapplyingforoneofthebelowwaivers)").next("tr");
+
+  // Mapping from radio values -> the row to show
+  const waiverMapping = {
+    "356960000": "#dfsa_aw_desc_pinrules432to434rule624andc",
+    "356960001": "#dfsa_aw_desc_genrule752",
+    "356960002": "#dfsa_aw_desc_genrule752andamlrule11213",
+    "356960003": "#dfsa_aw_desc1_genrule752andamlrule11213",
+    "356960004": "#dfsa_aw_desc_articles111",
+    "356960005": "#dfsa_aw_desc_cirrule1321"
+  };
+
+  //
+  // 2) Main Reason logic
+  //
+  function onChangeMainReason() {
+    const isOption1Or2 =
+      $("#cr5f7_whatisthemainreasonforthisapplication_0").is(":checked") ||
+      $("#cr5f7_whatisthemainreasonforthisapplication_1").is(":checked");
+    const isOption3 = $("#cr5f7_whatisthemainreasonforthisapplication_2").is(":checked");
+
+    if (isOption1Or2) {
+      // Show "What is the desired outcome?" row; hide the "other" row
+      $mainReasonNextRow.show();
+      $desiredOutcomeNextRow.hide();
+      // Hide "Are you applying...?" row
+      $waiverQuestionNextRow.hide();
+      $standardWaiverSelector.hide();
+
+      // Force “No” on "Are you applying...?" if it was "Yes"
+      $("#dfsa_aw_areyouapplyingforoneofthebelowwaivers_1")
+        .prop("checked", true)
+        .trigger("change"); // This calls onChangeApplyingWaiver()
+
+    } else if (isOption3) {
+      // Hide "desired outcome" row, show the other row
+      $mainReasonNextRow.hide();
+      $desiredOutcomeNextRow.show();
+      // Show "Are you applying...?" row
+      $waiverQuestionNextRow.show();
+
+      // Also force "No" each time we select Option 3 (fresh start)
+      $("#dfsa_aw_areyouapplyingforoneofthebelowwaivers_1")
+        .prop("checked", true)
+        .trigger("change");
+    }
+  }
+
+  //
+  // 3) “Are you applying for one of the below waivers?” logic
+  //
+  function onChangeApplyingWaiver() {
+    if ($("#dfsa_aw_areyouapplyingforoneofthebelowwaivers_0").is(":checked")) {
+      // If "Yes," show the "Which standard waiver?" row
+      $waiverQuestionNextRow.show();
+      $standardWaiverSelector.show();
+      // Also hide the row after #dfsa_aw_desc_cirrule1321 (example logic)
+      $("tr").has("#dfsa_aw_desc_cirrule1321").next("tr").hide();
+      $("tr").has("#dfsa_whatsortoflightmodificationyouarelookingfo").hide();
+
+      // Now show the standard‐waiver details if a radio is selected
+      toggleWaiverDisplay();
+    } 
+    else if ($("#dfsa_aw_areyouapplyingforoneofthebelowwaivers_1").is(":checked")) {
+      // If "No," hide the "Which standard waiver?" row
+      $waiverQuestionNextRow.hide();
+      $standardWaiverSelector.hide();
+      // Show the row after #dfsa_aw_desc_cirrule1321 (example logic)
+      $("tr").has("#dfsa_aw_desc_cirrule1321").next("tr").show();
+      $("tr").has("#dfsa_whatsortoflightmodificationyouarelookingfo").show();
+
+      // Also hide all standard‐waiver details
+      $.each(waiverMapping, function (_, selector) {
+        $("tr").has(selector).hide();
+      });
+    }
+  }
+
+  //
+  // 4) Standard Waiver Options logic
+  //
+  function toggleWaiverDisplay() {
+    // Hide all mapped elements first
+    $.each(waiverMapping, function (_, selector) {
+      $("tr").has(selector).hide();
+    });
+
+    // Show whichever matches the current radio selection (if “Yes” is chosen)
+    const selectedValue = $standardWaiverSelector.find("input[type='radio']:checked").val();
+    if (selectedValue && waiverMapping[selectedValue]) {
+      $("tr").has(waiverMapping[selectedValue]).show();
+    }
+  }
+
+  //
+  // 5) Bind the “change” events
+  //
+  $mainReasonRadios.change(onChangeMainReason);
+  $waiverYesNoRadios.change(onChangeApplyingWaiver);
+  $standardWaiverSelector.on("change", toggleWaiverDisplay);
+
+  //
+  // 6) Hide all controlled rows by default
+  //
+  $mainReasonNextRow.hide();
+  $desiredOutcomeNextRow.hide();
+  $waiverQuestionNextRow.hide();
+  $.each(waiverMapping, function (_, selector) {
+    $("tr").has(selector).hide();
+  });
+
+  //
+  // 7) Initialize everything according to current selections
+  //
+  onChangeMainReason();      // sets the correct main reason state
+  onChangeApplyingWaiver();  // ensures “Yes” or “No” logic is respected
+  // only call toggleWaiverDisplay() if "Yes" is already selected
+  // (the onChangeApplyingWaiver() might call it for “Yes”).
+
+  //Placeholders
+  $('#cr5f7_whatisthedesiredoutcomeofthisapplicati').attr('placeholder', 'Desired outcome of the application');
+  $('#dfsa_whatsortoflightmodificationyouarelookingfo').attr('placeholder', 'Light modification you are looking for');
+  $('#dfsa_pleaseprovideafullandclearexplanationofwhy').attr('placeholder', 'Full explanation of why you need the waiver/modification');
+});

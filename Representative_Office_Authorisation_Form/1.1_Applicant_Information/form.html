@@ -1,0 +1,996 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 Applicant Information - Representative Office Authorisation Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>1.1 Applicant Information</h1>
+        <p><strong>Form:</strong> Representative Office Authorisation Form</p>
+        <p><strong>Entity:</strong> dfsa_representativeofficeauthorisationformsd | <strong>Model-Driven Form:</strong> Representative Office Authorisation Form 4</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_name' name='dfsa_roaf_sd_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Contact Information - Head Office</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_fullname'>Full name (as shown on incorporation/formation doc  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_fullname' name='dfsa_roaf_sd_ci_fullname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_fullname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_tradenames'>Trade name(s)  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_tradenames' name='dfsa_roaf_sd_ci_tradenames' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_tradenames</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_dateformestablishheadoffice'>Date of formation/establishment of head office  </label>
+                <input type='date' class='field-input' id='dfsa_roaf_sd_ci_dateformestablishheadoffice' name='dfsa_roaf_sd_ci_dateformestablishheadoffice' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_dateformestablishheadoffice</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_dateformationestablishmntgroup'>Date of formation/establishment of Group  </label>
+                <input type='date' class='field-input' id='dfsa_roaf_sd_ci_dateformationestablishmntgroup' name='dfsa_roaf_sd_ci_dateformationestablishmntgroup' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_dateformationestablishmntgroup</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_placeformationestablishment'>Place of formation/establishment  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_placeformationestablishment' name='dfsa_roaf_sd_ci_placeformationestablishment' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_placeformationestablishment</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_generallegalstatus'>General legal status  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_generallegalstatus' name='dfsa_generallegalstatus'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Company</option>
+                    <option value='356960001'>Partnership</option>
+                    <option value='356960002'>Trust</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_generallegalstatus</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_buildingnamenumber'>Building name/number  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_buildingnamenumber' name='dfsa_roaf_sd_ci_buildingnamenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_buildingnamenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_streetname'>Street name  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_streetname' name='dfsa_roaf_sd_ci_streetname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_streetname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_district'>District  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_district' name='dfsa_roaf_sd_ci_district' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_district</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_city'>City  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_city' name='dfsa_roaf_sd_ci_city' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_city</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_postcodepobox'>Postcode\PO Box:  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_postcodepobox' name='dfsa_roaf_sd_ci_postcodepobox' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_postcodepobox</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_country'>Country  <span class='options-count'>(248 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ci_country' name='dfsa_roaf_sd_ci_country'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Afghanistan</option>
+                    <option value='356960014'>Aland Islands</option>
+                    <option value='356960001'>Albania</option>
+                    <option value='356960002'>Algeria</option>
+                    <option value='356960003'>American Samoa</option>
+                    <option value='356960004'>Andorra</option>
+                    <option value='356960005'>Angola</option>
+                    <option value='356960006'>Anguilla</option>
+                    <option value='356960007'>Antarctica</option>
+                    <option value='356960008'>Antigua and Barbuda</option>
+                    <option value='356960010'>Argentina</option>
+                    <option value='356960011'>Armenia</option>
+                    <option value='356960012'>Aruba</option>
+                    <option value='356960015'>Australia</option>
+                    <option value='356960016'>Austria</option>
+                    <option value='356960017'>Azerbaijan</option>
+                    <option value='356960018'>Bahamas</option>
+                    <option value='356960019'>Bahrain</option>
+                    <option value='356960022'>Bangladesh</option>
+                    <option value='356960023'>Barbados</option>
+                    <option value='356960025'>Belarus</option>
+                    <option value='356960026'>Belgium</option>
+                    <option value='356960027'>Belize</option>
+                    <option value='356960028'>Benin</option>
+                    <option value='356960029'>Bermuda</option>
+                    <option value='356960030'>Bhutan</option>
+                    <option value='356960031'>Bolivia</option>
+                    <option value='356960033'>Bosnia and Herzegovina</option>
+                    <option value='356960034'>Botswana</option>
+                    <option value='356960035'>Bouvet Island</option>
+                    <option value='356960036'>Brazil</option>
+                    <option value='356960032'>British Indian Ocean Territory</option>
+                    <option value='356960037'>British Virgin Islands</option>
+                    <option value='356960038'>Brunei Darussalam</option>
+                    <option value='356960039'>Bulgaria</option>
+                    <option value='356960040'>Burkina Faso</option>
+                    <option value='356960041'>Burundi</option>
+                    <option value='356960042'>Cambodia</option>
+                    <option value='356960043'>Cameroon</option>
+                    <option value='356960044'>Canada</option>
+                    <option value='356960045'>Cape Verde</option>
+                    <option value='356960046'>Cayman Islands</option>
+                    <option value='356960047'>Central African Republic</option>
+                    <option value='356960048'>Chad</option>
+                    <option value='356960049'>Chile</option>
+                    <option value='356960050'>China</option>
+                    <option value='356960051'>Christmas Island</option>
+                    <option value='356960053'>Cocos (Keeling) Islands</option>
+                    <option value='356960054'>Colombia</option>
+                    <option value='356960055'>Comores</option>
+                    <option value='356960065'>Congo (Brazzavile)</option>
+                    <option value='356960062'>Congo (Kinshasa)</option>
+                    <option value='356960056'>Cook Islands</option>
+                    <option value='356960058'>Costa Rica</option>
+                    <option value='356960059'>C&#244;te d&#39;Ivoire</option>
+                    <option value='356960060'>Croatia</option>
+                    <option value='356960061'>Cuba</option>
+                    <option value='356960063'>Cyprus</option>
+                    <option value='356960064'>Czech Republic</option>
+                    <option value='356960066'>Denmark</option>
+                    <option value='356960067'>Djibouti</option>
+                    <option value='356960068'>Dominica</option>
+                    <option value='356960069'>Dominican Republic</option>
+                    <option value='356960070'>Ecuador</option>
+                    <option value='356960071'>Egypt</option>
+                    <option value='356960072'>El Salvador</option>
+                    <option value='356960073'>Equatorial Guinea</option>
+                    <option value='356960074'>Eritrea</option>
+                    <option value='356960075'>Estonia</option>
+                    <option value='356960076'>Eswatini</option>
+                    <option value='356960077'>Ethiopia</option>
+                    <option value='356960079'>Falkland Islands (Malvinas)</option>
+                    <option value='356960080'>Faroe Islands</option>
+                    <option value='356960081'>Fiji</option>
+                    <option value='356960082'>Finland</option>
+                    <option value='356960083'>France</option>
+                    <option value='356960084'>French Guiana</option>
+                    <option value='356960085'>French Polynesia</option>
+                    <option value='356960086'>French Southern Territories</option>
+                    <option value='356960087'>Gabon</option>
+                    <option value='356960088'>Gambia</option>
+                    <option value='356960090'>Georgia</option>
+                    <option value='356960091'>Germany</option>
+                    <option value='356960092'>Ghana</option>
+                    <option value='356960093'>Gibraltar</option>
+                    <option value='356960095'>Greece</option>
+                    <option value='356960096'>Greenland</option>
+                    <option value='356960097'>Grenada</option>
+                    <option value='356960098'>Guadeloupe</option>
+                    <option value='356960099'>Guam</option>
+                    <option value='356960100'>Guatemala</option>
+                    <option value='356960101'>Guernsey</option>
+                    <option value='356960102'>Guinea</option>
+                    <option value='356960103'>Guinea-Bissau</option>
+                    <option value='356960104'>Guyana</option>
+                    <option value='356960105'>Haiti</option>
+                    <option value='356960106'>Heard Island and McDonald Islands</option>
+                    <option value='356960109'>Holy See (Vatican City State)</option>
+                    <option value='356960107'>Honduras</option>
+                    <option value='356960108'>Hong Kong, SAR China</option>
+                    <option value='356960110'>Hungary</option>
+                    <option value='356960111'>Iceland</option>
+                    <option value='356960112'>India</option>
+                    <option value='356960114'>Indonesia</option>
+                    <option value='356960115'>Iran, Islamic Republic of</option>
+                    <option value='356960116'>Iraq</option>
+                    <option value='356960117'>Ireland</option>
+                    <option value='356960118'>Isle of Man</option>
+                    <option value='356960119'>Israel</option>
+                    <option value='356960120'>Italy</option>
+                    <option value='356960121'>Jamaica</option>
+                    <option value='356960123'>Japon</option>
+                    <option value='356960125'>Jersey</option>
+                    <option value='356960127'>Jordan</option>
+                    <option value='356960129'>Kazakhstan</option>
+                    <option value='356960130'>Kenya</option>
+                    <option value='356960132'>Kiribati</option>
+                    <option value='356960131'>Korea (North)</option>
+                    <option value='356960279'>Korea (South)</option>
+                    <option value='356960133'>Kosovo</option>
+                    <option value='356960134'>Kuwait</option>
+                    <option value='356960135'>Kyrgyzstan</option>
+                    <option value='356960136'>Laos</option>
+                    <option value='356960137'>Latvia</option>
+                    <option value='356960138'>Lebanon</option>
+                    <option value='356960139'>Leshoto</option>
+                    <option value='356960140'>Liberia</option>
+                    <option value='356960141'>Libya</option>
+                    <option value='356960142'>Liechtenstein</option>
+                    <option value='356960144'>Lithuania</option>
+                    <option value='356960145'>Luxembourg</option>
+                    <option value='356960146'>Macao, SAR China</option>
+                    <option value='356960158'>Macedonia, Republic of</option>
+                    <option value='356960147'>Madagascar</option>
+                    <option value='356960148'>Malawi</option>
+                    <option value='356960149'>Malaysia</option>
+                    <option value='356960150'>Maldives</option>
+                    <option value='356960151'>Mali</option>
+                    <option value='356960152'>Malta</option>
+                    <option value='356960153'>Marshall Islands</option>
+                    <option value='356960154'>Martinique</option>
+                    <option value='356960155'>Mauritania</option>
+                    <option value='356960156'>Mauritius</option>
+                    <option value='356960157'>Mayotte</option>
+                    <option value='356960159'>Mexico</option>
+                    <option value='356960160'>Micronesia, Federated States of</option>
+                    <option value='356960162'>Moldova</option>
+                    <option value='356960163'>Monaco</option>
+                    <option value='356960164'>Mongolia</option>
+                    <option value='356960165'>Montenegro</option>
+                    <option value='356960166'>Montserrat</option>
+                    <option value='356960167'>Morocco</option>
+                    <option value='356960168'>Mozambique</option>
+                    <option value='356960169'>Myanmar</option>
+                    <option value='356960170'>Mamibia</option>
+                    <option value='356960171'>Nauru</option>
+                    <option value='356960173'>Nepal</option>
+                    <option value='356960174'>Netherlands</option>
+                    <option value='356960161'>Netherlands Antilles</option>
+                    <option value='356960175'>New Caledonia</option>
+                    <option value='356960176'>New Zealand</option>
+                    <option value='356960177'>Nicaragua</option>
+                    <option value='356960178'>Niger</option>
+                    <option value='356960179'>Nigeria</option>
+                    <option value='356960180'>Niue</option>
+                    <option value='356960181'>Norfolk Island</option>
+                    <option value='356960185'>Northern Mariana Islands</option>
+                    <option value='356960186'>Norway</option>
+                    <option value='356960187'>Oman</option>
+                    <option value='356960189'>Pakistan</option>
+                    <option value='356960190'>Palau</option>
+                    <option value='356960191'>Palestinian Territory</option>
+                    <option value='356960192'>Panama</option>
+                    <option value='356960193'>Papua New Guinea</option>
+                    <option value='356960195'>Paraguay</option>
+                    <option value='356960196'>Peru</option>
+                    <option value='356960197'>Philippines</option>
+                    <option value='356960198'>Pitcairn </option>
+                    <option value='356960199'>Poland</option>
+                    <option value='356960200'>Portugal</option>
+                    <option value='356960201'>Puerto Rico</option>
+                    <option value='356960202'>Qatar</option>
+                    <option value='356960204'>Reunion</option>
+                    <option value='356960205'>Romania</option>
+                    <option value='356960207'>Russian Federation</option>
+                    <option value='356960208'>Rwanda</option>
+                    <option value='356960210'>Saint Helena</option>
+                    <option value='356960211'>Saint Kitts and Nevis</option>
+                    <option value='356960212'>Saint Lucia</option>
+                    <option value='356960214'>Saint Pierre and Miquelon</option>
+                    <option value='356960215'>Saint Vincent and the Grenadines</option>
+                    <option value='356960209'>Saint Barthelemy</option>
+                    <option value='356960213'>Saint-Martin (French part)</option>
+                    <option value='356960216'>Somoa</option>
+                    <option value='356960217'>San Marino</option>
+                    <option value='356960218'>Sao Tome and Principe</option>
+                    <option value='356960219'>Saudi Aradia</option>
+                    <option value='356960220'>Senegal</option>
+                    <option value='356960221'>Serbia</option>
+                    <option value='356960222'>Seychelles</option>
+                    <option value='356960223'>Sierra Leone</option>
+                    <option value='356960224'>Singapore</option>
+                    <option value='356960226'>Slovakia</option>
+                    <option value='356960227'>Slovenia</option>
+                    <option value='356960228'>Solomon Islands</option>
+                    <option value='356960229'>Somalia</option>
+                    <option value='356960230'>South Africa</option>
+                    <option value='356960231'>South georgia and the South Sandwich Islands</option>
+                    <option value='356960233'>South Sudan</option>
+                    <option value='356960235'>Spain</option>
+                    <option value='356960237'>Sri Lanka</option>
+                    <option value='356960239'>Sudan</option>
+                    <option value='356960240'>Suriname</option>
+                    <option value='356960241'>Svalbard and Jan Mayen Islands</option>
+                    <option value='356960242'>Sweden</option>
+                    <option value='356960243'>Switzerland</option>
+                    <option value='356960244'>Syrian Arab Republic (Syria)</option>
+                    <option value='356960245'>Taiwan, Republic of China</option>
+                    <option value='356960246'>Tajikistan</option>
+                    <option value='356960247'>Tanzania, United Republic of</option>
+                    <option value='356960249'>Thailand</option>
+                    <option value='356960250'>Timor-leste</option>
+                    <option value='356960251'>Togo</option>
+                    <option value='356960252'>Tokelau</option>
+                    <option value='356960253'>Tonga</option>
+                    <option value='356960254'>Trinidad and Tobago</option>
+                    <option value='356960256'>Tunisia</option>
+                    <option value='356960257'>Turkey</option>
+                    <option value='356960258'>Turkmenistan</option>
+                    <option value='356960259'>Turks and Caicos Islands</option>
+                    <option value='356960260'>Tuvalu</option>
+                    <option value='356960261'>Uganda</option>
+                    <option value='356960262'>Ukraine</option>
+                    <option value='356960263'>United Arab Emirates</option>
+                    <option value='356960264'>United Kingdom</option>
+                    <option value='356960281'>United States of America</option>
+                    <option value='356960265'>Uruguay</option>
+                    <option value='356960266'>US Minor Outlying Islands</option>
+                    <option value='356960267'>UZbekistan</option>
+                    <option value='356960268'>Vanuatu</option>
+                    <option value='356960269'>Venezuela (Bolivarian Republic)</option>
+                    <option value='356960270'>Viet Nam</option>
+                    <option value='356960271'>Virgin Islands, US</option>
+                    <option value='356960273'>Wallis and Futuna Islands</option>
+                    <option value='356960275'>Western Sahara</option>
+                    <option value='356960276'>Yemen</option>
+                    <option value='356960277'>Zambia</option>
+                    <option value='356960280'>Zimbabwe</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_country</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_maincontactname'>Main contact name  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_maincontactname' name='dfsa_roaf_sd_ci_maincontactname' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_maincontactname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_contactemailaddress'>Contact Email address  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_contactemailaddress' name='dfsa_roaf_sd_ci_contactemailaddress' />
+                <div class='field-hint'>Validation: <code>^[\w\.-]+@[\w\.-]+\.\w{2,}$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_contactemailaddress</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_contacttelephone'>Contact telephone  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_contacttelephone' name='dfsa_roaf_sd_ci_contacttelephone' />
+                <div class='field-hint'>Validation: <code>^\+?[0-9\s\-\(\)]+$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_contacttelephone</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_websiteaddress'>Website address  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_websiteaddress' name='dfsa_roaf_sd_ci_websiteaddress' />
+                <div class='field-hint'>Validation: <code>^(https?:\/\/)?(www\.)?[\w\.-]+\.\w{2,}(\/\S*)?$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_websiteaddress</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Board of Directors approval</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_avetheboarddirectorsapproved'>Have the Board of Directors approved  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ci_avetheboarddirectorsapproved' name='dfsa_roaf_sd_ci_avetheboarddirectorsapproved'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_avetheboarddirectorsapproved</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Please upload the Board resolution and any associated documents</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ci_ploadboardreslutassociateddoc1'>Upload Board resolution associated documents1  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ci_ploadboardreslutassociateddoc1' name='dfsa_roaf_sd_ci_ploadboardreslutassociateddoc1' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ci_ploadboardreslutassociateddoc1</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Information about Head Office and Group - Staff</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_headoffice'>Information about Head office   <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_headoffice' name='dfsa_headoffice'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>10-25 </option>
+                    <option value='356960002'>26-50 </option>
+                    <option value='356960003'>51-100 </option>
+                    <option value='356960004'>101-500 </option>
+                    <option value='356960005'>More than 500</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_headoffice</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihog_wholegroup'>Information about Whole Group  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihog_wholegroup' name='dfsa_roaf_sd_ihog_wholegroup'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>10-25 </option>
+                    <option value='356960002'>26-50 </option>
+                    <option value='356960003'>51-100 </option>
+                    <option value='356960004'>101-500 </option>
+                    <option value='356960005'>More than 500</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihog_wholegroup</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Information about Head Office and Group - Key Individuals</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihog_uploadorganisationaldoc1'>Upload an organisational document1  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ihog_uploadorganisationaldoc1' name='dfsa_roaf_sd_ihog_uploadorganisationaldoc1' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihog_uploadorganisationaldoc1</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Information about Head Office and Group - Service Sectors</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_whatgeneralfinancialservicessectorsisthehea'>What general financial services sectors is the hea  </label>
+                <select class='field-input' id='dfsa_whatgeneralfinancialservicessectorsisthehea' name='dfsa_whatgeneralfinancialservicessectorsisthehea'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_whatgeneralfinancialservicessectorsisthehea</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_whichsubsectorwithinyourchosenbusinesssect'>Which sub-sector, within your chosen business sect  </label>
+                <select class='field-input' id='dfsa_whichsubsectorwithinyourchosenbusinesssect' name='dfsa_whichsubsectorwithinyourchosenbusinesssect'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_whichsubsectorwithinyourchosenbusinesssect</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_whatgeneralfinancialservsectors'>What general financial services sectors  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_whatgeneralfinancialservsectors' name='dfsa_roaf_sd_whatgeneralfinancialservsectors' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_whatgeneralfinancialservsectors</code> | Type: LookupType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_whichsubsector'>Which sub-sector  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_whichsubsector' name='dfsa_roaf_sd_whichsubsector' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_whichsubsector</code> | Type: LookupType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihog_provideoverviewofbusiness'> Please provide an overview of business  </label>
+                <textarea class='field-input' id='dfsa_roaf_sd_ihog_provideoverviewofbusiness' name='dfsa_roaf_sd_ihog_provideoverviewofbusiness'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihog_provideoverviewofbusiness</code> | Type: MemoType</div>
+            </div>
+            <div class='section'><strong>Information_about_Head_Office3</strong></div>
+            <div class='section'><strong>Global Activity and Rep Office Status</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_europe'>Europe  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_europe' name='dfsa_roaf_sd_ihod_europe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_europe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_northamerica'>North America  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_northamerica' name='dfsa_northamerica'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_northamerica</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_centralamericaandcaribbean'>Central America and Caribbean  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_centralamericaandcaribbean' name='dfsa_roaf_sd_ihod_centralamericaandcaribbean'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_centralamericaandcaribbean</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_southamerica'>South America  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_southamerica' name='dfsa_roaf_sd_ihod_southamerica'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_southamerica</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_southasia'>South Asia  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_southasia' name='dfsa_roaf_sd_ihod_southasia'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_southasia</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_eastasia'>East Asia  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_eastasia' name='dfsa_roaf_sd_ihod_eastasia'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_eastasia</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_australasia'>Australasia  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_australasia' name='dfsa_roaf_sd_ihod_australasia'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_australasia</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_africa'>Africa  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_africa' name='dfsa_roaf_sd_ihod_africa'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_africa</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihod_gulfcooperativecouncilg'>Gulf Co-operative Council (GCC) states  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihod_gulfcooperativecouncilg' name='dfsa_roaf_sd_ihod_gulfcooperativecouncilg'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Applicant is active in region, but unregulated</option>
+                    <option value='356960001'>Applicant is active in region and subject to regulation</option>
+                    <option value='356960002'>A Group entity is active in region, but unregulated</option>
+                    <option value='356960003'>A Group entity is active in region and subject to regulation</option>
+                    <option value='356960004'>Neither applicant or Group are active in region</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihod_gulfcooperativecouncilg</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihog_repofficeestablished'> Representative Office to be established  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ihog_repofficeestablished' name='dfsa_roaf_sd_ihog_repofficeestablished'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihog_repofficeestablished</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ihog_providorepofficejurisdiction'>Provide an overview of other Representative Office  </label>
+                <textarea class='field-input' id='dfsa_roaf_sd_ihog_providorepofficejurisdiction' name='dfsa_roaf_sd_ihog_providorepofficejurisdiction'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ihog_providorepofficejurisdiction</code> | Type: MemoType</div>
+            </div>
+            <div class='section'><strong>Regulatory information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_applicantfromajurisdiction'>Applicant from a jurisdiction  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ri_applicantfromajurisdiction' name='dfsa_roaf_sd_ri_applicantfromajurisdiction'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_applicantfromajurisdiction</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_pleaseselectaregulatorfromthe'>Please select a regulator from the following list  <span class='options-count'>(98 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ri_pleaseselectaregulatorfromthe' name='dfsa_roaf_sd_ri_pleaseselectaregulatorfromthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320014'>ADGM, Financial Services Regulatory Authority (FSRA)</option>
+                    <option value='356960000'>ASIC, Australia</option>
+                    <option value='356960001'>Australian Prudential Regulatory Authority (APRA)</option>
+                    <option value='356960002'>Autoriti Monetari Brunei Darussalam (AMBD)</option>
+                    <option value='356960003'>BaFin, Germany</option>
+                    <option value='356960004'>Bangko Sentral Ng Pilipinas</option>
+                    <option value='356960005'>Bank Negara Malaysia (Central Bank of Malaysia)</option>
+                    <option value='612320010'>Bank of Italy (Banca Italia)</option>
+                    <option value='356960006'>Bank of Mauritius</option>
+                    <option value='356960007'>Banking Control Commission of Lebanon (BCCL)</option>
+                    <option value='356960008'>Banking Regulation Supervision Agency, Turkey</option>
+                    <option value='356960009'>Banque de France (ACP)</option>
+                    <option value='356960010'>Banque du Liban (Central Bank), Lebanon</option>
+                    <option value='356960011'>Bermuda Monetary Authority (BMA)</option>
+                    <option value='356960012'>Board of Governor of Federal Reserve System, US</option>
+                    <option value='356960013'>CBFA, Belgium</option>
+                    <option value='356960014'>CSSF, Luxembourg</option>
+                    <option value='356960015'>Capital Market Authority (CMA), Saudi Arabia</option>
+                    <option value='356960016'>Capital Markets Authority (CMA), Kuwait</option>
+                    <option value='356960017'>Capital Markets Board of Turkey</option>
+                    <option value='356960018'>Cayman Islands Monetary Authority (CIMA)</option>
+                    <option value='356960019'>Central Bank of Bahrain (CBB)</option>
+                    <option value='356960020'>Central Bank of Brazil (Banco Central Do Brasil)</option>
+                    <option value='356960021'>Central Bank of Cyprus (CBC)</option>
+                    <option value='356960022'>Central Bank of Djibouti</option>
+                    <option value='356960023'>Central Bank of Egypt</option>
+                    <option value='356960024'>Central Bank of Ghana</option>
+                    <option value='356960025'>Central Bank of Ireland</option>
+                    <option value='356960026'>Central Bank of Jordan</option>
+                    <option value='356960027'>Central Bank of Kuwait (CBK)</option>
+                    <option value='356960028'>Central Bank of Montenegro</option>
+                    <option value='356960029'>Central Bank of Morocco</option>
+                    <option value='612320019'>Central Bank of Oman</option>
+                    <option value='356960030'>Central Bank of Portugal (Banco de Portugal)</option>
+                    <option value='356960031'>Central Bank of the UAE</option>
+                    <option value='356960032'>China Banking Regulatory Commission (CBRC)</option>
+                    <option value='356960033'>Comision Nacional del Mercado de Valores, Spain</option>
+                    <option value='356960034'>Commodity Futures Trading Commission (CFTC), US</option>
+                    <option value='612320018'>Commissariat aux Assurances (Luxembourg)</option>
+                    <option value='356960035'>Cyprus Securities and Exchange Commission (CSEC)</option>
+                    <option value='356960036'>Dubai Financial Services Authority</option>
+                    <option value='356960037'>Danish Financial Supervisory Authority</option>
+                    <option value='356960038'>De Netherlandsche Bank (DNB)</option>
+                    <option value='356960039'>Egyptian Financial Supervisory Authority (EFSA)</option>
+                    <option value='356960040'>Emirates Securities and Commodities Authority</option>
+                    <option value='356960041'>European Securities and Markets Authority (ESMA)</option>
+                    <option value='356960042'>FINMA, Switzerland</option>
+                    <option value='356960043'>Financial Conduct Authority (UK)</option>
+                    <option value='356960044'>Financial Industry Regulatory Authority (FINRA),US</option>
+                    <option value='356960045'>Financial Market Authority (FMA), Austria</option>
+                    <option value='356960046'>Financial Market Authority (FMA), Liechtenstein</option>
+                    <option value='356960047'>Financial Services Agency (FSA), Japan</option>
+                    <option value='356960048'>Financial Services Board (FSB), South Africa</option>
+                    <option value='356960049'>Financial Services Commission (FSC), Mauritius</option>
+                    <option value='356960050'>Financial Services Commission (FSC), South Korea</option>
+                    <option value='356960051'>Financial Supervision Comm., (FSC), Isle of Man</option>
+                    <option value='356960052'>Financial Supervisory Services (FSS), South Korea</option>
+                    <option value='356960053'>French Markets Authority (FMA)</option>
+                    <option value='612320015'>Gibraltar Financial Services Commission (FSC)</option>
+                    <option value='356960054'>Guernsey Financial Services Commission (GFSC)</option>
+                    <option value='612320017'>Hong Kong Monetary Authority (HKMA)</option>
+                    <option value='356960055'>IVASS, Italy</option>
+                    <option value='356960056'>Institut Nacional Andorra de Finances (INAF)</option>
+                    <option value='356960057'>Insurance Commission (IC), Jordan</option>
+                    <option value='356960058'>Insurance Regulatory &amp; Development Authority,India</option>
+                    <option value='356960059'>Investment Industry Regulatory Organization Canada</option>
+                    <option value='356960060'>Japan (METI)</option>
+                    <option value='356960061'>Jersey Financial Services Commission (JFSC)</option>
+                    <option value='612320016'>Komsja Nadzoru Finansowego (Polish Financial Supervision Authority)</option>
+                    <option value='356960062'>Malta Financial Services Authority (MFSA)</option>
+                    <option value='356960063'>Monetary Authority of Singapore (MAS)</option>
+                    <option value='356960064'>National Bank of Kazakhstan</option>
+                    <option value='356960065'>National Futures Association (NFA), US</option>
+                    <option value='356960066'>Netherlands Authority Financial Markets (AFM)</option>
+                    <option value='356960067'>New York State Banking Department (NYSBD), US</option>
+                    <option value='356960068'>OSFI, Canada</option>
+                    <option value='356960069'>Office of Comptroller of Currency (OCC), US</option>
+                    <option value='356960070'>Palestine Monetary Authority</option>
+                    <option value='356960071'>Pennsylvania Insurance Department, US</option>
+                    <option value='356960072'>Prudential Regulation Authority (UK)</option>
+                    <option value='356960073'>Qatar Central Bank</option>
+                    <option value='356960074'>Qatar Financial Centre Regulatory Authority</option>
+                    <option value='356960075'>Reserve Bank of India</option>
+                    <option value='356960076'>SECURITIES &amp; EXCHANGE COMMISSION OF PAKISTAN -SECP</option>
+                    <option value='356960077'>Saudi Arabian Monetary Agency (SAMA)</option>
+                    <option value='356960078'>Securities Commission (SC), Malaysia</option>
+                    <option value='612320001'>Securities and Exchange Board of India (SEBI)</option>
+                    <option value='612320002'>Securities and Exchange Commission (SEC), US</option>
+                    <option value='612320003'>Securities and Futures Commission (SFC),Hong Kong</option>
+                    <option value='612320004'>South African Reserve Bank (SARB)</option>
+                    <option value='612320012'>State Bank of Pakistan</option>
+                    <option value='612320005'>Swedish Financial Supervisory Authority, FI</option>
+                    <option value='612320006'>The Bank of Spain (Banco de Espana)</option>
+                    <option value='612320007'>The Finnish Financial Supervisory Authority</option>
+                    <option value='612320011'>UAE Insurance Commission</option>
+                    <option value='612320008'>Washington State Office of Insurance Comm., US</option>
+                    <option value='612320009'>Other</option>
+                    <option value='612320013'>N/A</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_pleaseselectaregulatorfromthe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_applicantregabovefinancial'>Applicant regulated by the above noted Financial  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_ri_applicantregabovefinancial' name='dfsa_roaf_sd_ri_applicantregabovefinancial'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_applicantregabovefinancial</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_detailswhomregapplicant'>Details of whom regulates the applicant  </label>
+                <textarea class='field-input' id='dfsa_roaf_sd_ri_detailswhomregapplicant' name='dfsa_roaf_sd_ri_detailswhomregapplicant'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_detailswhomregapplicant</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_afsr_name'>Name applicant's Financial Services Regulator  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ri_afsr_name' name='dfsa_roaf_sd_ri_afsr_name' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_afsr_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_afsr_contactnumber'>Contact number applicant's Financial Services Reg  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ri_afsr_contactnumber' name='dfsa_roaf_sd_ri_afsr_contactnumber' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_afsr_contactnumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_afsr_contactemailaddress'>Contact Email address applicant's Fina Serv Reg  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ri_afsr_contactemailaddress' name='dfsa_roaf_sd_ri_afsr_contactemailaddress' />
+                <div class='field-hint'>Validation: <code>^[\w\.-]+@[\w\.-]+\.\w{2,}$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_afsr_contactemailaddress</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_ri_applicantfinservregdoc1'>Applicant's Financial Services Regulator Document1  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_ri_applicantfinservregdoc1' name='dfsa_roaf_sd_ri_applicantfinservregdoc1' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_ri_applicantfinservregdoc1</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upload2'>Upload 2  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_upload2' name='dfsa_roaf_upload2' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upload2</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upload3'>Upload 3  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_upload3' name='dfsa_roaf_upload3' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upload3</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upload1'>Upload 1  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_upload1' name='dfsa_roaf_upload1' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upload1</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Financial information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_uploadcompanyslatestfinancial'>upload the Parent company's latest financial  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_fi_uploadcompanyslatestfinancial' name='dfsa_roaf_sd_fi_uploadcompanyslatestfinancial' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_uploadcompanyslatestfinancial</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_representrecentlyconcludedfin'>They represent the most recently concluded fin  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_fi_representrecentlyconcludedfin' name='dfsa_roaf_sd_fi_representrecentlyconcludedfin'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_representrecentlyconcludedfin</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_financialstatementsaudited'>Financial Statements have been audited  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_fi_financialstatementsaudited' name='dfsa_roaf_sd_fi_financialstatementsaudited'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_financialstatementsaudited</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_auditorhasgivenanunqualified'>Auditor has given an Unqualified  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_fi_auditorhasgivenanunqualified' name='dfsa_roaf_sd_fi_auditorhasgivenanunqualified'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_auditorhasgivenanunqualified</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_firmconsideredgoingconcern'>Firm is considered a going concern  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_fi_firmconsideredgoingconcern' name='dfsa_roaf_sd_fi_firmconsideredgoingconcern'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_firmconsideredgoingconcern</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_statementfinancialposition'>Statement of financial position  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_fi_statementfinancialposition' name='dfsa_roaf_sd_fi_statementfinancialposition'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_statementfinancialposition</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_sufficientfundsexisttosupport'>Sufficient funds exist to support  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_fi_sufficientfundsexisttosupport' name='dfsa_roaf_sd_fi_sufficientfundsexisttosupport'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_sufficientfundsexisttosupport</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_finstatoverviewselected'>financial stat Overview of why "no" was selected  </label>
+                <textarea class='field-input' id='dfsa_roaf_sd_fi_finstatoverviewselected' name='dfsa_roaf_sd_fi_finstatoverviewselected'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_finstatoverviewselected</code> | Type: MemoType</div>
+            </div>
+            <div class='section'><strong>DIFC Premises</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_dapplicantalready'>Does the applicant have, or has the applicant alre  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_dp_dapplicantalready' name='dfsa_roaf_sd_dp_dapplicantalready'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_dapplicantalready</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_officenumber'>Office number DIFC Premises  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_dp_officenumber' name='dfsa_roaf_sd_dp_officenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_officenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_building'>Building DIFC Premises  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_dp_building' name='dfsa_roaf_sd_dp_building' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_building</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_difcdistrict'>DIFC district DIFC Premises  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_dp_difcdistrict' name='dfsa_roaf_sd_dp_difcdistrict' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_difcdistrict</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_officetelephonenumber'>Office telephone number DIFC Premises  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_dp_officetelephonenumber' name='dfsa_roaf_sd_dp_officetelephonenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_officetelephonenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_willofficesharedentity'>Will this office be shared with another entity? DP  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_dp_willofficesharedentity' name='dfsa_roaf_sd_dp_willofficesharedentity'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_willofficesharedentity</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_willofficesharedgroupentity'>Will the office be shared with a Group entity DP  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_dp_willofficesharedgroupentity' name='dfsa_roaf_sd_dp_willofficesharedgroupentity'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_willofficesharedgroupentity</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_objectionletterreceivedfrom'>Has a no objection letter been received from DP  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_dp_objectionletterreceivedfrom' name='dfsa_roaf_sd_dp_objectionletterreceivedfrom'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_objectionletterreceivedfrom</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_dp_uploadthenoobjectionletter'>Upload the 'no objection' letter DP  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_dp_uploadthenoobjectionletter' name='dfsa_roaf_sd_dp_uploadthenoobjectionletter' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_dp_uploadthenoobjectionletter</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Professional adviser</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_pa_firmusingprofessionaladviser'>Is the firm using a professional adviser PA  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_pa_firmusingprofessionaladviser' name='dfsa_roaf_sd_pa_firmusingprofessionaladviser'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_pa_firmusingprofessionaladviser</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_pa_selectotheriftheadvisersdetail'>Select 'other' if the adviser's details  <span class='options-count'>(55 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_pa_selectotheriftheadvisersdetail' name='dfsa_roaf_sd_pa_selectotheriftheadvisersdetail'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>1. 10 Leaves Limited </option>
+                    <option value='356960001'>2. Allied Compliance Consultants</option>
+                    <option value='356960002'>3. Alpha Management Limited</option>
+                    <option value='356960003'>4. Apex Compliance Solutions Limited</option>
+                    <option value='356960004'>5. Ashok Kapur &amp; Associates Limited</option>
+                    <option value='356960005'>6. AYZ Financial Services</option>
+                    <option value='356960006'>7. Bin Shabib &amp; Associates</option>
+                    <option value='356960007'>8. Butterfield FZC</option>
+                    <option value='356960008'>9. Callidus Solutions Limited</option>
+                    <option value='356960009'>10. Capital Advantage</option>
+                    <option value='356960010'>11. Carne Global Financial Services (Dubai) Limited</option>
+                    <option value='356960011'>12. Centurion Consulting</option>
+                    <option value='356960012'>13. Clarity Consulting Solutions Ltd</option>
+                    <option value='356960013'>14. CPA Audit LLP</option>
+                    <option value='356960014'>15. Effecta Compliance Middle East Limited</option>
+                    <option value='356960015'>16. Equiom Corporate Service (Middle East) Ltd</option>
+                    <option value='356960016'>17. Etive Consulting</option>
+                    <option value='356960017'>18. Fleming McGillivray &amp; Company (aka FM Consult)</option>
+                    <option value='356960018'>19. Fortress Partners Consultancy LLC FZ</option>
+                    <option value='356960019'>20. GMT AML Advisors Ltd</option>
+                    <option value='356960020'>21. Grant Thornton Middle East LLC</option>
+                    <option value='356960021'>22. Gulf Tax Accounting Group</option>
+                    <option value='356960022'>23. HOLT Consultancy LLC</option>
+                    <option value='356960023'>24. Horwath MAK Limited</option>
+                    <option value='356960024'>25. J Awan &amp; Partners</option>
+                    <option value='356960025'>26. JSA Law Limited</option>
+                    <option value='356960026'>27. Kane LPI Solutions</option>
+                    <option value='356960027'>28. KBH Kaanuun Limited</option>
+                    <option value='356960028'>29. Kinetrix Limited</option>
+                    <option value='356960029'>30. KPI Business Advisors &amp; Consultants</option>
+                    <option value='356960030'>31. Lecocqassociate (DIFC) Ltd.</option>
+                    <option value='356960031'>32. Limitless Consulting FZ-LLC</option>
+                    <option value='356960032'>33. Marsh Management Services</option>
+                    <option value='356960033'>34. Morison Menon Limited</option>
+                    <option value='356960034'>35. Novelty Management Consultants LLC</option>
+                    <option value='356960035'>36. Other</option>
+                    <option value='356960036'>37. Praesidium LLP</option>
+                    <option value='356960037'>38. Prafulchandra Sanghrajka - Independent Consultant</option>
+                    <option value='356960038'>39. Rethink ME Ltd</option>
+                    <option value='356960039'>40. RSM Dahman Auditors</option>
+                    <option value='356960040'>41. Russell Bedford (Dubai) Limited</option>
+                    <option value='356960041'>42. SAGEConsult</option>
+                    <option value='356960042'>43. Sajjad Haider &amp; Associates</option>
+                    <option value='356960043'>44. Skand Consulting DWC-LLC</option>
+                    <option value='356960044'>45. SKK Consultants FZE</option>
+                    <option value='356960045'>46. SKP Tricor Corporate Services</option>
+                    <option value='356960046'>47. Stamford Accounts &amp; Internal Audit Services</option>
+                    <option value='356960047'>48. Swiss International Legal Consultants Limited</option>
+                    <option value='356960048'>49. T Consultancy DWC LLC</option>
+                    <option value='356960049'>50. TMF Group</option>
+                    <option value='356960050'>51. Triam Management Consultancies</option>
+                    <option value='356960051'>52. Trident Management Consultancy</option>
+                    <option value='356960052'>53. Unitas Client Advisory Limited</option>
+                    <option value='356960053'>54. Vistra Middle East</option>
+                    <option value='356960054'>55. Waystone Compliance Solutions (Middle East) Limited</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_pa_selectotheriftheadvisersdetail</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_pa_otherpleasespecify'>Other, please specify  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_pa_otherpleasespecify' name='dfsa_roaf_sd_pa_otherpleasespecify' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_pa_otherpleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_pa_contactname'>Contact name Professional adviser  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_pa_contactname' name='dfsa_roaf_sd_pa_contactname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_pa_contactname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_pa_contactemail'>Contact Email PA  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_pa_contactemail' name='dfsa_roaf_sd_pa_contactemail' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_pa_contactemail</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_pa_contacttelephonenumber'>Contact telephone number PA  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_pa_contacttelephonenumber' name='dfsa_roaf_sd_pa_contacttelephonenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_pa_contacttelephonenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_pa_wouldlikecopycorrespondence'>Would you like us to copy our correspondence PA  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_pa_wouldlikecopycorrespondence' name='dfsa_roaf_sd_pa_wouldlikecopycorrespondence'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_pa_wouldlikecopycorrespondence</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Modification or disapplication (waiver) of DFSA rules</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_mddr_willapplicantrequireanydfsa'>Will the applicant require any DFSA MDDR  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_sd_mddr_willapplicantrequireanydfsa' name='dfsa_roaf_sd_mddr_willapplicantrequireanydfsa'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_mddr_willapplicantrequireanydfsa</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Please contact the DFSA before submitting this application</strong></div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,567 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.3 Islamic Endorsement - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.3 Islamic Endorsement <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> cr5f7_islamicendorsement | <strong>Model-Driven Form:</strong> Islamic Endorsement</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_newcolumn'>Name  </label>
+                <input type='text' class='field-input' id='cr5f7_newcolumn' name='cr5f7_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr_23'>Data Sync - GR 2.3 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr_23' name='dfsa_datasyncgr_23'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr_23</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr24visibility'>Data Sync - GR 2.4 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr24visibility' name='dfsa_datasyncgr24visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr24visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr25visibility'>Data Sync - GR 2.5 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr25visibility' name='dfsa_datasyncgr25visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr25visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr26visibility'>Data Sync - GR 2.6 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr26visibility' name='dfsa_datasyncgr26visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr26visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr27visibility'>Data Sync - GR 2.7 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr27visibility' name='dfsa_datasyncgr27visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr27visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr210visibility'>Data Sync - GR 2.10 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr210visibility' name='dfsa_datasyncgr210visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr210visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr211visibility'>Data Sync - GR 2.11 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr211visibility' name='dfsa_datasyncgr211visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr211visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr213visibility'>Data Sync - GR 2.13 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr213visibility' name='dfsa_datasyncgr213visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr213visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214visibility'>Data Sync - GR 2.14 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr214visibility' name='dfsa_datasyncgr214visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>Endorsement Details</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_whattypeofislamicendorsementisrequired'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_whattypeofislamicendorsementisrequired' name='dfsa_ie_whattypeofislamicendorsementisrequired'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Islamic Financial Institution</option>
+                    <option value='356960001'>Islamic Window</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_whattypeofislamicendorsementisrequired</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_systemsandcontrolswillbeinplacetosepara'>IE_Systems and controls will be in place to separa  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_systemsandcontrolswillbeinplacetosepara' name='dfsa_ie_systemsandcontrolswillbeinplacetosepara'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_systemsandcontrolswillbeinplacetosepara</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_relevantdisclosureswillbemadeifislamicfu'>IE_Relevant disclosures will be made if Islamic fu  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_relevantdisclosureswillbemadeifislamicfu' name='dfsa_ie_relevantdisclosureswillbemadeifislamicfu'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_relevantdisclosureswillbemadeifislamicfu</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_islamicfinancialbusinesscanbeauditedsepar'>IE_Islamic Financial Business can be audited separ  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_islamicfinancialbusinesscanbeauditedsepar' name='dfsa_ie_islamicfinancialbusinesscanbeauditedsepar'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_islamicfinancialbusinesscanbeauditedsepar</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_constitutionaldocumentsstatethattheentire'>IE_Constitutional documents state that the entire  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_constitutionaldocumentsstatethattheentire' name='dfsa_ie_constitutionaldocumentsstatethattheentire'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_constitutionaldocumentsstatethattheentire</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_doesthefirmorgrouphaveexperienceofcondu'>IE_Does the Firm or Group have experience of condu <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_doesthefirmorgrouphaveexperienceofcondu' name='dfsa_ie_doesthefirmorgrouphaveexperienceofcondu'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_doesthefirmorgrouphaveexperienceofcondu</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_howmanyyearsexperiencedoesthefirmorgrou'>IE_How many years experience does the firm or Grou  <span class='options-count'>(6 options)</span></label>
+                <select class='field-input' id='dfsa_ie_howmanyyearsexperiencedoesthefirmorgrou' name='dfsa_ie_howmanyyearsexperiencedoesthefirmorgrou'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>1 Year</option>
+                    <option value='612320001'>2 Years</option>
+                    <option value='612320002'>3 Years</option>
+                    <option value='612320003'>4 Years</option>
+                    <option value='612320004'>5 Years</option>
+                    <option value='612320005'>&gt; 5 Years</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_howmanyyearsexperiencedoesthefirmorgrou</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovideanoverviewofexperience'>IE_Please provide an overview of experience:  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovideanoverviewofexperience' name='dfsa_ie_pleaseprovideanoverviewofexperience' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovideanoverviewofexperience</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovideadetailedexplanationofhowis'>IE_Please provide a detailed explanation of how Is  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovideadetailedexplanationofhowis' name='dfsa_ie_pleaseprovideadetailedexplanationofhowis' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovideadetailedexplanationofhowis</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseconfirmthatatthepointo'>IE_Please confirm that at the point o  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_pleaseconfirmthatatthepointo' name='dfsa_ie_pleaseconfirmthatatthepointo'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseconfirmthatatthepointo</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovideanoverviewofhowcompliancewi'>IE_Please provide an overview of how compliance wi  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovideanoverviewofhowcompliancewi' name='dfsa_ie_pleaseprovideanoverviewofhowcompliancewi' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovideanoverviewofhowcompliancewi</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_ticktoconfirmthefollowingstatements'>cr5f7_ticktoconfirmthefollowingstatements  </label>
+                <input type='text' class='field-input' id='cr5f7_ticktoconfirmthefollowingstatements' name='cr5f7_ticktoconfirmthefollowingstatements' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_ticktoconfirmthefollowingstatements</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Shari'a Supervisory Board</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_willaconsultancyprovideashariasupervisor'>IE_Will a consultancy provide a Shari’a Supervisor  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_willaconsultancyprovideashariasupervisor' name='dfsa_ie_willaconsultancyprovideashariasupervisor'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_willaconsultancyprovideashariasupervisor</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovidedetailsoftheconsultancy'>IE_ Please provide details of the consultancy.  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovidedetailsoftheconsultancy' name='dfsa_ie_pleaseprovidedetailsoftheconsultancy' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovidedetailsoftheconsultancy</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaselistthenamesoftheproposedsharia'>[{"LCID":1033,"Value":""}]  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaselistthenamesoftheproposedsharia' name='dfsa_ie_pleaselistthenamesoftheproposedsharia' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaselistthenamesoftheproposedsharia</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_hasadocumentedassessmentbeenundertakent'>IE_ Has a documented assessment been undertaken t  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_hasadocumentedassessmentbeenundertakent' name='dfsa_ie_hasadocumentedassessmentbeenundertakent'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_hasadocumentedassessmentbeenundertakent</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovideadetailedexplanationthatshou'>IE_Please provide a detailed explanation that shou  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovideadetailedexplanationthatshou' name='dfsa_ie_pleaseprovideadetailedexplanationthatshou' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovideadetailedexplanationthatshou</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseexplainwhythishasnotbeenconducted'>IE_Please explain why this has not been conducted.  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseexplainwhythishasnotbeenconducted' name='dfsa_ie_pleaseexplainwhythishasnotbeenconducted' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseexplainwhythishasnotbeenconducted</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseconfirmthatnomemberofthesharia'>IE_ Please confirm that no member of the Shari’a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_pleaseconfirmthatnomemberofthesharia' name='dfsa_ie_pleaseconfirmthatnomemberofthesharia'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes - none of the Shari’a supervisory board members are Directors or controllers of the authorised person</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseconfirmthatnomemberofthesharia</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_34_pleaseprovideadetailedexplanation'>IE_3-4_Please provide a detailed explanation  </label>
+                <input type='text' class='field-input' id='dfsa_ie_34_pleaseprovideadetailedexplanation' name='dfsa_ie_34_pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_34_pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_howappointmentsdismissalsorchangeswillbe'>IE_How appointments, dismissals or changes will be  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_howappointmentsdismissalsorchangeswillbe' name='dfsa_ie_howappointmentsdismissalsorchangeswillbe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_howappointmentsdismissalsorchangeswillbe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_theprocessthroughwhichthesuitabilityofsh'>IE_The process through which the suitability of Sh  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_theprocessthroughwhichthesuitabilityofsh' name='dfsa_ie_theprocessthroughwhichthesuitabilityofsh'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_theprocessthroughwhichthesuitabilityofsh</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_theremunerationofthemembersofthesharia'>IE_The remuneration of the members of the Shari’a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_theremunerationofthemembersofthesharia' name='dfsa_ie_theremunerationofthemembersofthesharia'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_theremunerationofthemembersofthesharia</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_assessmentofthecompetencyoftheshariasup'>IE_Assessment of the competency of the Shari’a Sup  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_assessmentofthecompetencyoftheshariasup' name='dfsa_ie_assessmentofthecompetencyoftheshariasup'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_assessmentofthecompetencyoftheshariasup</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_theagreedtermsofengagementofeachmembero'>IE_The agreed terms of engagement of each member o  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_theagreedtermsofengagementofeachmembero' name='dfsa_ie_theagreedtermsofengagementofeachmembero'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_theagreedtermsofengagementofeachmembero</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_approvalsbythegoverningbodyofappointments'>IE_Approvals by the Governing Body of appointments  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_approvalsbythegoverningbodyofappointments' name='dfsa_ie_approvalsbythegoverningbodyofappointments'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_approvalsbythegoverningbodyofappointments</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_willtheshariasupervisoryboardhaveanyi'>IE_ Will the Shari’a Supervisory Board have any i  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_willtheshariasupervisoryboardhaveanyi' name='dfsa_ie_willtheshariasupervisoryboardhaveanyi'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_willtheshariasupervisoryboardhaveanyi</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseselectwheretheshariasupervisory'>IE_Please select where the Shari’a Supervisory  </label>
+                <select class='field-input' id='dfsa_ie_pleaseselectwheretheshariasupervisory' name='dfsa_ie_pleaseselectwheretheshariasupervisory'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseselectwheretheshariasupervisory</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseexplain'>IE_Please explain  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseexplain' name='dfsa_ie_pleaseexplain' />
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseexplain</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleasedescribehowthisinvolvementwillbema'>IE_Please describe how this involvement will be ma  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleasedescribehowthisinvolvementwillbema' name='dfsa_ie_pleasedescribehowthisinvolvementwillbema' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleasedescribehowthisinvolvementwillbema</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_doyouhaveaconflictsmanagementpolicywhi'>IE_ Do you have a conflicts management policy whi  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_doyouhaveaconflictsmanagementpolicywhi' name='dfsa_ie_doyouhaveaconflictsmanagementpolicywhi'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_doyouhaveaconflictsmanagementpolicywhi</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_willanyothermanagementinformationbecollec'>IE_Will any other management information be collec  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_willanyothermanagementinformationbecollec' name='dfsa_ie_willanyothermanagementinformationbecollec'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_willanyothermanagementinformationbecollec</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovideanexplanation_willanyotherma'>IE_Please provide an explanation_will any other ma  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovideanexplanation_willanyotherma' name='dfsa_ie_pleaseprovideanexplanation_willanyotherma' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovideanexplanation_willanyotherma</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_ensurethatallshariareviewsareundertaken'>IE_Ensure that all Shari’a reviews are undertaken  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_ensurethatallshariareviewsareundertaken' name='dfsa_ie_ensurethatallshariareviewsareundertaken'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_ensurethatallshariareviewsareundertaken</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_commissionanannualreportfromtheshariasu'>IE_Commission an annual report from the Shari’a Su  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_commissionanannualreportfromtheshariasu' name='dfsa_ie_commissionanannualreportfromtheshariasu'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_commissionanannualreportfromtheshariasu</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_deliveracopyoftheannualreportoftheshar'>IE_Deliver a copy of the annual report of the Shar  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_deliveracopyoftheannualreportoftheshar' name='dfsa_ie_deliveracopyoftheannualreportoftheshar'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_deliveracopyoftheannualreportoftheshar</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Compliance</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_willwrittenpoliciesproceduresensuremar'>IE_ Will written policies & procedures ensure mar  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_willwrittenpoliciesproceduresensuremar' name='dfsa_ie_willwrittenpoliciesproceduresensuremar'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_willwrittenpoliciesproceduresensuremar</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovideadetailedexplanation_writtenp'>IE_Please provide a detailed explanation_written p  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovideadetailedexplanation_writtenp' name='dfsa_ie_pleaseprovideadetailedexplanation_writtenp' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovideadetailedexplanation_writtenp</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_hasthessbapprovedtheshariaaspectsoft'>IE_Has the SSB approved the Shari’a aspects of t  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_hasthessbapprovedtheshariaaspectsoft' name='dfsa_ie_hasthessbapprovedtheshariaaspectsoft'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_hasthessbapprovedtheshariaaspectsoft</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleasespecify_hasthessbapprovedthesharia'>IE_Please specify_has the ssb approved the Shari'a  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleasespecify_hasthessbapprovedthesharia' name='dfsa_ie_pleasespecify_hasthessbapprovedthesharia' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleasespecify_hasthessbapprovedthesharia</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseconfirmthereisacomplianceindividu'>IE_ Please confirm there is a compliance individu <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_pleaseconfirmthereisacomplianceindividu' name='dfsa_ie_pleaseconfirmthereisacomplianceindividu'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseconfirmthereisacomplianceindividu</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseprovideadetailedexplanationoftheev'>IE_Please provide a detailed explanation of the ev  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseprovideadetailedexplanationoftheev' name='dfsa_ie_pleaseprovideadetailedexplanationoftheev' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseprovideadetailedexplanationoftheev</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Product and services</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseselectifanyofthespecificsectorsli'>IE_Please select if any of the specific sectors li  </label>
+                <select class='field-input' id='dfsa_ie_pleaseselectifanyofthespecificsectorsli' name='dfsa_ie_pleaseselectifanyofthespecificsectorsli'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseselectifanyofthespecificsectorsli</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Profit Sharing Investment Accounts​.</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_theauthorisedfirmwillpriortomanagingap'>IE_The Authorised Firm will, prior to Managing a P  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_theauthorisedfirmwillpriortomanagingap' name='dfsa_ie_theauthorisedfirmwillpriortomanagingap'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_theauthorisedfirmwillpriortomanagingap</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_inadditiontomattersreferredtoincobsecti'>IE_In addition to matters referred to in COB secti  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_inadditiontomattersreferredtoincobsecti' name='dfsa_ie_inadditiontomattersreferredtoincobsecti'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_inadditiontomattersreferredtoincobsecti</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_inadditiontotherequirementsofcobsection'>IE_In addition to the requirements of COB section   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_inadditiontotherequirementsofcobsection' name='dfsa_ie_inadditiontotherequirementsofcobsection'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_inadditiontotherequirementsofcobsection</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_whereanauthorisedfirmmanagesapsiaitsis'>IE_Where an Authorised Firm Manages a PSIA, its Is  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_whereanauthorisedfirmmanagesapsiaitsis' name='dfsa_ie_whereanauthorisedfirmmanagesapsiaitsis'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_whereanauthorisedfirmmanagesapsiaitsis</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_unlessclearlyexpressedinthecontractbetwee'>IE_Unless clearly expressed in the contract betwee  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ie_unlessclearlyexpressedinthecontractbetwee' name='dfsa_ie_unlessclearlyexpressedinthecontractbetwee'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_unlessclearlyexpressedinthecontractbetwee</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ie_pleaseattachaflowchartidentifyingtheunder'>IE_Please attach a flowchart identifying the under  </label>
+                <input type='text' class='field-input' id='dfsa_ie_pleaseattachaflowchartidentifyingtheunder' name='dfsa_ie_pleaseattachaflowchartidentifyingtheunder' />
+                <div class='metadata-info'>Attribute: <code>dfsa_ie_pleaseattachaflowchartidentifyingtheunder</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Takaful Insurance</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_is_thenatureofthecontractsbetweenthetakeful'>IS_The nature of the contracts between the Takeful  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_is_thenatureofthecontractsbetweenthetakeful' name='dfsa_is_thenatureofthecontractsbetweenthetakeful'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_is_thenatureofthecontractsbetweenthetakeful</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_is_themethodofcalculationofanyffesorshare'>IS_The method of calculation of any ffes or share   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_is_themethodofcalculationofanyffesorshare' name='dfsa_is_themethodofcalculationofanyffesorshare'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_is_themethodofcalculationofanyffesorshare</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_is_thebasisonwhichanysurplusesinthetakeful'>IS_The basis on which any surpluses in the Takeful  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_is_thebasisonwhichanysurplusesinthetakeful' name='dfsa_is_thebasisonwhichanysurplusesinthetakeful'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_is_thebasisonwhichanysurplusesinthetakeful</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseattachaflowchartidentifyingtheunderlyi'>Please attach a flowchart identifying the underlyi  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseattachaflowchartidentifyingtheunderlyi' name='dfsa_pleaseattachaflowchartidentifyingtheunderlyi' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseattachaflowchartidentifyingtheunderlyi</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Asset Management​</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_theinvestmentstrategyandinvestmentselections'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_theinvestmentstrategyandinvestmentselections' name='dfsa_theinvestmentstrategyandinvestmentselections'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_theinvestmentstrategyandinvestmentselections</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_thefirmwillestablishandmaintainsystemsandc'>The firm will establish and maintain systems and c  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_thefirmwillestablishandmaintainsystemsandc' name='dfsa_thefirmwillestablishandmaintainsystemsandc'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_thefirmwillestablishandmaintainsystemsandc</code> | Type: PicklistType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

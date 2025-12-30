@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0.3 Application Requestor - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>0.3 Application Requestor</h1>
+        <p><strong>Form:</strong> General Requirements Form (Main Steps)</p>
+        <p><strong>Entity:</strong> dfsa_general_requirements_fomr | <strong>Model-Driven Form:</strong> General_Requirements_0.3</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>Firm Information</strong></div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Firm Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_company_genreq'>Company  </label>
+                <input type='text' class='field-input' id='dfsa_company_genreq' name='dfsa_company_genreq' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_company_genreq</code> | Type: LookupType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_firmnumber'>Firm number  </label>
+                <input type='text' class='field-input' id='cr5f7_firmnumber' name='cr5f7_firmnumber' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_firmnumber</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Requestor Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_nameofpersonmakingthesubmission'>Name of person making the submission  </label>
+                <input type='text' class='field-input' id='cr5f7_nameofpersonmakingthesubmission' name='cr5f7_nameofpersonmakingthesubmission' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_nameofpersonmakingthesubmission</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_position'>Position  </label>
+                <input type='text' class='field-input' id='cr5f7_position' name='cr5f7_position' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_position</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_genreq_emailaddress'>Email address  </label>
+                <input type='text' class='field-input' id='dfsa_genreq_emailaddress' name='dfsa_genreq_emailaddress' />
+                <div class='field-hint'>Validation: <code>^[\w\.-]+@[\w\.-]+\.\w{2,}$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_genreq_emailaddress</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_contacttelephone'>Contact telephone  </label>
+                <input type='text' class='field-input' id='cr5f7_contacttelephone' name='cr5f7_contacttelephone' />
+                <div class='field-hint'>Validation: <code>^\+?[0-9\s\-\(\)]+$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_contacttelephone</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Time Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_newcolumn'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_newcolumn' name='dfsa_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>dfsa_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

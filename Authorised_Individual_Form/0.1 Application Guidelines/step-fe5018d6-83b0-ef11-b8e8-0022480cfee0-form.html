@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0.1 Application Guidelines​ - Form Fields</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        .field-input:focus { border-color: #0078d4; outline: none; box-shadow: 0 0 0 2px rgba(0,120,212,0.2); }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .radio-option input, .checkbox-option input { margin: 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .section strong { color: #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>0.1 Application Guidelines​</h1>
+        <p><strong>Entity:</strong> dfsa_authorised_individual | <strong>Form:</strong> Authorised Individual Form 01</p>
+        <p><strong>Picklist fields:</strong> 52 | <strong>Boolean fields:</strong> 51</p>
+        
+        <form id="WebFormPanel">
+            <h2>Introduction</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_name">Name  </label>                <input type='text' class='field-input' id='dfsa_name' name='dfsa_name' />
+                <div class="metadata-info">Attribute: <code>dfsa_name</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="ownerid">Owner <span class='required'>*</span> </label>                <input type='text' class='field-input' id='ownerid' name='ownerid' placeholder='Search...' />
+                <div class="metadata-info">Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_defaultcompany">Default company  </label>                <input type='text' class='field-input' id='dfsa_defaultcompany' name='dfsa_defaultcompany' placeholder='Search...' />
+                <div class="metadata-info">Attribute: <code>dfsa_defaultcompany</code> | Type: LookupType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>Guidelines for Completing Your Application</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_ihavereadandunderstoodtheinstructionsprovid">I have read and understood the instructions provid <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='cr5f7_ihavereadandunderstoodtheinstructionsprovid' name='cr5f7_ihavereadandunderstoodtheinstructionsprovid'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>I confirm</option>
+                    <option value='0'>I do not confirm</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>cr5f7_ihavereadandunderstoodtheinstructionsprovid</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_iconfirmthatihavecarefullyreadandup">I confirm that I have carefully read and up  <span class='options-count'>(2 options)</span></label>                <div class='radio-group horizontal'>
+                    <label class='radio-option'><input type='radio' name='dfsa_iconfirmthatihavecarefullyreadandup' value='356960000' /> I do not confirm</label>
+                    <label class='radio-option'><input type='radio' name='dfsa_iconfirmthatihavecarefullyreadandup' value='356960001' /> I confirm</label>
+                </div>
+                <div class="metadata-info">Attribute: <code>dfsa_iconfirmthatihavecarefullyreadandup</code> | Type: PicklistType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

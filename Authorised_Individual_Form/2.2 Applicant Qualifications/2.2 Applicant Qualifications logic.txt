@@ -1,0 +1,481 @@
+$(document).ready(function() {
+    // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(1/4 steps completed)</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+$('#dfsa_pleaseprovideanoverviewofdifcexperience').attr('placeholder','Please provide an overview of DIFC experience:');
+$('#dfsa_pleaseexplainhowthecandidatewillobtainrelev').attr('placeholder','Please explain how the candidate will obtain relevant DIFC knowledge?');
+$('#dfsa_howwillthecandidateobtaintherelevantexperie').attr('placeholder','How will the candidate obtain the relevant experience required for the role being applied for?');
+});
+
+//function for higher educations questions.
+
+
+$(document).ready(function () {
+    function handleVisibilityBasedOnHigherEducation() {
+        // Target the radio button group
+        var question92Field = $("#dfsa_doesthecandidatehaveanyhighereducationalawa");
+
+        // Ensure the radio button group exists
+        if (!question92Field.length) {
+            console.error("Question 92 field is missing. Check the control ID.");
+            return;
+        }
+
+        // Get the value of the selected radio button
+        var question92Value = question92Field.find("input:checked").val();
+
+        // Hide or show table rows based on the value
+        if (question92Value === "0" || question92Value === undefined) { // If "No" is selected or undefined
+            // Hide all subsequent rows
+            question92Field.closest("tr").nextAll("tr").hide();
+        } else if (question92Value === "1") { // If "Yes" is selected
+            // Show all subsequent rows
+            question92Field.closest("tr").nextAll("tr").show();
+        }
+    }
+
+    function initializeVisibility() {
+        // Initialize visibility on page load
+        handleVisibilityBasedOnHigherEducation();
+
+        // Attach the change event to the radio buttons
+        $("#dfsa_doesthecandidatehaveanyhighereducationalawa input").on("change", function () {
+            handleVisibilityBasedOnHigherEducation();
+        });
+    }
+
+    // Call the initialize function
+    initializeVisibility();
+});
+
+
+// functions for professional qualifications.
+
+//
+$(document).ready(function () {
+    function handleVisibilityBasedOnProfessionalQualifications() {
+        // Target the radio button group
+        var question95Field = $("#dfsa_doesthecandidatehaveanyprofessionalqualifica");
+
+        // Ensure the radio button group exists
+        if (!question95Field.length) {
+            console.error("Question 95 field is missing. Check the control ID.");
+            return;
+        }
+
+        // Get the value of the selected radio button
+        var question95Value = question95Field.find("input:checked").val();
+
+        // Hide or show table rows based on the value
+        if (question95Value === "0" || question95Value === undefined) { // If "No" is selected or undefined
+            // Hide all subsequent rows
+            question95Field.closest("tr").nextAll("tr").hide();
+        } else if (question95Value === "1") { // If "Yes" is selected
+            // Show all subsequent rows
+            question95Field.closest("tr").nextAll("tr").show();
+        }
+    }
+
+    function initializeVisibility() {
+        // Initialize visibility on page load
+        handleVisibilityBasedOnProfessionalQualifications();
+
+        // Attach the change event to the radio buttons
+        $("#dfsa_doesthecandidatehaveanyprofessionalqualifica input").on("change", function () {
+            handleVisibilityBasedOnProfessionalQualifications();
+        });
+    }
+
+    // Call the initialize function
+    initializeVisibility();
+});
+
+// functions for Other Qualifications.
+
+$(document).ready(function () {
+    function handleVisibilityForOtherQualifications() {
+        // Target the radio button group for question 98
+        var question98Field = $("#dfsa_doesthecandidatehaveanyotherrelevantqualifi");
+
+        // Ensure the radio button group exists
+        if (!question98Field.length) {
+            console.error("Question 98 field is missing. Check the control ID.");
+            return;
+        }
+
+        // Get the value of the selected radio button
+        var question98Value = question98Field.find("input:checked").val();
+
+        // Hide or show table rows based on the value
+        if (question98Value === "0" || question98Value === undefined) { // If "No" is selected or undefined
+            // Hide all subsequent rows
+            question98Field.closest("tr").nextAll("tr").hide();
+        } else if (question98Value === "1") { // If "Yes" is selected
+            // Show all subsequent rows
+            question98Field.closest("tr").nextAll("tr").show();
+        }
+    }
+
+    function initializeVisibility() {
+        // Initialize visibility on page load
+        handleVisibilityForOtherQualifications();
+
+        // Attach the change event to the radio buttons
+        $("#dfsa_doesthecandidatehaveanyotherrelevantqualifi input").on("change", function () {
+            handleVisibilityForOtherQualifications();
+        });
+    }
+
+    // Call the initialize function
+    initializeVisibility();
+});
+
+
+// Function for Current Professional Memberships
+
+$(document).ready(function () {
+    function handleVisibilityBasedOnSelection(questionFieldId) {
+        // Target the radio button group
+        var questionField = $("#" + questionFieldId);
+
+        // Ensure the radio button group exists
+        if (!questionField.length) {
+            console.error("Question field with ID " + questionFieldId + " is missing. Check the control ID.");
+            return;
+        }
+
+        // Get the value of the selected radio button
+        var selectedValue = questionField.find("input:checked").val();
+
+        // Hide or show table rows based on the value
+        if (selectedValue === "0" || selectedValue === undefined) { // If "No" is selected or undefined
+            // Hide all subsequent rows
+            questionField.closest("tr").nextAll("tr").hide();
+        } else if (selectedValue === "1") { // If "Yes" is selected
+            // Show all subsequent rows
+            questionField.closest("tr").nextAll("tr").show();
+        }
+    }
+
+    function initializeVisibility(questionFieldId) {
+        // Initialize visibility on page load
+        handleVisibilityBasedOnSelection(questionFieldId);
+
+        // Attach the change event to the radio buttons
+        $("#" + questionFieldId + " input").on("change", function () {
+            handleVisibilityBasedOnSelection(questionFieldId);
+        });
+    }
+
+    // Call the initialize function for each question
+    initializeVisibility("dfsa_doesthecandidatehaveanycurrentprofession22");
+});
+
+
+
+//  functions for work experience 
+
+$(document).ready(function () {
+    // Ensure Q105 and Q106 are hidden by default
+    $('#dfsa_pleaseprovideanoverviewofdifcexperience').closest('tr').css('display', 'none'); 
+    $('#dfsa_pleaseexplainhowthecandidatewillobtainrelev').closest('tr').css('display', 'none');
+
+    // Check the default selection for Q104 on page load
+    handleQ104Change();
+
+    // Attach change event to Q104
+    $('#dfsa_hasthecandidatepreviouslyworkedinthedifc').on("change", function () {
+        handleQ104Change();
+    });
+
+    // Function to handle Q104 changes
+    function handleQ104Change() {
+        var q104Value = $('#dfsa_hasthecandidatepreviouslyworkedinthedifc').find("input[type='radio']:checked").val();
+        console.log("Selected Q104 Value:", q104Value);
+
+        if (q104Value === "1") { // If 'Yes' is selected
+            $('#dfsa_pleaseprovideanoverviewofdifcexperience').closest('tr').css('display', 'table-row');
+            $('#dfsa_pleaseexplainhowthecandidatewillobtainrelev').closest('tr').css('display', 'none');
+        } else if (q104Value === "0") { // If 'No' is selected
+            $('#dfsa_pleaseprovideanoverviewofdifcexperience').closest('tr').css('display', 'none');
+            $('#dfsa_pleaseexplainhowthecandidatewillobtainrelev').closest('tr').css('display', 'table-row');
+        } else {
+            // If no valid option is selected, hide both questions
+            $('#dfsa_pleaseprovideanoverviewofdifcexperience').closest('tr').css('display', 'none');
+            $('#dfsa_pleaseexplainhowthecandidatewillobtainrelev').closest('tr').css('display', 'none');
+        }
+    }
+});
+
+
+
+/////////////////
+$(document).ready(function () {
+    // Ensure Q108 and Q109 are hidden by default
+    $('#dfsa_howmanyyearsexperiencedoesthecandidatehave').closest('tr').css('display', 'none');
+    $('#dfsa_howwillthecandidateobtaintherelevantexperie').closest('tr').css('display', 'none');
+
+    // Check the default selection for Q107 on page load
+    handleQ107Change();
+
+    // Attach change event to Q107
+    $('#dfsa_hasthecandidatepreviouslyworkedinasimilarr').on("change", function () {
+        handleQ107Change();
+    });
+
+    // Function to handle Q107 changes
+    function handleQ107Change() {
+        var q107Value = $('#dfsa_hasthecandidatepreviouslyworkedinasimilarr').find("input[type='radio']:checked").val();
+        console.log("Selected Q107 Value:", q107Value);
+
+        if (q107Value === "1") { // If 'Yes' is selected
+            $('#dfsa_howmanyyearsexperiencedoesthecandidatehave').closest('tr').css('display', 'table-row');
+            $('#dfsa_howwillthecandidateobtaintherelevantexperie').closest('tr').css('display', 'none');
+        } else if (q107Value === "0") { // If 'No' is selected
+            $('#dfsa_howmanyyearsexperiencedoesthecandidatehave').closest('tr').css('display', 'none');
+            $('#dfsa_howwillthecandidateobtaintherelevantexperie').closest('tr').css('display', 'table-row');
+        } else {
+            // If no valid option is selected, hide both questions
+            $('#dfsa_howmanyyearsexperiencedoesthecandidatehave').closest('tr').css('display', 'none');
+            $('#dfsa_howwillthecandidateobtaintherelevantexperie').closest('tr').css('display', 'none');
+        }
+    }
+});
+
+
+// function validateSubgrid(context) {
+//     const formContext = context.getFormContext();
+//     const subgridName = "dfsa_subgrid_new_2"; // Updated with your subgrid's logical name.
+
+//     // Get the subgrid control.
+//     const subgrid = formContext.getControl(subgridName);
+
+//     if (subgrid) {
+//         const gridRows = subgrid.getGrid().getRows();
+//         if (gridRows.getLength() === 0) {
+//             // If no records in the subgrid, prevent step navigation and show an error.
+//             const errorMessage = "You must add at least one record to the subgrid to proceed.";
+//             formContext.ui.setFormNotification(errorMessage, "ERROR", "subgridError");
+//             return false; // Block navigation.
+//         } else {
+//             // Clear error message if subgrid is not empty.
+//             formContext.ui.clearFormNotification("subgridError");
+//         }
+//     }
+//     return true;
+// }
+
+// Conditional Mandatory
+$(document).ready(function () {
+  // Configuration for each signature field
+  const signatureFieldsConfig = [
+    {
+      fieldId: '#dfsa_pleaseprovideanoverviewofdifcexperience',
+      labelId: '#dfsa_pleaseprovideanoverviewofdifcexperience_label',
+      triggerId: '#dfsa_hasthecandidatepreviouslyworkedinthedifc_1', // mostly the yes radio / other button is the trigger but can be adjusted if necessary
+      radioNoId: '#dfsa_hasthecandidatepreviouslyworkedinthedifc_0', // for hide/show
+      validatorId: 'dfsa_pleaseprovideanoverviewofdifcexperienceValidator',
+      errorMessage:
+        "'Please provide an overview of DIFC experience' under Work Experiecne is required.",
+    },
+    {
+      fieldId: '#dfsa_pleaseexplainhowthecandidatewillobtainrelev',
+      labelId: '#dfsa_pleaseexplainhowthecandidatewillobtainrelev_label',
+      triggerId: '#dfsa_hasthecandidatepreviouslyworkedinthedifc_0', // mostly the yes radio / other button is the trigger but can be adjusted if necessary
+      radioNoId: '#dfsa_hasthecandidatepreviouslyworkedinthedifc_1', // for hide/show
+      validatorId: 'dfsa_pleaseexplainhowthecandidatewillobtainrelevValidator',
+      errorMessage:
+        "'Please explain how the candidate will obtain relevant DIFC knowledge' under Work Experiecne is required.",
+    },
+    {
+      fieldId: '#dfsa_howmanyyearsexperiencedoesthecandidatehave',
+      labelId: '#dfsa_howmanyyearsexperiencedoesthecandidatehave_label',
+      triggerId: '#dfsa_hasthecandidatepreviouslyworkedinasimilarr_1', // mostly the yes radio / other button is the trigger but can be adjusted if necessary
+      radioNoId: '#dfsa_hasthecandidatepreviouslyworkedinasimilarr_0', // for hide/show
+      validatorId: 'dfsa_howmanyyearsexperiencedoesthecandidatehaveValidator',
+      errorMessage:
+        "'How many years’ experience does the candidate have of working in a similar role to that being applied for with this application' under Work Experiecne is required.",
+    },
+    {
+      fieldId: '#dfsa_howwillthecandidateobtaintherelevantexperie',
+      labelId: '#dfsa_howwillthecandidateobtaintherelevantexperie_label',
+      triggerId: '#dfsa_hasthecandidatepreviouslyworkedinasimilarr_0', // mostly the yes radio / other button is the trigger but can be adjusted if necessary
+      radioNoId: '#dfsa_hasthecandidatepreviouslyworkedinasimilarr_1', // for hide/show
+      validatorId: 'dfsa_howwillthecandidateobtaintherelevantexperieValidator',
+      errorMessage:
+        "'How will the candidate obtain the relevant experience required for the role being applied for' under Work Experiecne is required.",
+    },
+    {
+      fieldId: '#Subgrid_new_1',
+      labelId: '', // We'll set this dynamically
+      triggerId: '#dfsa_doesthecandidatehaveanyhighereducationalawa_1',
+      radioNoId: '#dfsa_doesthecandidatehaveanyhighereducationalawa_0',
+      validatorId: 'Subgrid_new_1Validator',
+      errorMessage:
+        "'Please complete the table below' under Higher Education is required.",
+    },
+    {
+      fieldId: '#Subgrid_new_2',
+      labelId: '', // We'll set this dynamically
+      triggerId: '#dfsa_doesthecandidatehaveanyprofessionalqualifica_1',
+      radioNoId: '#dfsa_doesthecandidatehaveanyprofessionalqualifica_0',
+      validatorId: 'Subgrid_new_2Validator',
+      errorMessage:
+        "'Please complete the table below' under Professional Qualification is required.",
+    },
+    {
+      fieldId: '#Subgrid_new_3',
+      labelId: '', // We'll set this dynamically
+      triggerId: '#dfsa_doesthecandidatehaveanyotherrelevantqualifi_1',
+      radioNoId: '#dfsa_doesthecandidatehaveanyotherrelevantqualifi_0',
+      validatorId: 'Subgrid_new_3Validator',
+      errorMessage:
+        "'Please complete the table below' under Other Qualifications is required.",
+    },
+    {
+      fieldId: '#Subgrid_new_4',
+      labelId: '', // We'll set this dynamically
+      triggerId: '#dfsa_doesthecandidatehaveanycurrentprofession22_1',
+      radioNoId: '#dfsa_doesthecandidatehaveanycurrentprofession22_0',
+      validatorId: 'Subgrid_new_4Validator',
+      errorMessage:
+        "'Please complete the table below' under Current Professional Memberships is required.",
+    },
+  ];
+
+  // Iterate through each configuration to dynamically set the label ID
+  signatureFieldsConfig.forEach((config, index) => {
+    const fieldId = config.fieldId;
+    let labelId = config.labelId; // Existing labelId if provided
+
+    // If labelId is already set, skip processing
+    if (labelId) {
+      return; // Skip this iteration
+    }
+
+    // Find the label associated with the field using 'for' attribute
+    const label = $('label[for="' + fieldId.replace('#', '') + '"]');
+
+    if (label.length > 0) {
+      // Generate a new label ID
+      labelId = fieldId.replace('#', '') + '_label';
+      config.labelId = '#' + labelId; // Store it properly formatted in the config
+
+      // Set the ID for the label
+      label.attr('id', labelId);
+    }
+  });
+
+  // Function to check if the related 'view-empty' div is visible
+  function isSubgridValid(fieldId) {
+    const row = $(fieldId).closest('tr'); // Find the closest table row
+    const emptyDiv = row.find('.view-empty.message'); // Find the empty message div
+
+    if (emptyDiv.length > 0) {
+      const isVisible = emptyDiv.is(':visible'); // Check if it's visible
+      return !isVisible; // Validation passes if the div is NOT visible
+    }
+
+    return true; // If no div is found, assume it's valid
+  }
+
+  // Function to toggle visibility and validation of signature fields
+  function toggleSignatureField(fieldId, labelId, triggerId) {
+    if ($(triggerId).is(':checked')) {
+      $(fieldId).attr('aria-required', 'true'); // Make required
+      $(labelId).addClass('required'); // Add required class
+      addAsterisk(labelId); // Add asterisk
+    } else {
+      $(fieldId).attr('aria-required', 'false'); // Remove required attribute
+      $(labelId).removeClass('required'); // Remove required class
+      removeAsterisk(labelId); // Remove asterisk
+    }
+  }
+
+  // Initialize validation for all signature fields
+  function initializeSignatureValidation(
+    signatureFieldId,
+    validatorId,
+    triggerId,
+    errorMessage
+  ) {
+    if (typeof Page_Validators == 'undefined') return;
+
+    var newValidator = document.createElement('span');
+    newValidator.style.display = 'none';
+    newValidator.id = validatorId;
+    newValidator.controltovalidate = signatureFieldId.substring(1);
+    newValidator.errormessage = errorMessage;
+    newValidator.evaluationfunction = function () {
+      if ($(triggerId).is(':checked')) {
+        // If it's a normal input field, check if it's filled
+        if (!$(signatureFieldId).is('.subgrid')) {
+          return $(signatureFieldId).val() !== '';
+        }
+        // If it's a subgrid, check if the view-empty div is hidden
+        return isSubgridValid(signatureFieldId);
+      }
+      return true;
+    };
+    Page_Validators.push(newValidator);
+  }
+
+  // Function to add/remove asterisks
+  function addAsterisk(labelSelector) {
+    if (!$(labelSelector).find('.required-asterisk').length) {
+      $(labelSelector).append(
+        '<span class="required-asterisk" style="color: #bf2e1a;"> *</span>'
+      );
+    }
+  }
+
+  function removeAsterisk(labelSelector) {
+    $(labelSelector).find('.required-asterisk').remove();
+  }
+
+  // Loop through each field in the configuration array and initialize accordingly
+  signatureFieldsConfig.forEach(function (config) {
+    // Toggle the field's visibility on page load
+    toggleSignatureField(config.fieldId, config.labelId, config.triggerId);
+
+    // Attach event listeners for radio buttons to toggle the field
+    $(config.radioNoId + ', ' + config.triggerId).change(function () {
+      toggleSignatureField(config.fieldId, config.labelId, config.triggerId);
+    });
+
+    // Initialize validation for the signature field
+    initializeSignatureValidation(
+      config.fieldId,
+      config.validatorId,
+      config.triggerId,
+      config.errorMessage
+    );
+  });
+
+  // Form validation on submit with correct error messages
+  $('form').on('submit', function (e) {
+    var errors = [];
+
+    // Loop through the signature fields and validate them
+    signatureFieldsConfig.forEach(function (config) {
+      if ($(config.triggerId).is(':checked')) {
+        if ($(config.fieldId).is('.subgrid')) {
+          // If it's a subgrid, validate based on view-empty message
+          if (!isSubgridValid(config.fieldId)) {
+            errors.push(config.errorMessage);
+          }
+        } else {
+          // If it's a regular field, check if it's filled
+          if (!$(config.fieldId).val()) {
+            errors.push(config.errorMessage);
+          }
+        }
+      }
+    });
+
+    // If errors exist, prevent form submission and alert the user
+    if (errors.length > 0) {
+      alert(errors.join('\n'));
+      e.preventDefault();
+    }
+  });
+});

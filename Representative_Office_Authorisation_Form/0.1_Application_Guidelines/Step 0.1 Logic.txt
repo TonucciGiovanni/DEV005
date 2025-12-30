@@ -1,0 +1,23 @@
+$(document).ready(function() {
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage active'><span>Introduction</span><br><span class='stepnumber'>(0/3 steps completed)</span></li><li class='stage'><span>General Requirements</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+  
+   // Charles - Place the catpcha under the same heading as the rest of the document.
+   let captcha = document.querySelector(".tr");
+   captcha.style.margin = "10px 20px";
+   $("table[data-name='Person_making_submission_details']").after(captcha);
+   
+function customNextClick() {
+    
+    // Your custom functionality goes here: data validation, calculations, etc.
+    return true; // Return true to proceed to the next step, false to prevent it
+}
+
+$(document).ready(function () {
+    $("#nextButton").click(function (event) {
+        if (!customNextClick()) {
+            event.preventDefault(); // Prevent default "Next" button behavior if needed
+        }
+    });
+});
+
+});

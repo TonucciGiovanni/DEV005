@@ -1,0 +1,27 @@
+$(document).ready(function() {
+    // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(2/4 steps completed)</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+});
+
+$(document).ready(function () {
+    // Initial check on page load
+    toggleFormElements();
+
+    // Attach change event directly to radio inputs
+    $('#dfsa_doesthecandidatecurrentlyholdorhasthecand input[type="radio"]').on('change', toggleFormElements);
+});
+
+function toggleFormElements() {
+    // Get the value of the selected radio button
+    var selectedValue = $('#dfsa_doesthecandidatecurrentlyholdorhasthecand input[type="radio"]:checked').val();
+    console.log("Selected value:", selectedValue); // Debugging statement
+
+    if (selectedValue === '1') { // "Yes" selected
+        // Show all form elements except the question
+        $('#dfsa_doesthecandidatecurrentlyholdorhasthecand').closest('tr').nextAll().show();
+    } else { // "No" selected
+        // Hide all form elements except the question
+        $('#dfsa_doesthecandidatecurrentlyholdorhasthecand').closest('tr').nextAll().hide();
+    }
+}

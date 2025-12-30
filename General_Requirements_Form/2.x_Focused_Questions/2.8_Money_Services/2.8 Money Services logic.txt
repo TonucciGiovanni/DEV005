@@ -1,0 +1,519 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span> <br><span class='stepnumber'>(7/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+   $('#cr5f7_moneyservices_pleaseoutlinethecurrencies').attr('placeholder', 'Please outline the currencies.');
+   $('#cr5f7_moneyservices_pleaseoutlinetheadditionalfinan').attr('placeholder', 'Additional Financial Services and why they are required');
+    $('#cr5f7_moneyservices_whatjurisdictionswouldtherelevan').attr('placeholder','What jurisdictions would the relevant client accounts be opened');
+    $('#cr5f7_moneyservices_pleaseexplaintherationalewhyfun').attr('placeholder','Please explain the rationale why funds will be required to be held in payment accounts for the period selected above in line with your proposed business payment flow.');
+
+  onChangeEventQ111();
+  $('#cr5f7_moneyservices_togetherwiththeselectionsmade').on('change', onChangeEventQ111)
+
+  onChangeEventQ116();
+  $('#cr5f7_moneyservices_willtheapplicantofferthecapabil').on('change', onChangeEventQ116)
+
+  onChangeEventQ121();
+  $('#cr5f7_moneyservices_pleaseselectthemaximumexpectedd').on('change', onChangeEventQ121)
+
+//Placeholders
+
+//    
+});
+
+
+// Function to toggle visibility of the next row based on the "Yes" or "No" selection
+  function toggleAdviceRow() {
+    if ($('#dfsa_willtheapplicantofferthecapabilitytodealtr_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+    //   $('tr').has('#cr5f7_moneyservices_pleaseticktoconfirmcompliancew').show();
+      $('tr').has('#dfsa_ms_auaecentaccentmustbeopenedforthepurpos').show();
+      
+    } else {
+      // Hide the next row if "No" is selected
+    //   $('tr').has('#cr5f7_moneyservices_pleaseticktoconfirmcompliancew').hide();
+      $('tr').has('#dfsa_ms_auaecentaccentmustbeopenedforthepurpos').hide();
+    }
+  }
+// });
+
+
+
+function onChangeEventQ121() {
+    var q15Value = $('#cr5f7_moneyservices_pleaseselectthemaximumexpectedd').find("input[type='radio']:checked").val();
+   
+    if (q15Value == 612320000 || q15Value == 612320001 || q15Value == 612320002){
+        $('tr').has('#cr5f7_moneyservices_pleaseexplaintherationalewhyfun').show();
+    } else{
+        $('tr').has('#cr5f7_moneyservices_pleaseexplaintherationalewhyfun').hide();
+    }
+}
+
+function onChangeEventQ111() {
+    var q15Value = $('#cr5f7_moneyservices_togetherwiththeselectionsmade').find("input[type='radio']:checked").val();
+    if (q15Value == 1){
+        $('tr').has('#cr5f7_moneyservices_pleaseoutlinetheadditionalfinan').show();
+    } else{
+        $('tr').has('#cr5f7_moneyservices_pleaseoutlinetheadditionalfinan').hide();
+    }
+}
+
+function onChangeEventQ116() {
+    var q15Value = $('#cr5f7_moneyservices_willtheapplicantofferthecapabil').find("input[type='radio']:checked").val();
+    if (q15Value == 1){
+        // $("table[data-name='Business_Operations'] tr:eq(4), table[data-name='Business_Operations'] tr:eq(5)").show();
+        $('tr').has('#cr5f7_moneyservices_pleaseoutlinethecurrencies').show(); 
+        $('tr').has('#cr5f7_moneyservices_whatjurisdictionswouldtherelevan').show();
+    } else{
+        // $("table[data-name='Business_Operations'] tr:eq(4), table[data-name='Business_Operations'] tr:eq(5)").hide();
+        // $('tr').has('#cr5f7_moneyservices_pleaseselectthemaximumexpectedd').hide(); 
+        $('tr').has('#cr5f7_moneyservices_whatjurisdictionswouldtherelevan').hide();
+        // $("fieldset[aria-label='Providing or operating Payment Account']").hide(); logic needs to be verified
+    }
+}
+
+// function onChangeEventQ121() {
+//     var q15Value = $('#cr5f7_moneyservices_pleaseselectthemaximumexpectedd').val();
+//     if (q15Value == q15Value == 612320000 || q15Value == 612320001 || q15Value == 612320002){
+//         $("table[data-name='Providing_Payment'] tr:eq(2)").show();
+//     } else{
+//         $("table[data-name='Providing_Payment'] tr:eq(2)").hide();
+//     }
+// }
+
+$(document).ready(function () {
+  toggleAdviceRow();
+
+  // Bind change event to the radio button group for the specific question row
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_willtheapplicantofferthecapabilitytodealtr']").change(function () {
+    toggleAdviceRow();
+  });
+
+  // Function to toggle visibility of the next row based on the "Yes" or "No" selection
+  function toggleAdviceRow() {
+    if ($('#dfsa_willtheapplicantofferthecapabilitytodealtr_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+    //   $('tr').has('#cr5f7_moneyservices_pleaseticktoconfirmcompliancew').show();
+      $('tr').has('#dfsa_ms_auaecentaccentmustbeopenedforthepurpos').show();
+      $('tr').has('#dfsa_ms_theclientaccountwillbeheldinthenameof').show();
+    } else {
+      // Hide the next row if "No" is selected
+    //   $('tr').has('#cr5f7_moneyservices_pleaseticktoconfirmcompliancew').hide();
+      $('tr').has('#dfsa_ms_auaecentaccentmustbeopenedforthepurpos').hide();
+      $('tr').has('#dfsa_ms_theclientaccountwillbeheldinthenameof').hide();
+    }
+  }
+});
+
+
+// Cross-step Conditional logic based on selection in step 1.3 permission
+$(document).ready(function () {
+    var entityId = getQueryParam("id"); // Get record ID from URL
+
+    if (!entityId) {
+        
+        // Optionally, you might want to hide all conditional sections by default here
+        // if no ID is present, or show a message.
+        $("fieldset[aria-label='Providing or operating Payment Account']").hide();
+        
+        return;
+    }
+
+    // Define all columns needed across all UI update functions
+    var allColumnsToSelect = [
+        "dfsa_3_financialservicesbusinesssectors", // Sectors
+        "dfsa_3_msb_arrangingoradvisingonmoneyservices",
+        "dfsa_3_msb_providingmoneyservices"
+        
+    ].join(',');
+
+    var fetchUrl = "/_api/dfsa_general_requirements_fomrs(" + entityId + ")?$select=" + allColumnsToSelect;
+
+    
+
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        dataType: "json",
+        success: function (data) {
+            
+            if (data) {
+                // Call individual UI update functions, passing the fetched data
+                updatePaymentAccColumn(data);
+                updateMoneyTransColumn(data);
+                updatePaymentAccountFieldset(data);
+                updateAccountInfoColumn(data);
+                updatePaymentInitiationColumn(data);
+                updateStoredValueColumn(data);
+                
+            } else {
+                console.warn("Received empty data object from main API call for entity ID " + entityId + ".");
+                // Optionally, hide all sections if data is empty/null
+                $("fieldset[aria-label='Providing or operating Payment Account']").hide();
+                $("fieldset[aria-label='General']").hide();
+            }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            console.error("Fatal Error fetching main data for entity ID " + entityId + ":", { status: textStatus, error: errorThrown, response: xhr ? xhr.responseText : 'N/A' });
+            // Consider hiding all conditional sections or showing an error message to the user
+             $("fieldset[aria-label='Providing or operating Payment Account']").hide();
+             $("fieldset[aria-label='General']").hide();
+        }
+    });
+});
+
+// Function to update General Fieldset columns visibility
+function updatePaymentAccColumn(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var mbsa2ValueString = data["dfsa_3_msb_providingmoneyservices"];
+
+    
+    console.log("mbsa2ValueString data", mbsa2ValueString);
+
+    //operating a Payment Account column visbility
+    var targetSectorValue = 356960004; // Adjusted for A5 ("Money Services business")
+    var validMbsa2Values = ["356960000"]; // Adjusted for MSB.A2.C1
+
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    console.log("isCorrectSector", isCorrectSector)
+
+
+    var isMbsa2Match = false; // Default to false
+    if (mbsa2ValueString !== null && mbsa2ValueString !== undefined) {
+        var selectedMbsa2Values = String(mbsa2ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isMbsa2Match = selectedMbsa2Values.some(function(selectedValue) {
+            return validMbsa2Values.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+    console.log("isMbsa2Match", isMbsa2Match);
+
+    var shouldShowColumn = isCorrectSector && isMbsa2Match;
+
+    console.log("shouldShowColumn", shouldShowColumn);
+    
+
+    var $column = $("tr").has("#dfsa_ms_providing_or_operating_a_payment_account");
+
+    if ($column.length === 0) {
+        console.warn("Could not find column. Check selector.");
+        return;
+    }
+
+    if (shouldShowColumn) { // Inverted logic: show when conditions are NOT met
+        
+        $column.show();
+    } else { // Inverted logic: hide when conditions are met
+        
+        $column.hide();
+    }
+}
+
+function updateMoneyTransColumn(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var mbsa2ValueString = data["dfsa_3_msb_providingmoneyservices"];
+
+    
+    console.log("mbsa2ValueString data", mbsa2ValueString);
+
+    //operating a Payment Account column visbility
+    var targetSectorValue = 356960004; // Adjusted for A5 ("Money Services business")
+    var validMbsa2Values = ["356960001"]; // Adjusted for MSB.A2.C2
+
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    console.log("isCorrectSector", isCorrectSector)
+
+
+    var isMbsa2Match = false; // Default to false
+    if (mbsa2ValueString !== null && mbsa2ValueString !== undefined) {
+        var selectedMbsa2Values = String(mbsa2ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isMbsa2Match = selectedMbsa2Values.some(function(selectedValue) {
+            return validMbsa2Values.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+    console.log("isMbsa2Match", isMbsa2Match);
+
+    var shouldShowColumn = isCorrectSector && isMbsa2Match;
+
+    console.log("shouldShowColumn", shouldShowColumn);
+    
+
+    var $column = $("tr").has("#dfsa_ms_providing_money_transmission");
+
+    if ($column.length === 0) {
+        console.warn("Could not find column. Check selector.");
+        return;
+    }
+
+    if (shouldShowColumn) { // Inverted logic: show when conditions are NOT met
+        
+        $column.show();
+    } else { // Inverted logic: hide when conditions are met
+        
+        $column.hide();
+    }
+}
+
+function updateStoredValueColumn(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var mbsa2ValueString = data["dfsa_3_msb_providingmoneyservices"];
+
+    
+    console.log("mbsa2ValueString data", mbsa2ValueString);
+
+    //operating a Payment Account column visbility
+    var targetSectorValue = 356960004; // Adjusted for A5 ("Money Services business")
+    var validMbsa2Values = ["356960004"]; // Adjusted for MSB.A2.C5
+
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    console.log("isCorrectSector", isCorrectSector)
+
+
+    var isMbsa2Match = false; // Default to false
+    if (mbsa2ValueString !== null && mbsa2ValueString !== undefined) {
+        var selectedMbsa2Values = String(mbsa2ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isMbsa2Match = selectedMbsa2Values.some(function(selectedValue) {
+            return validMbsa2Values.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+    console.log("isMbsa2Match", isMbsa2Match);
+
+    var shouldShowColumn = isCorrectSector && isMbsa2Match;
+
+    console.log("shouldShowColumn", shouldShowColumn);
+    
+
+    var $column = $("tr").has("#dfsa_ms_issuing_stored_value");
+
+    if ($column.length === 0) {
+        console.warn("Could not find column. Check selector.");
+        return;
+    }
+
+    if (shouldShowColumn) { // Inverted logic: show when conditions are NOT met
+        
+        $column.show();
+    } else { // Inverted logic: hide when conditions are met
+        
+        $column.hide();
+    }
+}
+
+function updateAccountInfoColumn(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var mbsa1ValueString = data["dfsa_3_msb_arrangingoradvisingonmoneyservices"];
+    
+
+    console.log("mbsa1ValueString data", mbsa1ValueString);
+    
+
+    //operating a Payment Account column visbility
+    var targetSectorValue = 356960004; // Adjusted for A5 ("Money Services business")
+    var validMbsa1Values = ["356960002"]; // Adjusted for MSB.A2.C8
+    
+
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    console.log("isCorrectSector", isCorrectSector)
+
+
+    var isMbsa1Match = false; // Default to false
+    if (mbsa1ValueString !== null && mbsa1ValueString !== undefined) {
+        var selectedMbsa1Values = String(mbsa1ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isMbsa1Match = selectedMbsa1Values.some(function(selectedValue) {
+            return validMbsa1Values.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+    console.log("isMbsa1Match", isMbsa1Match);
+
+
+    var shouldShowColumn = isCorrectSector && isMbsa1Match;
+
+    console.log("shouldShowColumn", shouldShowColumn);
+    
+
+    var $column = $("tr").has("#dfsa_ms_providing_an_account_information_service");
+
+    if ($column.length === 0) {
+        console.warn("Could not find column. Check selector.");
+        return;
+    }
+
+    if (shouldShowColumn) { // Inverted logic: show when conditions are NOT met
+        
+        $column.show();
+    } else { // Inverted logic: hide when conditions are met
+        
+        $column.hide();
+    }
+}
+
+function updatePaymentInitiationColumn(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var mbsa1ValueString = data["dfsa_3_msb_arrangingoradvisingonmoneyservices"];
+    
+
+    console.log("mbsa1ValueString data", mbsa1ValueString);
+    
+
+    //operating a Payment Account column visbility
+    var targetSectorValue = 356960004; // Adjusted for A5 ("Money Services business")
+    var validMbsa1Values = ["356960003"]; // Adjusted for MSB.A2.C8
+    
+
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    console.log("isCorrectSector", isCorrectSector)
+
+
+    var isMbsa1Match = false; // Default to false
+    if (mbsa1ValueString !== null && mbsa1ValueString !== undefined) {
+        var selectedMbsa1Values = String(mbsa1ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isMbsa1Match = selectedMbsa1Values.some(function(selectedValue) {
+            return validMbsa1Values.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+    console.log("isMbsa1Match", isMbsa1Match);
+
+
+    var shouldShowColumn = isCorrectSector && isMbsa1Match;
+
+    console.log("shouldShowColumn", shouldShowColumn);
+    
+
+    var $column = $("tr").has("#dfsa_ms_providing_a_payment_initiation_service");
+
+    if ($column.length === 0) {
+        console.warn("Could not find column. Check selector.");
+        return;
+    }
+
+    if (shouldShowColumn) { // Inverted logic: show when conditions are NOT met
+        
+        $column.show();
+    } else { // Inverted logic: hide when conditions are met
+        
+        $column.hide();
+    }
+}
+// Function to update Payment Account Fieldset visibility
+function updatePaymentAccountFieldset(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var mbsa2ValueString = data["dfsa_3_msb_providingmoneyservices"];
+
+    
+
+    var targetSectorValue = 356960004; // Adjusted for A5 ("Money Services business")
+    var validMbsa2Values = ["356960000"]; // Adjusted for MSB.A2.C1
+
+    console.log("validMbsa2Values", validMbsa2Values);
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+
+    console.log("isCorrectSector", isCorrectSector)
+
+
+
+    var isMbsa2Match = false; // Default to false
+    if (mbsa2ValueString !== null && mbsa2ValueString !== undefined) {
+        var selectedMbsa2Values = String(mbsa2ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isMbsa2Match = selectedMbsa2Values.some(function(selectedValue) {
+            return validMbsa2Values.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+
+    console.log("isMbsa2Match", isMbsa2Match);
+
+    var shouldShowFieldset = isCorrectSector && isMbsa2Match;
+
+    console.log("shouldShowFieldset", shouldShowFieldset);
+    
+
+    var $fieldset = $("fieldset[aria-label='Providing or operating Payment Account']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) { // Inverted logic: show when conditions are NOT met
+        
+        $fieldset.show();
+    } else { // Inverted logic: hide when conditions are met
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to safely execute AJAX requests with token 
+
+function safeAjax(ajaxOptions) { 
+
+    var deferredAjax = $.Deferred(); 
+
+
+    shell.getTokenDeferred().done(function (token) { 
+
+        if (!ajaxOptions.headers) { 
+
+            $.extend(ajaxOptions, { 
+
+                headers: { "__RequestVerificationToken": token } 
+
+            }); 
+
+        } else { 
+
+            ajaxOptions.headers["__RequestVerificationToken"] = token; 
+
+        } 
+
+        $.ajax(ajaxOptions) 
+
+            .done(function (data, textStatus, jqXHR) { 
+
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve); 
+
+            }) 
+
+            .fail(deferredAjax.reject); 
+
+    }).fail(function () { 
+
+        deferredAjax.rejectWith(this, arguments); 
+
+    }); 
+
+  
+
+    return deferredAjax.promise(); 
+
+} 
+
+  
+
+// Function to get query parameters from the URL 
+
+function getQueryParam(param) { 
+
+    var urlParams = new URLSearchParams(window.location.search); 
+
+    return urlParams.get(param); 
+
+}

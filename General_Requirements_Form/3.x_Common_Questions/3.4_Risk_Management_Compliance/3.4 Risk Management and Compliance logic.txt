@@ -1,0 +1,323 @@
+$(document).ready(function() {
+  //  $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(3/8 steps completed)</span></li></ol></div>");
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+});
+
+// Training Section
+$(document).ready(function () {
+  // Check the selected radio button on page load
+  toggleTrainingRow();
+  toggleTrainingDetailsRow();
+  toggleTestedAfterTrainingRow();
+  toggleDetailsRow();
+  $('#dfsa_rmc_how_compliance_culture_will_be_embedded').attr('placeholder', 'Please specify how a culture of compliance will be embedded in each of the business units.');
+  $('#dfsa_rmc_pleasespecifythesystems_that_will_be_in_pl').attr('placeholder', 'Please specify the systems and controls that will be in place to monitor compliance');
+  $('#dfsa_describetheroleofyourcompliancefunctionple').attr('placeholder', 'Describe the role of your compliance function. Please consider the following points:');
+  $('#dfsa_rmc_roleofcompliancefunction').attr('placeholder', 'Describe the role of your AML function');
+  $('#cr5f7_pleaseprovidedetailsoftheadditionaltraining').attr('placeholder', 'Please provide details of the additional training');
+  $('#cr5f7_providedetailsofassessmentspassratesandpr').attr('placeholder', 'Provide details of assessments, pass rates, and procedures.');
+  $('#cr5f7_pleaseprovidedetails').attr('placeholder', 'Please provide details');
+  $('#cr5f7_providecompliancewithtargetedfinancialsanctio').attr('placeholder', 'Please provide details of the frequency/staff requirements for ongoing training.');
+  $('#cr5f7_providedetailsonamlframework').attr('placeholder', 'Please provide details.');
+  $('#cr5f7_providedetailsoncashacceptance').attr('placeholder', 'Please provide details.');
+  $('#cr5f7_externalinternalrisksmanagement').attr('placeholder', 'Please provide details of the assessment and volume of risk identified');
+  $('#cr5f7_providedetailsonriskadvisor').attr('placeholder', 'Please provide details. ');
+  $('#cr5f7_detailedexplanationforrecoveryplan').attr('placeholder', 'Please provide a detailed explanation'); 
+  $('#cr5f7_compliancemonitoringdetails').attr('placeholder', 'Please provide details.');
+  $('#cr5f7_financialcrimemonitoringdetails').attr('placeholder', 'Please provide details.');
+  $('#cr5f7_pleaseprovidedetailsofthefrequencyofongoing').attr('placeholder', 'Please provide details of the frequency/staff requirements for ongoing training.');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // Listen for changes on the radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_rmc_willtrainingtakeplaceinanyadditionalare']").change(function () {
+    toggleTrainingRow();
+  });
+  // Listen for changes on the picklist selections
+  $('#dfsa_allstaffwillbeappropriatelytrainedpriortoa, #dfsa_newjoinerswillreceivetrainingassoonasreaso, #dfsa_staffwillbesubjectedtoaprogrammeofcontinuo').change(function () {
+    toggleTrainingDetailsRow();
+  });
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_willstaffbetestedaftertraining']").change(function () {
+    toggleTestedAfterTrainingRow();
+  });
+  
+  // Listen for changes in ANY checkbox under the container
+  $('#cr5f7_whoprovidesthetraining_Container').on('change', 'input[type="checkbox"]', function() {
+    toggleDetailsRow();
+  });
+
+  // Function to show/hide the next row based on the selected "Yes/No" option
+  function toggleTrainingRow() {
+    if ($('#dfsa_rmc_willtrainingtakeplaceinanyadditionalare_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+      $('tr').has('#cr5f7_pleaseprovidedetailsoftheadditionaltraining').show();
+    } else {
+      // Hide the next row if "No" is selected
+      $('tr').has('#cr5f7_pleaseprovidedetailsoftheadditionaltraining').hide();
+    }
+  }
+
+  // Function to check if any of the picklists are selected and show the next row
+  function toggleTrainingDetailsRow() {
+  const val1 = $(
+    'input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_allstaffwillbeappropriatelytrainedpriortoa"]:checked'
+  ).val();
+  const val2 = $(
+    'input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_newjoinerswillreceivetrainingassoonasreaso"]:checked'
+  ).val();
+  const val3 = $(
+    'input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_staffwillbesubjectedtoaprogrammeofcontinuo"]:checked'
+  ).val();
+
+  if (val1 || val2 || val3) {
+    // If any radio is chosen, show the details row
+    $('tr').has('#cr5f7_pleaseprovidedetailsofthefrequencyofongoing').show();
+  } else {
+    // If none are chosen, hide it
+    $('tr').has('#cr5f7_pleaseprovidedetailsofthefrequencyofongoing').hide();
+  }
+}
+
+  // Function to show/hide the next row based on the selected "Yes/No" option
+  function toggleTestedAfterTrainingRow() {
+    if ($('#cr5f7_willstaffbetestedaftertraining_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+      $('tr').has('#cr5f7_providedetailsofassessmentspassratesandpr').show();
+    } else {
+      // Hide the next row if "No" is selected
+      $('tr').has('#cr5f7_providedetailsofassessmentspassratesandpr').hide();
+    }
+  }
+
+  function toggleDetailsRow() {
+  // Gather all checked checkboxes from the PCF area
+  var selectedValues = $('#cr5f7_whoprovidesthetraining_Container input[type="checkbox"]:checked')
+    .map(function() {
+      return this.value; 
+    })
+    .get();
+
+  
+
+  // Show/hide details row based on whether anything is selected
+  if (selectedValues.length > 0) {
+    $('tr').has('#cr5f7_pleaseprovidedetails').show();
+  } else {
+    $('tr').has('#cr5f7_pleaseprovidedetails').hide();
+  }
+}
+});
+
+
+// Compliance Section
+$(document).ready(function () {
+  // Initially check the selected radio button for both frequency questions on page load
+  toggleComplianceMonitoringRow();
+  toggleFinancialCrimeMonitoringRow();
+
+  // Listen for changes on the "Compliance Monitoring Frequency" radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_rmc_compliancemonitoring_frequency']").change(function () {
+    toggleComplianceMonitoringRow();
+  });
+
+  // Listen for changes on the "Financial Crime Monitoring Frequency" radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_rmc_financialcrimemonitoring_frequency']").change(function () {
+    toggleFinancialCrimeMonitoringRow();
+  });
+
+  // Function to show/hide the "Compliance Monitoring" row based on the "Other" selection
+  function toggleComplianceMonitoringRow() {
+    // Check if "Other" is selected for compliance monitoring frequency
+    if ($('#dfsa_rmc_compliancemonitoring_frequency_4').prop('checked')) {
+      // Show the next row if "Other" is selected
+      $('tr').has('#cr5f7_compliancemonitoringdetails').show();
+    } else {
+      // Hide the next row if "Other" is not selected
+      $('tr').has('#cr5f7_compliancemonitoringdetails').hide();
+    }
+  }
+
+  // Function to show/hide the "Financial Crime Monitoring" row based on the "Other" selection
+  function toggleFinancialCrimeMonitoringRow() {
+    // Check if "Other" is selected for financial crime monitoring frequency
+    if ($('#dfsa_rmc_financialcrimemonitoring_frequency_4').prop('checked')) {
+      // Show the next row if "Other" is selected
+      $('tr').has('#cr5f7_financialcrimemonitoringdetails').show();
+    } else {
+      // Hide the next row if "Other" is not selected
+      $('tr').has('#cr5f7_financialcrimemonitoringdetails').hide();
+    }
+  }
+});
+
+
+// Finanacial Crime Compliance section
+$(document).ready(function () {
+  // Initially check the selected radio buttons on page load
+  toggleOtherSoftwareRow();
+  toggleNewTechnologiesRow();
+  toggleCashAcceptanceRow();
+
+  toggleFirmSoftwareRow();
+
+  // Listen for changes on all checkboxes in the multi-select container
+  $('#cr5f7_whichsoftwaresystemwillbeused_Container').on('change', 'input[type="checkbox"]', function() {
+    toggleOtherSoftwareRow();
+  });
+
+  // Listen for changes on the "new technologies" radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_newtechnologiesinamlframework']").change(function () {
+    toggleNewTechnologiesRow();
+  });
+
+  // Listen for changes on the "cash acceptance" radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_cashacceptanceinbusinessactivities']").change(function () {
+    toggleCashAcceptanceRow();
+  });
+
+  // Listen for changes on the "applicant firm software" radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_rmc_atauthorisationwilltheapplicantfirmhave']").change(function () {
+    toggleFirmSoftwareRow();
+  });
+
+  // Function to show/hide the row based on "Other" selection in the software systems dropdown
+  function toggleOtherSoftwareRow() {
+    // If the “Other” checkbox (value="612320006") is checked, show the row
+    if (
+      $('#cr5f7_whichsoftwaresystemwillbeused_Container input[type="checkbox"][value="612320006"]').is(':checked')
+    ) {
+      $('tr').has('#dfsa_whichsoftwaresystemwillbeusedotherpleasesp').show();
+    } else {
+      $('tr').has('#dfsa_whichsoftwaresystemwillbeusedotherpleasesp').hide();
+    }
+  }
+
+  // Function to show/hide the row based on the "New Technologies" radio selection
+  function toggleNewTechnologiesRow() {
+    if ($('#cr5f7_newtechnologiesinamlframework_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+      $('tr').has('#cr5f7_providedetailsonamlframework').show();
+    } else {
+      // Hide the next row if "No" is selected
+      $('tr').has('#cr5f7_providedetailsonamlframework').hide();
+    }
+  }
+
+  // Function to show/hide the row based on the "Cash Acceptance" radio selection
+  function toggleCashAcceptanceRow() {
+    if ($('#cr5f7_cashacceptanceinbusinessactivities_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+      $('tr').has('#cr5f7_providedetailsoncashacceptance').show();
+    } else {
+      // Hide the next row if "No" is selected
+      $('tr').has('#cr5f7_providedetailsoncashacceptance').hide();
+    }
+  }
+
+  // Function to show/hide the row based on the "Applicant firm software" radio selection
+  function toggleFirmSoftwareRow() {
+    if ($('#dfsa_rmc_atauthorisationwilltheapplicantfirmhave_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+      $('tr').has('#cr5f7_providecompliancewithtargetedfinancialsanctio').hide();
+      $('tr').has('#cr5f7_whichsoftwaresystemwillbeused_label').show();
+    } else {
+      // Hide the next row if "No" is selected
+      $('tr').has('#cr5f7_providecompliancewithtargetedfinancialsanctio').show();
+      $('tr').has('#cr5f7_whichsoftwaresystemwillbeused_label').hide();
+    }
+  }
+});
+
+
+// Risk Management Section
+$(document).ready(function () {
+  // Initially check the selected radio button on page load
+  toggleNextRow();
+  handleRiskAssessmentRow();
+
+  // Listen for changes on the radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_appointmentofriskadvisor']").change(function () {
+    toggleNextRow();
+  });
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_notinuseriskassessmentidentification']").change(function () {
+    handleRiskAssessmentRow();
+  });
+
+  // Function to show/hide the next row based on the selected "Yes/No" option..
+  function toggleNextRow() {
+    if ($('#cr5f7_appointmentofriskadvisor_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+      $('tr').has('#cr5f7_providedetailsonriskadvisor').show();
+      $('tr').has('#dfsa_rmc_thegoverningbodyhassetariskappetitefo').show(); 
+      $('tr').has('#dfsa_rmc_anassessmentofriskstogetherwiththeirma').show(); 
+      $('tr').has('#dfsa_rmc_riskmanagementpolicieshavebeenpreparedth').show();
+      $('tr').has('#dfsa_rmc_seniormanagementwillensuretheriskmanage').show();    
+    } else {
+      // Hide the next row if "No" is selected
+      $('tr').has('#cr5f7_providedetailsonriskadvisor').show();
+      $('tr').has('#dfsa_rmc_thegoverningbodyhassetariskappetitefo').hide(); 
+      $('tr').has('#dfsa_rmc_anassessmentofriskstogetherwiththeirma').hide(); 
+      $('tr').has('#dfsa_rmc_riskmanagementpolicieshavebeenpreparedth').hide();
+      $('tr').has('#dfsa_rmc_seniormanagementwillensuretheriskmanage').hide();
+    }
+  }
+
+  // Function to show/hide the next row based on the selected "Yes/No" option for the risk assessment
+  function handleRiskAssessmentRow() {
+    if ($('#cr5f7_notinuseriskassessmentidentification_1').prop('checked')) {
+      // Show the next row if "Yes" is selected
+      $('tr').has('#cr5f7_externalinternalrisksmanagement').show();
+    } else {
+      // Hide the next row if "No" is selected
+      $('tr').has('#cr5f7_externalinternalrisksmanagement').hide();
+    }
+  }
+});
+
+
+// Business continuity and disaster recovery plan Section
+$(document).ready(function () {
+  // Initially check if the "Yes" or "No" radio button is selected
+  toggleRows();
+
+  // Listen for changes on the radio buttons
+  $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_businesscontinuityandrecoveryplanconfirmation']").change(function () {
+    toggleRows();
+  });
+
+  // Function to show/hide rows based on the radio button selection
+  function toggleRows() {
+    if ($('#cr5f7_businesscontinuityandrecoveryplanconfirmation_1').prop('checked')) {
+      // If "Yes" is selected
+      $('tr').has('#cr5f7_considerationsforbusinesscontinuityplan').show();
+      $('tr').has('#cr5f7_detailedexplanationforrecoveryplan').hide();
+      $('tr').has('#dfsa_rmc1_stepstotakeifthereisanitsystemsbreac').show();
+      $('tr').has('#dfsa_rmc1_alternativemeansofcommunicationsifemail').show();
+      $('tr').has('#dfsa_rmc1_emergencycontactdetailsofallstaff').show();
+      $('tr').has('#dfsa_rmc1_regularbackupsofdataheldoffsite').show();
+      $('tr').has('#dfsa_rmc1_alternativepremises').show();
+      
+    } else {
+      // If "No" is selected
+      $('tr').has('#cr5f7_considerationsforbusinesscontinuityplan').hide();
+      $('tr').has('#cr5f7_detailedexplanationforrecoveryplan').show();
+      $('tr').has('#dfsa_rmc1_stepstotakeifthereisanitsystemsbreac').hide();
+      $('tr').has('#dfsa_rmc1_alternativemeansofcommunicationsifemail').hide();
+      $('tr').has('#dfsa_rmc1_emergencycontactdetailsofallstaff').hide();
+      $('tr').has('#dfsa_rmc1_regularbackupsofdataheldoffsite').hide();
+      $('tr').has('#dfsa_rmc1_alternativepremises').hide();
+      
+    }
+  }
+});

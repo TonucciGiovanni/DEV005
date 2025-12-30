@@ -1,0 +1,187 @@
+$(document).ready(function () {
+  // $("table[data-name='title_introduction']").before(
+  //   "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(11/12 steps completed)</span></li><li class='stage'><span>Common Information</span></li></ol></div>"
+  // );
+
+  $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+});
+
+$(document).ready(function () {
+  // --- Configuration: logical names ---
+  const fpDoesFundManagerIntendToEstablish = 'dfsa_fp_doesthefundmanagerintendtoestablish';
+  const fpPleaseAcknowledgeStatement ='dfsa_fp_pleaseacknowledgethefollowingstatement';
+  const fpWhatRegulatoryCategoryOfFund = 'dfsa_fp_whatregulatorycategoryoffundisthefundma';
+  const fpWhatSpecialistTypeOfFund = 'dfsa_fp_whatspecialisttypeoffundisthefund';
+  const fpPleaseExplain = 'dfsa_fp_peaseexplain';
+  const fpWhatRangeOfServicesFundManager2 = 'dfsa_fp_whatrangeofservicesisthefundmanager2';
+  const fpPleaseProvideFurtherDetailsOn = 'dfsa_fp_pleaseprovidefurtherdetailsonthe';
+  const fpPleaseProvideFurtherDetailsOnIssuing = 'dfsa_fp_pleaseprovidefurtherdetailsontheissuing';
+  const fpPleaseProvideFurtherDetailsInRelationToS = 'dfsa_fp_pleaseprovidefurtherdetailsinrelationtos';
+  const fpPleaseProvideFurtherDetailsOnService = 'dfsa_fp_pleaseprovidefurtherdetailsontheservice';
+  const fpPleaseProvideFurtherDetailsOnServiceFR = 'dfsa_fp_pleaseprovidefurtherdetailsontheservicefr';
+  const fpPleaseProvideFurtherDetailsOnServiceCC = 'dfsa_fp_pleaseprovidefurtherdetailsontheservicecc';
+  const fpPleaseProvideFurtherDetails = 'dfsa_fp_pleaseprovidefurtherdetails';
+  const fpFundManagerUsingFundPlatformMustEnsure = 'dfsa_fp_afundmanagerusingafundplatformmustensur';
+  const fpEnsureICCMaintainsProcedures = 'dfsa_fp_ensurethattheiccmaintainsproceduresandup';
+  const fpEnsureICCMaintainsProcedures_2 = 'dfsa_fp_ensurethattheiccmaintainsproceduresand_2';
+  const fpBeAbleToDemonstrateExample = 'dfsa_beabletodemonstrateforexamplethroughitsw';
+  const fpPleaseExplainInDetailFundManager = 'dfsa_fp_pleaseexplainindetailhowthefundmanager';
+  const fpPleaseExplainInDetailFM = 'dfsa_fp_pleaseexplainindetailhowthefm';
+  const fpMaintainAdequateInfrastructure = 'dfsa_fp_maintainadequateinfrastructuretoprovid';
+  const fpNotCarryOnActivityRelationToFund = 'dfsa_fp_notcarryonanyactivityinrelationtoafund';
+  const fpNotProvideAnyServiceToFund = 'dfsa_notprovideanyservicetoafundthatisnotani';
+  const fpPleaseUseUploadOptionBelow = 'dfsa_fp_pleaseusetheuploadoptionbelowifyouwould';
+
+  const allOtherRows = [
+    fpWhatRegulatoryCategoryOfFund,
+    fpWhatSpecialistTypeOfFund,
+    fpPleaseExplain,
+    fpWhatRangeOfServicesFundManager2,
+    fpPleaseProvideFurtherDetailsOn,
+    fpPleaseProvideFurtherDetailsOnIssuing,
+    fpPleaseProvideFurtherDetailsInRelationToS,
+    fpPleaseProvideFurtherDetailsOnService,
+    fpPleaseProvideFurtherDetailsOnServiceFR,
+    fpPleaseProvideFurtherDetailsOnServiceCC,
+    fpPleaseProvideFurtherDetails,
+    fpFundManagerUsingFundPlatformMustEnsure,
+    fpEnsureICCMaintainsProcedures,
+    fpEnsureICCMaintainsProcedures_2,
+    fpBeAbleToDemonstrateExample,
+    fpPleaseExplainInDetailFundManager,
+    fpPleaseExplainInDetailFM,
+    fpMaintainAdequateInfrastructure,
+    fpNotCarryOnActivityRelationToFund,
+    fpNotProvideAnyServiceToFund,
+    fpPleaseUseUploadOptionBelow,
+  ];
+
+  // IDs mapping to values for Q10 to Q16 BASED ON Q9 choice val
+  const rowsQ10toQ16 = {
+    356960000: fpPleaseProvideFurtherDetailsOn, // Q9.A1 -> Q10
+    356960001: fpPleaseProvideFurtherDetailsOnIssuing, // Q9.A2 -> Q11
+    356960002: fpPleaseProvideFurtherDetailsInRelationToS, // Q9.A3 -> Q12
+    356960003: fpPleaseProvideFurtherDetailsOnService, // Q9.A4 -> Q13
+    356960004: fpPleaseProvideFurtherDetailsOnServiceFR, // Q9.A5 -> Q14
+    356960005: fpPleaseProvideFurtherDetailsOnServiceCC, // Q9.A6 -> Q15
+    356960006: fpPleaseProvideFurtherDetails, // Q9.A7 -> Q16
+  };
+
+  // Run on page load
+  controlAllRowsVisibility();
+
+  // Bind change events to triggers
+  //   $(
+  //     `#${fpDoesFundManagerIntendToEstablish}_0, #${fpDoesFundManagerIntendToEstablish}_1`
+  //   ).on('change', controlAllRowsVisibility);
+  // Q5
+  $(`#${fpDoesFundManagerIntendToEstablish}`).on(
+    'change',
+    controlAllRowsVisibility
+  );
+
+  // Q6
+  $(`input[name*='${fpPleaseAcknowledgeStatement}']`).on(
+    'change',
+    controlAllRowsVisibility
+  );
+
+  // Q8
+  $(`#${fpWhatSpecialistTypeOfFund}_Container`).on(
+    'change', 
+    controlAllRowsVisibility
+    );
+
+  // Q9
+  $(`#${fpWhatRangeOfServicesFundManager2}_Container`).on(
+    'change', 
+    controlAllRowsVisibility
+    );
+
+  // Q18.A1
+  $(`#${fpEnsureICCMaintainsProcedures}`).on(
+    'change',
+    controlAllRowsVisibility
+  );
+
+  // Q18.A2
+  $(`#${fpEnsureICCMaintainsProcedures_2}`).on(
+    'change',
+    controlAllRowsVisibility
+  );
+
+  function controlAllRowsVisibility() {
+    const intendYes = $(`#${fpDoesFundManagerIntendToEstablish}_1`).prop(
+      'checked'
+    );
+    const ackVal = $(
+      `input[name*='${fpPleaseAcknowledgeStatement}']:checked`
+    ).val();
+    const confirmICCVal_1 = $(
+      `input[name*='${fpEnsureICCMaintainsProcedures}']:checked`
+    ).val();
+    const confirmICCVal_2 = $(
+      `input[name*='${fpEnsureICCMaintainsProcedures_2}']:checked`
+    ).val();
+
+    const rangeOfServicesVals = [];
+
+    $(
+      '#dfsa_fp_whatrangeofservicesisthefundmanager2_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked')) {
+        rangeOfServicesVals.push($(this).val());
+      }
+    });
+
+    var specialistTypeOfFundVal = false; 
+
+    $(
+      '#dfsa_fp_whatspecialisttypeoffundisthefund_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked')) {
+        if ($(this).val() === '356960009') {
+          specialistTypeOfFundVal = true; // "Other"
+        }
+      }
+    });
+
+    console.log(intendYes, ackVal, rangeOfServicesVals, confirmICCVal_1, confirmICCVal_2, specialistTypeOfFundVal);
+
+    // Always show the triggers
+    $('tr').has(`#${fpDoesFundManagerIntendToEstablish}`).show();
+    $('tr').has(`#${fpPleaseAcknowledgeStatement}`).show();
+
+    if (intendYes && ackVal === '356960000') {
+      allOtherRows.forEach((id) => $('tr').has(`#${id}`).show());
+
+      // Show/hide Q10-Q16 rows based on Q9 value
+      Object.entries(rowsQ10toQ16).forEach(([q9Val, rowId]) => {
+        if (rangeOfServicesVals.includes(q9Val)) {
+          $(`tr`).has(`#${rowId}`).show();
+        } else {
+          $(`tr`).has(`#${rowId}`).hide();
+        }
+      });
+
+      // Handle Q19, Q20 based on Q18A.1/Q18.A2
+      if (confirmICCVal_1 === '356960000') {
+        $(`tr`).has(`#${fpPleaseExplainInDetailFundManager}`).show();
+      } else {
+        $(`tr`).has(`#${fpPleaseExplainInDetailFundManager}`).hide();
+      }
+      if (confirmICCVal_2 === '356960000') {
+        $(`tr`).has(`#${fpPleaseExplainInDetailFM}`).show();
+      } else {
+        $(`tr`).has(`#${fpPleaseExplainInDetailFM}`).hide();
+      }
+      if (specialistTypeOfFundVal) {
+        $(`tr`).has(`#${fpPleaseExplain}`).show();
+      } else {
+        $(`tr`).has(`#${fpPleaseExplain}`).hide();
+      }
+    } else {
+      allOtherRows.forEach((id) => $('tr').has(`#${id}`).hide());
+    }
+  }
+});

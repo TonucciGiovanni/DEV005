@@ -1,16 +1,21 @@
 # Field Mappings: Operational Readiness Form_New
 
-Generated: 2025-12-07T10:39:45.071Z
+Generated: 2025-12-18T12:23:48.794Z
 
 ## Overview
 
 - Total Steps: 8
-- Steps with JavaScript: 0
+- Steps with JavaScript: 5
 
 ## Detected Dataverse Fields
 
 | Field Logical Name | Steps Using |
 |--------------------|-------------|
+| `a29061` | 1.2 Declarations |
+| `bf2e1a` | 1.2 Declarations |
+| `cr5f7_sig_alternativelyisanuploadedfilecontaini` | 1.2 Declarations |
+| `fff` | 1.2 Declarations |
+| `nextbutton` | 1.2 Declarations |
 
 ## Show/Hide Operations
 
@@ -22,35 +27,60 @@ No value mappings detected.
 
 ## Step-by-Step Analysis
 
-### Redirect no Confirm
+### 0.1 Application Guidelines
 
-*No custom JavaScript in this step.*
+- Code length: 1560 characters
+- Fields detected: 0
+- Show/hide operations: 0
+- Event handlers: 0
+
+### 0.2 DIFC Disclosure
+
+- Code length: 322 characters
+- Fields detected: 0
+- Show/hide operations: 0
+- Event handlers: 0
+
+### 0.3 Applicant Details
+
+- Code length: 322 characters
+- Fields detected: 0
+- Show/hide operations: 0
+- Event handlers: 0
+
+### 1.1 Conditions
+
+- Code length: 1751 characters
+- Fields detected: 0
+- Show/hide operations: 0
+- Event handlers: 0
+
+### 1.2 Declarations
+
+- Code length: 2629 characters
+- Fields detected: 5
+- Show/hide operations: 0
+- Event handlers: 1
+
+**Event Handlers:**
+- `#cr5f7_sig_alternativelyisanuploadedfilecontaini` → change (jQuery .on("change"))
+
+**Fields:**
+- `cr5f7_sig_alternativelyisanuploadedfilecontaini`
+- `nextbutton`
+- `a29061`
+- `fff`
+- `bf2e1a`
 
 ### Conditional Page 1
 
 *No custom JavaScript in this step.*
 
-### 0.2 DIFC Disclosure
+### Redirect no Confirm
 
 *No custom JavaScript in this step.*
 
 ### Redirect page
-
-*No custom JavaScript in this step.*
-
-### 1.1 Conditions
-
-*No custom JavaScript in this step.*
-
-### 0.1 Application Guidelines
-
-*No custom JavaScript in this step.*
-
-### 1.2 Declarations
-
-*No custom JavaScript in this step.*
-
-### 0.3 Applicant Details
 
 *No custom JavaScript in this step.*
 

@@ -1,0 +1,187 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>0.3 Application Requestor - Authorised Individual Principal Rep Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>0.3 Application Requestor</h1>
+        <p><strong>Form:</strong> Authorised Individual Principal Rep Form</p>
+        <p><strong>Entity:</strong> dfsa_authorisedindividualprincipalrepform | <strong>Model-Driven Form:</strong> Authorised Individual Principal Rep Form1</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_name' name='dfsa_aiprf_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Firm Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_defaultcompany'>Default company  </label>
+                <input type='text' class='field-input' id='dfsa_defaultcompany' name='dfsa_defaultcompany' />
+                <div class='metadata-info'>Attribute: <code>dfsa_defaultcompany</code> | Type: LookupType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_sd_dfsaauthorisedfirmnumber'>DFSA Authorised Firm number  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_sd_dfsaauthorisedfirmnumber' name='dfsa_aiprf_sd_dfsaauthorisedfirmnumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_sd_dfsaauthorisedfirmnumber</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Requestor Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_sd_nameofpersonmakingthesubmission'>Name  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_sd_nameofpersonmakingthesubmission' name='dfsa_aiprf_sd_nameofpersonmakingthesubmission' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_sd_nameofpersonmakingthesubmission</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_sd_position'>Position  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_sd_position' name='dfsa_aiprf_sd_position' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_sd_position</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_sd_emailaddress'>Email address:  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_sd_emailaddress' name='dfsa_aiprf_sd_emailaddress' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_sd_emailaddress</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_sd_contacttelephonenumber'>Contact telephone number  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_sd_contacttelephonenumber' name='dfsa_aiprf_sd_contacttelephonenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_sd_contacttelephonenumber</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Authorised Individual Principal Representative Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_proposedauthorisedindividualname'>Proposed Authorised Individual name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_proposedauthorisedindividualname' name='dfsa_proposedauthorisedindividualname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_proposedauthorisedindividualname</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Please contact the DFSA using the Supervised Form Contact Form. Do not continue with this form</strong></div>
+            <div class='section'><strong>Time Tracker</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_starttime'>Start time  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_tt_starttime' name='dfsa_aiprf_tt_starttime' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_starttime</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_firstsubmittime'>First submit time  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tt_firstsubmittime' name='dfsa_aiprf_tt_firstsubmittime' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_firstsubmittime</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_lastsubmittime'>Last submit time  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_tt_lastsubmittime' name='dfsa_aiprf_tt_lastsubmittime' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_lastsubmittime</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_timebetweenfirstsubmitandstart'>Time between first submit and start  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tt_timebetweenfirstsubmitandstart' name='dfsa_aiprf_tt_timebetweenfirstsubmitandstart' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_timebetweenfirstsubmitandstart</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_timebetweenlastsubmitandstart'>Time between last submit and start  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tt_timebetweenlastsubmitandstart' name='dfsa_aiprf_tt_timebetweenlastsubmitandstart' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_timebetweenlastsubmitandstart</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_totalnumberofsecondsformpages'>Total number of seconds form pages were active  </label>
+                <input type='number' class='field-input' id='dfsa_aiprf_tt_totalnumberofsecondsformpages' name='dfsa_aiprf_tt_totalnumberofsecondsformpages' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_totalnumberofsecondsformpages</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_numberoftimesuserreturned'>Number of times user returned to the form to chang  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tt_numberoftimesuserreturned' name='dfsa_aiprf_tt_numberoftimesuserreturned' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_numberoftimesuserreturned</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tt_timezoneoffset'>Time zone offset  </label>
+                <input type='number' class='field-input' id='dfsa_aiprf_tt_timezoneoffset' name='dfsa_aiprf_tt_timezoneoffset' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tt_timezoneoffset</code> | Type: IntegerType</div>
+            </div>
+            <div class='section'><strong>To be hidden once form has been submitted </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_firmreferencenumber'>Firm reference number  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tbh_firmreferencenumber' name='dfsa_aiprf_tbh_firmreferencenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_firmreferencenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_firmname'>Firm name  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tbh_firmname' name='dfsa_aiprf_tbh_firmname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_firmname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_email'>Email  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tbh_email' name='dfsa_aiprf_tbh_email' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_email</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_prudentialcategory'>Prudential Category  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tbh_prudentialcategory' name='dfsa_aiprf_tbh_prudentialcategory' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_prudentialcategory</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_initialformsubmitdate'>Initial Form Submit Date  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_tbh_initialformsubmitdate' name='dfsa_aiprf_tbh_initialformsubmitdate' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_initialformsubmitdate</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_currentdate'>Current Date  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_tbh_currentdate' name='dfsa_aiprf_tbh_currentdate' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_currentdate</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_firmregulatorystatus'>Firm Regulatory Status  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tbh_firmregulatorystatus' name='dfsa_aiprf_tbh_firmregulatorystatus' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_firmregulatorystatus</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_capacityoffirm'>Capacity of Firm  </label>
+                <input type='number' class='field-input' id='dfsa_aiprf_tbh_capacityoffirm' name='dfsa_aiprf_tbh_capacityoffirm' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_capacityoffirm</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_legalstatus'>Legal Status  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tbh_legalstatus' name='dfsa_aiprf_tbh_legalstatus' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_legalstatus</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_representativeoffice'>Representative Office  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_tbh_representativeoffice' name='dfsa_aiprf_tbh_representativeoffice' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_representativeoffice</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_tbh_dateofsubmission'>Date of Submission  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_tbh_dateofsubmission' name='dfsa_aiprf_tbh_dateofsubmission' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_tbh_dateofsubmission</code> | Type: DateTimeType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

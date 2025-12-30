@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.1 Fit and Proper - Representative Office Authorisation Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.1 Fit and Proper</h1>
+        <p><strong>Form:</strong> Representative Office Authorisation Form</p>
+        <p><strong>Entity:</strong> dfsa_representativeofficeauthorisationformsd | <strong>Model-Driven Form:</strong> Representative Office Authorisation Form 3</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_name' name='dfsa_roaf_sd_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Regulatory History</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_istheapplicantoranymemberofup'>Is the applicant or any member of up  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_istheapplicantoranymemberofup' name='dfsa_roaf_istheapplicantoranymemberofup'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_istheapplicantoranymemberofup</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailedexplanation'>Please provide a detailed explanation of the event  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailedexplanation' name='dfsa_roaf_pleaseprovideadetailedexplanation' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upbeenconvictedorfoundguiltybyany'>Up Been convicted or found guilty by any court  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upbeenconvictedorfoundguiltybyany' name='dfsa_roaf_upbeenconvictedorfoundguiltybyany'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upbeenconvictedorfoundguiltybyany</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_roaf_leaseprovidedetailedexplanatione'>Please provide a detailed explanation of the event  </label>
+                <input type='text' class='field-input' id='cr5f7_roaf_leaseprovidedetailedexplanatione' name='cr5f7_roaf_leaseprovidedetailedexplanatione' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_roaf_leaseprovidedetailedexplanatione</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upbeenthesubjectofdisciplinary'>Up Been the subject of disciplinary  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upbeenthesubjectofdisciplinary' name='dfsa_roaf_upbeenthesubjectofdisciplinary'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upbeenthesubjectofdisciplinary</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailede'>Please provide a detailed explanation disciplinary  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailede' name='dfsa_roaf_pleaseprovideadetailede' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailede</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upcontravenedanyprovisionoffinancial'>Up Contravened any provision of financial services  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upcontravenedanyprovisionoffinancial' name='dfsa_roaf_upcontravenedanyprovisionoffinancial'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upcontravenedanyprovisionoffinancial</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_provideadetailedexpcontravened'>Please provide a detailed explanation contravened  </label>
+                <textarea class='field-input' id='dfsa_roaf_provideadetailedexpcontravened' name='dfsa_roaf_provideadetailedexpcontravened'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_provideadetailedexpcontravened</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upbeenrefusedorhadarestrictionplaced'>Up Been refused or had a restriction placed  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upbeenrefusedorhadarestrictionplaced' name='dfsa_roaf_upbeenrefusedorhadarestrictionplaced'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upbeenrefusedorhadarestrictionplaced</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailedexprefused'>Please provide a detailed explanation  beenRefused  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailedexprefused' name='dfsa_roaf_pleaseprovideadetailedexprefused' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailedexprefused</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upbeenthesubjectofanadversefinding'>Up Been the subject of an adverse finding  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upbeenthesubjectofanadversefinding' name='dfsa_roaf_upbeenthesubjectofanadversefinding'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upbeenthesubjectofanadversefinding</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailedexpsubject'>Please provide a detailed explanation beenSubject  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailedexpsubject' name='dfsa_roaf_pleaseprovideadetailedexpsubject' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailedexpsubject</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upbeencensureddisciplinedcriticised'>Up Been censured, disciplined, criticised  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upbeencensureddisciplinedcriticised' name='dfsa_roaf_upbeencensureddisciplinedcriticised'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upbeencensureddisciplinedcriticised</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailedexpcensured'>Please provide a detailed explanation beenCensured  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailedexpcensured' name='dfsa_roaf_pleaseprovideadetailedexpcensured' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailedexpcensured</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upreceivedawarningwhetherpublic'>Up Received a warning (whether public or private)  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upreceivedawarningwhetherpublic' name='dfsa_roaf_upreceivedawarningwhetherpublic'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upreceivedawarningwhetherpublic</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailedexpreceived'>Please provide a detailed explanation Received  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailedexpreceived' name='dfsa_roaf_pleaseprovideadetailedexpreceived' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailedexpreceived</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upwithdrawnorbeenrequestedtowithdraw'>Up Withdrawn (or been requested to withdraw)  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upwithdrawnorbeenrequestedtowithdraw' name='dfsa_roaf_upwithdrawnorbeenrequestedtowithdraw'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upwithdrawnorbeenrequestedtowithdraw</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailedexpwithdrawn'>Please provide a detailed explanation Withdrawn  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailedexpwithdrawn' name='dfsa_roaf_pleaseprovideadetailedexpwithdrawn' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailedexpwithdrawn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_upthesubjectofanycomplaintsinthepast'>Up The subject of any complaints in the past year  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_upthesubjectofanycomplaintsinthepast' name='dfsa_roaf_upthesubjectofanycomplaintsinthepast'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>No</option>
+                    <option value='356960001'>Yes</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_upthesubjectofanycomplaintsinthepast</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleasestatenumbercomplaintsreceived'>Please state the number of complaints received  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleasestatenumbercomplaintsreceived' name='dfsa_roaf_pleasestatenumbercomplaintsreceived' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleasestatenumbercomplaintsreceived</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Additional Information </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_isthereanyotherinformationapplicant'>Is there any other information that the applicant  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_isthereanyotherinformationapplicant' name='dfsa_roaf_isthereanyotherinformationapplicant'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_isthereanyotherinformationapplicant</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideadetailedexpother'>Please provide a detailed explanation other  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideadetailedexpother' name='dfsa_roaf_pleaseprovideadetailedexpother' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideadetailedexpother</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseuploadsupportingdocuments1'>Please upload supporting documents1  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseuploadsupportingdocuments1' name='dfsa_roaf_pleaseuploadsupportingdocuments1' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseuploadsupportingdocuments1</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Attachments supporting documents</strong></div>
+        </form>
+    </div>
+</body>
+</html>

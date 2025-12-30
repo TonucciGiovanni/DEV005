@@ -1,0 +1,179 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(4/8 steps completed)</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+   onChangeEventQ1();
+   $('#dfsa_doesacharterforthegoverningbodyexist').on('change', onChangeEventQ1);
+
+   onChangeEventQ2();
+   $('#dfsa_doesadocumentedandagreedmechanismexisttom').on('change', onChangeEventQ2);
+
+   onChangeEventQ3();
+   $('#dfsa_isthereanyothermanagementinformationthatis').on('change', onChangeEventQ3);
+
+   $('#dfsa_1pleaseconfirmwhowillbetheinternalaudit').attr('placeholder', 'Please confirm who will be the internal auditor');
+   $('#dfsa__governance_internal_audit_other_frequency').attr('placeholder', 'Please specify');
+   $('#dfsa_pleasespecify').attr('placeholder', 'Please specify');
+   $('#dfsa_pleasespecify2').attr('placeholder', 'Please specify');
+
+   //placeholders - governing body
+   $('#dfsa_buildingnamenumber').attr('placeholder', 'Building name/number');
+   $('#dfsa_streetname').attr('placeholder', 'Street name');
+   $('#dfsa_district').attr('placeholder', 'District');
+   $('#dfsa_city').attr('placeholder', 'City');
+   $('#dfsa_postcodepobox').attr('placeholder', 'Postcode/PO box');
+   $('#dfsa_telephonenumber').attr('placeholder', 'Telephone number');
+   $('#dfsa_contactemailaddress').attr('placeholder', 'Contact Email address');
+   $('#dfsa_pleaseprovidedetails').attr('placeholder', 'Please provide details.');
+   $('#dfsa_intheeventofatiedvotepleaseexplainwhowi').attr('placeholder', 'In the event of a tied vote, please explain who will have the casting vote?');
+   $('#dfsa_9pleasedescribehowthegoverningbodyandco').attr('placeholder', 'Please describe how the Governing Body and committees will make decisions, monitor and control risk');
+
+   //placeholders - management information
+   $('#dfsa_pleaseprovideinformationontheadditionalrepo').attr('placeholder', 'Please provide information on the additional reports that are produced');
+   $('#dfsa_pleaseprovidedetailsonwhohasresponsibilities').attr('placeholder', 'Please provide details on who has responsibilities for creating, reviewing and approving management information');
+   $('#dfsa_3pleaseprovidedetailsonmanagementinformat').attr('placeholder', 'Please provide details on management information flows within the applicant firm and how the relevant individuals i.e. Governing Body or Committees receive the information needed to run the business');
+
+
+   //placeholders - senior management
+   $('#dfsa_4howwillseniormanagementandtheboarddeci').attr('placeholder', 'How will senior management and the Board decide on changes to business strategy, particularly Clients, products, and distribution channels');
+   $('#dfsa_pleaseprovideadetailedexplanation1').attr('placeholder', ' Please provide a detailed explanation.');
+});
+
+function onChangeEventQ1() {
+        if ($("#dfsa_doesacharterforthegoverningbodyexist_0").prop("checked")) {
+            $("tr").has("#dfsa_pleaseprovideadetailedexplanation1").show();
+             }else{
+            $("tr").has("#dfsa_pleaseprovideadetailedexplanation1").hide();
+            }
+}
+
+function onChangeEventQ2() {
+    if ($("#dfsa_doesadocumentedandagreedmechanismexisttom_0").prop("checked")) {
+        $("tr").has("#dfsa_pleaseprovidedetails").show();
+        }else{
+        $("tr").has("#dfsa_pleaseprovidedetails").hide();
+        }
+}
+
+function onChangeEventQ3() {
+    if ($("#dfsa_isthereanyothermanagementinformationthatis_1").prop("checked")) {
+        $("tr").has("#dfsa_pleaseprovideinformationontheadditionalrepo").show();
+        }else{
+        $("tr").has("#dfsa_pleaseprovideinformationontheadditionalrepo").hide();
+        }
+}
+
+// toggleComplianceMonitoringRow();
+
+//     // Listen for changes on the "Compliance Monitoring Frequency" radio buttons
+//   $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_2whenwillthefirstinternalaudittakeplace']").change(function () {
+//     toggleComplianceMonitoringRow();
+//   });
+//   // Function to show/hide the "Compliance Monitoring" row based on the "Other" selection
+//   function toggleComplianceMonitoringRow() {
+//     // Check if "Other" is selected for compliance monitoring frequency
+//     if ($('#dfsa_2whenwillthefirstinternalaudittakeplace_5').prop('checked')) {
+//       // Show the next row if "Other" is selected
+//       $('tr').has('#dfsa_pleasespecify').show();
+//     } else {
+//       // Hide the next row if "Other" is not selected
+//       $('tr').has('#dfsa_pleasespecify').hide();
+//     }
+// }
+
+$(document).ready(function () {
+    toggleGovPleaseSpecify();
+
+    // Listen for changes on the radio button group
+    $('input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_inthefirst12monthsafterlicensinghowfreque"]').on('change', function () {
+        toggleGovPleaseSpecify();
+    });
+
+    function toggleGovPleaseSpecify() {
+        var isOtherSelected = false;
+
+        // Get the value of the selected radio button directly
+        var selectedValue = $('input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_inthefirst12monthsafterlicensinghowfreque"]:checked').val();
+        console.log('Selected value:', selectedValue);
+
+        // Check if the selected value is '356960003'
+        if (selectedValue === '356960003') {
+            isOtherSelected = true;
+        }
+
+        if (isOtherSelected) {
+            console.log('Showing Please specify row');
+            $('tr').has('#dfsa_gov_pleasespecify').show();
+        } else {
+            console.log('Hiding Please specify row');
+            $('tr').has('#dfsa_gov_pleasespecify').hide();
+        }
+    }
+});
+
+// New Code for Internal Audit "Other" Questions
+$(document).ready(function () {
+    // Check on page load if "Other" is selected for the first internal audit question
+    toggleFirstInternalAuditRow();
+
+    // Check on page load if "Other" is selected for the frequency of internal audits question
+    toggleInternalAuditFrequencyRow();
+
+    // Listen for changes on the "When will the first internal audit take place?" radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_2whenwillthefirstinternalaudittakeplace']").change(function () {
+        toggleFirstInternalAuditRow();
+    });
+
+    // Listen for changes on the "What will be the frequency of internal audits?" radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_3whatwillbethefrequencyofinternalaudits']").change(function () {
+        toggleInternalAuditFrequencyRow();
+    });
+
+    // Function to show the next row only if "Other" is selected in "When will the first internal audit take place?"
+    function toggleFirstInternalAuditRow() {
+        if ($("#dfsa_2whenwillthefirstinternalaudittakeplace_5").prop("checked")) {
+            $("tr").has("#dfsa_pleasespecify").show();
+        } else {
+            $("tr").has("#dfsa_pleasespecify").hide();
+        }
+    }
+
+    // Function to show the next row only if "Other" is selected in "What will be the frequency of internal audits?"
+    function toggleInternalAuditFrequencyRow() {
+        if ($("#dfsa_3whatwillbethefrequencyofinternalaudits_5").prop("checked")) {
+            $("tr").has("#dfsa__governance_internal_audit_other_frequency").show();
+        } else {
+            $("tr").has("#dfsa__governance_internal_audit_other_frequency").hide();
+        }
+    }
+});
+
+// Internal Audit Fix (Claude GPT generated)
+$(document).ready(function () {
+    // Initial check on page load
+    togglePleaseSpecifyField();
+
+    // Listen for changes on the multi-select picklist
+    $('#dfsa__governa_pleaseticktheboxesbelowtoindicate_Container').on('change', function () {
+        togglePleaseSpecifyField();
+    });
+
+    // Function to show/hide the "Please specify" row based on "Other" selection
+    function togglePleaseSpecifyField() {
+        var isOtherSelected = false;
+
+        // Loop through all checkboxes to see if "Other" is checked
+        $('#dfsa__governa_pleaseticktheboxesbelowtoindicate_Container input[type="checkbox"]').each(function () {
+            if ($(this).is(':checked') && $(this).val() === '356960004') {
+                isOtherSelected = true;
+            }
+        });
+
+        // Show or hide the "Please specify" row based on "Other" selection
+        if (isOtherSelected) {
+            $('tr').has('#dfsa_pleasespecify2').show();
+        } else {
+            $('tr').has('#dfsa_pleasespecify2').hide();
+        }
+    }
+});

@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2 Declaration - Representative Office Authorisation Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.2 Declaration</h1>
+        <p><strong>Form:</strong> Representative Office Authorisation Form</p>
+        <p><strong>Entity:</strong> dfsa_representativeofficeauthorisationformsd | <strong>Model-Driven Form:</strong> Representative Office Authorisation Form 8</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_name' name='dfsa_roaf_sd_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Declaration and Consent</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_nameofdeclaration'>Name of Declaration  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_nameofdeclaration' name='dfsa_roaf_nameofdeclaration' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_nameofdeclaration</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_datereviewed'>Date reviewed  </label>
+                <input type='date' class='field-input' id='dfsa_roaf_datereviewed' name='dfsa_roaf_datereviewed' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_datereviewed</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseselectthebasis'>Please select the basis  <span class='options-count'>(4 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseselectthebasis' name='dfsa_pleaseselectthebasis'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Proposed Principle Representative</option>
+                    <option value='356960001'>Director of Head Office/or controlling entity</option>
+                    <option value='356960002'>Senior Manager of Head Office entity</option>
+                    <option value='356960003'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseselectthebasis</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseprovideanexplanation'>Please provide an explanation  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseprovideanexplanation' name='dfsa_roaf_pleaseprovideanexplanation' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseprovideanexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Please answer the following question</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_d_ideclarethattothebestofmyknowled'>I declare that, to the best of my knowledge and be  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_d_ideclarethattothebestofmyknowled' name='dfsa_roaf_d_ideclarethattothebestofmyknowled'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_d_ideclarethattothebestofmyknowled</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_d_iunderstandthatitisacontraventiono'>I understand that it is a contravention of Article  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_d_iunderstandthatitisacontraventiono' name='dfsa_roaf_d_iunderstandthatitisacontraventiono'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>I understand</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_d_iunderstandthatitisacontraventiono</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_d_iconsenttothedfsacontactinganypro'>I consent to the DFSA contacting any professional  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_d_iconsenttothedfsacontactinganypro' name='dfsa_roaf_d_iconsenttothedfsacontactinganypro'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>I agree</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_d_iconsenttothedfsacontactinganypro</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_d_iconfirmthatihavethelegalcapaci'>I confirm that I have the legal capacity and  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_d_iconfirmthatihavethelegalcapaci' name='dfsa_roaf_d_iconfirmthatihavethelegalcapaci'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_d_iconfirmthatihavethelegalcapaci</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_d_forthepurposesofcomplyingwithdifcd'>For the purposes of complying with DIFC Data Prote  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_d_forthepurposesofcomplyingwithdifcd' name='dfsa_roaf_d_forthepurposesofcomplyingwithdifcd'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_d_forthepurposesofcomplyingwithdifcd</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Signature</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_digitalesignature'>Digitale Signature   </label>
+                <textarea class='field-input' id='dfsa_roaf_digitalesignature' name='dfsa_roaf_digitalesignature'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_digitalesignature</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_alternativelyisanuploadedfile'>Alternatively, is an uploaded file containing  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_alternativelyisanuploadedfile' name='dfsa_roaf_alternativelyisanuploadedfile'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_alternativelyisanuploadedfile</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Upload a file (Head Office representative)</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_uploadafileheadofficerepresentative'>Upload a file (Head Office representative)  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_uploadafileheadofficerepresentative' name='dfsa_roaf_uploadafileheadofficerepresentative' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_uploadafileheadofficerepresentative</code> | Type: FileType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

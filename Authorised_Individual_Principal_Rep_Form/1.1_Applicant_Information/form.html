@@ -1,0 +1,1114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 Applicant Information - Authorised Individual Principal Rep Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>1.1 Applicant Information</h1>
+        <p><strong>Form:</strong> Authorised Individual Principal Rep Form</p>
+        <p><strong>Entity:</strong> dfsa_authorisedindividualprincipalrepform | <strong>Model-Driven Form:</strong> Authorised Individual Principal Rep Form2</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_name' name='dfsa_aiprf_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Candidate Identity</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_hasthecandidatepreviouslyheld'>Has the candidate previously held Authorised Indiv  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_hasthecandidatepreviouslyheld' name='dfsa_aiprf_iac_hasthecandidatepreviouslyheld'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_hasthecandidatepreviouslyheld</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_pleaseselectcandidateup'>Please Select Candidate up  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_pleaseselectcandidateup' name='dfsa_aiprf_iac_pleaseselectcandidateup' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_pleaseselectcandidateup</code> | Type: LookupType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_pleaseselectcadidatefromthelist'>Please Select Cadidate from the list  <span class='options-count'>(248 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_pleaseselectcadidatefromthelist' name='dfsa_aiprf_iac_pleaseselectcadidatefromthelist'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Afghanistan</option>
+                    <option value='356960014'>Aland Islands</option>
+                    <option value='356960001'>Albania</option>
+                    <option value='356960002'>Algeria</option>
+                    <option value='356960003'>American Samoa</option>
+                    <option value='356960004'>Andorra</option>
+                    <option value='356960005'>Angola</option>
+                    <option value='356960006'>Anguilla</option>
+                    <option value='356960007'>Antarctica</option>
+                    <option value='356960008'>Antigua and Barbuda</option>
+                    <option value='356960010'>Argentina</option>
+                    <option value='356960011'>Armenia</option>
+                    <option value='356960012'>Aruba</option>
+                    <option value='356960015'>Australia</option>
+                    <option value='356960016'>Austria</option>
+                    <option value='356960017'>Azerbaijan</option>
+                    <option value='356960018'>Bahamas</option>
+                    <option value='356960019'>Bahrain</option>
+                    <option value='356960022'>Bangladesh</option>
+                    <option value='356960023'>Barbados</option>
+                    <option value='356960025'>Belarus</option>
+                    <option value='356960026'>Belgium</option>
+                    <option value='356960027'>Belize</option>
+                    <option value='356960028'>Benin</option>
+                    <option value='356960029'>Bermuda</option>
+                    <option value='356960030'>Bhutan</option>
+                    <option value='356960031'>Bolivia</option>
+                    <option value='356960033'>Bosnia and Herzegovina</option>
+                    <option value='356960034'>Botswana</option>
+                    <option value='356960035'>Bouvet Island</option>
+                    <option value='356960036'>Brazil</option>
+                    <option value='356960032'>British Indian Ocean Territory</option>
+                    <option value='356960037'>British Virgin Islands</option>
+                    <option value='356960038'>Brunei Darussalam</option>
+                    <option value='356960039'>Bulgaria</option>
+                    <option value='356960040'>Burkina Faso</option>
+                    <option value='356960041'>Burundi</option>
+                    <option value='356960042'>Cambodia</option>
+                    <option value='356960043'>Cameroon</option>
+                    <option value='356960044'>Canada</option>
+                    <option value='356960045'>Cape Verde</option>
+                    <option value='356960046'>Cayman Islands</option>
+                    <option value='356960047'>Central African Republic</option>
+                    <option value='356960048'>Chad</option>
+                    <option value='356960049'>Chile</option>
+                    <option value='356960050'>China</option>
+                    <option value='356960051'>Christmas Island</option>
+                    <option value='356960053'>Cocos (Keeling) Islands</option>
+                    <option value='356960054'>Colombia</option>
+                    <option value='356960055'>Comores</option>
+                    <option value='356960065'>Congo (Brazzavile)</option>
+                    <option value='356960062'>Congo (Kinshasa)</option>
+                    <option value='356960056'>Cook Islands</option>
+                    <option value='356960058'>Costa Rica</option>
+                    <option value='356960059'>C&#244;te d&#39;Ivoire</option>
+                    <option value='356960060'>Croatia</option>
+                    <option value='356960061'>Cuba</option>
+                    <option value='356960063'>Cyprus</option>
+                    <option value='356960064'>Czech Republic</option>
+                    <option value='356960066'>Denmark</option>
+                    <option value='356960067'>Djibouti</option>
+                    <option value='356960068'>Dominica</option>
+                    <option value='356960069'>Dominican Republic</option>
+                    <option value='356960070'>Ecuador</option>
+                    <option value='356960071'>Egypt</option>
+                    <option value='356960072'>El Salvador</option>
+                    <option value='356960073'>Equatorial Guinea</option>
+                    <option value='356960074'>Eritrea</option>
+                    <option value='356960075'>Estonia</option>
+                    <option value='356960076'>Eswatini</option>
+                    <option value='356960077'>Ethiopia</option>
+                    <option value='356960079'>Falkland Islands (Malvinas)</option>
+                    <option value='356960080'>Faroe Islands</option>
+                    <option value='356960081'>Fiji</option>
+                    <option value='356960082'>Finland</option>
+                    <option value='356960083'>France</option>
+                    <option value='356960084'>French Guiana</option>
+                    <option value='356960085'>French Polynesia</option>
+                    <option value='356960086'>French Southern Territories</option>
+                    <option value='356960087'>Gabon</option>
+                    <option value='356960088'>Gambia</option>
+                    <option value='356960090'>Georgia</option>
+                    <option value='356960091'>Germany</option>
+                    <option value='356960092'>Ghana</option>
+                    <option value='356960093'>Gibraltar</option>
+                    <option value='356960095'>Greece</option>
+                    <option value='356960096'>Greenland</option>
+                    <option value='356960097'>Grenada</option>
+                    <option value='356960098'>Guadeloupe</option>
+                    <option value='356960099'>Guam</option>
+                    <option value='356960100'>Guatemala</option>
+                    <option value='356960101'>Guernsey</option>
+                    <option value='356960102'>Guinea</option>
+                    <option value='356960103'>Guinea-Bissau</option>
+                    <option value='356960104'>Guyana</option>
+                    <option value='356960105'>Haiti</option>
+                    <option value='356960106'>Heard Island and McDonald Islands</option>
+                    <option value='356960109'>Holy See (Vatican City State)</option>
+                    <option value='356960107'>Honduras</option>
+                    <option value='356960108'>Hong Kong, SAR China</option>
+                    <option value='356960110'>Hungary</option>
+                    <option value='356960111'>Iceland</option>
+                    <option value='356960112'>India</option>
+                    <option value='356960114'>Indonesia</option>
+                    <option value='356960115'>Iran, Islamic Republic of</option>
+                    <option value='356960116'>Iraq</option>
+                    <option value='356960117'>Ireland</option>
+                    <option value='356960118'>Isle of Man</option>
+                    <option value='356960119'>Israel</option>
+                    <option value='356960120'>Italy</option>
+                    <option value='356960121'>Jamaica</option>
+                    <option value='356960123'>Japon</option>
+                    <option value='356960125'>Jersey</option>
+                    <option value='356960127'>Jordan</option>
+                    <option value='356960129'>Kazakhstan</option>
+                    <option value='356960130'>Kenya</option>
+                    <option value='356960132'>Kiribati</option>
+                    <option value='356960131'>Korea (North)</option>
+                    <option value='356960279'>Korea (South)</option>
+                    <option value='356960133'>Kosovo</option>
+                    <option value='356960134'>Kuwait</option>
+                    <option value='356960135'>Kyrgyzstan</option>
+                    <option value='356960136'>Laos</option>
+                    <option value='356960137'>Latvia</option>
+                    <option value='356960138'>Lebanon</option>
+                    <option value='356960139'>Leshoto</option>
+                    <option value='356960140'>Liberia</option>
+                    <option value='356960141'>Libya</option>
+                    <option value='356960142'>Liechtenstein</option>
+                    <option value='356960144'>Lithuania</option>
+                    <option value='356960145'>Luxembourg</option>
+                    <option value='356960146'>Macao, SAR China</option>
+                    <option value='356960158'>Macedonia, Republic of</option>
+                    <option value='356960147'>Madagascar</option>
+                    <option value='356960148'>Malawi</option>
+                    <option value='356960149'>Malaysia</option>
+                    <option value='356960150'>Maldives</option>
+                    <option value='356960151'>Mali</option>
+                    <option value='356960152'>Malta</option>
+                    <option value='356960153'>Marshall Islands</option>
+                    <option value='356960154'>Martinique</option>
+                    <option value='356960155'>Mauritania</option>
+                    <option value='356960156'>Mauritius</option>
+                    <option value='356960157'>Mayotte</option>
+                    <option value='356960159'>Mexico</option>
+                    <option value='356960160'>Micronesia, Federated States of</option>
+                    <option value='356960162'>Moldova</option>
+                    <option value='356960163'>Monaco</option>
+                    <option value='356960164'>Mongolia</option>
+                    <option value='356960165'>Montenegro</option>
+                    <option value='356960166'>Montserrat</option>
+                    <option value='356960167'>Morocco</option>
+                    <option value='356960168'>Mozambique</option>
+                    <option value='356960169'>Myanmar</option>
+                    <option value='356960170'>Mamibia</option>
+                    <option value='356960171'>Nauru</option>
+                    <option value='356960173'>Nepal</option>
+                    <option value='356960174'>Netherlands</option>
+                    <option value='356960161'>Netherlands Antilles</option>
+                    <option value='356960175'>New Caledonia</option>
+                    <option value='356960176'>New Zealand</option>
+                    <option value='356960177'>Nicaragua</option>
+                    <option value='356960178'>Niger</option>
+                    <option value='356960179'>Nigeria</option>
+                    <option value='356960180'>Niue</option>
+                    <option value='356960181'>Norfolk Island</option>
+                    <option value='356960185'>Northern Mariana Islands</option>
+                    <option value='356960186'>Norway</option>
+                    <option value='356960187'>Oman</option>
+                    <option value='356960189'>Pakistan</option>
+                    <option value='356960190'>Palau</option>
+                    <option value='356960191'>Palestinian Territory</option>
+                    <option value='356960192'>Panama</option>
+                    <option value='356960193'>Papua New Guinea</option>
+                    <option value='356960195'>Paraguay</option>
+                    <option value='356960196'>Peru</option>
+                    <option value='356960197'>Philippines</option>
+                    <option value='356960198'>Pitcairn </option>
+                    <option value='356960199'>Poland</option>
+                    <option value='356960200'>Portugal</option>
+                    <option value='356960201'>Puerto Rico</option>
+                    <option value='356960202'>Qatar</option>
+                    <option value='356960204'>Reunion</option>
+                    <option value='356960205'>Romania</option>
+                    <option value='356960207'>Russian Federation</option>
+                    <option value='356960208'>Rwanda</option>
+                    <option value='356960210'>Saint Helena</option>
+                    <option value='356960211'>Saint Kitts and Nevis</option>
+                    <option value='356960212'>Saint Lucia</option>
+                    <option value='356960214'>Saint Pierre and Miquelon</option>
+                    <option value='356960215'>Saint Vincent and the Grenadines</option>
+                    <option value='356960209'>Saint Barthelemy</option>
+                    <option value='356960213'>Saint-Martin (French part)</option>
+                    <option value='356960216'>Somoa</option>
+                    <option value='356960217'>San Marino</option>
+                    <option value='356960218'>Sao Tome and Principe</option>
+                    <option value='356960219'>Saudi Aradia</option>
+                    <option value='356960220'>Senegal</option>
+                    <option value='356960221'>Serbia</option>
+                    <option value='356960222'>Seychelles</option>
+                    <option value='356960223'>Sierra Leone</option>
+                    <option value='356960224'>Singapore</option>
+                    <option value='356960226'>Slovakia</option>
+                    <option value='356960227'>Slovenia</option>
+                    <option value='356960228'>Solomon Islands</option>
+                    <option value='356960229'>Somalia</option>
+                    <option value='356960230'>South Africa</option>
+                    <option value='356960231'>South georgia and the South Sandwich Islands</option>
+                    <option value='356960233'>South Sudan</option>
+                    <option value='356960235'>Spain</option>
+                    <option value='356960237'>Sri Lanka</option>
+                    <option value='356960239'>Sudan</option>
+                    <option value='356960240'>Suriname</option>
+                    <option value='356960241'>Svalbard and Jan Mayen Islands</option>
+                    <option value='356960242'>Sweden</option>
+                    <option value='356960243'>Switzerland</option>
+                    <option value='356960244'>Syrian Arab Republic (Syria)</option>
+                    <option value='356960245'>Taiwan, Republic of China</option>
+                    <option value='356960246'>Tajikistan</option>
+                    <option value='356960247'>Tanzania, United Republic of</option>
+                    <option value='356960249'>Thailand</option>
+                    <option value='356960250'>Timor-leste</option>
+                    <option value='356960251'>Togo</option>
+                    <option value='356960252'>Tokelau</option>
+                    <option value='356960253'>Tonga</option>
+                    <option value='356960254'>Trinidad and Tobago</option>
+                    <option value='356960256'>Tunisia</option>
+                    <option value='356960257'>Turkey</option>
+                    <option value='356960258'>Turkmenistan</option>
+                    <option value='356960259'>Turks and Caicos Islands</option>
+                    <option value='356960260'>Tuvalu</option>
+                    <option value='356960261'>Uganda</option>
+                    <option value='356960262'>Ukraine</option>
+                    <option value='356960263'>United Arab Emirates</option>
+                    <option value='356960264'>United Kingdom</option>
+                    <option value='356960281'>United States of America</option>
+                    <option value='356960265'>Uruguay</option>
+                    <option value='356960266'>US Minor Outlying Islands</option>
+                    <option value='356960267'>UZbekistan</option>
+                    <option value='356960268'>Vanuatu</option>
+                    <option value='356960269'>Venezuela (Bolivarian Republic)</option>
+                    <option value='356960270'>Viet Nam</option>
+                    <option value='356960271'>Virgin Islands, US</option>
+                    <option value='356960273'>Wallis and Futuna Islands</option>
+                    <option value='356960275'>Western Sahara</option>
+                    <option value='356960276'>Yemen</option>
+                    <option value='356960277'>Zambia</option>
+                    <option value='356960280'>Zimbabwe</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_pleaseselectcadidatefromthelist</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Please complete the information below using details provided in the principal passport used by the candidate. </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Principal_passport'>Principal_passport  </label>
+                <input type='text' class='field-input' id='Principal_passport' name='Principal_passport' />
+                <div class='metadata-info'>Attribute: <code>Principal_passport</code> | Type: String</div>
+            </div>
+            <div class='section'><strong> Please complete the table below for the citizenships held by the candidate:</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Citizenships'>Citizenships  </label>
+                <input type='text' class='field-input' id='Citizenships' name='Citizenships' />
+                <div class='metadata-info'>Attribute: <code>Citizenships</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_hasthecandidateeverusedother'>Has the candidate ever used other names or changed  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_hasthecandidateeverusedother' name='dfsa_aiprf_iac_hasthecandidateeverusedother'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_hasthecandidateeverusedother</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_stateothernames'>State other names  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_stateothernames' name='dfsa_aiprf_iac_stateothernames' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_stateothernames</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_datenamechanged'>Date name changed  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_iac_datenamechanged' name='dfsa_aiprf_iac_datenamechanged' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_datenamechanged</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_reasonforchangeofname'>Reason for change of name  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_reasonforchangeofname' name='dfsa_aiprf_iac_reasonforchangeofname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_reasonforchangeofname</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Candidate Address and Contact</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_buildingnamenumber'>Building name/number  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_buildingnamenumber' name='dfsa_aiprf_iac_buildingnamenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_buildingnamenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_streetname'>Street name  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_streetname' name='dfsa_aiprf_iac_streetname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_streetname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_residentialtelephonenumber'>Residential telephone number  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_residentialtelephonenumber' name='dfsa_aiprf_iac_residentialtelephonenumber' />
+                <div class='field-hint'>Validation: <code>^\+?[0-9\s\-\(\)]+$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_residentialtelephonenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_district'>District  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_district' name='dfsa_aiprf_iac_district' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_district</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_city'>City   </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_city' name='dfsa_aiprf_iac_city' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_city</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_postcodepobox'>Postcode\PO Box   </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_postcodepobox' name='dfsa_aiprf_iac_postcodepobox' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_postcodepobox</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_mobiletelephonenumber'>Mobile telephone number  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_mobiletelephonenumber' name='dfsa_aiprf_iac_mobiletelephonenumber' />
+                <div class='field-hint'>Validation: <code>^\+?[0-9\s\-\(\)]+$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_mobiletelephonenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_contactemailaddress'>Contact Email address  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_contactemailaddress' name='dfsa_aiprf_iac_contactemailaddress' />
+                <div class='field-hint'>Validation: <code>^[\w\.-]+@[\w\.-]+\.\w{2,}$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_contactemailaddress</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_country'>Country  <span class='options-count'>(248 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_country' name='dfsa_aiprf_iac_country'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Afghanistan</option>
+                    <option value='356960014'>Aland Islands</option>
+                    <option value='356960001'>Albania</option>
+                    <option value='356960002'>Algeria</option>
+                    <option value='356960003'>American Samoa</option>
+                    <option value='356960004'>Andorra</option>
+                    <option value='356960005'>Angola</option>
+                    <option value='356960006'>Anguilla</option>
+                    <option value='356960007'>Antarctica</option>
+                    <option value='356960008'>Antigua and Barbuda</option>
+                    <option value='356960010'>Argentina</option>
+                    <option value='356960011'>Armenia</option>
+                    <option value='356960012'>Aruba</option>
+                    <option value='356960015'>Australia</option>
+                    <option value='356960016'>Austria</option>
+                    <option value='356960017'>Azerbaijan</option>
+                    <option value='356960018'>Bahamas</option>
+                    <option value='356960019'>Bahrain</option>
+                    <option value='356960022'>Bangladesh</option>
+                    <option value='356960023'>Barbados</option>
+                    <option value='356960025'>Belarus</option>
+                    <option value='356960026'>Belgium</option>
+                    <option value='356960027'>Belize</option>
+                    <option value='356960028'>Benin</option>
+                    <option value='356960029'>Bermuda</option>
+                    <option value='356960030'>Bhutan</option>
+                    <option value='356960031'>Bolivia</option>
+                    <option value='356960033'>Bosnia and Herzegovina</option>
+                    <option value='356960034'>Botswana</option>
+                    <option value='356960035'>Bouvet Island</option>
+                    <option value='356960036'>Brazil</option>
+                    <option value='356960032'>British Indian Ocean Territory</option>
+                    <option value='356960037'>British Virgin Islands</option>
+                    <option value='356960038'>Brunei Darussalam</option>
+                    <option value='356960039'>Bulgaria</option>
+                    <option value='356960040'>Burkina Faso</option>
+                    <option value='356960041'>Burundi</option>
+                    <option value='356960042'>Cambodia</option>
+                    <option value='356960043'>Cameroon</option>
+                    <option value='356960044'>Canada</option>
+                    <option value='356960045'>Cape Verde</option>
+                    <option value='356960046'>Cayman Islands</option>
+                    <option value='356960047'>Central African Republic</option>
+                    <option value='356960048'>Chad</option>
+                    <option value='356960049'>Chile</option>
+                    <option value='356960050'>China</option>
+                    <option value='356960051'>Christmas Island</option>
+                    <option value='356960053'>Cocos (Keeling) Islands</option>
+                    <option value='356960054'>Colombia</option>
+                    <option value='356960055'>Comores</option>
+                    <option value='356960065'>Congo (Brazzavile)</option>
+                    <option value='356960062'>Congo (Kinshasa)</option>
+                    <option value='356960056'>Cook Islands</option>
+                    <option value='356960058'>Costa Rica</option>
+                    <option value='356960059'>C&#244;te d&#39;Ivoire</option>
+                    <option value='356960060'>Croatia</option>
+                    <option value='356960061'>Cuba</option>
+                    <option value='356960063'>Cyprus</option>
+                    <option value='356960064'>Czech Republic</option>
+                    <option value='356960066'>Denmark</option>
+                    <option value='356960067'>Djibouti</option>
+                    <option value='356960068'>Dominica</option>
+                    <option value='356960069'>Dominican Republic</option>
+                    <option value='356960070'>Ecuador</option>
+                    <option value='356960071'>Egypt</option>
+                    <option value='356960072'>El Salvador</option>
+                    <option value='356960073'>Equatorial Guinea</option>
+                    <option value='356960074'>Eritrea</option>
+                    <option value='356960075'>Estonia</option>
+                    <option value='356960076'>Eswatini</option>
+                    <option value='356960077'>Ethiopia</option>
+                    <option value='356960079'>Falkland Islands (Malvinas)</option>
+                    <option value='356960080'>Faroe Islands</option>
+                    <option value='356960081'>Fiji</option>
+                    <option value='356960082'>Finland</option>
+                    <option value='356960083'>France</option>
+                    <option value='356960084'>French Guiana</option>
+                    <option value='356960085'>French Polynesia</option>
+                    <option value='356960086'>French Southern Territories</option>
+                    <option value='356960087'>Gabon</option>
+                    <option value='356960088'>Gambia</option>
+                    <option value='356960090'>Georgia</option>
+                    <option value='356960091'>Germany</option>
+                    <option value='356960092'>Ghana</option>
+                    <option value='356960093'>Gibraltar</option>
+                    <option value='356960095'>Greece</option>
+                    <option value='356960096'>Greenland</option>
+                    <option value='356960097'>Grenada</option>
+                    <option value='356960098'>Guadeloupe</option>
+                    <option value='356960099'>Guam</option>
+                    <option value='356960100'>Guatemala</option>
+                    <option value='356960101'>Guernsey</option>
+                    <option value='356960102'>Guinea</option>
+                    <option value='356960103'>Guinea-Bissau</option>
+                    <option value='356960104'>Guyana</option>
+                    <option value='356960105'>Haiti</option>
+                    <option value='356960106'>Heard Island and McDonald Islands</option>
+                    <option value='356960109'>Holy See (Vatican City State)</option>
+                    <option value='356960107'>Honduras</option>
+                    <option value='356960108'>Hong Kong, SAR China</option>
+                    <option value='356960110'>Hungary</option>
+                    <option value='356960111'>Iceland</option>
+                    <option value='356960112'>India</option>
+                    <option value='356960114'>Indonesia</option>
+                    <option value='356960115'>Iran, Islamic Republic of</option>
+                    <option value='356960116'>Iraq</option>
+                    <option value='356960117'>Ireland</option>
+                    <option value='356960118'>Isle of Man</option>
+                    <option value='356960119'>Israel</option>
+                    <option value='356960120'>Italy</option>
+                    <option value='356960121'>Jamaica</option>
+                    <option value='356960123'>Japon</option>
+                    <option value='356960125'>Jersey</option>
+                    <option value='356960127'>Jordan</option>
+                    <option value='356960129'>Kazakhstan</option>
+                    <option value='356960130'>Kenya</option>
+                    <option value='356960132'>Kiribati</option>
+                    <option value='356960131'>Korea (North)</option>
+                    <option value='356960279'>Korea (South)</option>
+                    <option value='356960133'>Kosovo</option>
+                    <option value='356960134'>Kuwait</option>
+                    <option value='356960135'>Kyrgyzstan</option>
+                    <option value='356960136'>Laos</option>
+                    <option value='356960137'>Latvia</option>
+                    <option value='356960138'>Lebanon</option>
+                    <option value='356960139'>Leshoto</option>
+                    <option value='356960140'>Liberia</option>
+                    <option value='356960141'>Libya</option>
+                    <option value='356960142'>Liechtenstein</option>
+                    <option value='356960144'>Lithuania</option>
+                    <option value='356960145'>Luxembourg</option>
+                    <option value='356960146'>Macao, SAR China</option>
+                    <option value='356960158'>Macedonia, Republic of</option>
+                    <option value='356960147'>Madagascar</option>
+                    <option value='356960148'>Malawi</option>
+                    <option value='356960149'>Malaysia</option>
+                    <option value='356960150'>Maldives</option>
+                    <option value='356960151'>Mali</option>
+                    <option value='356960152'>Malta</option>
+                    <option value='356960153'>Marshall Islands</option>
+                    <option value='356960154'>Martinique</option>
+                    <option value='356960155'>Mauritania</option>
+                    <option value='356960156'>Mauritius</option>
+                    <option value='356960157'>Mayotte</option>
+                    <option value='356960159'>Mexico</option>
+                    <option value='356960160'>Micronesia, Federated States of</option>
+                    <option value='356960162'>Moldova</option>
+                    <option value='356960163'>Monaco</option>
+                    <option value='356960164'>Mongolia</option>
+                    <option value='356960165'>Montenegro</option>
+                    <option value='356960166'>Montserrat</option>
+                    <option value='356960167'>Morocco</option>
+                    <option value='356960168'>Mozambique</option>
+                    <option value='356960169'>Myanmar</option>
+                    <option value='356960170'>Mamibia</option>
+                    <option value='356960171'>Nauru</option>
+                    <option value='356960173'>Nepal</option>
+                    <option value='356960174'>Netherlands</option>
+                    <option value='356960161'>Netherlands Antilles</option>
+                    <option value='356960175'>New Caledonia</option>
+                    <option value='356960176'>New Zealand</option>
+                    <option value='356960177'>Nicaragua</option>
+                    <option value='356960178'>Niger</option>
+                    <option value='356960179'>Nigeria</option>
+                    <option value='356960180'>Niue</option>
+                    <option value='356960181'>Norfolk Island</option>
+                    <option value='356960185'>Northern Mariana Islands</option>
+                    <option value='356960186'>Norway</option>
+                    <option value='356960187'>Oman</option>
+                    <option value='356960189'>Pakistan</option>
+                    <option value='356960190'>Palau</option>
+                    <option value='356960191'>Palestinian Territory</option>
+                    <option value='356960192'>Panama</option>
+                    <option value='356960193'>Papua New Guinea</option>
+                    <option value='356960195'>Paraguay</option>
+                    <option value='356960196'>Peru</option>
+                    <option value='356960197'>Philippines</option>
+                    <option value='356960198'>Pitcairn </option>
+                    <option value='356960199'>Poland</option>
+                    <option value='356960200'>Portugal</option>
+                    <option value='356960201'>Puerto Rico</option>
+                    <option value='356960202'>Qatar</option>
+                    <option value='356960204'>Reunion</option>
+                    <option value='356960205'>Romania</option>
+                    <option value='356960207'>Russian Federation</option>
+                    <option value='356960208'>Rwanda</option>
+                    <option value='356960210'>Saint Helena</option>
+                    <option value='356960211'>Saint Kitts and Nevis</option>
+                    <option value='356960212'>Saint Lucia</option>
+                    <option value='356960214'>Saint Pierre and Miquelon</option>
+                    <option value='356960215'>Saint Vincent and the Grenadines</option>
+                    <option value='356960209'>Saint Barthelemy</option>
+                    <option value='356960213'>Saint-Martin (French part)</option>
+                    <option value='356960216'>Somoa</option>
+                    <option value='356960217'>San Marino</option>
+                    <option value='356960218'>Sao Tome and Principe</option>
+                    <option value='356960219'>Saudi Aradia</option>
+                    <option value='356960220'>Senegal</option>
+                    <option value='356960221'>Serbia</option>
+                    <option value='356960222'>Seychelles</option>
+                    <option value='356960223'>Sierra Leone</option>
+                    <option value='356960224'>Singapore</option>
+                    <option value='356960226'>Slovakia</option>
+                    <option value='356960227'>Slovenia</option>
+                    <option value='356960228'>Solomon Islands</option>
+                    <option value='356960229'>Somalia</option>
+                    <option value='356960230'>South Africa</option>
+                    <option value='356960231'>South georgia and the South Sandwich Islands</option>
+                    <option value='356960233'>South Sudan</option>
+                    <option value='356960235'>Spain</option>
+                    <option value='356960237'>Sri Lanka</option>
+                    <option value='356960239'>Sudan</option>
+                    <option value='356960240'>Suriname</option>
+                    <option value='356960241'>Svalbard and Jan Mayen Islands</option>
+                    <option value='356960242'>Sweden</option>
+                    <option value='356960243'>Switzerland</option>
+                    <option value='356960244'>Syrian Arab Republic (Syria)</option>
+                    <option value='356960245'>Taiwan, Republic of China</option>
+                    <option value='356960246'>Tajikistan</option>
+                    <option value='356960247'>Tanzania, United Republic of</option>
+                    <option value='356960249'>Thailand</option>
+                    <option value='356960250'>Timor-leste</option>
+                    <option value='356960251'>Togo</option>
+                    <option value='356960252'>Tokelau</option>
+                    <option value='356960253'>Tonga</option>
+                    <option value='356960254'>Trinidad and Tobago</option>
+                    <option value='356960256'>Tunisia</option>
+                    <option value='356960257'>Turkey</option>
+                    <option value='356960258'>Turkmenistan</option>
+                    <option value='356960259'>Turks and Caicos Islands</option>
+                    <option value='356960260'>Tuvalu</option>
+                    <option value='356960261'>Uganda</option>
+                    <option value='356960262'>Ukraine</option>
+                    <option value='356960263'>United Arab Emirates</option>
+                    <option value='356960264'>United Kingdom</option>
+                    <option value='356960281'>United States of America</option>
+                    <option value='356960265'>Uruguay</option>
+                    <option value='356960266'>US Minor Outlying Islands</option>
+                    <option value='356960267'>UZbekistan</option>
+                    <option value='356960268'>Vanuatu</option>
+                    <option value='356960269'>Venezuela (Bolivarian Republic)</option>
+                    <option value='356960270'>Viet Nam</option>
+                    <option value='356960271'>Virgin Islands, US</option>
+                    <option value='356960273'>Wallis and Futuna Islands</option>
+                    <option value='356960275'>Western Sahara</option>
+                    <option value='356960276'>Yemen</option>
+                    <option value='356960277'>Zambia</option>
+                    <option value='356960280'>Zimbabwe</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_country</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_forhowlonghasthecandidateresid'>For how long has the candidate resided at the abov  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_forhowlonghasthecandidateresid' name='dfsa_aiprf_iac_forhowlonghasthecandidateresid'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>3 years or more</option>
+                    <option value='0'>Less than 3 years</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_forhowlonghasthecandidateresid</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_fhlbuildingnamenumber'>FHL Building name / number  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_fhlbuildingnamenumber' name='dfsa_aiprf_iac_fhlbuildingnamenumber' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_fhlbuildingnamenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_fhlstreetname'>FHL Street name  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_fhlstreetname' name='dfsa_aiprf_iac_fhlstreetname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_fhlstreetname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_fhldistrict'>FHL District  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_fhldistrict' name='dfsa_aiprf_iac_fhldistrict' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_fhldistrict</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_fhlcity'>FHL City  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_fhlcity' name='dfsa_aiprf_iac_fhlcity' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_fhlcity</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_fhlpostcodepobox'>FHL Postcode \ PO box  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_fhlpostcodepobox' name='dfsa_aiprf_iac_fhlpostcodepobox' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_fhlpostcodepobox</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_buildingnamenumberpa'>Building name/number PA  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_buildingnamenumberpa' name='dfsa_aiprf_iac_buildingnamenumberpa' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_buildingnamenumberpa</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_streetnamepa'>Street name PA  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_streetnamepa' name='dfsa_aiprf_iac_streetnamepa' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_streetnamepa</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_districtpa'>District PA  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_districtpa' name='dfsa_aiprf_iac_districtpa' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_districtpa</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_citypa'>City PA  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_citypa' name='dfsa_aiprf_iac_citypa' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_citypa</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_postcodepoboxpa'>Postcode\PO box PA  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_postcodepoboxpa' name='dfsa_aiprf_iac_postcodepoboxpa' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_postcodepoboxpa</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_countrypa'>Country PA  <span class='options-count'>(248 options)</span></label>
+                <select class='field-input' id='dfsa_countrypa' name='dfsa_countrypa'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Afghanistan</option>
+                    <option value='356960014'>Aland Islands</option>
+                    <option value='356960001'>Albania</option>
+                    <option value='356960002'>Algeria</option>
+                    <option value='356960003'>American Samoa</option>
+                    <option value='356960004'>Andorra</option>
+                    <option value='356960005'>Angola</option>
+                    <option value='356960006'>Anguilla</option>
+                    <option value='356960007'>Antarctica</option>
+                    <option value='356960008'>Antigua and Barbuda</option>
+                    <option value='356960010'>Argentina</option>
+                    <option value='356960011'>Armenia</option>
+                    <option value='356960012'>Aruba</option>
+                    <option value='356960015'>Australia</option>
+                    <option value='356960016'>Austria</option>
+                    <option value='356960017'>Azerbaijan</option>
+                    <option value='356960018'>Bahamas</option>
+                    <option value='356960019'>Bahrain</option>
+                    <option value='356960022'>Bangladesh</option>
+                    <option value='356960023'>Barbados</option>
+                    <option value='356960025'>Belarus</option>
+                    <option value='356960026'>Belgium</option>
+                    <option value='356960027'>Belize</option>
+                    <option value='356960028'>Benin</option>
+                    <option value='356960029'>Bermuda</option>
+                    <option value='356960030'>Bhutan</option>
+                    <option value='356960031'>Bolivia</option>
+                    <option value='356960033'>Bosnia and Herzegovina</option>
+                    <option value='356960034'>Botswana</option>
+                    <option value='356960035'>Bouvet Island</option>
+                    <option value='356960036'>Brazil</option>
+                    <option value='356960032'>British Indian Ocean Territory</option>
+                    <option value='356960037'>British Virgin Islands</option>
+                    <option value='356960038'>Brunei Darussalam</option>
+                    <option value='356960039'>Bulgaria</option>
+                    <option value='356960040'>Burkina Faso</option>
+                    <option value='356960041'>Burundi</option>
+                    <option value='356960042'>Cambodia</option>
+                    <option value='356960043'>Cameroon</option>
+                    <option value='356960044'>Canada</option>
+                    <option value='356960045'>Cape Verde</option>
+                    <option value='356960046'>Cayman Islands</option>
+                    <option value='356960047'>Central African Republic</option>
+                    <option value='356960048'>Chad</option>
+                    <option value='356960049'>Chile</option>
+                    <option value='356960050'>China</option>
+                    <option value='356960051'>Christmas Island</option>
+                    <option value='356960053'>Cocos (Keeling) Islands</option>
+                    <option value='356960054'>Colombia</option>
+                    <option value='356960055'>Comores</option>
+                    <option value='356960065'>Congo (Brazzavile)</option>
+                    <option value='356960062'>Congo (Kinshasa)</option>
+                    <option value='356960056'>Cook Islands</option>
+                    <option value='356960058'>Costa Rica</option>
+                    <option value='356960059'>C&#244;te d&#39;Ivoire</option>
+                    <option value='356960060'>Croatia</option>
+                    <option value='356960061'>Cuba</option>
+                    <option value='356960063'>Cyprus</option>
+                    <option value='356960064'>Czech Republic</option>
+                    <option value='356960066'>Denmark</option>
+                    <option value='356960067'>Djibouti</option>
+                    <option value='356960068'>Dominica</option>
+                    <option value='356960069'>Dominican Republic</option>
+                    <option value='356960070'>Ecuador</option>
+                    <option value='356960071'>Egypt</option>
+                    <option value='356960072'>El Salvador</option>
+                    <option value='356960073'>Equatorial Guinea</option>
+                    <option value='356960074'>Eritrea</option>
+                    <option value='356960075'>Estonia</option>
+                    <option value='356960076'>Eswatini</option>
+                    <option value='356960077'>Ethiopia</option>
+                    <option value='356960079'>Falkland Islands (Malvinas)</option>
+                    <option value='356960080'>Faroe Islands</option>
+                    <option value='356960081'>Fiji</option>
+                    <option value='356960082'>Finland</option>
+                    <option value='356960083'>France</option>
+                    <option value='356960084'>French Guiana</option>
+                    <option value='356960085'>French Polynesia</option>
+                    <option value='356960086'>French Southern Territories</option>
+                    <option value='356960087'>Gabon</option>
+                    <option value='356960088'>Gambia</option>
+                    <option value='356960090'>Georgia</option>
+                    <option value='356960091'>Germany</option>
+                    <option value='356960092'>Ghana</option>
+                    <option value='356960093'>Gibraltar</option>
+                    <option value='356960095'>Greece</option>
+                    <option value='356960096'>Greenland</option>
+                    <option value='356960097'>Grenada</option>
+                    <option value='356960098'>Guadeloupe</option>
+                    <option value='356960099'>Guam</option>
+                    <option value='356960100'>Guatemala</option>
+                    <option value='356960101'>Guernsey</option>
+                    <option value='356960102'>Guinea</option>
+                    <option value='356960103'>Guinea-Bissau</option>
+                    <option value='356960104'>Guyana</option>
+                    <option value='356960105'>Haiti</option>
+                    <option value='356960106'>Heard Island and McDonald Islands</option>
+                    <option value='356960109'>Holy See (Vatican City State)</option>
+                    <option value='356960107'>Honduras</option>
+                    <option value='356960108'>Hong Kong, SAR China</option>
+                    <option value='356960110'>Hungary</option>
+                    <option value='356960111'>Iceland</option>
+                    <option value='356960112'>India</option>
+                    <option value='356960114'>Indonesia</option>
+                    <option value='356960115'>Iran, Islamic Republic of</option>
+                    <option value='356960116'>Iraq</option>
+                    <option value='356960117'>Ireland</option>
+                    <option value='356960118'>Isle of Man</option>
+                    <option value='356960119'>Israel</option>
+                    <option value='356960120'>Italy</option>
+                    <option value='356960121'>Jamaica</option>
+                    <option value='356960123'>Japon</option>
+                    <option value='356960125'>Jersey</option>
+                    <option value='356960127'>Jordan</option>
+                    <option value='356960129'>Kazakhstan</option>
+                    <option value='356960130'>Kenya</option>
+                    <option value='356960132'>Kiribati</option>
+                    <option value='356960131'>Korea (North)</option>
+                    <option value='356960279'>Korea (South)</option>
+                    <option value='356960133'>Kosovo</option>
+                    <option value='356960134'>Kuwait</option>
+                    <option value='356960135'>Kyrgyzstan</option>
+                    <option value='356960136'>Laos</option>
+                    <option value='356960137'>Latvia</option>
+                    <option value='356960138'>Lebanon</option>
+                    <option value='356960139'>Leshoto</option>
+                    <option value='356960140'>Liberia</option>
+                    <option value='356960141'>Libya</option>
+                    <option value='356960142'>Liechtenstein</option>
+                    <option value='356960144'>Lithuania</option>
+                    <option value='356960145'>Luxembourg</option>
+                    <option value='356960146'>Macao, SAR China</option>
+                    <option value='356960158'>Macedonia, Republic of</option>
+                    <option value='356960147'>Madagascar</option>
+                    <option value='356960148'>Malawi</option>
+                    <option value='356960149'>Malaysia</option>
+                    <option value='356960150'>Maldives</option>
+                    <option value='356960151'>Mali</option>
+                    <option value='356960152'>Malta</option>
+                    <option value='356960153'>Marshall Islands</option>
+                    <option value='356960154'>Martinique</option>
+                    <option value='356960155'>Mauritania</option>
+                    <option value='356960156'>Mauritius</option>
+                    <option value='356960157'>Mayotte</option>
+                    <option value='356960159'>Mexico</option>
+                    <option value='356960160'>Micronesia, Federated States of</option>
+                    <option value='356960162'>Moldova</option>
+                    <option value='356960163'>Monaco</option>
+                    <option value='356960164'>Mongolia</option>
+                    <option value='356960165'>Montenegro</option>
+                    <option value='356960166'>Montserrat</option>
+                    <option value='356960167'>Morocco</option>
+                    <option value='356960168'>Mozambique</option>
+                    <option value='356960169'>Myanmar</option>
+                    <option value='356960170'>Mamibia</option>
+                    <option value='356960171'>Nauru</option>
+                    <option value='356960173'>Nepal</option>
+                    <option value='356960174'>Netherlands</option>
+                    <option value='356960161'>Netherlands Antilles</option>
+                    <option value='356960175'>New Caledonia</option>
+                    <option value='356960176'>New Zealand</option>
+                    <option value='356960177'>Nicaragua</option>
+                    <option value='356960178'>Niger</option>
+                    <option value='356960179'>Nigeria</option>
+                    <option value='356960180'>Niue</option>
+                    <option value='356960181'>Norfolk Island</option>
+                    <option value='356960185'>Northern Mariana Islands</option>
+                    <option value='356960186'>Norway</option>
+                    <option value='356960187'>Oman</option>
+                    <option value='356960189'>Pakistan</option>
+                    <option value='356960190'>Palau</option>
+                    <option value='356960191'>Palestinian Territory</option>
+                    <option value='356960192'>Panama</option>
+                    <option value='356960193'>Papua New Guinea</option>
+                    <option value='356960195'>Paraguay</option>
+                    <option value='356960196'>Peru</option>
+                    <option value='356960197'>Philippines</option>
+                    <option value='356960198'>Pitcairn </option>
+                    <option value='356960199'>Poland</option>
+                    <option value='356960200'>Portugal</option>
+                    <option value='356960201'>Puerto Rico</option>
+                    <option value='356960202'>Qatar</option>
+                    <option value='356960204'>Reunion</option>
+                    <option value='356960205'>Romania</option>
+                    <option value='356960207'>Russian Federation</option>
+                    <option value='356960208'>Rwanda</option>
+                    <option value='356960210'>Saint Helena</option>
+                    <option value='356960211'>Saint Kitts and Nevis</option>
+                    <option value='356960212'>Saint Lucia</option>
+                    <option value='356960214'>Saint Pierre and Miquelon</option>
+                    <option value='356960215'>Saint Vincent and the Grenadines</option>
+                    <option value='356960209'>Saint Barthelemy</option>
+                    <option value='356960213'>Saint-Martin (French part)</option>
+                    <option value='356960216'>Somoa</option>
+                    <option value='356960217'>San Marino</option>
+                    <option value='356960218'>Sao Tome and Principe</option>
+                    <option value='356960219'>Saudi Aradia</option>
+                    <option value='356960220'>Senegal</option>
+                    <option value='356960221'>Serbia</option>
+                    <option value='356960222'>Seychelles</option>
+                    <option value='356960223'>Sierra Leone</option>
+                    <option value='356960224'>Singapore</option>
+                    <option value='356960226'>Slovakia</option>
+                    <option value='356960227'>Slovenia</option>
+                    <option value='356960228'>Solomon Islands</option>
+                    <option value='356960229'>Somalia</option>
+                    <option value='356960230'>South Africa</option>
+                    <option value='356960231'>South georgia and the South Sandwich Islands</option>
+                    <option value='356960233'>South Sudan</option>
+                    <option value='356960235'>Spain</option>
+                    <option value='356960237'>Sri Lanka</option>
+                    <option value='356960239'>Sudan</option>
+                    <option value='356960240'>Suriname</option>
+                    <option value='356960241'>Svalbard and Jan Mayen Islands</option>
+                    <option value='356960242'>Sweden</option>
+                    <option value='356960243'>Switzerland</option>
+                    <option value='356960244'>Syrian Arab Republic (Syria)</option>
+                    <option value='356960245'>Taiwan, Republic of China</option>
+                    <option value='356960246'>Tajikistan</option>
+                    <option value='356960247'>Tanzania, United Republic of</option>
+                    <option value='356960249'>Thailand</option>
+                    <option value='356960250'>Timor-leste</option>
+                    <option value='356960251'>Togo</option>
+                    <option value='356960252'>Tokelau</option>
+                    <option value='356960253'>Tonga</option>
+                    <option value='356960254'>Trinidad and Tobago</option>
+                    <option value='356960256'>Tunisia</option>
+                    <option value='356960257'>Turkey</option>
+                    <option value='356960258'>Turkmenistan</option>
+                    <option value='356960259'>Turks and Caicos Islands</option>
+                    <option value='356960260'>Tuvalu</option>
+                    <option value='356960261'>Uganda</option>
+                    <option value='356960262'>Ukraine</option>
+                    <option value='356960263'>United Arab Emirates</option>
+                    <option value='356960264'>United Kingdom</option>
+                    <option value='356960281'>United States of America</option>
+                    <option value='356960265'>Uruguay</option>
+                    <option value='356960266'>US Minor Outlying Islands</option>
+                    <option value='356960267'>UZbekistan</option>
+                    <option value='356960268'>Vanuatu</option>
+                    <option value='356960269'>Venezuela (Bolivarian Republic)</option>
+                    <option value='356960270'>Viet Nam</option>
+                    <option value='356960271'>Virgin Islands, US</option>
+                    <option value='356960273'>Wallis and Futuna Islands</option>
+                    <option value='356960275'>Western Sahara</option>
+                    <option value='356960276'>Yemen</option>
+                    <option value='356960277'>Zambia</option>
+                    <option value='356960280'>Zimbabwe</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_countrypa</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Candidate Position</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_willthecandidatebeanexecutive'>Will the candidate be an executive or non-executiv  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_willthecandidatebeanexecutive' name='dfsa_aiprf_iac_willthecandidatebeanexecutive'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Executive</option>
+                    <option value='356960001'>Non Executive</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_willthecandidatebeanexecutive</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_whatisthecandidatespropos'>What is the candidate’s proposed job title?  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_iac_whatisthecandidatespropos' name='dfsa_aiprf_iac_whatisthecandidatespropos' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_whatisthecandidatespropos</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_whatisthecandidatesprop'>What is the candidate’s proposed starting date?  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_iac_whatisthecandidatesprop' name='dfsa_aiprf_iac_whatisthecandidatesprop' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_whatisthecandidatesprop</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_doesthecandidateholdor'>Does the candidate hold or has previously held  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_doesthecandidateholdor' name='dfsa_aiprf_iac_doesthecandidateholdor'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_doesthecandidateholdor</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_regulator'>Regulator  <span class='options-count'>(97 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iac_regulator' name='dfsa_aiprf_iac_regulator'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>ASIC, Australia</option>
+                    <option value='356960001'>Australian Prudential Regulatory Authority (APRA)</option>
+                    <option value='356960002'>Autoriti Monetari Brunei Darussalam (AMBD)</option>
+                    <option value='356960003'>BaFin, Germany</option>
+                    <option value='356960004'>Bangko Sentral Ng Pilipinas</option>
+                    <option value='356960005'>Bank Negara Malaysia (Central Bank of Malaysia)</option>
+                    <option value='356960006'>Bank of Mauritius</option>
+                    <option value='356960007'>Banking Control Commission of Lebanon (BCCL)</option>
+                    <option value='356960008'>Banking Regulation Supervision Agency, Turkey</option>
+                    <option value='356960009'>Banque de France (ACP)</option>
+                    <option value='356960010'>Banque du Liban (Central Bank), Lebanon</option>
+                    <option value='356960011'>Bermuda Monetary Authority (BMA)</option>
+                    <option value='356960012'>Board of Governor of Federal Reserve System, US</option>
+                    <option value='356960013'>CBFA, Belgium</option>
+                    <option value='356960014'>CSSF, Luxembourg</option>
+                    <option value='356960015'>Capital Market Authority (CMA), Saudi Arabia</option>
+                    <option value='356960016'>Capital Markets Authority (CMA), Kuwait</option>
+                    <option value='356960017'>Capital Markets Board of Turkey</option>
+                    <option value='356960018'>Cayman Islands Monetary Authority (CIMA)</option>
+                    <option value='356960019'>Central Bank of Bahrain (CBB)</option>
+                    <option value='356960020'>Central Bank of Brazil (Banco Central Do Brasil)</option>
+                    <option value='356960021'>Central Bank of Cyprus (CBC)</option>
+                    <option value='356960022'>Central Bank of Djibouti</option>
+                    <option value='356960023'>Central Bank of Egypt</option>
+                    <option value='356960024'>Central Bank of Ghana</option>
+                    <option value='356960025'>Central Bank of Ireland</option>
+                    <option value='356960026'>Central Bank of Jordan</option>
+                    <option value='356960027'>Central Bank of Kuwait (CBK)</option>
+                    <option value='356960028'>Central Bank of Montenegro</option>
+                    <option value='356960029'>Central Bank of Morocco</option>
+                    <option value='356960030'>Central Bank of Portugal (Banco de Portugal)</option>
+                    <option value='356960031'>Central Bank of the UAE</option>
+                    <option value='356960032'>China Banking Regulatory Commission (CBRC)</option>
+                    <option value='356960033'>Comision Nacional del Mercado de Valores, Spain</option>
+                    <option value='356960034'>Commodity Futures Trading Commission (CFTC), US</option>
+                    <option value='356960035'>Cyprus Securities and Exchange Commission (CSEC)</option>
+                    <option value='356960036'>Dubai Financial Services Authority</option>
+                    <option value='356960037'>Danish Financial Supervisory Authority</option>
+                    <option value='356960038'>De Netherlandsche Bank (DNB)</option>
+                    <option value='356960039'>Egyptian Financial Supervisory Authority (EFSA)</option>
+                    <option value='356960040'>Emirates Securities and Commodities Authority</option>
+                    <option value='356960041'>European Securities and Markets Authority (ESMA)</option>
+                    <option value='356960042'>FINMA, Switzerland</option>
+                    <option value='356960043'>Financial Conduct Authority (UK)</option>
+                    <option value='356960044'>Financial Industry Regulatory Authority (FINRA),US</option>
+                    <option value='356960045'>Financial Market Authority (FMA), Austria</option>
+                    <option value='356960046'>Financial Market Authority (FMA), Liechtenstein</option>
+                    <option value='356960047'>Financial Services Agency (FSA), Japan</option>
+                    <option value='356960048'>Financial Services Board (FSB), South Africa</option>
+                    <option value='356960049'>Financial Services Commission (FSC), Mauritius</option>
+                    <option value='356960050'>Financial Services Commission (FSC), South Korea</option>
+                    <option value='356960051'>Financial Supervision Comm., (FSC), Isle of Man</option>
+                    <option value='356960052'>Financial Supervisory Services (FSS), South Korea</option>
+                    <option value='356960053'>French Markets Authority (FMA)</option>
+                    <option value='356960054'>Guernsey Financial Services Commission (GFSC)</option>
+                    <option value='356960055'>IVASS, Italy</option>
+                    <option value='356960056'>Institut Nacional Andorra de Finances (INAF)</option>
+                    <option value='356960057'>Insurance Commission (IC), Jordan</option>
+                    <option value='356960058'>Insurance Regulatory &amp; Development Authority,India</option>
+                    <option value='356960059'>Investment Industry Regulatory Organization Canada</option>
+                    <option value='356960060'>Japan (METI)</option>
+                    <option value='356960061'>Jersey Financial Services Commission (JFSC)</option>
+                    <option value='356960062'>Malta Financial Services Authority (MFSA)</option>
+                    <option value='356960063'>Monetary Authority of Singapore (MAS)</option>
+                    <option value='356960064'>National Bank of Kazakhstan</option>
+                    <option value='356960065'>National Futures Association (NFA), US</option>
+                    <option value='356960066'>Netherlands Authority Financial Markets (AFM)</option>
+                    <option value='356960067'>New York State Banking Department (NYSBD), US</option>
+                    <option value='356960068'>OSFI, Canada</option>
+                    <option value='356960069'>Office of Comptroller of Currency (OCC), US</option>
+                    <option value='356960070'>Palestine Monetary Authority</option>
+                    <option value='356960071'>Pennsylvania Insurance Department, US</option>
+                    <option value='356960072'>Prudential Regulation Authority (UK)</option>
+                    <option value='356960073'>Qatar Central Bank</option>
+                    <option value='356960074'>Qatar Financial Centre Regulatory Authority</option>
+                    <option value='356960075'>Reserve Bank of India</option>
+                    <option value='356960076'>SECURITIES &amp; EXCHANGE COMMISSION OF PAKISTAN -SECP</option>
+                    <option value='356960077'>Saudi Arabian Monetary Agency (SAMA)</option>
+                    <option value='356960078'>Securities Commission (SC), Malaysia</option>
+                    <option value='356960079'>Securities and Exchange Board of India (SEBI)</option>
+                    <option value='356960080'>Securities and Exchange Commission (SEC), US</option>
+                    <option value='356960081'>Securities and Futures Commission (SFC),Hong Kong</option>
+                    <option value='356960082'>South African Reserve Bank (SARB)</option>
+                    <option value='356960083'>Swedish Financial Supervisory Authority, FI</option>
+                    <option value='356960084'>The Bank of Spain (Banco de Espana)</option>
+                    <option value='356960085'>The Finnish Financial Supervisory Authority</option>
+                    <option value='356960086'>Washington State Office of Insurance Comm., US</option>
+                    <option value='356960088'>Bank of Italy (Banca D&#226;€™Italia)</option>
+                    <option value='356960089'>UAE Insurance Commission</option>
+                    <option value='356960090'>State Bank of Pakistan</option>
+                    <option value='356960091'>ADGM, Financial Services Regulatory Authority (FSRA)</option>
+                    <option value='356960092'>Gibraltar Financial Services Commission (FSC)</option>
+                    <option value='356960093'>Komsja Nadzoru Finansowego (Polish Financial Supervision Authority)</option>
+                    <option value='356960094'>Hong Kong Monetary Authority (HKMA)</option>
+                    <option value='356960095'>Commissariat aux Assurances (Luxembourg)</option>
+                    <option value='356960096'>Central Bank of Oman</option>
+                    <option value='356960087'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_regulator</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iac_datestarted'>Date Started  </label>
+                <input type='date' class='field-input' id='dfsa_aiprf_iac_datestarted' name='dfsa_aiprf_iac_datestarted' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iac_datestarted</code> | Type: DateTimeType</div>
+            </div>
+            <div class='section'><strong>Nouvelle section</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Mandatory_license_Subgrid'>Mandatory_license_Subgrid  </label>
+                <input type='text' class='field-input' id='Mandatory_license_Subgrid' name='Mandatory_license_Subgrid' />
+                <div class='metadata-info'>Attribute: <code>Mandatory_license_Subgrid</code> | Type: String</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.8 Money Services - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.8 Money Services <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> dfsa_moneyservices | <strong>Model-Driven Form:</strong> Money Services</p>
+        
+        <form id="WebFormPanel">
+            <h2>Money Services</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_name' name='dfsa_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_providing_currency_exchange'>MS_Providing_currency_exchange  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_providing_currency_exchange' name='dfsa_ms_providing_currency_exchange'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_providing_currency_exchange</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_providing_or_operating_a_payment_account'>MS_Providing_or_operating_a_Payment_Account  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_providing_or_operating_a_payment_account' name='dfsa_ms_providing_or_operating_a_payment_account'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_providing_or_operating_a_payment_account</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_providing_money_transmission'>MS_Providing_Money_Transmission  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_providing_money_transmission' name='dfsa_ms_providing_money_transmission'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_providing_money_transmission</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_issuing_stored_value'>MS_Issuing_Stored_Value  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_issuing_stored_value' name='dfsa_ms_issuing_stored_value'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_issuing_stored_value</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_providing_an_account_information_service'>MS_Providing_an_Account_Information_Service  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_providing_an_account_information_service' name='dfsa_ms_providing_an_account_information_service'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_providing_an_account_information_service</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_providing_a_payment_initiation_service'>MS_Providing_a_Payment_Initiation_Service  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_providing_a_payment_initiation_service' name='dfsa_ms_providing_a_payment_initiation_service'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_providing_a_payment_initiation_service</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_moneyservices_togetherwiththeselectionsmade'>MoneyServices_Together with the selections made <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_moneyservices_togetherwiththeselectionsmade' name='cr5f7_moneyservices_togetherwiththeselectionsmade'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_moneyservices_togetherwiththeselectionsmade</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_moneyservices_pleaseoutlinetheadditionalfinan'>MoneyServices_ Please outline the additional Finan  </label>
+                <input type='text' class='field-input' id='cr5f7_moneyservices_pleaseoutlinetheadditionalfinan' name='cr5f7_moneyservices_pleaseoutlinetheadditionalfinan' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_moneyservices_pleaseoutlinetheadditionalfinan</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Business Operations</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_willtheapplicantofferthecapabilitytodealtr'>MS_Will the applicant offer in AED   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_willtheapplicantofferthecapabilitytodealtr' name='dfsa_willtheapplicantofferthecapabilitytodealtr'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_willtheapplicantofferthecapabilitytodealtr</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_auaecentaccentmustbeopenedforthepurpos'>MS_A UAE Cent Accent must be opened for the purpos  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_auaecentaccentmustbeopenedforthepurpos' name='dfsa_ms_auaecentaccentmustbeopenedforthepurpos'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_auaecentaccentmustbeopenedforthepurpos</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ms_theclientaccountwillbeheldinthenameof'>MS_The Client Account will be held in the name of   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ms_theclientaccountwillbeheldinthenameof' name='dfsa_ms_theclientaccountwillbeheldinthenameof'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ms_theclientaccountwillbeheldinthenameof</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_moneyservices_willtheapplicantofferthecapabil'>MoneyServices_Will the applicant offer the capabil <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_moneyservices_willtheapplicantofferthecapabil' name='cr5f7_moneyservices_willtheapplicantofferthecapabil'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_moneyservices_willtheapplicantofferthecapabil</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_moneyservices_pleaseoutlinethecurrencies'>MoneyServices_ Please outline the currencies.  </label>
+                <input type='text' class='field-input' id='cr5f7_moneyservices_pleaseoutlinethecurrencies' name='cr5f7_moneyservices_pleaseoutlinethecurrencies' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_moneyservices_pleaseoutlinethecurrencies</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_moneyservices_whatjurisdictionswouldtherelevan'>MoneyServices_What jurisdictions would the relevan  </label>
+                <input type='text' class='field-input' id='cr5f7_moneyservices_whatjurisdictionswouldtherelevan' name='cr5f7_moneyservices_whatjurisdictionswouldtherelevan' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_moneyservices_whatjurisdictionswouldtherelevan</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Providing or operating Payment Account</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_moneyservices_pleaseselectthemaximumexpectedd'>MoneyServices_Please select the maximum expected d  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='cr5f7_moneyservices_pleaseselectthemaximumexpectedd' name='cr5f7_moneyservices_pleaseselectthemaximumexpectedd'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>Up to 14 days</option>
+                    <option value='612320001'>Up to 30 days</option>
+                    <option value='612320002'>More than 30 days</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_moneyservices_pleaseselectthemaximumexpectedd</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_moneyservices_pleaseexplaintherationalewhyfun'>MoneyServices_Please explain the rationale why fun  </label>
+                <input type='text' class='field-input' id='cr5f7_moneyservices_pleaseexplaintherationalewhyfun' name='cr5f7_moneyservices_pleaseexplaintherationalewhyfun' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_moneyservices_pleaseexplaintherationalewhyfun</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr210'>Data Sync - GR 2.10 Visbility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr210' name='dfsa_datasyncgr210'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr210</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr211visibility'>Data Sync - GR 2.11 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr211visibility' name='dfsa_datasyncgr211visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr211visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr213visibility'>Data Sync - GR 2.13 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr213visibility' name='dfsa_datasyncgr213visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr213visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214visibility'>Data Sync - GR 2.14 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr214visibility' name='dfsa_datasyncgr214visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

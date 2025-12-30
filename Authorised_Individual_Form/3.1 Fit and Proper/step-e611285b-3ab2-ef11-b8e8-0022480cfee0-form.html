@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.1 Fit and Proper - Form Fields</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        .field-input:focus { border-color: #0078d4; outline: none; box-shadow: 0 0 0 2px rgba(0,120,212,0.2); }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .radio-option input, .checkbox-option input { margin: 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .section strong { color: #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.1 Fit and Proper</h1>
+        <p><strong>Entity:</strong> dfsa_authorised_individual | <strong>Form:</strong> Authorised Individual Form 3.1</p>
+        <p><strong>Picklist fields:</strong> 52 | <strong>Boolean fields:</strong> 51</p>
+        
+        <form id="WebFormPanel">
+            <h2>Fit and Proper</h2>
+            <div class='section'><strong>general_information</strong></div>
+            <div class='section'><strong>Regulatory Disclosures</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="ownerid">Owner <span class='required'>*</span> </label>                <input type='text' class='field-input' id='ownerid' name='ownerid' placeholder='Search...' />
+                <div class="metadata-info">Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenconvictedorfoundguiltybyanycourtofcom">been convicted or found guilty by any court of com  <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenconvictedorfoundguiltybyanycourtofcom' name='dfsa_beenconvictedorfoundguiltybyanycourtofcom'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenconvictedorfoundguiltybyanycourtofcom</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='dfsa_pleaseprovideadetailedexplanation' name='dfsa_pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>dfsa_pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenthesubjectofdisciplinaryproceduresbyag">been the subject of disciplinary procedures by a g <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenthesubjectofdisciplinaryproceduresbyag' name='dfsa_beenthesubjectofdisciplinaryproceduresbyag'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenthesubjectofdisciplinaryproceduresbyag</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q123pleaseprovideadetailedexplanation">Q123 Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q123pleaseprovideadetailedexplanation' name='cr5f7_q123pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q123pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_contravenedanyprovisionoffinancialservicesle">contravened any provision of financial services le <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_contravenedanyprovisionoffinancialservicesle' name='dfsa_contravenedanyprovisionoffinancialservicesle'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_contravenedanyprovisionoffinancialservicesle</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q125pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q125pleaseprovideadetailedexplanation' name='cr5f7_q125pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q125pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenrefusedorrestrictedtherighttocarryona">been refused or restricted the right to carry on a <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenrefusedorrestrictedtherighttocarryona' name='dfsa_beenrefusedorrestrictedtherighttocarryona'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenrefusedorrestrictedtherighttocarryona</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q127pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q127pleaseprovideadetailedexplanation' name='cr5f7_q127pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q127pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beendismissedorrequestedtoresignfromanyoff">been dismissed or requested to resign from any off <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beendismissedorrequestedtoresignfromanyoff' name='dfsa_beendismissedorrequestedtoresignfromanyoff'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beendismissedorrequestedtoresignfromanyoff</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q129pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q129pleaseprovideadetailedexplanation' name='cr5f7_q129pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q129pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenconcernedwiththemanagementofabodycorpo">been concerned with the management of a Body Corpo <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenconcernedwiththemanagementofabodycorpo' name='dfsa_beenconcernedwiththemanagementofabodycorpo'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenconcernedwiththemanagementofabodycorpo</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q131pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q131pleaseprovideadetailedexplanation' name='cr5f7_q131pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q131pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenthesubjectofanadversefindinginacivil">been the subject of an adverse finding in a civil  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenthesubjectofanadversefindinginacivil' name='dfsa_beenthesubjectofanadversefindinginacivil'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenthesubjectofanadversefindinginacivil</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q133pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q133pleaseprovideadetailedexplanation' name='cr5f7_q133pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q133pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenthesubjectanadversefindingoranagreeds">been the subject an adverse finding or an agreed s <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenthesubjectanadversefindingoranagreeds' name='dfsa_beenthesubjectanadversefindingoranagreeds'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenthesubjectanadversefindingoranagreeds</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q135pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q135pleaseprovideadetailedexplanation' name='cr5f7_q135pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q135pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenthesubjectofanorderofdisqualificationa">been the subject of an order of disqualification a <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenthesubjectofanorderofdisqualificationa' name='dfsa_beenthesubjectofanorderofdisqualificationa'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenthesubjectofanorderofdisqualificationa</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q137pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q137pleaseprovideadetailedexplanation' name='cr5f7_q137pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q137pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenadirectororconcernedinthemanagementof">been a director, or concerned in the management of <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenadirectororconcernedinthemanagementof' name='dfsa_beenadirectororconcernedinthemanagementof'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenadirectororconcernedinthemanagementof</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q139pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q139pleaseprovideadetailedexplanation' name='cr5f7_q139pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q139pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenapartnerorconcernedinthemanagementofa">been a partner or concerned in the management of a <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenapartnerorconcernedinthemanagementofa' name='dfsa_beenapartnerorconcernedinthemanagementofa'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenapartnerorconcernedinthemanagementofa</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q141pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q141pleaseprovideadetailedexplanation' name='cr5f7_q141pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q141pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beenthesubjectofacomplaintinconnectionwith">been the subject of a complaint in connection with <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beenthesubjectofacomplaintinconnectionwith' name='dfsa_beenthesubjectofacomplaintinconnectionwith'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beenthesubjectofacomplaintinconnectionwith</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q143pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q143pleaseprovideadetailedexplanation' name='cr5f7_q143pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q143pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_beencensureddisciplinedcriticisedbyorbeen">been censured, disciplined, criticised by, or been <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_beencensureddisciplinedcriticisedbyorbeen' name='dfsa_beencensureddisciplinedcriticisedbyorbeen'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_beencensureddisciplinedcriticisedbyorbeen</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q145pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q145pleaseprovideadetailedexplanation' name='cr5f7_q145pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q145pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_receivedawarningwhetherpublicorprivatetha">received a warning (whether public or private) tha <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_receivedawarningwhetherpublicorprivatetha' name='dfsa_receivedawarningwhetherpublicorprivatetha'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_receivedawarningwhetherpublicorprivatetha</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q147pleaseprovideadetailedexplanation">Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q147pleaseprovideadetailedexplanation' name='cr5f7_q147pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q147pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Legal Disclosures</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_thesubjectofanycriminalinvestigation">the subject of any criminal investigation? <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_thesubjectofanycriminalinvestigation' name='dfsa_thesubjectofanycriminalinvestigation'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_thesubjectofanycriminalinvestigation</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q149pleaseprovideadetailedexplanation">Q149 Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q149pleaseprovideadetailedexplanation' name='cr5f7_q149pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q149pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_thesubjectofanyproceedingsrelatingtoanycri">[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_thesubjectofanyproceedingsrelatingtoanycri' name='dfsa_thesubjectofanyproceedingsrelatingtoanycri'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_thesubjectofanyproceedingsrelatingtoanycri</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q151pleaseprovideadetailedexplanation">Q151 Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q151pleaseprovideadetailedexplanation' name='cr5f7_q151pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q151pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_apartytoanycivilproceeding">a party to any civil proceeding? <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_apartytoanycivilproceeding' name='dfsa_apartytoanycivilproceeding'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_apartytoanycivilproceeding</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q153pleaseprovideadetailedexplanation">Q153 Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q153pleaseprovideadetailedexplanation' name='cr5f7_q153pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q153pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_thesubjectofanyinvestigationreviewordiscip">the subject of any investigation, review or discip <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_thesubjectofanyinvestigationreviewordiscip' name='dfsa_thesubjectofanyinvestigationreviewordiscip'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_thesubjectofanyinvestigationreviewordiscip</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q155pleaseprovideadetailedexplanation">Q155 Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q155pleaseprovideadetailedexplanation' name='cr5f7_q155pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q155pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Other Relevant Information</strong></div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_isthereanyotherinformationthatthecandidate">Is there any other information that the candidate  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>                <select class='field-input' id='dfsa_isthereanyotherinformationthatthecandidate' name='dfsa_isthereanyotherinformationthatthecandidate'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class="metadata-info">Attribute: <code>dfsa_isthereanyotherinformationthatthecandidate</code> | Type: BooleanType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="cr5f7_q157pleaseprovideadetailedexplanation">Q157 Please provide a detailed explanation  </label>                <input type='text' class='field-input' id='cr5f7_q157pleaseprovideadetailedexplanation' name='cr5f7_q157pleaseprovideadetailedexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class="metadata-info">Attribute: <code>cr5f7_q157pleaseprovideadetailedexplanation</code> | Type: StringType</div>
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="dfsa_pleaseuploadanysupportingdocuments">Please upload any supporting documents  </label>                <input type='text' class='field-input' id='dfsa_pleaseuploadanysupportingdocuments' name='dfsa_pleaseuploadanysupportingdocuments' />
+                <div class="metadata-info">Attribute: <code>dfsa_pleaseuploadanysupportingdocuments</code> | Type: FileType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

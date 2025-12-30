@@ -1,0 +1,43 @@
+$(document).ready(function () {
+    onChangeEventQ116();
+$('#dfsa_pleaseselectthebasis').on("change", onChangeEventQ116);
+});
+ 
+function onChangeEventQ116() {
+    var varChangeQ116 = $('#dfsa_pleaseselectthebasis').find("option:selected").text();
+    if (varChangeQ116 == "Other") {
+       $('#dfsa_roaf_pleaseprovideanexplanation').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideanexplanation').parent().parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ120();
+$('#dfsa_roaf_alternativelyisanuploadedfile').on("change", onChangeEventQ120);
+});
+ 
+function onChangeEventQ120() {
+    var varChangeQ120 = $('#dfsa_roaf_alternativelyisanuploadedfile').find("input[type='radio']:checked").val();
+    if (varChangeQ120 == 1) {
+           
+       $("table[data-name='Upload_file_Head_Office_representative']").parent().show(); /// and .hide();
+    }
+    else {
+       $("table[data-name='Upload_file_Head_Office_representative']").parent().hide(); /// and .hide();;
+ 
+    }
+};
+
+$(document).ready(function() {
+$("table[data-name='Title_Other_Information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Requirements</span><br><span class='stepnumber'>(2/2 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Other Information</span><br><span class='stepnumber'>(1/3 steps completed)</span></li></ol></div>");
+
+$("#NextButton").click(function() {
+    // Check if a value was entered
+      localStorage.setItem("IsLast", true); // Replace "myVariable" with your desired variable name
+  });
+
+});

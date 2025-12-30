@@ -1,0 +1,220 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.1 Declaration - Authorised Individual Principal Rep Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.1 Declaration</h1>
+        <p><strong>Form:</strong> Authorised Individual Principal Rep Form</p>
+        <p><strong>Entity:</strong> dfsa_authorisedindividualprincipalrepform | <strong>Model-Driven Form:</strong> Authorised Individual Principal Rep Form9 </p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_name' name='dfsa_aiprf_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Candidate Declaration</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_de_ideclarethattothebestofmyknowle'>I declare that, to the best of my knowledge  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_de_ideclarethattothebestofmyknowle' name='dfsa_aiprf_de_ideclarethattothebestofmyknowle'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_de_ideclarethattothebestofmyknowle</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_de_iunderstandthatitisanoffenceunde'>I understand that it is an offence under  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_de_iunderstandthatitisanoffenceunde' name='dfsa_aiprf_de_iunderstandthatitisanoffenceunde'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I understand</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_de_iunderstandthatitisanoffenceunde</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_de_ideclarethatiamfitandpropertoper'>I declare that, I am fit and proper to perform  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_de_ideclarethatiamfitandpropertoper' name='dfsa_aiprf_de_ideclarethatiamfitandpropertoper'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_de_ideclarethatiamfitandpropertoper</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_de_ideclaremyunderstandingthatthe'>I declare my understanding that the DFSA  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_de_ideclaremyunderstandingthatthe' name='dfsa_aiprf_de_ideclaremyunderstandingthatthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_de_ideclaremyunderstandingthatthe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_de_forthepurposesofcomplyingwith'>For the purposes of complying with DIFC Data  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_de_forthepurposesofcomplyingwith' name='dfsa_aiprf_de_forthepurposesofcomplyingwith'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_de_forthepurposesofcomplyingwith</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_de_iaknowledgethatarepresentative'>I aknowledge that a Representative office is permi  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_de_iaknowledgethatarepresentative' name='dfsa_aiprf_de_iaknowledgethatarepresentative'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_de_iaknowledgethatarepresentative</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_de_iaknowledgethatasaprincipalrepre'>I aknowledge that as a Principal Representative  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_de_iaknowledgethatasaprincipalrepre' name='dfsa_aiprf_de_iaknowledgethatasaprincipalrepre'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_de_iaknowledgethatasaprincipalrepre</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_signatureofd1aiprf'>Signature of D1 AIPRF  </label>
+                <textarea class='field-input' id='dfsa_aiprf_d_signatureofd1aiprf' name='dfsa_aiprf_d_signatureofd1aiprf'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_signatureofd1aiprf</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_ifnoisselectedanelectronicsigna'>If no is selected, an electronic signature must be  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_d_ifnoisselectedanelectronicsigna' name='dfsa_aiprf_d_ifnoisselectedanelectronicsigna'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_ifnoisselectedanelectronicsigna</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Upload file section 1</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_uploadafiilecandidate'>Upload a fiile (Candidate)  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_d_uploadafiilecandidate' name='dfsa_aiprf_d_uploadafiilecandidate' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_uploadafiilecandidate</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Authorised Firm Declaration</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_nameofdesignatedindividualauthori'>Name of designated individual authorised to make d  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_d_nameofdesignatedindividualauthori' name='dfsa_aiprf_d_nameofdesignatedindividualauthori' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_nameofdesignatedindividualauthori</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa__aiprf_fpq_pleaseselectthebasisof'>Please select the basis of your authority to sign  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa__aiprf_fpq_pleaseselectthebasisof' name='dfsa__aiprf_fpq_pleaseselectthebasisof'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Proposed Director/Partner</option>
+                    <option value='356960001'>Proposed senior manager</option>
+                    <option value='356960002'>Director of head office/or controlling entity</option>
+                    <option value='356960003'>Senior manager of head office entity</option>
+                    <option value='356960004'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa__aiprf_fpq_pleaseselectthebasisof</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_pleaseprovidedetailsdaf'>Please provide details: DAF  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_d_pleaseprovidedetailsdaf' name='dfsa_aiprf_d_pleaseprovidedetailsdaf' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_pleaseprovidedetailsdaf</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_ideclarethatthecandidatescompetence'>I declare that the candidate's competence has been  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_ideclarethatthecandidatescompetence' name='dfsa_aiprf_ideclarethatthecandidatescompetence'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I declare</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_ideclarethatthecandidatescompetence</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aipr_fideclarethattothebestofmyknowledgea'>I declare that, to the best of my knowledge and be  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aipr_fideclarethattothebestofmyknowledgea' name='dfsa_aipr_fideclarethattothebestofmyknowledgea'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I declare</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aipr_fideclarethattothebestofmyknowledgea</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iunderstandthatitisanoffenceunder'>I understand that it is an offence under Article 6  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iunderstandthatitisanoffenceunder' name='dfsa_aiprf_iunderstandthatitisanoffenceunder'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I understand</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iunderstandthatitisanoffenceunder</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_ideclarethattothebestofmyknowled'>I declare that, to the best of my knowledge and be  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_ideclarethattothebestofmyknowled' name='dfsa_aiprf_ideclarethattothebestofmyknowled'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I declare</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_ideclarethattothebestofmyknowled</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_iconfirmthatihavetheauthoritytomake'>I confirm that I have the authority to make this a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_iconfirmthatihavetheauthoritytomake' name='dfsa_aiprf_iconfirmthatihavetheauthoritytomake'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_iconfirmthatihavetheauthoritytomake</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_signatureofd2aiprf'>Signature of D2 AIPRF  </label>
+                <textarea class='field-input' id='dfsa_aiprf_d_signatureofd2aiprf' name='dfsa_aiprf_d_signatureofd2aiprf'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_signatureofd2aiprf</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_ifnoisselectedanelectronicsig'>If no is selected, an electronic signature must be  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_d_ifnoisselectedanelectronicsig' name='dfsa_aiprf_d_ifnoisselectedanelectronicsig'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_ifnoisselectedanelectronicsig</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Upload file 2</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_d_uploadafilecandidated'>Upload a file (Candidate) D  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_d_uploadafilecandidated' name='dfsa_aiprf_d_uploadafilecandidated' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_d_uploadafilecandidated</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>I Confirm Section</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_iconfirmthatihavereadandunderstoodtheabov'>I confirm that I have read and understood the abov  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_iconfirmthatihavereadandunderstoodtheabov' name='dfsa_iconfirmthatihavereadandunderstoodtheabov'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_iconfirmthatihavereadandunderstoodtheabov</code> | Type: PicklistType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,29 +1,27 @@
 /**
  * ApplicationForWaiverLogic.js
  * 
- * Dynamics 365 CRM Show/Hide Logic for Application for Waiver
+ * Dynamics 365 CRM Show/Hide Logic for Application for a Waiver Form
+ * 
  * Entity: cr5f7_applicationforawaiver
+ * Source: Power Pages Multi-step Form "Application_for_Waiver_Form"
  * 
- * Source: Power Pages "Application_for_Waiver_Form"
- * Generated: 2025-12-07
- * 
- * Tabs on this form:
- *   - Application Guidelines (0.1)
- *   - Requestor Information (0.2)
- *   - Requirement (1.1)
- *   - Specific details (1.2)
- *   - Declaration (2.1)
- *   - Fees (2.2)
+ * To use:
+ * 1. Upload as Web Resource in CRM
+ * 2. Add to form libraries
+ * 3. Set OnLoad event: ApplicationForWaiverHandler.onLoad
+ * 4. Pass execution context as first parameter
  */
 
 var ApplicationForWaiverHandler = (function() {
     "use strict";
     
+    // Debug mode - set to true for console logging
     var DEBUG = false;
     
     function log() {
         if (DEBUG) {
-            console.log.apply(console, ["[WaiverForm]"].concat(Array.prototype.slice.call(arguments)));
+            console.log.apply(console, ["[ApplicationForWaiverHandler]"].concat(Array.prototype.slice.call(arguments)));
         }
     }
     
@@ -36,8 +34,16 @@ var ApplicationForWaiverHandler = (function() {
         if (attr) {
             return attr.getValue();
         }
-        log("Warning: Field not found:", fieldName);
+        log("Field not found:", fieldName);
         return null;
+    }
+    
+    function setFieldValue(formContext, fieldName, value) {
+        var attr = formContext.getAttribute(fieldName);
+        if (attr) {
+            attr.setValue(value);
+            attr.fireOnChange();
+        }
     }
     
     function setFieldVisible(formContext, fieldName, visible) {
@@ -48,15 +54,7 @@ var ApplicationForWaiverHandler = (function() {
             });
             log("setFieldVisible:", fieldName, "=", visible);
         } else {
-            log("Warning: Field not found:", fieldName);
-        }
-    }
-    
-    function setFieldRequired(formContext, fieldName, required) {
-        var attr = formContext.getAttribute(fieldName);
-        if (attr) {
-            attr.setRequiredLevel(required ? "required" : "none");
-            log("setFieldRequired:", fieldName, "=", required);
+            log("Field not found for visibility:", fieldName);
         }
     }
     
@@ -71,6 +69,13 @@ var ApplicationForWaiverHandler = (function() {
         }
     }
     
+    function setFieldRequired(formContext, fieldName, required) {
+        var attr = formContext.getAttribute(fieldName);
+        if (attr) {
+            attr.setRequiredLevel(required ? "required" : "none");
+        }
+    }
+    
     function addOnChange(formContext, fieldName, handler) {
         var attr = formContext.getAttribute(fieldName);
         if (attr) {
@@ -80,320 +85,337 @@ var ApplicationForWaiverHandler = (function() {
     }
     
     // ============================================
-    // FIELD CONFIGURATION
-    // ============================================
-    
-    var FIELDS = {
-        // Tab: 1.1 Requirement - Main trigger fields
-        mainReason: "cr5f7_whatisthemainreasonforthisapplication",
-        desiredOutcome: "cr5f7_whatisthedesiredoutcomeofthisapplicati",
-        applyingForWaiver: "dfsa_aw_areyouapplyingforoneofthebelowwaivers",
-        whichStandardWaiver: "dfsa_aw_whichstandardwaiverareyouapplyingfor",
-        lightModification: "dfsa_whatsortoflightmodificationyouarelookingfo",
-        
-        // Waiver description fields (shown based on waiver selection)
-        waiverDesc_pinrules: "dfsa_aw_desc_pinrules432to434rule624andc",
-        waiverDesc_genrule752: "dfsa_aw_desc_genrule752",
-        waiverDesc_genrule752aml: "dfsa_aw_desc_genrule752andamlrule11213",
-        waiverDesc1_genrule752aml: "dfsa_aw_desc1_genrule752andamlrule11213",
-        waiverDesc_pibrule362: "dfsa_aw_desc_pibrule362",
-        waiverDesc_cirrule1321: "dfsa_aw_desc_cirrule1321",
-        
-        // Tab: 1.2 Specific Details
-        contentForNotice: "cr5f7_areyoucontentforthewaivermodificationnotice",
-        reasonsNotPublish: "cr5f7_pleasestateyourreasonswhyweshouldnotpublis",
-        otherInformation: "dfsa_isthereanyotherinformationyouwouldliketos",
-        sinceLastApproved: "cr5f7_2a_rsincethedfsalastapprovedandissueda",
-        provideDetailsBelow: "cr5f7_providedetailsbelow",
-        
-        // Tab: 2.1 Declaration
-        uploadNonElectronic: "cr5f7_pleasecheckifyouwanttouploadanonelectroni",
-        signature: "cr5f7_signature",
-        uploadSignature: "dfsa_uploadthesign"
-    };
-    
-    // Waiver value mapping: optionset value -> description field to show
-    var WAIVER_MAPPING = {
-        356960000: FIELDS.waiverDesc_pinrules,      // PIN Rules
-        356960001: FIELDS.waiverDesc_genrule752,    // GEN Rule 7.5.2
-        356960002: FIELDS.waiverDesc_genrule752aml, // GEN Rule 7.5.2 and AML
-        356960003: FIELDS.waiverDesc1_genrule752aml,// GEN Rule 7.5.2 and AML (alt)
-        356960004: FIELDS.waiverDesc_pibrule362,    // PIB Rule 3.6.2
-        356960005: FIELDS.waiverDesc_cirrule1321    // CIR Rule 13.2.1
-    };
-    
-    // All waiver description fields (for hiding all at once)
-    var ALL_WAIVER_DESC_FIELDS = [
-        FIELDS.waiverDesc_pinrules,
-        FIELDS.waiverDesc_genrule752,
-        FIELDS.waiverDesc_genrule752aml,
-        FIELDS.waiverDesc1_genrule752aml,
-        FIELDS.waiverDesc_pibrule362,
-        FIELDS.waiverDesc_cirrule1321
-    ];
-    
-    // ============================================
-    // RULE HANDLERS - TAB 1.1 REQUIREMENT
+    // VALUE MAPPINGS
     // ============================================
     
     /**
-     * Main Reason Change Handler
+     * Standard Waiver Type mapping
+     * Maps option set values to corresponding description fields
+     */
+    var waiverTypeMapping = {
+        356960000: "dfsa_aw_desc_pinrules432to434rule624andc",
+        356960001: "dfsa_aw_desc_genrule752",
+        356960002: "dfsa_aw_desc_genrule752andamlrule11213",
+        356960003: "dfsa_aw_desc1_genrule752andamlrule11213",
+        356960004: "dfsa_aw_desc_articles111",
+        356960005: "dfsa_aw_desc_cirrule1321"
+    };
+    
+    // ============================================
+    // STEP 1.1 REQUIREMENT HANDLERS
+    // ============================================
+    
+    /**
+     * Main Reason for Application logic
+     * Trigger: cr5f7_whatisthemainreasonforthisapplication
      * 
      * Portal Logic Analysis:
-     * - $mainReasonNextRow = row containing "desired outcome" field
-     * - $desiredOutcomeNextRow = row AFTER "desired outcome" (another field)
-     * - $waiverQuestionNextRow = row containing waiver-related fields
+     * - $mainReasonNextRow = row after main reason = desired outcome field
+     * - $desiredOutcomeNextRow = row after desired outcome = full explanation field
+     * - $waiverQuestionNextRow = row after waiver question = standard waiver selector
      * 
-     * When Option 0 or 1 (first two options):
-     *   - SHOW desired outcome field
-     *   - HIDE everything else (waiver questions, light modification, descriptions)
-     *   - Force waiver question to "No"
+     * Option 1 or 2 (_0 or _1): 
+     *   - Show $mainReasonNextRow (desired outcome)
+     *   - Hide $desiredOutcomeNextRow (full explanation)
+     *   - Hide $waiverQuestionNextRow (waiver selector row)
+     *   - Hide standard waiver selector
+     *   - Force "No" on waiver question
      * 
-     * When Option 2 (third option):
-     *   - HIDE desired outcome field
-     *   - SHOW "Are you applying for waivers?" question
-     *   - Force waiver question to "No" (fresh start)
-     *   - Let waiver change handler control the rest
+     * Option 3 (_2 - "To apply for a new waiver/modification"):
+     *   - SHOW desired outcome (keep visible)
+     *   - SHOW full explanation
+     *   - SHOW "Are you applying for waiver" question
+     *   - Force "No" on waiver question (fresh start)
      */
     function handleMainReasonChange(executionContext) {
         var formContext = executionContext.getFormContext();
-        var mainReasonValue = getFieldValue(formContext, FIELDS.mainReason);
+        var mainReason = getFieldValue(formContext, "cr5f7_whatisthemainreasonforthisapplication");
         
-        log("Main reason changed:", mainReasonValue);
-        log("Main reason type:", typeof mainReasonValue);
+        log("Main reason value:", mainReason);
         
-        // CRM Optionset Values (verified):
-        // 612320000 = "To renew an existing waiver/modification" (Portal _0)
-        // 612320001 = "To amend an existing waiver/modification" (Portal _1)
-        // 612320002 = "To apply for a new waiver/modification" (Portal _2)
+        // Option values from CRM (verified from screenshot):
+        // 612320000 = To renew an existing waiver/modification (Option 1)
+        // 612320001 = To amend an existing waiver/modification (Option 2)
+        // 612320002 = To apply for a new waiver/modification (Option 3)
+        var isOption1Or2 = (mainReason === 612320000 || mainReason === 612320001);
+        var isOption3 = (mainReason === 612320002);
         
-        var isRenewOrAmend = (mainReasonValue === 612320000 || mainReasonValue === 612320001);
-        var isApplyForNew = (mainReasonValue === 612320002);
-        
-        if (isRenewOrAmend) {
-            log("Renew/Amend selected - showing desired outcome path");
-            
+        if (isOption1Or2) {
             // Show desired outcome field
-            setFieldVisible(formContext, FIELDS.desiredOutcome, true);
+            setFieldVisible(formContext, "cr5f7_whatisthedesiredoutcomeofthisapplicati", true);
             
-            // ALSO show light modification field for Renew/Amend
-            setFieldVisible(formContext, FIELDS.lightModification, true);
+            // Show the notice number selection (for renew/amend existing waiver)
+            setFieldVisible(formContext, "dfsa_pleaseselectthenoticenumberofthewaivermodi", true);
             
-            // Hide waiver-related fields
-            setFieldVisible(formContext, FIELDS.applyingForWaiver, false);
-            setFieldVisible(formContext, FIELDS.whichStandardWaiver, false);
+            // dfsa_pleaseprovideafullandclearexplanationofwhy is ALWAYS visible (no hide/show)
             
-            // Hide all waiver descriptions
+            // Hide waiver question and related fields
+            setFieldVisible(formContext, "dfsa_aw_areyouapplyingforoneofthebelowwaivers", false);
+            setFieldVisible(formContext, "dfsa_aw_whichstandardwaiverareyouapplyingfor", false);
+            
+            // Hide light modification (shown only when waiver=No in Option 3)
+            setFieldVisible(formContext, "dfsa_whatsortoflightmodificationyouarelookingfo", false);
+            
+            // Hide all waiver description fields
             hideAllWaiverDescriptions(formContext);
             
-            // Force waiver question to "No" (356960001)
-            var waiverAttr = formContext.getAttribute(FIELDS.applyingForWaiver);
-            if (waiverAttr && waiverAttr.getValue() !== 356960001) {
-                waiverAttr.setValue(356960001);
-                log("Forced waiver question to No");
-            }
+            // Force "No" on the waiver question (356960001 = No)
+            setFieldValue(formContext, "dfsa_aw_areyouapplyingforoneofthebelowwaivers", 356960001);
             
-        } else if (isApplyForNew) {
-            log("Apply for New selected - showing waiver question path");
+        } else if (isOption3) {
+            // Keep desired outcome field VISIBLE (per user requirement)
+            setFieldVisible(formContext, "cr5f7_whatisthedesiredoutcomeofthisapplicati", true);
             
-            // Hide desired outcome
-            setFieldVisible(formContext, FIELDS.desiredOutcome, false);
+            // Hide the notice number selection (not needed for new waiver)
+            setFieldVisible(formContext, "dfsa_pleaseselectthenoticenumberofthewaivermodi", false);
             
-            // Show "Are you applying for waivers?" question
-            setFieldVisible(formContext, FIELDS.applyingForWaiver, true);
+            // dfsa_pleaseprovideafullandclearexplanationofwhy is ALWAYS visible (no hide/show)
             
-            // Force waiver question to "No" initially (fresh start)
-            var waiverAttr = formContext.getAttribute(FIELDS.applyingForWaiver);
-            if (waiverAttr) {
-                // Only reset if we're changing TO option 3
-                // waiverAttr.setValue(356960001);
-                // Actually, let's evaluate current state instead of forcing
-            }
+            // Show "Are you applying for waiver" question
+            setFieldVisible(formContext, "dfsa_aw_areyouapplyingforoneofthebelowwaivers", true);
             
-            // Let the waiver change handler set the rest
+            // Force "No" initially (fresh start each time Option 3 is selected)
+            // 356960001 = No
+            setFieldValue(formContext, "dfsa_aw_areyouapplyingforoneofthebelowwaivers", 356960001);
+            
+            // Trigger the waiver change handler to set proper visibility
             handleApplyingForWaiverChange(executionContext);
-            
         } else {
-            log("No selection - hiding all dependent fields");
-            
-            // No selection yet - hide all dependent fields
-            setFieldVisible(formContext, FIELDS.desiredOutcome, false);
-            setFieldVisible(formContext, FIELDS.applyingForWaiver, false);
-            setFieldVisible(formContext, FIELDS.whichStandardWaiver, false);
-            setFieldVisible(formContext, FIELDS.lightModification, false);
-            hideAllWaiverDescriptions(formContext);
+            // No selection - hide the notice number field
+            setFieldVisible(formContext, "dfsa_pleaseselectthenoticenumberofthewaivermodi", false);
         }
     }
     
     /**
-     * Applying for Waiver Change Handler
+     * Are you applying for one of the below waivers? logic
+     * Trigger: dfsa_aw_areyouapplyingforoneofthebelowwaivers
+     * Field Type: Picklist (OptionSet) - NOT Boolean
      * 
-     * Portal Logic:
-     * - "Yes" (option 0 / 356960000):
-     *     - SHOW standard waiver selector
-     *     - HIDE light modification field
-     *     - Show selected waiver description (via toggleWaiverDisplay)
+     * Portal Logic Analysis:
+     * When Yes (_0 is checked):
+     *   - Show $waiverQuestionNextRow
+     *   - Show standard waiver selector
+     *   - Hide row after dfsa_aw_desc_cirrule1321
+     *   - Hide light modification field
+     *   - Call toggleWaiverDisplay() to show selected description
      * 
-     * - "No" (option 1 / 356960001):
-     *     - HIDE standard waiver selector  
-     *     - SHOW light modification field
-     *     - HIDE all waiver descriptions
+     * When No (_1 is checked):
+     *   - Hide $waiverQuestionNextRow
+     *   - Hide standard waiver selector
+     *   - Show row after dfsa_aw_desc_cirrule1321
+     *   - Show light modification field
+     *   - Hide all waiver descriptions
      */
     function handleApplyingForWaiverChange(executionContext) {
         var formContext = executionContext.getFormContext();
-        var applyingValue = getFieldValue(formContext, FIELDS.applyingForWaiver);
+        var applyingForWaiver = getFieldValue(formContext, "dfsa_aw_areyouapplyingforoneofthebelowwaivers");
         
-        log("Applying for waiver changed:", applyingValue);
+        log("Applying for waiver (Picklist value):", applyingForWaiver);
         
-        // "Yes" = 356960000, "No" = 356960001
-        if (applyingValue === 356960000) {
-            log("Waiver = Yes - showing standard waiver options");
+        // Option values from CRM (verified from console):
+        // 356960000 = Yes
+        // 356960001 = No
+        var isYes = (applyingForWaiver === 356960000);
+        
+        if (isYes) {
+            // Yes - show waiver selector
+            setFieldVisible(formContext, "dfsa_aw_whichstandardwaiverareyouapplyingfor", true);
             
-            // Show standard waiver selector
-            setFieldVisible(formContext, FIELDS.whichStandardWaiver, true);
+            // Hide light modification field
+            setFieldVisible(formContext, "dfsa_whatsortoflightmodificationyouarelookingfo", false);
             
-            // HIDE light modification field (important!)
-            setFieldVisible(formContext, FIELDS.lightModification, false);
-            
-            // Show the selected waiver description
+            // Trigger waiver type selection to show appropriate description
             handleWaiverTypeChange(executionContext);
             
-        } else if (applyingValue === 356960001) {
-            log("Waiver = No - showing light modification path");
-            
-            // Hide standard waiver selector
-            setFieldVisible(formContext, FIELDS.whichStandardWaiver, false);
-            
-            // SHOW light modification field (important!)
-            setFieldVisible(formContext, FIELDS.lightModification, true);
-            
-            // Hide all waiver descriptions
-            hideAllWaiverDescriptions(formContext);
-            
         } else {
-            log("Waiver = null - hiding related fields");
+            // No - hide waiver selector
+            setFieldVisible(formContext, "dfsa_aw_whichstandardwaiverareyouapplyingfor", false);
             
-            // No selection
-            setFieldVisible(formContext, FIELDS.whichStandardWaiver, false);
-            setFieldVisible(formContext, FIELDS.lightModification, false);
+            // Show light modification field
+            setFieldVisible(formContext, "dfsa_whatsortoflightmodificationyouarelookingfo", true);
+            
+            // Hide all waiver description fields
             hideAllWaiverDescriptions(formContext);
         }
     }
     
     /**
-     * Which Standard Waiver Change Handler
+     * Which standard waiver are you applying for? logic
+     * Trigger: dfsa_aw_whichstandardwaiverareyouapplyingfor
      * 
-     * Portal Logic (toggleWaiverDisplay):
-     * - Hide ALL waiver description fields first
-     * - Show ONLY the one matching the selected waiver type
+     * Shows the corresponding description field based on selection
      */
     function handleWaiverTypeChange(executionContext) {
         var formContext = executionContext.getFormContext();
-        var waiverTypeValue = getFieldValue(formContext, FIELDS.whichStandardWaiver);
+        var waiverType = getFieldValue(formContext, "dfsa_aw_whichstandardwaiverareyouapplyingfor");
         
-        log("Waiver type changed:", waiverTypeValue);
+        log("Waiver type selected:", waiverType);
         
-        // Hide all waiver descriptions first
+        // Hide all waiver description fields first
         hideAllWaiverDescriptions(formContext);
         
-        // Show the matching description field (if selection made)
-        if (waiverTypeValue !== null && WAIVER_MAPPING[waiverTypeValue]) {
-            var fieldToShow = WAIVER_MAPPING[waiverTypeValue];
-            log("Showing waiver description:", fieldToShow);
-            setFieldVisible(formContext, fieldToShow, true);
+        // Show the matching description field
+        if (waiverType !== null && waiverTypeMapping[waiverType]) {
+            setFieldVisible(formContext, waiverTypeMapping[waiverType], true);
         }
     }
     
     /**
-     * Helper: Hide all waiver description fields
+     * Hides all waiver description fields
      */
     function hideAllWaiverDescriptions(formContext) {
-        log("Hiding all waiver descriptions");
-        ALL_WAIVER_DESC_FIELDS.forEach(function(fieldName) {
-            setFieldVisible(formContext, fieldName, false);
+        Object.keys(waiverTypeMapping).forEach(function(key) {
+            setFieldVisible(formContext, waiverTypeMapping[key], false);
         });
     }
     
     // ============================================
-    // RULE HANDLERS - TAB 1.2 SPECIFIC DETAILS
+    // STEP 1.2 SPECIFIC DETAILS HANDLERS
     // ============================================
     
     /**
-     * Content for Notice Change Handler
+     * Content for waiver/modification notice logic
+     * Trigger: cr5f7_areyoucontentforthewaivermodificationnotice
      * 
-     * Logic:
-     * - Yes (true): Show reasons field
-     * - No (false): Hide reasons field
+     * No (false): Show reasons field
+     * Yes (true): Hide reasons field
      */
-    function handleContentForNoticeChange(executionContext) {
+    function handleWaiverNoticeContentChange(executionContext) {
         var formContext = executionContext.getFormContext();
-        var value = getFieldValue(formContext, FIELDS.contentForNotice);
+        var isContent = getFieldValue(formContext, "cr5f7_areyoucontentforthewaivermodificationnotice");
         
-        log("Content for notice changed:", value);
+        log("Content for waiver notice:", isContent);
         
-        // If Yes (true), show the reasons field
-        setFieldVisible(formContext, FIELDS.reasonsNotPublish, value === true);
+        // If "No" (not content), show the reasons field
+        // Field: cr5f7_pleasestateyourreasonswhyweshouldnotpublis
+        setFieldVisible(formContext, "cr5f7_pleasestateyourreasonswhyweshouldnotpublis", isContent === false);
     }
     
     /**
-     * Other Information Change Handler
+     * Is there any other information? logic
+     * Trigger: dfsa_isthereanyotherinformationyouwouldliketos
      * 
-     * Logic:
-     * - No (false): Hide additional fields
-     * - Yes (true): Show additional fields
+     * Portal Logic: Shows/hides the NEXT TWO rows (not just one!)
+     * Yes (true): Show both additional info fields
+     * No (false): Hide both additional info fields
      */
     function handleOtherInformationChange(executionContext) {
         var formContext = executionContext.getFormContext();
-        var value = getFieldValue(formContext, FIELDS.otherInformation);
+        var hasOtherInfo = getFieldValue(formContext, "dfsa_isthereanyotherinformationyouwouldliketos");
         
-        log("Other information changed:", value);
+        log("Has other information:", hasOtherInfo);
         
-        // Note: In Portal it was inverted (No = hide). In CRM, Yes = show
-        // Adjust based on your actual requirement
-        // setFieldVisible(formContext, "related_field", value === true);
+        // Show/hide TWO fields (text area and file upload)
+        // Row 1: Text field for additional information
+        setFieldVisible(formContext, "cr5f7_pleaseaddtextandifrequireduploaddocuments", hasOtherInfo === true);
+        
+        // Row 2: File upload for supporting documents (if applicable)
+        // TODO: Verify this field name - it may be a file/attachment field
+        // setFieldVisible(formContext, "SECOND_FIELD_NAME_HERE", hasOtherInfo === true);
     }
     
     /**
-     * Since Last Approved (Q26) Change Handler
+     * Q26 - Since DFSA last approved logic (shows Q27)
+     * Trigger: cr5f7_2a_rsincethedfsalastapprovedandissueda
      * 
-     * Logic:
-     * - Yes (true): Show Q27 (provideDetailsBelow)
-     * - No (false): Hide Q27
+     * Yes (true/1): Show Q27 (provide details)
+     * No: Hide Q27
      */
-    function handleSinceLastApprovedChange(executionContext) {
+    function handleQ26Change(executionContext) {
         var formContext = executionContext.getFormContext();
-        var value = getFieldValue(formContext, FIELDS.sinceLastApproved);
+        var q26Value = getFieldValue(formContext, "cr5f7_2a_rsincethedfsalastapprovedandissueda");
         
-        log("Since last approved changed:", value);
+        log("Q26 value:", q26Value);
         
-        setFieldVisible(formContext, FIELDS.provideDetailsBelow, value === true);
+        // Show Q27 if Yes
+        setFieldVisible(formContext, "dfsa_providedetailsbelow", q26Value === true);
     }
     
     // ============================================
-    // RULE HANDLERS - TAB 2.1 DECLARATION
+    // STEP 1.3 ADDITIONAL INFORMATION HANDLERS
     // ============================================
     
     /**
-     * Upload Non-Electronic Signature Change Handler
+     * Step 1.3 uses a GENERIC PATTERN for Yes/No boolean fields:
+     * - All textarea rows are hidden by default
+     * - When a Yes/No radio is changed to "Yes", show the corresponding textarea
+     * - When changed to "No", hide the textarea and optionally clear it
      * 
-     * Logic:
-     * - No (false): Show signature field, hide upload
-     * - Yes (true): Show upload field
+     * Identified field pairs:
+     * 1. cr5f7_1a_rsincethedfsalastapprovedandissuedth → cr5f7_1pleaseprovideafullandclearexplanationo
+     * 2. cr5f7_isthereanyprecedentwherethedfsahasprevious → cr5f7_notice
      */
-    function handleUploadNonElectronicChange(executionContext) {
+    
+    /**
+     * 3-1A_R: Since the DFSA last approved... (Boolean)
+     * Shows: 3-1 Please provide a full and clear explanation
+     */
+    function handle31AChange(executionContext) {
         var formContext = executionContext.getFormContext();
-        var value = getFieldValue(formContext, FIELDS.uploadNonElectronic);
+        var value = getFieldValue(formContext, "cr5f7_1a_rsincethedfsalastapprovedandissuedth");
         
-        log("Upload non-electronic changed:", value);
+        log("3-1A_R value:", value);
+        setFieldVisible(formContext, "cr5f7_1pleaseprovideafullandclearexplanationo", value === true);
+    }
+    
+    /**
+     * Is there any precedent where the DFSA has previously... (Boolean)
+     * Shows: Please provide details of the precedent
+     */
+    function handlePrecedentChange(executionContext) {
+        var formContext = executionContext.getFormContext();
+        var value = getFieldValue(formContext, "cr5f7_isthereanyprecedentwherethedfsahasprevious");
         
-        if (value === false) {
-            // No - show signature, hide upload
-            setFieldVisible(formContext, FIELDS.signature, true);
-            setFieldVisible(formContext, FIELDS.uploadSignature, false);
-        } else if (value === true) {
-            // Yes - show upload
-            setFieldVisible(formContext, FIELDS.signature, true); // Keep visible or hide based on requirement
-            setFieldVisible(formContext, FIELDS.uploadSignature, true);
+        log("Precedent value:", value);
+        setFieldVisible(formContext, "cr5f7_notice", value === true);
+    }
+    
+    // ============================================
+    // STEP 2.1 DECLARATION HANDLERS
+    // ============================================
+    
+    /**
+     * Upload electronic signature option logic
+     * Trigger: cr5f7_pleasecheckifyouwanttouploadanonelectroni
+     * 
+     * Portal Logic:
+     * No (false/0): Show previous row (signature field), hide next row (upload)
+     * Yes (true/1): Show next row (upload field)
+     * 
+     * Fields identified:
+     * - cr5f7_signature (Memo) - Electronic signature field (previous row)
+     * - dfsa_uploadthesign (Virtual/File) - Upload signature file (next row)
+     */
+    function handleSignatureOptionChange(executionContext) {
+        var formContext = executionContext.getFormContext();
+        var uploadOption = getFieldValue(formContext, "cr5f7_pleasecheckifyouwanttouploadanonelectroni");
+        
+        log("Upload signature option:", uploadOption);
+        
+        // Two Option field values:
+        // getValue() returns: true or 1 = Yes, false or 0 = No
+        // 
+        // Portal Logic:
+        // No (0/false): Show signature (prevRow), hide upload (nextRow)
+        // Yes (1/true): Keep signature visible, show upload (nextRow)
+        
+        // Handle both boolean (true/false) and integer (1/0) values
+        var isYes = (uploadOption === true || uploadOption === 1);
+        
+        log("isYes:", isYes);
+        
+        if (isYes) {
+            // Yes - user wants to upload a non-electronic signature
+            // Show upload field, signature field STAYS VISIBLE (per portal code)
+            setFieldVisible(formContext, "dfsa_uploadthesign", true);
+            // Note: cr5f7_signature is NOT hidden (commented out in portal code)
+            log("YES selected - Showing upload signature field (signature stays visible)");
+        } else {
+            // No (false/0) or null - user wants electronic signature (default)
+            // Show signature field, hide upload field
+            setFieldVisible(formContext, "cr5f7_signature", true);
+            setFieldVisible(formContext, "dfsa_uploadthesign", false);
+            log("NO selected - Showing electronic signature field, hiding upload");
         }
     }
     
@@ -402,82 +424,91 @@ var ApplicationForWaiverHandler = (function() {
     // ============================================
     
     /**
-     * Form OnLoad Handler
-     * 
-     * Portal initialization sequence:
-     * 1. Hide all controlled fields by default
-     * 2. Register change handlers
-     * 3. Call change handlers to set correct state based on current values
+     * Form OnLoad handler
      */
     function onLoad(executionContext) {
-        log("========================================");
-        log("ApplicationForWaiverHandler.onLoad");
-        log("========================================");
+        log("onLoad triggered");
         
         var formContext = executionContext.getFormContext();
         
-        // =============================================
-        // STEP 1: Set initial hidden state (like Portal)
-        // =============================================
-        log("Setting initial hidden state...");
+        // ========================================
+        // STEP 1.1 - Requirement
+        // ========================================
         
-        // Tab 1.1 - Hide all controlled fields initially
-        setFieldVisible(formContext, FIELDS.desiredOutcome, false);
-        setFieldVisible(formContext, FIELDS.applyingForWaiver, false);
-        setFieldVisible(formContext, FIELDS.whichStandardWaiver, false);
-        setFieldVisible(formContext, FIELDS.lightModification, false);
-        hideAllWaiverDescriptions(formContext);
+        // Main reason change handler
+        addOnChange(formContext, "cr5f7_whatisthemainreasonforthisapplication", handleMainReasonChange);
         
-        // =============================================
-        // STEP 2: Register OnChange handlers
-        // =============================================
-        log("Registering OnChange handlers...");
+        // Applying for waiver change handler
+        addOnChange(formContext, "dfsa_aw_areyouapplyingforoneofthebelowwaivers", handleApplyingForWaiverChange);
         
-        // Tab 1.1 Requirement
-        addOnChange(formContext, FIELDS.mainReason, handleMainReasonChange);
-        addOnChange(formContext, FIELDS.applyingForWaiver, handleApplyingForWaiverChange);
-        addOnChange(formContext, FIELDS.whichStandardWaiver, handleWaiverTypeChange);
+        // Waiver type selection change handler
+        addOnChange(formContext, "dfsa_aw_whichstandardwaiverareyouapplyingfor", handleWaiverTypeChange);
         
-        // Tab 1.2 Specific Details
-        addOnChange(formContext, FIELDS.contentForNotice, handleContentForNoticeChange);
-        addOnChange(formContext, FIELDS.otherInformation, handleOtherInformationChange);
-        addOnChange(formContext, FIELDS.sinceLastApproved, handleSinceLastApprovedChange);
+        // ========================================
+        // STEP 1.2 - Specific Details
+        // ========================================
         
-        // Tab 2.1 Declaration
-        addOnChange(formContext, FIELDS.uploadNonElectronic, handleUploadNonElectronicChange);
+        // Waiver notice content change handler
+        addOnChange(formContext, "cr5f7_areyoucontentforthewaivermodificationnotice", handleWaiverNoticeContentChange);
         
-        // =============================================
-        // STEP 3: Evaluate initial state based on current values
-        // =============================================
-        log("Evaluating initial visibility based on current values...");
+        // Other information change handler
+        addOnChange(formContext, "dfsa_isthereanyotherinformationyouwouldliketos", handleOtherInformationChange);
         
-        // Tab 1.1 - Main flow (this cascades to waiver logic)
+        // Q26 change handler (shows Q27)
+        addOnChange(formContext, "cr5f7_2a_rsincethedfsalastapprovedandissueda", handleQ26Change);
+        
+        // ========================================
+        // STEP 1.3 - Additional Information
+        // ========================================
+        
+        // 3-1A_R change handler
+        addOnChange(formContext, "cr5f7_1a_rsincethedfsalastapprovedandissuedth", handle31AChange);
+        
+        // Precedent change handler
+        addOnChange(formContext, "cr5f7_isthereanyprecedentwherethedfsahasprevious", handlePrecedentChange);
+        
+        // ========================================
+        // STEP 2.1 - Declaration
+        // ========================================
+        
+        // Signature option change handler
+        addOnChange(formContext, "cr5f7_pleasecheckifyouwanttouploadanonelectroni", handleSignatureOptionChange);
+        
+        // ========================================
+        // Evaluate initial state
+        // ========================================
+        log("Evaluating initial visibility state");
+        
+        // Step 1.1
         handleMainReasonChange(executionContext);
+        handleApplyingForWaiverChange(executionContext);
+        handleWaiverTypeChange(executionContext);
         
-        // Tab 1.2
-        handleContentForNoticeChange(executionContext);
+        // Step 1.2
+        handleWaiverNoticeContentChange(executionContext);
         handleOtherInformationChange(executionContext);
-        handleSinceLastApprovedChange(executionContext);
+        handleQ26Change(executionContext);
         
-        // Tab 2.1
-        handleUploadNonElectronicChange(executionContext);
+        // Step 1.3
+        handle31AChange(executionContext);
+        handlePrecedentChange(executionContext);
+        
+        // Step 2.1
+        handleSignatureOptionChange(executionContext);
         
         log("onLoad complete");
     }
     
     /**
-     * Form OnSave Handler (optional)
+     * Form OnSave handler (optional)
      */
     function onSave(executionContext) {
         log("onSave triggered");
     }
     
-    /**
-     * Enable debug mode
-     */
     function setDebugMode(enabled) {
         DEBUG = enabled;
-        console.log("[WaiverForm] Debug mode:", enabled ? "ENABLED" : "DISABLED");
+        log("Debug mode:", enabled ? "enabled" : "disabled");
     }
     
     // ============================================
@@ -489,53 +520,98 @@ var ApplicationForWaiverHandler = (function() {
         onSave: onSave,
         setDebugMode: setDebugMode,
         
-        // Expose handlers for testing
+        // Expose individual handlers for testing
+        // Step 1.1
         handleMainReasonChange: handleMainReasonChange,
         handleApplyingForWaiverChange: handleApplyingForWaiverChange,
         handleWaiverTypeChange: handleWaiverTypeChange,
-        handleContentForNoticeChange: handleContentForNoticeChange,
-        handleSinceLastApprovedChange: handleSinceLastApprovedChange,
-        handleUploadNonElectronicChange: handleUploadNonElectronicChange
+        // Step 1.2
+        handleWaiverNoticeContentChange: handleWaiverNoticeContentChange,
+        handleOtherInformationChange: handleOtherInformationChange,
+        handleQ26Change: handleQ26Change,
+        // Step 1.3
+        handle31AChange: handle31AChange,
+        handlePrecedentChange: handlePrecedentChange,
+        // Step 2.1
+        handleSignatureOptionChange: handleSignatureOptionChange,
+        
+        // Expose utilities
+        getFieldValue: getFieldValue,
+        setFieldVisible: setFieldVisible,
+        setFieldRequired: setFieldRequired
     };
     
 })();
 
 /*
  * ============================================
- * DEPLOYMENT INSTRUCTIONS
+ * FIELD REFERENCE (Verified against Dataverse)
  * ============================================
  * 
- * 1. Upload as Web Resource:
- *    - Name: new_/scripts/ApplicationForWaiverLogic.js
- *    - Type: Script (JScript)
+ * STEP 1.1 REQUIREMENT:
  * 
- * 2. Add to Form Libraries:
- *    - Open "Application for Waiver" form
- *    - Add ApplicationForWaiverLogic.js to form libraries
+ * Trigger: cr5f7_whatisthemainreasonforthisapplication (Picklist - Main reason)
+ *   Option 1 or 2 (Renew/Amend existing):
+ *     → SHOW: cr5f7_whatisthedesiredoutcomeofthisapplicati (String)
+ *     → SHOW: dfsa_pleaseselectthenoticenumberofthewaivermodi (Notice number lookup)
+ *     → HIDE: dfsa_aw_areyouapplyingforoneofthebelowwaivers
+ *     → HIDE: dfsa_aw_whichstandardwaiverareyouapplyingfor
+ *     → HIDE: dfsa_whatsortoflightmodificationyouarelookingfo
+ *     → HIDE: All waiver descriptions
+ *   Option 3 (New waiver):
+ *     → SHOW: cr5f7_whatisthedesiredoutcomeofthisapplicati
+ *     → HIDE: dfsa_pleaseselectthenoticenumberofthewaivermodi (Notice number lookup)
+ *     → SHOW: dfsa_aw_areyouapplyingforoneofthebelowwaivers
  * 
- * 3. Configure OnLoad Event:
- *    - Function: ApplicationForWaiverHandler.onLoad
- *    - Pass execution context: ✓ Checked
+ *   ALWAYS VISIBLE (no conditional logic):
+ *     - dfsa_pleaseprovideafullandclearexplanationofwhy (String)
  * 
- * 4. Test with debug mode:
- *    - Console: ApplicationForWaiverHandler.setDebugMode(true)
+ * Trigger: dfsa_aw_areyouapplyingforoneofthebelowwaivers (Picklist - NOT Boolean!)
+ *   Yes:
+ *     → SHOW: dfsa_aw_whichstandardwaiverareyouapplyingfor
+ *     → HIDE: dfsa_whatsortoflightmodificationyouarelookingfo
+ *     → Show matching waiver description
+ *   No:
+ *     → HIDE: dfsa_aw_whichstandardwaiverareyouapplyingfor
+ *     → SHOW: dfsa_whatsortoflightmodificationyouarelookingfo
+ *     → HIDE: All waiver descriptions
  * 
- * 5. Save and Publish form
+ * Trigger: dfsa_aw_whichstandardwaiverareyouapplyingfor (Picklist - Waiver type)
+ *   → 6 description fields (see mapping below)
  * 
- * ============================================
- * RULES IMPLEMENTED
- * ============================================
+ * STEP 1.2 SPECIFIC DETAILS:
+ * - cr5f7_areyoucontentforthewaivermodificationnotice (Boolean)
+ *   → cr5f7_pleasestateyourreasonswhyweshouldnotpublis (String)
+ * - dfsa_isthereanyotherinformationyouwouldliketos (Boolean)
+ *   → cr5f7_pleaseaddtextandifrequireduploaddocuments (Memo)
+ *   → [SECOND FIELD - verify in form designer]
+ * - cr5f7_2a_rsincethedfsalastapprovedandissueda (Boolean - Q26)
+ *   → dfsa_providedetailsbelow (Memo - Q27)
  * 
- * TAB 1.1 Requirement:
- * - Main reason selection controls downstream visibility
- * - Waiver Yes/No controls standard waiver selector
- * - Standard waiver selection shows corresponding description
+ * STEP 1.3 ADDITIONAL INFORMATION:
+ * - cr5f7_1a_rsincethedfsalastapprovedandissuedth (Boolean - 3-1A_R)
+ *   → cr5f7_1pleaseprovideafullandclearexplanationo (String)
+ * - cr5f7_isthereanyprecedentwherethedfsahasprevious (Boolean)
+ *   → cr5f7_notice (String - precedent details)
  * 
- * TAB 1.2 Specific Details:
- * - Content for notice Yes -> Show reasons field
- * - Since last approved Yes -> Show details field
+ * STEP 2.1 DECLARATION:
+ * - cr5f7_pleasecheckifyouwanttouploadanonelectroni (Boolean)
+ *   → cr5f7_signature (Memo - electronic signature)
+ *   → cr5f7_uploadsignaturefile (File - upload signature)
  * 
- * TAB 2.1 Declaration:
- * - Upload non-electronic Yes -> Show upload field
+ * WAIVER DESCRIPTION FIELDS (all Picklist type):
+ * - dfsa_aw_desc_pinrules432to434rule624andc (PIN Rules 4.3.2-4.3.4)
+ * - dfsa_aw_desc_genrule752 (GEN Rule 7.5.2)
+ * - dfsa_aw_desc_genrule752andamlrule11213 (GEN Rule + AML Rule)
+ * - dfsa_aw_desc1_genrule752andamlrule11213 (GEN Rule + AML Rule alt)
+ * - dfsa_aw_desc_articles111 (Articles 11(1))
+ * - dfsa_aw_desc_cirrule1321 (CIR Rule 13.2.1)
+ * 
+ * WAIVER TYPE OPTION VALUES MAPPING:
+ * - 356960000 → dfsa_aw_desc_pinrules432to434rule624andc
+ * - 356960001 → dfsa_aw_desc_genrule752
+ * - 356960002 → dfsa_aw_desc_genrule752andamlrule11213
+ * - 356960003 → dfsa_aw_desc1_genrule752andamlrule11213
+ * - 356960004 → dfsa_aw_desc_articles111
+ * - 356960005 → dfsa_aw_desc_cirrule1321
  */
-

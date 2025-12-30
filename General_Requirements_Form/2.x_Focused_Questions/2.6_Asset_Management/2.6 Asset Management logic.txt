@@ -1,0 +1,404 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span> <br><span class='stepnumber'>(5/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+   $('#dfsa_am_typicalaverageasamultiplepleasespecify').attr('placeholder', "Please specify")
+   $('#dfsa_am_geographicalareastypicallypleasespecify').attr('placeholder', "Please specify")
+   $('#dfsa_am_pleasespecify3').attr('placeholder', "Please specify")
+   $('#dfsa_am_pleasespecify').attr('placeholder', "Please specify")
+   $('#dfsa_am_pleaseprovidedetailsoftheindexorindices').attr('placeholder', "Please provide details of the Index or Indices ")
+   $('#dfsa_am_provideadetailedexplanationofinstructions').attr('placeholder', "Provide a Detailed Explanation")
+   $('#dfsa_am_pleaseexplainhowinvestmentdetailswillbed').attr('placeholder', "Please explain how investment details will be made.")
+   $('#dfsa_am_providefurtherinformation').attr('placeholder', "Please provide further information.");
+    $('#dfsa_am_fundmanagers').attr('placeholder', "Enter the fund manager count");
+    $('#dfsa_am_fundadministrators').attr('placeholder', "Enter the investment managers headcount");
+    $('#dfsa_am_frontofficestaffinvestmentadvisors').attr('placeholder', "Enter the investment advisors headcount");
+    $('#dfsa_am_frontofficestaffinvestorrelations').attr('placeholder', "Enter the investor relations headcount");
+    $('#dfsa_am_frontofficestaffothersfunctions').attr('placeholder', " Enter the fund others functions headcount");
+    $('#dfsa_am_middlebackofficestafffundadministrators').attr('placeholder', "Enter the fund administrators headcount");
+    $('#dfsa_am_middlebackofficestaffcustodyservices').attr('placeholder', "Enter the custody services headcount");
+    $('#dfsa_am_middlebackofficestaffothersfunctions').attr('placeholder', "Enter the others functions headcount");
+    $('#dfsa_am_supportstaffhumanresources').attr('placeholder', "Enter the human resources headcount");
+    $('#dfsa_am_finance').attr('placeholder', "Enter the finance headcount");
+    $('#dfsa_am_supportstaffit').attr('placeholder', "Enter the IT headcount");
+    $('#dfsa_am_supportstaffothersfunctions').attr('placeholder', "Enter the others functions headcount");
+});
+
+// Business Activities Section
+$(document).ready(function() {
+    // Initially check the selected radio buttons and hide/show the relevant rows on page load
+    toggleLeverageRow();
+    toggleOtherLeverageRow();  // Add this to handle the leverage dropdown on page load
+    toggleGeographicalAreaRow();
+    toggleBenchmarkingRow();
+
+    // Listen for changes on the "Will the applicant firm employ leverage..." radio button
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_willtheapplicantfirmemployleverageasa']").change(function() {
+        toggleLeverageRow();
+        toggleOtherLeverageRow();  // Recheck if "Other" was selected in leverage dropdown
+    });
+
+    // Listen for changes on the leverage type dropdown
+    $("#dfsa_am_pleaseselectthetypicalleverageasamultip").change(function() {
+        toggleOtherLeverageRow();  // Recheck the "Other" leverage option after dropdown value changes
+    });
+
+    // Listen for changes on the geographical area selection
+    $("#cr5f7_whichgeographicalareatypicallywillinvest_Container").on("change", function() {
+        toggleGeographicalAreaRow();
+    });
+
+    $("#dfsa_am_fromanoperationalperspectivedoestheapp_Container").on("change", function() {
+        toggleoperationalperspectiverow();
+    });
+
+    // $("#dfsa_am_assetmanagement_howarethesefeespaid").on("change", function() {
+    //     toggleofeesPaymentrow();
+    // });
+    
+
+    // Listen for changes on the benchmarking radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_am_assetmanagement_hasanindexprindicesbeen']").change(function() {
+        toggleBenchmarkingRow();
+    });
+
+    // Function to hide/show the next row based on the "Leverage" radio selection
+    function toggleLeverageRow() {
+        if ($("#cr5f7_willtheapplicantfirmemployleverageasa_0").prop("checked")) {
+            // Hide the next rows if "No" is selected for leverage
+            $("tr").has("#dfsa_am_pleaseselectthetypicalleverageasamultip").hide(); 
+            $("tr").has("#dfsa_am_typicalaverageasamultiplepleasespecify").hide();
+        } else {
+            // Show the first row if "Yes" is selected for leverage
+            $("tr").has("#dfsa_am_pleaseselectthetypicalleverageasamultip").show();
+            $("tr").has("#dfsa_am_typicalaverageasamultiplepleasespecify").hide();  // Keep second row hidden initially
+        }
+    }
+
+    // Function to show the second row only if "Other" is selected in the leverage type dropdown
+    function toggleOtherLeverageRow() {
+        // Check if the "Yes" option for leverage is selected and if "Other" is selected in the leverage type dropdown
+        if ($("#cr5f7_willtheapplicantfirmemployleverageasa_1").prop("checked") && $("#dfsa_am_pleaseselectthetypicalleverageasamultip_11").prop("checked")) {
+            // Show the second row if "Other" is selected
+            $("tr").has("#dfsa_am_typicalaverageasamultiplepleasespecify").show();
+        } else {
+            // Hide the second row if any other value is selected
+            $("tr").has("#dfsa_am_typicalaverageasamultiplepleasespecify").hide();
+        }
+    }
+
+    // Function to show/hide the geographical area row based on "Other" selection
+    function toggleGeographicalAreaRow() {
+        // Check if the "Other" geographical area is selected
+        var isOtherSelected = false;
+        $('#cr5f7_whichgeographicalareatypicallywillinvest_Container input[type="checkbox"]').each(function() {
+            if ($(this).is(':checked') && $(this).val() === "612320017") {
+                isOtherSelected = true;
+            }
+        });
+
+        // Show or hide the row for specifying geographical area based on the "Other" selection
+        if (isOtherSelected) {
+            $("tr").has("#dfsa_am_geographicalareastypicallypleasespecify").show();
+        } else {
+            $("tr").has("#dfsa_am_geographicalareastypicallypleasespecify").hide();
+        }
+
+        onChangeEventQ210(); 
+        $('#dfsa_aretheseinstructionsrecordedinwriting').on("change", onChangeEventQ210);
+
+        // onChangeEventQ217(); 
+        // $('#dfsa_am_assetmanagement_howarethesefeespaid').on("change", onChangeEventQ217);
+    }
+
+    //Q210 logic
+    function onChangeEventQ210() {
+      var Q210 = $('#dfsa_aretheseinstructionsrecordedinwriting').find("input[type='radio']:checked").val();
+      if (Q210 === '0') {
+        $("table[data-name='Information_regarding'] tr:eq(5)").show(); 
+      } else {
+        $("table[data-name='Information_regarding'] tr:eq(5)").hide(); 
+      }
+    }
+
+    //Q217 logic
+    // function onChangeEventQ217() {
+    //   var Q217 = $('#dfsa_am_assetmanagement_howarethesefeespaid').find("input[type='radio']:checked").val();
+    //   if (Q217 === '612320002') {
+    //     $("table[data-name='Information_regarding'] tr:eq(13)").show(); 
+    //   } else {
+    //     $("table[data-name='Information_regarding'] tr:eq(13)").hide(); 
+    //   }
+    // }
+    
+
+    function toggleoperationalperspectiverow() {
+        var isOtherSelected = false;
+        $('#dfsa_am_fromanoperationalperspectivedoestheapp_Container input[type="checkbox"]').each(function() {
+            if ($(this).is(':checked') && $(this).val() === "612320012") {
+                isOtherSelected = true;
+            }
+        });
+
+        // Show or hide the row for specifying geographical area based on the "Other" selection
+        if (isOtherSelected) {
+            $("tr").has("#dfsa_am_pleasespecify").show();
+        } else {
+            $("tr").has("#dfsa_am_pleasespecify").hide();
+        }
+    }
+
+    // function toggleofeesPaymentrow() {
+    //     var isOtherSelected = false;
+    //     $('#dfsa_am_assetmanagement_howarethesefeespaid_Container input[type="radio"]').each(function() {
+    //         if ($(this).is(':checked') && $(this).val() === "612320002") {
+    //             isOtherSelected = true;
+    //         }
+    //     });
+
+    //     // Show or hide the row for specifying geographical area based on the "Other" selection
+    //     if (isOtherSelected) {
+    //         $("tr").has("#dfsa_am_thesefeespaidpleasespecify").show();
+    //     } else {
+    //         $("tr").has("#dfsa_am_thesefeespaidpleasespecify").hide();
+    //     }
+    // }
+    
+
+    // Function to show/hide the row based on "Has an index/indices been selected for benchmarking?"
+    function toggleBenchmarkingRow() {
+        if ($("#dfsa_am_assetmanagement_hasanindexprindicesbeen_1").prop("checked")) {
+            // Show the next row if "Yes" is selected
+            $("tr").has("#dfsa_am_pleaseprovidedetailsoftheindexorindices").show();
+        } else {
+            // Hide the next row if "No" is selected
+            $("tr").has("#dfsa_am_pleaseprovidedetailsoftheindexorindices").hide();
+        }
+    }
+});
+
+// Business model section
+$(document).ready(function() {
+    // Initially check the selected radio buttons and hide/show the relevant rows on page load
+    toggleExperienceRow();
+    toggleDIFCRow();
+    toggleInvestmentCommitteeRow();
+
+    // Listen for changes on the "Does the applicant firm have any previous experience" radio button
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_am_assetmanagement_doestheapplicantfirmhavean']").change(function() {
+        toggleExperienceRow();
+    });
+
+    // Listen for changes on the "Will the investment team be based in the DIFC?" radio button
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_willtheinvestmentteamwillbebasedinthe']").change(function() {
+        toggleDIFCRow();
+    });
+
+    // Listen for changes on the "Will the applicant firm have an investment committee?" radio button
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_am_assetmanagement_willtheapplicantfirmhavea']").change(function() {
+        toggleInvestmentCommitteeRow();
+    });
+
+    // Function to hide/show the next row based on the "Does the applicant firm have any previous experience" radio selection
+    function toggleExperienceRow() {
+        if ($("#dfsa_am_assetmanagement_doestheapplicantfirmhavean_0").prop("checked")) {
+            // Hide the next row if "No" is selected
+            $("tr").has("#dfsa_am_providefurtherinformation").hide(); // Replace with the actual row ID to show/hide
+        } else {
+            // Show the next row if "Yes" is selected
+            $("tr").has("#dfsa_am_providefurtherinformation").show();
+        }
+    }
+
+    // Function to hide/show the next row based on "Will the investment team be based in the DIFC?" radio selection
+    function toggleDIFCRow() {
+        if ($("#cr5f7_willtheinvestmentteamwillbebasedinthe_1").prop("checked")) {
+            // hide the next row if "Yes" is selected
+            $("tr").has("#dfsa_am_pleaseexplainhowinvestmentdetailswillbed").hide(); // Replace with the actual row ID to show/hide
+        } else {
+            // show the next row if "No" is selected
+            $("tr").has("#dfsa_am_pleaseexplainhowinvestmentdetailswillbed").show();
+        }
+    }
+
+    // Function to hide/show the next row based on "Will the applicant firm have an investment committee?" radio selection
+    function toggleInvestmentCommitteeRow() {
+        if ($("#dfsa_am_assetmanagement_willtheapplicantfirmhavea_0").prop("checked")) {
+            // Hide the next row if "No" is selected
+            $("tr").has("#cr5f7_assets_upload22_label").hide(); // Replace with the actual row ID to show/hide
+        } else {
+            // Show the next row if "Yes" is selected
+            $("tr").has("#cr5f7_assets_upload22_label").show();
+        }
+    }
+});
+
+// Information regarding the role of the Authorised Firm and Associated Entities Section
+$(document).ready(function() {
+    // Initially check if "Other" is selected and show the next row if needed
+    toggleOtherRow();
+
+    // Initially check if "Yes" or "No" is selected for the new radio groups and show/hide rows accordingly
+    toggleInstructionRow();
+    toggleAdviceRow();
+
+    // Initially check the selection for the "In relation to any delegated services" multi-select control
+    toggleDelegatedServicesRows();
+    toggleDelegatedServicesPaymentRow();
+
+    // Listen for changes in the checkbox selection for "Other"
+    $("#dfsa_am_fromanoperationalperspectivedoestheapp_Container").change(function() {
+        toggleOtherRow();
+    });
+
+    // Listen for changes in the "Does the Applicant Firm receive any instructions?" radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_am_doestheapplicantfirmareceiveanyinstru']").change(function() {
+        toggleInstructionRow();
+    });
+
+    // Listen for changes in the "Does the Applicant Firm receive advice and reports?" radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_am_doestheapplicantfirmreceiveadviceandre']").change(function() {
+        toggleAdviceRow();
+    });
+
+    // Listen for changes in the "In relation to any delegated services" multi-select control
+    $("#dfsa_am_assetmanagement_inrelationtoanydelegatedse_Container").change(function() {
+        toggleDelegatedServicesRows();
+        toggleDelegatedServicesPaymentRow();
+    });
+
+    // Listen for changes in the checkbox selection for "Other" in  Delegated Services
+    $("#dfsa_am_assetmanagement_inrelationtoanydelegatedse_Container").change(function() {
+        toggleDelegatedServicesOtherDetailsRow();
+    });
+
+    // Listen for changes in the radio button selection for "Is the applicant firm paid for these delegated services by the Fund Manager?"
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_am_assetmanagement_istheapplicantfirmpaidfor']").change(function() {
+        toggleDelegatedServicesPaymentRow();
+    });
+
+    // Bind change once
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_am_assetmanagement_howarethesefeespaid']").change(function() {
+        toggleOtherFeesRow();
+        // var selectedVal = $(this).val();
+        // if (selectedVal === "612320002") {
+        //     $("tr").has("#dfsa_am_thesefeespaidpleasespecify").show();
+        // } else {
+        //     $("tr").has("#dfsa_am_thesefeespaidpleasespecify").hide();
+        // }
+    });
+
+    function toggleOtherFeesRow() {
+        if ($("#dfsa_am_assetmanagement_howarethesefeespaid_2").prop("checked")) {
+            // Show the next row if "Other" is selected
+            $("tr").has("#dfsa_am_thesefeespaidpleasespecify").show();
+        } else {
+            // Hide the next row if "Other" is not selected
+            $("tr").has("#dfsa_am_thesefeespaidpleasespecify").hide();
+        }
+    }
+
+
+    // Function to toggle the visibility of the next row based on "Other" checkbox selection
+    function toggleOtherRow() {
+        if ($("#dfsa_am_fromanoperationalperspectivedoestheapp_item13").prop("checked")) {
+            // Show the next row if "Other" is selected
+            $("tr").has("#dfsa_am_pleasespecify").show();
+        } else {
+            // Hide the next row if "Other" is not selected
+            $("tr").has("#dfsa_am_pleasespecify").hide();
+        }
+    }
+
+    // Function to toggle visibility of next 2 rows based on the "Receive any instructions?" radio selection
+    function toggleInstructionRow() {
+        if ($("#dfsa_am_doestheapplicantfirmareceiveanyinstru_1").prop("checked")) {
+            // Show the next 2 rows if "Yes" is selected
+            $("tr").has("#dfsa_am_provideadetailedexplanationofinstructions, #dfsa_am_aretheseinstructionsrecordedinwriting").show();  // Replace with actual next tr IDs
+        } else {
+            // Hide the next 2 rows if "No" is selected
+            $("tr").has("#dfsa_am_provideadetailedexplanationofinstructions, #dfsa_am_aretheseinstructionsrecordedinwriting").hide();  // Replace with actual next tr IDs
+        }
+    }
+
+    // Function to toggle visibility of the next row based on the "Receive advice and reports?" radio selection
+    function toggleAdviceRow() {
+        if ($("#dfsa_am_doestheapplicantfirmreceiveadviceandre_1").prop("checked")) {
+            // Show the next row if "Yes" is selected
+            $("tr").has("#dfsa_am_aretheseinstructionsrecordedinwriting2").show();  // Replace with actual next tr ID
+        } else {
+            // Hide the next row if "No" is selected
+            $("tr").has("#dfsa_am_aretheseinstructionsrecordedinwriting2").hide();  // Replace with actual next tr ID
+        }
+    }
+
+// Function to toggle visibility of the next 4 rows based on the "In relation to any delegated services" multi-select control selection
+function toggleDelegatedServicesRows() {
+    // Define an array of the row selectors that we need to toggle
+    var rowsToToggle = [
+        "#dfsa_am_pleasespecify3",
+        "#dfsa_am_doestheapplicantfirmhaveamandateforenga",
+        "#dfsa_am_assetmanagement_istheapplicantfirmpaidfor",
+        "#dfsa_am_assetmanagement_howarethesefeespaid",
+        // "#dfsa_am_thesefeespaidpleasespecify"
+    ];
+
+    // Loop through each checkbox in the multi-select container
+    var isAnyItemSelected = false;
+    $("#dfsa_am_assetmanagement_inrelationtoanydelegatedse_Container input[type='checkbox']").each(function() {
+        if ($(this).is(':checked')) {
+            isAnyItemSelected = true;
+        }
+    });
+
+    // Show or hide the rows based on whether any item is selected
+    if (isAnyItemSelected) {
+        // Show the next rows if any checkbox is selected
+        rowsToToggle.forEach(function(row) {
+            $("tr").has(row).show();  // Show rows based on specific selectors
+        });
+    } else {
+        // Hide the next rows if no checkbox is selected
+        rowsToToggle.forEach(function(row) {
+            $("tr").has(row).hide();  // Hide rows based on specific selectors
+        });
+    }
+}
+
+    function toggleDelegatedServicesOtherDetailsRow() {
+        if ($("#dfsa_am_assetmanagement_inrelationtoanydelegatedse_item5").prop("checked")) {
+            // Show the next row if "Other" is selected
+            $("tr").has("#dfsa_am_pleasespecify3").show();
+        } else {
+            // Hide the next row if "Other" is not selected
+            $("tr").has("#dfsa_am_pleasespecify3").hide();
+        }
+    }
+
+    // Function to toggle visibility of the rows based on the selection of the radio button "Yes/No"
+    function toggleDelegatedServicesPaymentRow() {
+        var isAnyItemSelected = false;
+        $("#dfsa_am_assetmanagement_inrelationtoanydelegatedse_Container input[type='checkbox']").each(function() {
+            if ($(this).is(':checked')) {
+                isAnyItemSelected = true;
+           }
+        });
+
+        if (isAnyItemSelected && ($("#dfsa_am_assetmanagement_istheapplicantfirmpaidfor_1").prop("checked"))) {
+            // Show the rows if "Yes" is selected
+            $("tr").has("#dfsa_am_assetmanagement_howarethesefeespaid").show();
+            
+        } else {
+            // Hide the rows if "No" is selected
+            $("tr").has("#dfsa_am_assetmanagement_howarethesefeespaid").hide();
+            $("tr").has("#dfsa_am_thesefeespaidpleasespecify").hide();
+            
+            
+            
+        }
+    }
+
+
+
+   
+});

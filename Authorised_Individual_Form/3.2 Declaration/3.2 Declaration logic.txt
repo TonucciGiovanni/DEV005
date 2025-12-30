@@ -1,0 +1,829 @@
+//
+$(document).ready(function () {
+    // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(4/4 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(1/3 steps completed)</span></li></ol></div>");
+
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+    $('#dfsa_nameofdesignatedindividualauthorisedtomaked').attr('placeholder','Name of designated individual authorised to make declaration:');
+
+    // Ensure Q165 (Upload File Question) is hidden by default
+    $('#dfsa_uploadafilecandidate').closest('tr').css('display', 'none');
+
+    // Attach the change event listener to Q164
+    $('#dfsa_ifnoisselectedanelectronicsignaturemustbe').on("change", handleQ164Change);
+
+    // Initialize visibility on page load
+    handleQ164Change();
+
+});
+
+function handleQ164Change() {
+    // Get the value of Q164
+    var q164Value = $('#dfsa_ifnoisselectedanelectronicsignaturemustbe').find("input[type='radio']:checked").val();
+
+    // Define the field for Q165
+    var q165Field = $('#dfsa_uploadafilecandidate').closest('tr');
+
+    // Show or hide Q165 based on Q164's value
+    if (q164Value === "1") { // Assuming "1" represents "Yes"
+        q165Field.css('display', 'table-row'); // Show Q165
+        console.log("Q164: Yes selected. Q165 displayed.");
+    } else {
+        q165Field.css('display', 'none'); // Hide Q165
+        console.log("Q164: No or no value selected. Q165 hidden.");
+    }
+
+    // Log Q164's value for debugging
+    console.log("Selected value for Q164:", q164Value);
+}
+
+//
+$(document).ready(function () {
+    // Call the function on page load to ensure default state
+    onChangeEventQ167();
+
+    // Bind the change event to Question 167
+    $('#dfsa_pleaseselectthebasisofyourauthoritytosign').on('change', onChangeEventQ167);
+});
+
+function onChangeEventQ167() {
+    // Get the selected value of Question 167
+    var varChangeQ167 = $('#dfsa_pleaseselectthebasisofyourauthoritytosign').val();
+
+    // Log the value to check what is being captured
+    console.log("Selected Q167 Value:", varChangeQ167);
+
+    // Check if the selected value matches "5" for 'Other'
+    if (varChangeQ167 === "356960004") {
+        // Show Question 168
+        $('#dfsa_pleaseprovidedetails').closest('tr').css('display', 'table-row');
+        console.log("Question 168 is now visible.");
+    } else {
+        // Hide Question 168
+        $('#dfsa_pleaseprovidedetails').closest('tr').css('display', 'none');
+        console.log("Question 168 is now hidden.");
+    }
+}
+
+// Ensure Q168 is hidden by default
+$('#dfsa_pleaseprovidedetails').closest('tr').css('display', 'none');
+
+
+//
+$(document).ready(function () {
+    // Ensure Q172 (Upload File Question) is hidden by default
+    $('#dfsa_uploadafilecandidate2').closest('tr').css('display', 'none');
+
+    // Attach the change event listener to Q171
+    $('#dfsa_alternativelyisanuploaded').on("change", handleQ171Change);
+
+    // Initialize visibility on page load
+    handleQ171Change();
+});
+
+function handleQ171Change() {
+    // Get the value of Q171
+    var q171Value = $('#dfsa_alternativelyisanuploaded').find("input[type='radio']:checked").val();
+
+    // Define the field for Q172
+    var q172Field = $('#dfsa_uploadafilecandidate2').closest('tr');
+
+    // Show or hide Q172 based on Q171's value
+    if (q171Value === "1") { // Assuming "1" represents "Yes"
+        q172Field.css('display', 'table-row'); // Show Q172
+        console.log("Q171: Yes selected. Q172 displayed.");
+    } else {
+        q172Field.css('display', 'none'); // Hide Q172
+        console.log("Q171: No or no value selected. Q172 hidden.");
+    }
+
+    // Log Q171's value for debugging
+    console.log("Selected value for Q171:", q171Value);
+}
+
+// Cross-step Conditional logic based on selection in step 1.1 Applicant Info
+$(document).ready(function () {
+    var entityId = getQueryParam("id"); // Get record ID from URL
+
+    if (!entityId) {
+        console.log("No record ID found in URL, skipping UI updates.");
+        // Optionally, you might want to hide all conditional sections by default here
+        // if no ID is present, or show a message.
+        $('tr').has('#dfsa_iacknowledgethatarepresentativeofficeisper2').hide();
+        $('tr').has('#dfsa_iacknowledgethatasaprincipalrepresentative2').hide();
+        return;
+    }
+
+    var fetchUrl = "/_api/dfsa_authorised_individuals(" + entityId + ")?$select=dfsa_ai_pleaseindicatethefunctionsthecandidate";
+
+    console.log("Fetching all necessary data from URL:", fetchUrl);
+
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        dataType: "json",
+        success: function (data) {
+            console.log("Successfully fetched all data for entity ID " + entityId + ":", JSON.stringify(data, null, 2));
+            if (data) {
+                // Call individual UI update functions, passing the fetched data
+                updateDeclarationRows(data);
+            } else {
+                console.warn("Received empty data object from main API call for entity ID " + entityId + ".");
+                // Optionally, hide all sections if data is empty/null
+                $('tr').has('#dfsa_iacknowledgethatarepresentativeofficeisper2').hide();
+                $('tr').has('#dfsa_iacknowledgethatasaprincipalrepresentative2').hide();
+            }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            console.error("Fatal Error fetching main data for entity ID " + entityId + ":", { status: textStatus, error: errorThrown, response: xhr ? xhr.responseText : 'N/A' });
+            // Consider hiding all conditional sections or showing an error message to the user
+             $('tr').has('#dfsa_iacknowledgethatarepresentativeofficeisper2').hide();
+             $('tr').has('#dfsa_iacknowledgethatasaprincipalrepresentative2').hide();
+        }
+    });
+});
+
+// Function to update the "Long Term Insurance" Fieldset visibility
+function updateDeclarationRows(data) {
+    var functionsValue = data["dfsa_ai_pleaseindicatethefunctionsthecandidate"];
+
+    console.log(functionsValue);
+
+
+    var targetPrincipalRepValue = 356960000;
+    var targetMLROPrincipalRepValue = 356960002;
+
+    var isCorrectFunction = ((functionsValue === targetPrincipalRepValue) || (functionsValue === targetMLROPrincipalRepValue));
+
+
+    var $repOfficeColumn = $('tr').has('#dfsa_iacknowledgethatarepresentativeofficeisper2');
+    var $principalRepColumn = $('tr').has('#dfsa_iacknowledgethatasaprincipalrepresentative2');
+
+    if (($repOfficeColumn.length === 0) || ($principalRepColumn.length === 0)) {
+        console.warn("Could not find column. Check selector.");
+        return;
+    }
+
+    if (isCorrectFunction) {
+        console.log("Condition met: Showing columns");
+        $repOfficeColumn.show();
+        $principalRepColumn.show();
+    } else {
+        console.log("Condition not met: Hiding columns");
+        $repOfficeColumn.hide();
+        $principalRepColumn.hide();
+    }
+}
+
+
+// safeAjax function
+function safeAjax(ajaxOptions) { 
+
+    var deferredAjax = $.Deferred(); 
+
+
+    shell.getTokenDeferred().done(function (token) { 
+
+        if (!ajaxOptions.headers) { 
+
+            $.extend(ajaxOptions, { 
+
+                headers: { "__RequestVerificationToken": token } 
+
+            }); 
+
+        } else { 
+
+            ajaxOptions.headers["__RequestVerificationToken"] = token; 
+
+        } 
+
+        $.ajax(ajaxOptions) 
+
+            .done(function (data, textStatus, jqXHR) { 
+
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve); 
+
+            }) 
+
+            .fail(deferredAjax.reject); 
+
+    }).fail(function () { 
+
+        deferredAjax.rejectWith(this, arguments); 
+
+    }); 
+
+  
+
+    return deferredAjax.promise(); 
+
+} 
+
+
+// Function to get query parameters from the URL 
+
+function getQueryParam(param) { 
+
+    var urlParams = new URLSearchParams(window.location.search); 
+
+    return urlParams.get(param); 
+
+}
+
+
+// to handle sign validation..
+
+// $(document).ready(function () {
+//     // Attach the validation function to the "Next" button
+//     $('#NextButton').on('click', function (event) {
+//         var isSignatureProvided = Xrm.Page.getAttribute("dfsa_signatureoffidaiif").getValue() !== null;
+//         var isFileUploaded = Xrm.Page.getAttribute("dfsa_uploadafilecandidate_input_file").getValue() !== null;
+
+//         console.log("Signature provided: ", isSignatureProvided);
+//         console.log("File uploaded: ", isFileUploaded);
+
+//         // If neither signature nor file is provided, block the action
+//         if (!isSignatureProvided && !isFileUploaded) {
+//             event.preventDefault(); // Prevent moving to the next step
+//             alert('You must provide either a signature or upload a file to proceed.');
+//             console.log("Form submission blocked.");
+//             return false; // Ensure the action is halted
+//         }
+
+//         console.log("Validation passed. Proceeding to the next step.");
+//     });
+// });
+
+
+
+
+
+// $(document).ready(function() {
+// $("table[data-name='declaration_by_the_candidate']").before("<div class='description desc-custom' id='outsourcing_int'><p>Declaration by the candidate:</p></div>");
+//  if (window.location.search.indexOf('submitted') !== -1) {
+//          $("#EntityFormView :input").prop("disabled", true);
+//          $("button").hide();
+//         }
+// });
+
+// $(document).ready(function () {
+//     onChangeEventQ164();
+// $('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').on("change", onChangeEventQ164);
+// });
+ 
+// function onChangeEventQ164() {
+//     var varChangeQ164 = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').find("input[type='radio']:checked").val();
+//     if (varChangeQ164 == 1) {
+//       $("table[data-name='upload_a_file']").parent().show();
+//     }
+//     else {
+//        $("table[data-name='upload_a_file']").parent().hide();
+ 
+//     }
+ 
+// };
+
+// $(document).ready(function () {
+//     onChangeEventQ167();
+//     $('#dfsa__aiprf_fpq_pleaseselectthebasisof').on("change", onChangeEventQ167);
+// });
+ 
+// function onChangeEventQ167() {
+//     var varChangeQ167 = $('#dfsa__aiprf_fpq_pleaseselectthebasisof').val();
+//     if (varChangeQ167 == "356960004") {
+//        $('#dfsa_aiprf_d_pleaseprovidedetailsdaf').parent().parent().show();
+//     } else {
+//        $('#dfsa_aiprf_d_pleaseprovidedetailsdaf').parent().parent().hide();
+//     }
+// };
+
+// $(document).ready(function () {
+//     onChangeEventQ171();
+// $('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').on("change", onChangeEventQ171);
+// });
+ 
+// function onChangeEventQ171() {
+//     var varChangeQ171 = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').find("input[type='radio']:checked").val();
+//     if (varChangeQ171 == 1) {
+//       $("table[data-name='upload_a_file_candidate']").parent().show();
+//     }
+//     else {
+//        $("table[data-name='upload_a_file_candidate']").parent().hide();
+ 
+//     }
+ 
+// };
+
+// $(document).ready(function() {
+//     const dfsa_aiprf_d_uploadafiilecandidate_input_file = document.getElementById('dfsa_aiprf_d_uploadafiilecandidate_input_file');
+//  // Set the desired file types for the accept attribute
+
+// dfsa_aiprf_d_uploadafiilecandidate_input_file.addEventListener('change', (event) => {
+//   const file = event.target.files[0];
+
+//   if (!file) {
+//     return; // No file selected
+//   }
+
+//   const allowedExtensions = [
+//     'jpg',
+//     'jpeg',
+//     'png',
+//     'gif',
+//     'mp4',
+//     'mov',
+//     'wmv',
+//     'doc',
+//     'docx',
+//     'xls',
+//     'txt',
+//     'xlsx',
+//     'pdf'
+//   ];
+
+//   const extension = file.name.split('.').pop().toLowerCase();
+//   if (!allowedExtensions.includes(extension)) {
+//       event.preventDefault();
+//     alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+//     event.target.value = null;
+//     dfsa_aiprf_d_uploadafiilecandidate_input_file.value = null;
+//    const  dfsa_aiprf_d_uploadafiilecandidate_delete_button = document.getElementById('dfsa_aiprf_d_uploadafiilecandidate_delete_button');
+
+     
+//      deleteFile( dfsa_aiprf_d_uploadafiilecandidate_delete_button , 'dfsa_aiprf_d_uploadafiilecandidate');
+//     // Clear file selection
+//     return;
+//   }
+
+//   // Process the valid file (e.g., upload to server)
+// });
+
+// const dfsa_aiprf_d_uploadafilecandidated_input_file = document.getElementById('dfsa_aiprf_d_uploadafilecandidated_input_file');
+//  // Set the desired file types for the accept attribute
+
+// dfsa_aiprf_d_uploadafilecandidated_input_file.addEventListener('change', (event) => {
+//   const file = event.target.files[0];
+
+//   if (!file) {
+//     return; // No file selected
+//   }
+
+//   const allowedExtensions = [
+//     'jpg',
+//     'jpeg',
+//     'png',
+//     'gif',
+//     'mp4',
+//     'mov',
+//     'wmv',
+//     'doc',
+//     'docx',
+//     'xls',
+//     'txt',
+//     'xlsx',
+//     'pdf'
+//   ];
+
+//   const extension = file.name.split('.').pop().toLowerCase();
+//   if (!allowedExtensions.includes(extension)) {
+//       event.preventDefault();
+//     alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+//     event.target.value = null;
+//     dfsa_aiprf_d_uploadafilecandidated_input_file.value = null;
+//    const  dfsa_aiprf_d_uploadafilecandidated_delete_button = document.getElementById('dfsa_aiprf_d_uploadafilecandidated_delete_button');
+
+     
+//      deleteFile( dfsa_aiprf_d_uploadafilecandidated_delete_button , 'dfsa_aiprf_d_uploadafilecandidated');
+//     // Clear file selection
+//     return;
+//   }
+
+//   // Process the valid file (e.g., upload to server)
+// });
+
+
+
+//  // Handle button visibility based on user type
+//        var button = $("#NextButton"); // Select button element with ID "NextButton"
+//     var baseUrl = window.location.origin + "/_api/contacts({{user.id}})";
+//   debugger;
+//     // Hide button initially
+//     button.hide();
+  
+//     // Use $.getJSON for simpler JSON retrieval
+//     $.getJSON(baseUrl)
+//       .done(function(response) {
+//         if (response.dfsa_usertype && response.dfsa_usertype === 356960000) {
+//           // User type matches, keep button hidden
+//           return;
+//         }
+  
+//         // User type doesn't match, show the button
+//         button.show();
+//       })
+//       .fail(function(error) {
+//         console.error("Error fetching data:", error);
+//       });
+  
+//   });
+
+// $(document).ready(function () {
+//     onChangeEvent1();
+//     $('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').on("change", onChangeEvent1);
+// });
+
+// function onChangeEvent1() {
+//     var varChange = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').find("input[type='radio']:checked").val();
+//     if (varChange == 1) {
+//        $("table[data-name='upload_file_section_1']").parent().show();
+//     } else {
+//        $("table[data-name='upload_file_section_1']").parent().hide();
+//     }
+// };
+
+// $(document).ready(function () {
+//     onChangeEvent2();
+//     $('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').on("change", onChangeEvent2);
+// });
+
+// function onChangeEvent2() {
+//     var varChange = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').find("input[type='radio']:checked").val();
+//     if (varChange == 1) {
+//        $("table[data-name='upload_file_2']").parent().show();
+//     } else {
+//        $("table[data-name='upload_file_2']").parent().hide();
+//     }
+// };
+
+
+// Working sln 1
+// $(document).ready(function () {
+//     // Add event validator if Page_Validators is defined
+//     if (typeof (Page_Validators) == 'undefined') return;
+
+//     // Create new validator for the signature field
+//     var newValidator = document.createElement('span');
+//     newValidator.style.display = "none";
+//     newValidator.id = "signatureFieldValidator";
+//     newValidator.controltovalidate = "dfsa_signatureofd1aif"; // ID of the signature field
+//     newValidator.errormessage = "Signature is a required field when 'No' is selected.";
+//     newValidator.evaluationfunction = function () {
+//         // Check if 'No' radio button is selected
+//         if ($('#dfsa_ifnoisselectedanelectronicsignaturemustbe_0').is(':checked')) {
+//             // Validate that the signature field is not empty
+//             var signatureValue = $('#dfsa_signatureofd1aif').val(); // Replace with the correct ID
+//             return signatureValue !== "";
+//         }
+//         return true; // If 'Yes' is selected, skip validation
+//     };
+//     Page_Validators.push(newValidator);
+
+//     // Handle changes to the radio buttons
+//     $('#dfsa_ifnoisselectedanelectronicsignaturemustbe_0').change(function () {
+//         if (this.checked) {
+//             $('#dfsa_signatureofd1aif').attr('aria-required', "true"); // Make the field required
+//             $('#dfsa_signatureofd1aif').parent().prev().addClass("required");
+//         }
+//     });
+
+//     $('#dfsa_ifnoisselectedanelectronicsignaturemustbe_1').change(function () {
+//         if (this.checked) {
+//             $('#dfsa_signatureofd1aif').attr('aria-required', "false"); // Remove required attribute
+//             $('#dfsa_signatureofd1aif').parent().prev().removeClass("required");
+//         }
+//     });
+
+//     // Optional: Add form validation on submit
+//     $('form').on('submit', function (e) {
+//         if ($('#dfsa_ifnoisselectedanelectronicsignaturemustbe_0').is(':checked')) {
+//             var signatureValue = $('#dfsa_signatureofd1aif').val();
+//             if (!signatureValue) {
+//                 alert('Signature is required when "No" is selected.');
+//                 e.preventDefault(); // Prevent form submission
+//             }
+//         }
+//     });
+// });
+
+// Working sln 2
+$(document).ready(function () {
+    // Function to toggle visibility and validation of signature fields
+    function toggleSignatureField(fieldId, labelId, radioNoId, radioYesId) {
+        if ($(radioNoId).is(':checked')) {
+            $(fieldId).attr('aria-required', "true"); // Make required
+            $(labelId).addClass("required"); // Add required class
+            addAsterisk(labelId); // Add asterisk
+            $(fieldId).closest("tr").show(); // Show row
+        } else {
+            $(fieldId).attr('aria-required', "false"); // Remove required attribute
+            $(labelId).removeClass("required"); // Remove required class
+            removeAsterisk(labelId); // Remove asterisk
+            $(fieldId).closest("tr").hide(); // Hide row
+        }
+    }
+
+    // Initialize signature validation
+    function initializeSignatureValidation(signatureFieldId, validatorId, radioNoId, errorMessage) {
+        if (typeof (Page_Validators) == 'undefined') return;
+
+        var newValidator = document.createElement('span');
+        newValidator.style.display = "none";
+        newValidator.id = validatorId;
+        newValidator.controltovalidate = signatureFieldId.substring(1);
+        newValidator.errormessage = errorMessage;
+        newValidator.evaluationfunction = function () {
+            if ($(radioNoId).is(':checked')) {
+                return $(signatureFieldId).val() !== "";
+            }
+            return true;
+        };
+        Page_Validators.push(newValidator);
+    }
+
+    // Function to add/remove asterisks
+    function addAsterisk(labelSelector) {
+        if (!$(labelSelector).find('.required-asterisk').length) {
+            $(labelSelector).append('<span class="required-asterisk" style="color: #bf2e1a;"> *</span>');
+        }
+    }
+
+    function removeAsterisk(labelSelector) {
+        $(labelSelector).find('.required-asterisk').remove();
+    }
+
+    // Toggle first signature field (Candidate Declaration)
+    toggleSignatureField(
+        "#dfsa_signatureofd1aif",
+        "#dfsa_signatureofd1aif_label",
+        "#dfsa_ifnoisselectedanelectronicsignaturemustbe_0",
+        "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1"
+    );
+
+    // Toggle second signature field (Authorised Firm Declaration)
+    toggleSignatureField(
+        "#dfsa_signatureofd2aif",
+        "#dfsa_signatureofd2aif_label",
+        "#dfsa_alternativelyisanuploaded_0",
+        "#dfsa_alternativelyisanuploaded_1"
+    );
+
+    // Attach event listeners for radio buttons
+    $('#dfsa_ifnoisselectedanelectronicsignaturemustbe_0, #dfsa_ifnoisselectedanelectronicsignaturemustbe_1').change(function () {
+        toggleSignatureField(
+            "#dfsa_signatureofd1aif",
+            "#dfsa_signatureofd1aif_label",
+            "#dfsa_ifnoisselectedanelectronicsignaturemustbe_0",
+            "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1"
+        );
+    });
+
+    $('#dfsa_alternativelyisanuploaded_0, #dfsa_alternativelyisanuploaded_1').change(function () {
+        toggleSignatureField(
+            "#dfsa_signatureofd2aif",
+            "#dfsa_signatureofd2aif_label",
+            "#dfsa_alternativelyisanuploaded_0",
+            "#dfsa_alternativelyisanuploaded_1"
+        );
+    });
+
+    // Initialize validation for both signature fields with specific error messages
+    initializeSignatureValidation(
+        "#dfsa_signatureofd1aif", 
+        "signatureFieldValidator1", 
+        "#dfsa_ifnoisselectedanelectronicsignaturemustbe_0", 
+        "Electronic Signature under Candidate Declaration is required when 'No' is selected."
+    );
+
+    initializeSignatureValidation(
+        "#dfsa_signatureofd2aif", 
+        "signatureFieldValidator2", 
+        "#dfsa_alternativelyisanuploaded_0", 
+        "Electronic Signature under Authorised Firm Declaration is required when 'No' is selected."
+    );
+
+    // Form validation on submit with correct error messages
+    $('form').on('submit', function (e) {
+        var errors = [];
+
+        // Validate first signature field (Candidate Declaration)
+        if ($('#dfsa_ifnoisselectedanelectronicsignaturemustbe_0').is(':checked') && !$('#dfsa_signatureofd1aif').val()) {
+            errors.push('Electronic Signature under Candidate Declaration is required when "No" is selected.');
+        }
+
+        // Validate second signature field (Authorised Firm Declaration)
+        if ($('#dfsa_alternativelyisanuploaded_0').is(':checked') && !$('#dfsa_signatureofd2aif').val()) {
+            errors.push('Electronic Signature under Authorised Firm Declaration is required when "No" is selected.');
+        }
+
+        // If errors exist, prevent form submission and alert the user
+        if (errors.length > 0) {
+            alert(errors.join("\n"));
+            e.preventDefault();
+        }
+    });
+
+    // Ensure the correct state is applied on page load
+    toggleSignatureField(
+        "#dfsa_signatureofd1aif",
+        "#dfsa_signatureofd1aif_label",
+        "#dfsa_ifnoisselectedanelectronicsignaturemustbe_0",
+        "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1"
+    );
+
+    toggleSignatureField(
+        "#dfsa_signatureofd2aif",
+        "#dfsa_signatureofd2aif_label",
+        "#dfsa_alternativelyisanuploaded_0",
+        "#dfsa_alternativelyisanuploaded_1"
+    );
+});
+
+// Future working sln 3 which will include validation for file uploads
+// $(document).ready(function () {
+//     // Function to toggle visibility and validation of signature fields
+//     function toggleSignatureField(fieldId, labelId, radioNoId, radioYesId) {
+//         if ($(radioNoId).is(':checked')) {
+//             $(fieldId).attr('aria-required', "true"); // Make required
+//             $(labelId).addClass("required"); // Add required class
+//             addAsterisk(labelId); // Add asterisk
+//             $(fieldId).closest("tr").show(); // Show row
+//         } else {
+//             $(fieldId).attr('aria-required', "false"); // Remove required attribute
+//             $(labelId).removeClass("required"); // Remove required class
+//             removeAsterisk(labelId); // Remove asterisk
+//             $(fieldId).closest("tr").hide(); // Hide row
+//         }
+//     }
+
+//     // Function to toggle visibility and validation of upload fields
+//     function toggleUploadField(fileRow, fileInputId, labelId, radioYesId) {
+//         if ($(radioYesId).is(':checked')) {
+//             $(fileRow).show(); // Show upload row
+//             $(fileInputId).attr('aria-required', "true"); // Make required
+//             addAsterisk(labelId); // Add asterisk
+//         } else {
+//             $(fileRow).hide(); // Hide upload row
+//             $(fileInputId).attr('aria-required', "false"); // Remove required attribute
+//             removeAsterisk(labelId); // Remove asterisk
+//         }
+//     }
+
+//     // Function to add/remove asterisks
+//     function addAsterisk(labelSelector) {
+//         if (!$(labelSelector).find('.required-asterisk').length) {
+//             $(labelSelector).append('<span class="required-asterisk" style="color: #bf2e1a;"> *</span>');
+//         }
+//     }
+
+//     function removeAsterisk(labelSelector) {
+//         $(labelSelector).find('.required-asterisk').remove();
+//     }
+
+//     // Initialize validation for signatures
+//     function initializeSignatureValidation(signatureFieldId, validatorId, radioNoId, errorMessage) {
+//         if (typeof (Page_Validators) == 'undefined') return;
+
+//         var newValidator = document.createElement('span');
+//         newValidator.style.display = "none";
+//         newValidator.id = validatorId;
+//         newValidator.controltovalidate = signatureFieldId.substring(1);
+//         newValidator.errormessage = errorMessage;
+//         newValidator.evaluationfunction = function () {
+//             if ($(radioNoId).is(':checked')) {
+//                 return $(signatureFieldId).val() !== "";
+//             }
+//             return true;
+//         };
+//         Page_Validators.push(newValidator);
+//     }
+
+//     // Initialize validation for file uploads
+//     function initializeFileValidation(fileInputId, validatorId, radioYesId, errorMessage) {
+//         if (typeof (Page_Validators) == 'undefined') return;
+
+//         var newValidator = document.createElement('span');
+//         newValidator.style.display = "none";
+//         newValidator.id = validatorId;
+//         newValidator.controltovalidate = fileInputId.substring(1);
+//         newValidator.errormessage = errorMessage;
+//         newValidator.evaluationfunction = function () {
+//             if ($(radioYesId).is(':checked')) {
+//                 return $(fileInputId).val() !== "";
+//             }
+//             return true;
+//         };
+//         Page_Validators.push(newValidator);
+//     }
+
+//     // Toggle first signature field (Candidate Declaration)
+//     toggleSignatureField(
+//         "#dfsa_signatureofd1aif",
+//         "#dfsa_signatureofd1aif_label",
+//         "#dfsa_ifnoisselectedanelectronicsignaturemustbe_0",
+//         "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1"
+//     );
+
+//     // Toggle second signature field (Authorised Firm Declaration)
+//     toggleSignatureField(
+//         "#dfsa_signatureofd2aif",
+//         "#dfsa_signatureofd2aif_label",
+//         "#dfsa_alternativelyisanuploaded_0",
+//         "#dfsa_alternativelyisanuploaded_1"
+//     );
+
+//     // Toggle Candidate File Upload
+//     toggleUploadField(
+//         $("#dfsa_uploadafilecandidate_input_file").closest("tr"),
+//         "#dfsa_uploadafilecandidate_input_file",
+//         "#dfsa_uploadafilecandidate_label",
+//         "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1"
+//     );
+
+//     // Toggle Authorised Firm File Upload
+//     toggleUploadField(
+//         $("#dfsa_uploadafilecandidate_input_file").closest("tr"),
+//         "#dfsa_uploadafilecandidate_input_file",
+//         "#dfsa_uploadafilecandidate_label",
+//         "#dfsa_alternativelyisanuploaded_1"
+//     );
+
+//     // Attach event listeners for radio buttons
+//     $('#dfsa_ifnoisselectedanelectronicsignaturemustbe_0, #dfsa_ifnoisselectedanelectronicsignaturemustbe_1').change(function () {
+//         toggleSignatureField(
+//             "#dfsa_signatureofd1aif",
+//             "#dfsa_signatureofd1aif_label",
+//             "#dfsa_ifnoisselectedanelectronicsignaturemustbe_0",
+//             "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1"
+//         );
+//         toggleUploadField(
+//             $("#dfsa_uploadafilecandidate_input_file").closest("tr"),
+//             "#dfsa_uploadafilecandidate_input_file",
+//             "#dfsa_uploadafilecandidate_label",
+//             "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1"
+//         );
+//     });
+
+//     $('#dfsa_alternativelyisanuploaded_0, #dfsa_alternativelyisanuploaded_1').change(function () {
+//         toggleSignatureField(
+//             "#dfsa_signatureofd2aif",
+//             "#dfsa_signatureofd2aif_label",
+//             "#dfsa_alternativelyisanuploaded_0",
+//             "#dfsa_alternativelyisanuploaded_1"
+//         );
+//         toggleUploadField(
+//             $("#dfsa_uploadafilecandidate_input_file").closest("tr"),
+//             "#dfsa_uploadafilecandidate_input_file",
+//             "#dfsa_uploadafilecandidate_label",
+//             "#dfsa_alternativelyisanuploaded_1"
+//         );
+//     });
+
+//     // Initialize validation for both signature fields
+//     initializeSignatureValidation(
+//         "#dfsa_signatureofd1aif",
+//         "signatureFieldValidator1",
+//         "#dfsa_ifnoisselectedanelectronicsignaturemustbe_0",
+//         "Electronic Signature under Candidate Declaration is required when 'No' is selected."
+//     );
+
+//     initializeSignatureValidation(
+//         "#dfsa_signatureofd2aif",
+//         "signatureFieldValidator2",
+//         "#dfsa_alternativelyisanuploaded_0",
+//         "Electronic Signature under Authorised Firm Declaration is required when 'No' is selected."
+//     );
+
+//     // Initialize validation for both file uploads
+//     initializeFileValidation(
+//         "#dfsa_uploadafilecandidate_input_file",
+//         "fileValidatorCandidate",
+//         "#dfsa_ifnoisselectedanelectronicsignaturemustbe_1",
+//         "Candidate File Upload is required when 'Yes' is selected."
+//     );
+
+//     initializeFileValidation(
+//         "#dfsa_uploadafilecandidate_input_file",
+//         "fileValidatorFirm",
+//         "#dfsa_alternativelyisanuploaded_1",
+//         "Authorised Firm File Upload is required when 'Yes' is selected."
+//     );
+
+//     // Form validation on submit
+//     $('form').on('submit', function (e) {
+//         var errors = [];
+
+//         if ($('#dfsa_ifnoisselectedanelectronicsignaturemustbe_1').is(':checked') && !$('#dfsa_uploadafilecandidate_input_file').val()) {
+//             errors.push('Candidate File Upload is required when "Yes" is selected.');
+//         }
+
+//         if ($('#dfsa_alternativelyisanuploaded_1').is(':checked') && !$('#dfsa_uploadafilecandidate_input_file').val()) {
+//             errors.push('Authorised Firm File Upload is required when "Yes" is selected.');
+//         }
+
+//         if (errors.length > 0) {
+//             alert(errors.join("\n"));
+//             e.preventDefault();
+//         }
+//     });
+// });

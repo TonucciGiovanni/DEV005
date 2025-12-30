@@ -1,0 +1,77 @@
+$(document).ready(function() {
+  // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(2/2 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(1/2 steps completed)</span></li></ol></div>");
+  $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li></ol></div>");
+     
+});
+
+
+$(document).ready(function() {
+    // Function to get current record ID from URL
+    // function getRecordId() {
+    //     const urlParams = new URLSearchParams(window.location.search);
+    //     return urlParams.get('id');
+    // }
+    
+    // Add export button to your form actions
+    // setTimeout(function() {
+    //     const recordId = getRecordId();
+    //     if (recordId) {
+    //         $('.actions, .form-actions, .btn-group').last().after(`
+    //             <div role="group" class="btn-group entity-action-button" style="margin-left: 10px;">
+    //                 <a href="/profile/application-export?id=${recordId}" target="_blank" class="btn btn-info">
+    //                     <i class="fa fa-file-text-o"></i> View Complete Application
+    //                 </a>
+    //             </div>
+    //         `);
+    //     }
+    // }, 1000);
+});
+
+
+$(document).ready(function () {
+  var button = $('#NextButton'); // Select button element with ID "NextButton"
+
+  var baseUrl = window.location.origin + '/_api/contacts({{user.id}})';
+  // Hide button initially
+  button.hide();
+
+  // Use $.getJSON for simpler JSON retrieval
+  $.getJSON(baseUrl)
+    .done(function (response) {
+      if (response.dfsa_usertype && response.dfsa_usertype === 356960000) {
+        // User type matches, keep button hidden
+        return;
+      }
+      // User type doesn't match, show the button
+      button.show();
+    })
+    .fail(function (error) {
+      console.error('Error fetching data:', error);
+    });
+});
+
+
+$(document).ready(function () {
+  $('.actions .col-md-6').append(
+    '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;"><button type="button" class="btn button pdf-btn" style="background-color: #a29061; border-color: #a29061; color: #fff;"><i class="fa fa-download" aria-hidden="true"></i> Download PDF</button></div>'
+  );
+
+  // You can add cursor: not-allowed; to both rules below if you don't want user to submit
+  $('<style>')
+    .prop('type', 'text/css')
+    .html(
+      `
+    .pdf-btn {
+      background-color: #a29061 !important;
+      border-color: #a29061 !important;
+      color: #fff !important;
+    }
+    .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
+      background-color: #bf2e1a !important;
+      border-color: #bf2e1a !important;
+      color: #fff !important;
+    }
+  `
+    )
+    .appendTo('head');
+});

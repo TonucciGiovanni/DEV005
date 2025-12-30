@@ -1,0 +1,492 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.5 Insurance Management/Intermediation - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.5 Insurance Management/Intermediation <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> dfsa_insuranceintermediationinsurancemanagement | <strong>Model-Driven Form:</strong> Insurance Intermediation, Insurance Management</p>
+        
+        <form id="WebFormPanel">
+            <h2>Insurance Intermediation, Insurance Management</h2>
+            <div class='section'><strong>Introduction</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_name' name='dfsa_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_thissectionappearsasyouhaveselectedarequi'> This section appears as you have selected a requi  </label>
+                <input type='text' class='field-input' id='dfsa_thissectionappearsasyouhaveselectedarequi' name='dfsa_thissectionappearsasyouhaveselectedarequi' />
+                <div class='metadata-info'>Attribute: <code>dfsa_thissectionappearsasyouhaveselectedarequi</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>Insurance Intermediation</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_thatyouhavereviewedandunderstoodtheinsur'>II_That you have reviewed and understood the insur  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_thatyouhavereviewedandunderstoodtheinsur' name='dfsa_ii_thatyouhavereviewedandunderstoodtheinsur'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_thatyouhavereviewedandunderstoodtheinsur</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_thatyouhavereadcobrules712andifneces'>II_That you have read COB Rules 7.12 and, if neces  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_thatyouhavereadcobrules712andifneces' name='dfsa_ii_thatyouhavereadcobrules712andifneces'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_thatyouhavereadcobrules712andifneces</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasetickthosethatapplytoclarifywhic'>Please tick those that apply to clarify whic  </label>
+                <select class='field-input' id='dfsa_pleasetickthosethatapplytoclarifywhic' name='dfsa_pleasetickthosethatapplytoclarifywhic'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasetickthosethatapplytoclarifywhic</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasetickthosethatapplytostatewhichclasse'>Please tick those that apply to state which classe  </label>
+                <select class='field-input' id='dfsa_pleasetickthosethatapplytostatewhichclasse' name='dfsa_pleasetickthosethatapplytostatewhichclasse'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasetickthosethatapplytostatewhichclasse</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidefurtherdetails'>Please provide further Details  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidefurtherdetails' name='dfsa_pleaseprovidefurtherdetails' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidefurtherdetails</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_willyouenterintoinsuranceagencyagreements'>Will you enter into Insurance Agency Agreements  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_willyouenterintoinsuranceagencyagreements' name='dfsa_willyouenterintoinsuranceagencyagreements'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_willyouenterintoinsuranceagencyagreements</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Insurer_Intermediation_Subgrid1'>Insurer_Intermediation_Subgrid1  </label>
+                <input type='text' class='field-input' id='Insurer_Intermediation_Subgrid1' name='Insurer_Intermediation_Subgrid1' />
+                <div class='metadata-info'>Attribute: <code>Insurer_Intermediation_Subgrid1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_asyouareseekinginsuranceintermediationandin'>As you are seeking Insurance Intermediation and In  </label>
+                <input type='text' class='field-input' id='dfsa_asyouareseekinginsuranceintermediationandin' name='dfsa_asyouareseekinginsuranceintermediationandin' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_asyouareseekinginsuranceintermediationandin</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasetickthosethatapplytoshowifyouwillb'>Please tick those that apply to show if you will b  </label>
+                <select class='field-input' id='dfsa_pleasetickthosethatapplytoshowifyouwillb' name='dfsa_pleasetickthosethatapplytoshowifyouwillb'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasetickthosethatapplytoshowifyouwillb</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsoftheproposedpricingact'>Please provide details of the proposed pricing act  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailsoftheproposedpricingact' name='dfsa_pleaseprovidedetailsoftheproposedpricingact' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsoftheproposedpricingact</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsoftheproposedclaimsmana'>Please provide details of the proposed claims mana  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailsoftheproposedclaimsmana' name='dfsa_pleaseprovidedetailsoftheproposedclaimsmana' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsoftheproposedclaimsmana</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsoftheproposedplacement'>Please provide details of the proposed placement  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailsoftheproposedplacement' name='dfsa_pleaseprovidedetailsoftheproposedplacement' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsoftheproposedplacement</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsoftheproposeunderwriting'>Please provide details of the propose underwriting  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailsoftheproposeunderwriting' name='dfsa_pleaseprovidedetailsoftheproposeunderwriting' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsoftheproposeunderwriting</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsoftheproposedprovidinga'>Please provide details of the proposed providing a  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailsoftheproposedprovidinga' name='dfsa_pleaseprovidedetailsoftheproposedprovidinga' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsoftheproposedprovidinga</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseclarifyifyouwillbeactingasaninsuran'>Please clarify if you will be acting as an insuran  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseclarifyifyouwillbeactingasaninsuran' name='dfsa_pleaseclarifyifyouwillbeactingasaninsuran'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Re(insurer) companies</option>
+                    <option value='356960001'>Policyholders</option>
+                    <option value='356960002'>Both</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseclarifyifyouwillbeactingasaninsuran</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Insurance_Intermediation_Subgrid2'>Insurance_Intermediation_Subgrid2  </label>
+                <input type='text' class='field-input' id='Insurance_Intermediation_Subgrid2' name='Insurance_Intermediation_Subgrid2' />
+                <div class='metadata-info'>Attribute: <code>Insurance_Intermediation_Subgrid2</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Insurance Agency</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='statecode'>Status <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='statecode' name='statecode'>
+                    <option value=''>-- Select --</option>
+                    <option value='0'>Active</option>
+                    <option value='1'>Inactive</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>statecode</code> | Type: StateType</div>
+            </div>
+            <div class='section'><strong>Insurance Management</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_thatyouhavereviewedandunderstoodthe'>II_That you have reviewed and understood the  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_thatyouhavereviewedandunderstoodthe' name='dfsa_ii_thatyouhavereviewedandunderstoodthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_thatyouhavereviewedandunderstoodthe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_thatyouhavereadcobrules712andif'>II_That you have read COB Rules 7,12 and, if  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_thatyouhavereadcobrules712andif' name='dfsa_ii_thatyouhavereadcobrules712andif'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_thatyouhavereadcobrules712andif</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasetickthosethatapplytoclarifywhichoft'>Please tick those that apply to clarify which of t  </label>
+                <select class='field-input' id='dfsa_pleasetickthosethatapplytoclarifywhichoft' name='dfsa_pleasetickthosethatapplytoclarifywhichoft'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasetickthosethatapplytoclarifywhichoft</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasetickthosethatapplytoclarifywhichclas'>Please tick those that apply to clarify which clas  </label>
+                <select class='field-input' id='dfsa_pleasetickthosethatapplytoclarifywhichclas' name='dfsa_pleasetickthosethatapplytoclarifywhichclas'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasetickthosethatapplytoclarifywhichclas</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidefurtherdetailsinsurancemanagemen'>Please provide further Details Insurance Managemen  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidefurtherdetailsinsurancemanagemen' name='dfsa_pleaseprovidefurtherdetailsinsurancemanagemen' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidefurtherdetailsinsurancemanagemen</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_willyouenterintoinsurancemanagement'>Will you Enter into Insurance Management  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_willyouenterintoinsurancemanagement' name='dfsa_willyouenterintoinsurancemanagement'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_willyouenterintoinsurancemanagement</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Insurer_Management_Subgrid3'>Insurer_Management_Subgrid3  </label>
+                <input type='text' class='field-input' id='Insurer_Management_Subgrid3' name='Insurer_Management_Subgrid3' />
+                <div class='metadata-info'>Attribute: <code>Insurer_Management_Subgrid3</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_wheretheinsurersaboveareauthorisedtounderwr'>Where the insurers above are authorised to underwr  </label>
+                <input type='text' class='field-input' id='dfsa_wheretheinsurersaboveareauthorisedtounderwr' name='dfsa_wheretheinsurersaboveareauthorisedtounderwr' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_wheretheinsurersaboveareauthorisedtounderwr</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_wheretheinsurersabovearenotauthorisedtound'>Where the insurers above are not authorised to und  </label>
+                <input type='text' class='field-input' id='dfsa_wheretheinsurersabovearenotauthorisedtound' name='dfsa_wheretheinsurersabovearenotauthorisedtound' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_wheretheinsurersabovearenotauthorisedtound</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Insurance_Management_Subgrid4'>Insurance_Management_Subgrid4  </label>
+                <input type='text' class='field-input' id='Insurance_Management_Subgrid4' name='Insurance_Management_Subgrid4' />
+                <div class='metadata-info'>Attribute: <code>Insurance_Management_Subgrid4</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_asyouareseekinginsuranceintermediation'>As you are seeking Insurance Intermediation  </label>
+                <input type='text' class='field-input' id='dfsa_asyouareseekinginsuranceintermediation' name='dfsa_asyouareseekinginsuranceintermediation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_asyouareseekinginsuranceintermediation</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Long Term Insurance Endorsement</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_thedefinitionoflongterminsurancecontract'>II_The definition of Long-Term Insurance contract   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_thedefinitionoflongterminsurancecontract' name='dfsa_ii_thedefinitionoflongterminsurancecontract'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_thedefinitionoflongterminsurancecontract</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_thedefinitionofgeneralinsurancecontractin'>II_The definition of General Insurance contract in  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_thedefinitionofgeneralinsurancecontractin' name='dfsa_ii_thedefinitionofgeneralinsurancecontractin'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_thedefinitionofgeneralinsurancecontractin</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_thedefinitionofcontractofinsuranceinthe'>II_The definition of contract of Insurance in the   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_thedefinitionofcontractofinsuranceinthe' name='dfsa_ii_thedefinitionofcontractofinsuranceinthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_thedefinitionofcontractofinsuranceinthe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ii_theapplicantwilladviseandarrangeonbothl'>II_The applicant will advise and arrange on both L  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ii_theapplicantwilladviseandarrangeonbothl' name='dfsa_ii_theapplicantwilladviseandarrangeonbothl'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ii_theapplicantwilladviseandarrangeonbothl</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_withrespecttoadvisingonorarrangingrightsun'>With respect to advising on or arranging Rights un  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_withrespecttoadvisingonorarrangingrightsun' name='dfsa_withrespecttoadvisingonorarrangingrightsun'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_withrespecttoadvisingonorarrangingrightsun</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideadescriptionoftheirexpertise'>Please provide a description of their expertise  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovideadescriptionoftheirexpertise' name='dfsa_pleaseprovideadescriptionoftheirexpertise' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideadescriptionoftheirexpertise</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Holding Insurance Monies</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_whenareyouproposingtobeginholdinginsurance'>When are you proposing to begin holding insurance  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_whenareyouproposingtobeginholdinginsurance' name='dfsa_whenareyouproposingtobeginholdinginsurance'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>At licensing</option>
+                    <option value='356960001'>Within 3 months of obtaining a license</option>
+                    <option value='356960002'>Within 6 months of obtaining a license</option>
+                    <option value='356960003'>Within 12 months of obtaining a license</option>
+                    <option value='356960004'>Within 12 months of obtaining a license Greater than 12 months/not currently planned</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_whenareyouproposingtobeginholdinginsurance</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasetickthosethatapplytoclarifywhichtyp'> Please tick those that apply to clarify which typ  </label>
+                <select class='field-input' id='dfsa_pleasetickthosethatapplytoclarifywhichtyp' name='dfsa_pleasetickthosethatapplytoclarifywhichtyp'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasetickthosethatapplytoclarifywhichtyp</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasefullyexplaintherationaleforseekingah'>Please fully explain the Rationale for seeking a h  </label>
+                <input type='text' class='field-input' id='dfsa_pleasefullyexplaintherationaleforseekingah' name='dfsa_pleasefullyexplaintherationaleforseekingah' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasefullyexplaintherationaleforseekingah</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_istheaboverationaleformallydocumentedinyour'>Is the above rationale formally documented in your  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_istheaboverationaleformallydocumentedinyour' name='dfsa_istheaboverationaleformallydocumentedinyour'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_istheaboverationaleformallydocumentedinyour</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplainwhyaboverationalefullydocumente'>Please explain why above rationale fully documente  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplainwhyaboverationalefullydocumente' name='dfsa_pleaseexplainwhyaboverationalefullydocumente' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplainwhyaboverationalefullydocumente</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_haveyouidentifiedaneligiblebankwhereyouwil'>Have you identified an Eligible Bank where you wil  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_haveyouidentifiedaneligiblebankwhereyouwil' name='dfsa_haveyouidentifiedaneligiblebankwhereyouwil'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_haveyouidentifiedaneligiblebankwhereyouwil</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsofthebankandaccount'>Please provide details of the  Bank and Account  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailsofthebankandaccount' name='dfsa_pleaseprovidedetailsofthebankandaccount' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsofthebankandaccount</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplainwhyaneligiblebankhasnotbeeni'>Please explain why an Eligible Bank has not been i  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplainwhyaneligiblebankhasnotbeeni' name='dfsa_pleaseexplainwhyaneligiblebankhasnotbeeni' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplainwhyaneligiblebankhasnotbeeni</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_havearrangementsbeenmadeforproducinganinsur'>Have arrangements been made for producing an Insur  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_havearrangementsbeenmadeforproducinganinsur' name='dfsa_havearrangementsbeenmadeforproducinganinsur'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_havearrangementsbeenmadeforproducinganinsur</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsoftheauditor'>Please provide details of the Auditor.  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailsoftheauditor' name='dfsa_pleaseprovidedetailsoftheauditor' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsoftheauditor</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideanexplanation'>Please provide an explanation.  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovideanexplanation' name='dfsa_pleaseprovideanexplanation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideanexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Holding_Insurance_Monies_Subgrid5'>Holding_Insurance_Monies_Subgrid5  </label>
+                <input type='text' class='field-input' id='Holding_Insurance_Monies_Subgrid5' name='Holding_Insurance_Monies_Subgrid5' />
+                <div class='metadata-info'>Attribute: <code>Holding_Insurance_Monies_Subgrid5</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_haveappropriatestaffbeenrecruitedtomanagein'>Have appropriate staff been recruited to manage In  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_haveappropriatestaffbeenrecruitedtomanagein' name='dfsa_haveappropriatestaffbeenrecruitedtomanagein'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_haveappropriatestaffbeenrecruitedtomanagein</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_haveappropriatestaffbeenrecruited'>Have appropriate staff been recruited  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_haveappropriatestaffbeenrecruited' name='dfsa_haveappropriatestaffbeenrecruited'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_haveappropriatestaffbeenrecruited</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideanexplanationandindicationupon'>Please provide an explanation and indication upon   </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovideanexplanationandindicationupon' name='dfsa_pleaseprovideanexplanationandindicationupon' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideanexplanationandindicationupon</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideanoverviewoftherecruitmentproc'>Please provide an overview of the recruitment proc  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovideanoverviewoftherecruitmentproc' name='dfsa_pleaseprovideanoverviewoftherecruitmentproc' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideanoverviewoftherecruitmentproc</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasebrieflydescribehowstaffwillbetrained'>Please briefly describe how staff will be trained   </label>
+                <input type='text' class='field-input' id='dfsa_pleasebrieflydescribehowstaffwillbetrained' name='dfsa_pleasebrieflydescribehowstaffwillbetrained' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasebrieflydescribehowstaffwillbetrained</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_brieflydescribeseniormanagementsresponsibilit'>Briefly describe senior management's responsibilit  </label>
+                <input type='text' class='field-input' id='dfsa_brieflydescribeseniormanagementsresponsibilit' name='dfsa_brieflydescribeseniormanagementsresponsibilit' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_brieflydescribeseniormanagementsresponsibilit</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadaprocessflowchartforhowinsuran'>Please upload a process flow chart for how insuran  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadaprocessflowchartforhowinsuran' name='dfsa_pleaseuploadaprocessflowchartforhowinsuran' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadaprocessflowchartforhowinsuran</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr25'>Data Sync - GR 2.5 Visbility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr25' name='dfsa_datasyncgr25'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr25</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr26visibility'>Data Sync - GR 2.6 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr26visibility' name='dfsa_datasyncgr26visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr26visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr27visibility'>Data Sync - GR 2.7 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr27visibility' name='dfsa_datasyncgr27visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr27visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr210visibility'>Data Sync - GR 2.10 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr210visibility' name='dfsa_datasyncgr210visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr210visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr211visibility'>Data Sync - GR 2.11 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr211visibility' name='dfsa_datasyncgr211visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr211visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr213visibility'>Data Sync - GR 2.13 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr213visibility' name='dfsa_datasyncgr213visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr213visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214visibility'>Data Sync - GR 2.14 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr214visibility' name='dfsa_datasyncgr214visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

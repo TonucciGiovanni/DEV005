@@ -1,0 +1,181 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.2 Ownership Information - Representative Office Authorisation Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>1.2 Ownership Information</h1>
+        <p><strong>Form:</strong> Representative Office Authorisation Form</p>
+        <p><strong>Entity:</strong> dfsa_representativeofficeauthorisationformsd | <strong>Model-Driven Form:</strong> Representative Office Authorisation Form 5</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_name' name='dfsa_roaf_sd_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Shareholders information </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_sd_fi_uploadcompanyslatestfinancial'>upload the Parent company's latest financial  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_sd_fi_uploadcompanyslatestfinancial' name='dfsa_roaf_sd_fi_uploadcompanyslatestfinancial' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_sd_fi_uploadcompanyslatestfinancial</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_ROAF_Shareholder'>Subgrid_ROAF_Shareholder  </label>
+                <input type='text' class='field-input' id='Subgrid_ROAF_Shareholder' name='Subgrid_ROAF_Shareholder' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_ROAF_Shareholder</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_total_shareholders_percentage'>Total Shareholders Percentage  </label>
+                <input type='number' class='field-input' id='dfsa_roaf_total_shareholders_percentage' name='dfsa_roaf_total_shareholders_percentage' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_total_shareholders_percentage</code> | Type: DecimalType</div>
+            </div>
+            <div class='section'><strong>5-2. Ownership structure</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_pleaseuploadanorganigraminpdf'>Please upload an “organigram” in PDF  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_pleaseuploadanorganigraminpdf' name='dfsa_roaf_pleaseuploadanorganigraminpdf' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_pleaseuploadanorganigraminpdf</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Beneficial owners</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_ROAF_Beneficial_owners'>Subgrid_ROAF_Beneficial_owners  </label>
+                <input type='text' class='field-input' id='Subgrid_ROAF_Beneficial_owners' name='Subgrid_ROAF_Beneficial_owners' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_ROAF_Beneficial_owners</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_totalbeneficialowners_percentage'>Total Beneficial owners Percentage  </label>
+                <input type='number' class='field-input' id='dfsa_roaf_totalbeneficialowners_percentage' name='dfsa_roaf_totalbeneficialowners_percentage' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_totalbeneficialowners_percentage</code> | Type: DecimalType</div>
+            </div>
+            <div class='section'><strong>Controller Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_isacontrolleroftheapplicanta'>Is a Controller of the applicant a Controller BO  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_isacontrolleroftheapplicanta' name='dfsa_roaf_isacontrolleroftheapplicanta'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_isacontrolleroftheapplicanta</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_detailsapplicantacontrollerbo'>Details applicant a Controller BO  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_detailsapplicantacontrollerbo' name='dfsa_roaf_detailsapplicantacontrollerbo' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_detailsapplicantacontrollerbo</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_wouldauthorisationoftheapplicantbo'>Would Authorisation of the applicant BO  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_wouldauthorisationoftheapplicantbo' name='dfsa_roaf_wouldauthorisationoftheapplicantbo'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_wouldauthorisationoftheapplicantbo</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_detailedexplanationauthorisationbo'>Detailed explanation Authorisation BO  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_detailedexplanationauthorisationbo' name='dfsa_roaf_detailedexplanationauthorisationbo' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_detailedexplanationauthorisationbo</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Close Links</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_doestheapplicanthaveacloselinkbo'>Does the applicant have a close link BO  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_doestheapplicanthaveacloselinkbo' name='dfsa_roaf_doestheapplicanthaveacloselinkbo'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_doestheapplicanthaveacloselinkbo</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Please provide details about these entities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_namesdetailsabouttheseentitiesbo'>Name(s) Details about these entities BO  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_namesdetailsabouttheseentitiesbo' name='dfsa_roaf_namesdetailsabouttheseentitiesbo' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_namesdetailsabouttheseentitiesbo</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_businessundertakendetailsabout'>Business undertaken Details about entities BO  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_businessundertakendetailsabout' name='dfsa_roaf_businessundertakendetailsabout' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_businessundertakendetailsabout</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_whenestablisheddetailsaboutentities'>When established Details about entities BO  </label>
+                <input type='date' class='field-input' id='dfsa_roaf_whenestablisheddetailsaboutentities' name='dfsa_roaf_whenestablisheddetailsaboutentities' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_whenestablisheddetailsaboutentities</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_numberofstaffdetailsaboutentitiesbo'>Number of staff Details about entities BO  </label>
+                <input type='number' class='field-input' id='dfsa_roaf_numberofstaffdetailsaboutentitiesbo' name='dfsa_roaf_numberofstaffdetailsaboutentitiesbo' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_numberofstaffdetailsaboutentitiesbo</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_anyproposedbusinesslinkstothe'>Any proposed business links to the applicant BO  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_anyproposedbusinesslinkstothe' name='dfsa_roaf_anyproposedbusinesslinkstothe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_anyproposedbusinesslinkstothe</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Beneficial owners 6</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_willanycloselinksremainoperationalbo'>Will any close links remain operational BO  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_willanycloselinksremainoperationalbo' name='dfsa_roaf_willanycloselinksremainoperationalbo'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_willanycloselinksremainoperationalbo</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_detailsremainoperationaloncethe'>Details Remain Operational once the Applicant BO  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_detailsremainoperationaloncethe' name='dfsa_roaf_detailsremainoperationaloncethe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_detailsremainoperationaloncethe</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_wouldyouliketomakeanyadditional'>Would you like to make any additional comments BO  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_roaf_wouldyouliketomakeanyadditional' name='dfsa_roaf_wouldyouliketomakeanyadditional'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_wouldyouliketomakeanyadditional</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_roaf_detailsadditionalcomments'>Details additional comments  </label>
+                <input type='text' class='field-input' id='dfsa_roaf_detailsadditionalcomments' name='dfsa_roaf_detailsadditionalcomments' />
+                <div class='metadata-info'>Attribute: <code>dfsa_roaf_detailsadditionalcomments</code> | Type: StringType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,639 @@
+$(document).ready(function() {
+
+  // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(4/4 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(0/3 steps completed)</span></li></ol></div>");
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+
+  $('#dfsa_pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation ');
+  $('#cr5f7_q123pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation ');
+  $('#cr5f7_q125pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q127pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q129pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q129pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q129pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q129pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q131pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q133pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q135pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q137pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q139pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q141pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q143pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q145pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q147pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q149pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q151pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q153pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q155pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q157pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  $('#cr5f7_q159pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide a detailed explanation');
+  
+});
+
+
+$(document).ready(function(){
+    // 1. Hide all textarea rows initially
+    $('td.clearfix.cell.textarea.form-control-cell').closest('tr').hide();
+
+    // 2. Attach change event to all Yes/No radio buttons
+    $('.boolean-radio input[type="radio"]').on('change', function(){
+        var selectedValue = $(this).val();
+        var radioTr = $(this).closest('tr');
+        var textareaTr = radioTr.next('tr').find('td.clearfix.cell.textarea.form-control-cell').closest('tr');
+
+        if(selectedValue === '1') {
+            textareaTr.slideDown();
+        } else {
+            textareaTr.slideUp();
+            textareaTr.find('textarea').val('');
+        }
+    });
+
+    // 3. NEW: Smart initialization with session persistence
+const entityId = $("input[name='entityid']").val();
+const isNewRecord = !entityId || entityId === '00000000-0000-0000-0000-000000000000';
+
+// Create unique storage key for this form
+const storageKey = 'formState_' + window.location.pathname;
+
+// Function to save form state
+function saveFormState() {
+    const state = {};
+    // Save radio button states
+    $('.boolean-radio input[type="radio"]:checked').each(function() {
+        const name = $(this).attr('name');
+        state[name] = $(this).val();
+    });
+    // Save textarea visibility states
+    $('td.clearfix.cell.textarea.form-control-cell').closest('tr').each(function() {
+        const textareaId = $(this).find('textarea').attr('id');
+        if (textareaId) {
+            state[textareaId + '_visible'] = $(this).is(':visible');
+        }
+    });
+    sessionStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+// Function to restore form state
+function restoreFormState() {
+    const savedState = JSON.parse(sessionStorage.getItem(storageKey)) || {};
+    
+    // Restore radio button selections
+    Object.keys(savedState).forEach(key => {
+        if (!key.endsWith('_visible')) {
+            $(`input[name="${key}"][value="${savedState[key]}"]`).prop('checked', true);
+        }
+    });
+    
+    // Trigger change events to update UI
+    $('.boolean-radio input[type="radio"]:checked').trigger('change');
+    
+    // Restore textarea visibility states
+    $('td.clearfix.cell.textarea.form-control-cell').closest('tr').each(function() {
+        const textareaId = $(this).find('textarea').attr('id');
+        if (textareaId && savedState[textareaId + '_visible']) {
+            $(this).show();  // Show without animation
+        }
+    });
+    
+    // Restore file upload visibility
+    if ($('#dfsa_isthereanyotherinformationthatthecandidate_1').is(':checked')) {
+        fileUploadRow.show();
+    }
+}
+
+// Save state on radio change
+$('.boolean-radio input[type="radio"]').on('change', function() {
+    // Your existing show/hide logic remains here
+    var selectedValue = $(this).val();
+    var radioTr = $(this).closest('tr');
+    var textareaTr = radioTr.next('tr').find('td.clearfix.cell.textarea.form-control-cell').closest('tr');
+
+    if(selectedValue === '1') {
+        textareaTr.slideDown();
+    } else {
+        textareaTr.slideUp();
+        textareaTr.find('textarea').val('');
+    }
+    
+    // Save state after UI update
+    setTimeout(saveFormState, 100); // Small delay to ensure UI is updated
+});
+
+// Initialize form state
+if (sessionStorage.getItem(storageKey)) {
+    restoreFormState();
+} else if (isNewRecord) {
+    $('.boolean-radio input[type="radio"]').prop('checked', false);
+} else {
+    $('.boolean-radio input[type="radio"]:checked').trigger('change');
+}
+
+// Clear storage on form submit
+$('form').on('submit', function() {
+    sessionStorage.removeItem(storageKey);
+});
+});
+
+
+// $(document).ready(function () {
+//     // 1. Hide all textarea rows initially (to keep existing logic)
+//     $('td.clearfix.cell.textarea.form-control-cell').closest('tr').hide();
+
+//     // 2. Hide the file upload row initially using the label ID.
+//     var fileUploadRow = $('#dfsa_pleaseuploadanysupportingdocuments_label').closest('tr');
+//     fileUploadRow.hide();
+
+//     // 3. Attach change event to all Yes/No radio buttons
+//     $('.boolean-radio input[type="radio"]').on('change', function () {
+//         var selectedValue = $(this).val(); // "0" for No, "1" for Yes
+//         var radioTr = $(this).closest('tr'); // The <tr> containing the radio buttons
+//         var textareaTr = radioTr.next('tr').find('td.clearfix.cell.textarea.form-control-cell').closest('tr'); // The corresponding textarea row
+
+//         // Show or hide the related text field question
+//         if (selectedValue === '1') { // If "Yes" is selected
+//             textareaTr.slideDown(); // Show the text area field
+//         } else { // If "No" is selected
+//             textareaTr.slideUp(); // Hide the text area field.
+//             textareaTr.find('textarea').val(''); // Optionally clear the textarea value.
+//         }
+
+//         // 4. Show or hide file upload field based on "Other Relevant Information"
+//         var otherInfoSelected = $('input[name="other_relevant_information"]:checked').val();
+//         if (otherInfoSelected === '1') { // If "Yes" is selected for this specific question
+//             console.log("Yes selected for 'Other Relevant Information'. Showing file upload.");
+//             fileUploadRow.slideDown();
+//         } else {
+//             console.log("No selected for 'Other Relevant Information'. Hiding file upload.");
+//             fileUploadRow.slideUp();
+//         }
+//     });
+
+//     // 5. Set the initial state based on default radio selections
+//     $('.boolean-radio input[type="radio"]:checked').each(function () {
+//         $(this).trigger('change'); // Trigger change event on page load
+//     });
+// });
+
+// $(document).ready(function () {
+//     // 1. Hide all textarea rows initially.
+//     $('td.clearfix.cell.textarea.form-control-cell').closest('tr').hide();
+
+//     // 2. Hide the file upload row initially using a more accurate selector
+//     var fileUploadRow = $('#dfsa_pleaseuploadanysupportingdocuments_label').closest('tr');
+//     fileUploadRow.hide();
+
+//     // 3. Attach change event to all Yes/No radio buttons
+//     $('.boolean-radio input[type="radio"]').on('change', function () {
+//         var selectedValue = $(this).val(); // "0" for No, "1" for Yes
+//         var radioTr = $(this).closest('tr'); // The <tr> containing the radio buttons
+//         var textareaTr = radioTr.next('tr').find('td.clearfix.cell.textarea.form-control-cell').closest('tr'); // The corresponding textarea row
+
+//         // Show or hide the related text field question
+//         if (selectedValue === '1') { // If "Yes" is selected
+//             textareaTr.slideDown(); // Show the text area field
+//         } else { // If "No" is selected
+//             textareaTr.slideUp(); // Hide the text area field
+//             textareaTr.find('textarea').val(''); // Optionally clear the textarea value
+//         }
+//     });
+
+//     // 4. Attach specific event listener for "Other Relevant Information" question
+//     $('input[name="dfsa_isthereanyotherinformationthatthecandidate"]').on('change', function () {
+//         var otherInfoSelected = $(this).val();
+        
+//         if (otherInfoSelected === '1') { // If "Yes" is selected for this specific question
+//             console.log("Yes selected for 'Other Relevant Information'. Showing file upload.");
+//             fileUploadRow.slideDown();
+//         } else {
+//             console.log("No selected for 'Other Relevant Information'. Hiding file upload.");
+//             fileUploadRow.slideUp();
+//         }
+//     });
+
+//     // 5. Set the initial state based on default radio selections.
+//     $('.boolean-radio input[type="radio"]:checked').each(function () {
+//         $(this).trigger('change'); // Trigger change event on page load.
+//     });
+// });
+
+// $(document).ready(function () {
+//     // 1. Hide all textarea rows initially
+//     $('td.clearfix.cell.textarea.form-control-cell').closest('tr').hide();
+
+//     // 2. Hide the file upload row initially using the correct selector
+//     var fileUploadRow = $('#dfsa_pleaseuploadanysupportingdocuments_label').closest('tr');
+//     console.log("File upload row detected:", fileUploadRow.length > 0 ? "Yes" : "No");
+//     fileUploadRow.hide();
+
+//     // 3. Attach change event to all Yes/No radio buttons
+//     $('.boolean-radio input[type="radio"]').on('change', function () {
+//         var selectedValue = $(this).val(); // "0" for No, "1" for Yes
+//         var radioTr = $(this).closest('tr'); // The <tr> containing the radio buttons
+//         var textareaTr = radioTr.next('tr').find('td.clearfix.cell.textarea.form-control-cell').closest('tr'); // The corresponding textarea row
+
+//         // Show or hide the related text field question
+//         if (selectedValue === '1') { // If "Yes" is selected
+//             console.log("Showing textarea for:", radioTr);
+//             textareaTr.slideDown();
+//         } else { // If "No" is selected
+//             console.log("Hiding textarea for:", radioTr);
+//             textareaTr.slideUp();
+//             textareaTr.find('textarea').val('');
+//         }
+//     });
+
+//     // 4. Attach specific event listener for "Is there any other information..." question
+//     $('input[name="dfsa_isthereanyotherinformationthatthecandidate"]').on('change', function () {
+//         var otherInfoSelected = $('input[name="dfsa_isthereanyotherinformationthatthecandidate"]:checked').val();
+//         console.log("Other Relevant Information selection:", otherInfoSelected);
+
+//         if (otherInfoSelected === '1') { // If "Yes" is selected
+//             console.log("Yes selected for 'Other Relevant Information'. Showing file upload.");
+//             fileUploadRow.slideDown();
+//         } else {
+//             console.log("No selected for 'Other Relevant Information'. Hiding file upload.");
+//             fileUploadRow.slideUp();
+//         }
+//     });
+
+//     // 5. Ensure the initial state reflects pre-selected radio values
+//     $('.boolean-radio input[type="radio"]:checked').each(function () {
+//         $(this).trigger('change'); // Trigger change event on page load
+//     });
+
+//     // 6. Ensure "Other Relevant Information" logic is triggered on load.
+//     var preSelectedValue = $('input[name="dfsa_isthereanyotherinformationthatthecandidate"]:checked').val();
+//     console.log("Pre-selected value for 'Other Relevant Information':", preSelectedValue);
+//     if (preSelectedValue === '1') {
+//         fileUploadRow.show();
+//     } else {
+//         fileUploadRow.hide();
+//     }
+// });
+
+$(document).ready(function () {
+    // 1. Hide all textarea rows initially
+    $('td.clearfix.cell.textarea.form-control-cell').closest('tr').hide();
+
+    // 2. Hide the file upload row initially
+    var fileUploadRow = $('#dfsa_pleaseuploadanysupportingdocuments_label').closest('tr');
+    console.log("File upload row detected:", fileUploadRow.length > 0 ? "Yes" : "No");
+    fileUploadRow.hide();
+
+    // 3. Select radio buttons using their IDs instead of name
+    var otherInfoYes = $('#dfsa_isthereanyotherinformationthatthecandidate_1'); // "Yes" option
+    var otherInfoNo = $('#dfsa_isthereanyotherinformationthatthecandidate_0'); // "No" option
+
+    console.log("Other Relevant Information - Yes button detected:", otherInfoYes.length);
+    console.log("Other Relevant Information - No button detected:", otherInfoNo.length);
+
+    // 4. Attach change event to detect selection
+    $('#dfsa_isthereanyotherinformationthatthecandidate_0, #dfsa_isthereanyotherinformationthatthecandidate_1').on('change', function () {
+        var selectedValue = $(this).val();
+        console.log("Other Relevant Information selection:", selectedValue);
+
+        if (selectedValue === '1') { // If "Yes" is selected
+            console.log("Yes selected for 'Other Relevant Information'. Showing file upload.");
+            fileUploadRow.slideDown();
+        } else {
+            console.log("No selected for 'Other Relevant Information'. Hiding file upload.");
+            fileUploadRow.slideUp();
+        }
+    });
+
+    // 5. Ensure logic runs on page load.
+    if (otherInfoYes.is(':checked')) {
+        console.log("Pre-selected value: Yes. Showing file upload.");
+        fileUploadRow.show();
+    } else {
+        console.log("Pre-selected value: No. Hiding file upload.");
+        fileUploadRow.hide();
+    }
+});
+
+$(document).ready(function () {
+  // Configuration for each signature field
+  const signatureFieldsConfig = [
+    {
+        fieldId: '#dfsa_pleaseprovideadetailedexplanation',
+        labelId: '#dfsa_pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenconvictedorfoundguiltybyanycourtofcom_1',
+        radioNoId: '#dfsa_beenconvictedorfoundguiltybyanycourtofcom_0',
+        validatorId: 'dfsa_pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been convicted or found guilty of any offence.',
+    },
+    {
+        fieldId: '#cr5f7_q123pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q123pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenthesubjectofdisciplinaryproceduresbyag_1',
+        radioNoId: '#dfsa_beenthesubjectofdisciplinaryproceduresbyag_0',
+        validatorId: 'cr5f7_q123pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of disciplinary procedures by a government body, government agency, self-regulatory organisation, or other professional body.',
+    },
+    {
+        fieldId: '#cr5f7_q125pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q125pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_contravenedanyprovisionoffinancialservicesle_1',
+        radioNoId: '#dfsa_contravenedanyprovisionoffinancialservicesle_0',
+        validatorId: 'cr5f7_q125pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has contravened any provision of financial services legislation, rules, regulations, statements, principles, or codes of practice.',
+    },
+    {
+        fieldId: '#cr5f7_q127pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q127pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenrefusedorrestrictedtherighttocarryona_1',
+        radioNoId: '#dfsa_beenrefusedorrestrictedtherighttocarryona_0',
+        validatorId: 'cr5f7_q127pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been refused or restricted the right to carry on a trade, business, or profession requiring a licence, registration, or other authority.',
+    },
+    {
+        fieldId: '#cr5f7_q129pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q129pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beendismissedorrequestedtoresignfromanyoff_1',
+        radioNoId: '#dfsa_beendismissedorrequestedtoresignfromanyoff_0',
+        validatorId: 'cr5f7_q129pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been dismissed or requested to resign from any office or employment.',
+    },
+    {
+        fieldId: '#cr5f7_q131pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q131pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenconcernedwiththemanagementofabodycorpo_1',
+        radioNoId: '#dfsa_beenconcernedwiththemanagementofabodycorpo_0',
+        validatorId: 'cr5f7_q131pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been concerned with the management of a Body Corporate which has been or is currently the subject of an investigation into an allegation of misconduct or malpractice.',
+    },
+    {
+        fieldId: '#cr5f7_q133pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q133pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenthesubjectofanadversefindinginacivil_1',
+        radioNoId: '#dfsa_beenthesubjectofanadversefindinginacivil_0',
+        validatorId: 'cr5f7_q133pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of an adverse finding in a civil proceeding by any court of competent jurisdiction for fraud, misfeasance, or other misconduct.',
+    },
+    {
+        fieldId: '#cr5f7_q135pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q135pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenthesubjectanadversefindingoranagreeds_1',
+        radioNoId: '#dfsa_beenthesubjectanadversefindingoranagreeds_0',
+        validatorId: 'cr5f7_q135pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of an adverse finding or an agreed settlement in a civil action resulting in an award against the candidate in excess of $10,000.',
+    },
+    {
+        fieldId: '#cr5f7_q137pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q137pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenthesubjectofanorderofdisqualificationa_1',
+        radioNoId: '#dfsa_beenthesubjectofanorderofdisqualificationa_0',
+        validatorId: 'cr5f7_q137pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of an order of disqualification as a director or to act in the management or conduct of the affairs of a corporation.',
+    },
+    {
+        fieldId: '#cr5f7_q139pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q139pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenadirectororconcernedinthemanagementof_1',
+        radioNoId: '#dfsa_beenadirectororconcernedinthemanagementof_0',
+        validatorId: 'cr5f7_q139pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been a director or concerned in the management of a body corporate which has gone into liquidation or administration within one year of such a connection.',
+    },
+    {
+        fieldId: '#cr5f7_q141pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q141pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenapartnerorconcernedinthemanagementofa_1',
+        radioNoId: '#dfsa_beenapartnerorconcernedinthemanagementofa_0',
+        validatorId: 'cr5f7_q141pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been a partner or concerned in the management of a partnership where one or more partners have been made bankrupt within one year of such a connection.',
+    },
+    {
+        fieldId: '#cr5f7_q143pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q143pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beenthesubjectofacomplaintinconnectionwith_1',
+        radioNoId: '#dfsa_beenthesubjectofacomplaintinconnectionwith_0',
+        validatorId: 'cr5f7_q143pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of a complaint in connection with a financial service relating to the candidate’s integrity, competence, or financial soundness.',
+    },
+    {
+        fieldId: '#cr5f7_q145pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q145pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_beencensureddisciplinedcriticisedbyorbeen_1',
+        radioNoId: '#dfsa_beencensureddisciplinedcriticisedbyorbeen_0',
+        validatorId: 'cr5f7_q145pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been censured, disciplined, criticised by, or been the subject of a court order instigated by any officially appointed inquiry or a Financial Services Regulator.',
+    },
+    {
+        fieldId: '#cr5f7_q147pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q147pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_receivedawarningwhetherpublicorprivatetha_1',
+        radioNoId: '#dfsa_receivedawarningwhetherpublicorprivatetha_0',
+        validatorId: 'cr5f7_q147pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has received a warning (public or private) that enforcement action may be taken against the firm by the DFSA or a Financial Services Regulator.',
+    },
+        {
+        fieldId: '#cr5f7_q149pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q149pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_thesubjectofanycriminalinvestigation_1',
+        radioNoId: '#dfsa_thesubjectofanycriminalinvestigation_0',
+        validatorId: 'cr5f7_q149pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of any criminal investigation.',
+    },
+    {
+        fieldId: '#cr5f7_q151pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q151pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_thesubjectofanyproceedingsrelatingtoanycri_1',
+        radioNoId: '#dfsa_thesubjectofanyproceedingsrelatingtoanycri_0',
+        validatorId: 'cr5f7_q151pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of any proceedings relating to any criminal offence.',
+    },
+    {
+        fieldId: '#cr5f7_q153pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q153pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_apartytoanycivilproceeding_1',
+        radioNoId: '#dfsa_apartytoanycivilproceeding_0',
+        validatorId: 'cr5f7_q153pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been a party to any civil proceeding.',
+    },
+    {
+        fieldId: '#cr5f7_q155pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q155pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_thesubjectofanyinvestigationreviewordiscip_1',
+        radioNoId: '#dfsa_thesubjectofanyinvestigationreviewordiscip_0',
+        validatorId: 'cr5f7_q155pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has been the subject of any investigation, review, or disciplinary procedures by any regulatory authority, professional body, Financial Services Regulator, self-regulatory organisation, Authorised Market Institution, regulated exchange or clearing house, government body, or any other officially appointed inquiry.',
+    },
+        {
+        fieldId: '#cr5f7_q157pleaseprovideadetailedexplanation',
+        labelId: '#cr5f7_q157pleaseprovideadetailedexplanation_label',
+        triggerId: '#dfsa_isthereanyotherinformationthatthecandidate_1',
+        radioNoId: '#dfsa_isthereanyotherinformationthatthecandidate_0',
+        validatorId: 'cr5f7_q157pleaseprovideadetailedexplanationValidator',
+        errorMessage: 'A detailed explanation is required if the candidate has any other information they would like to disclose that may be relevant to the DFSA’s assessment of their fitness and propriety.',
+    },
+    {
+        fieldId: '#dfsa_pleaseuploadanysupportingdocuments_input_file',
+        labelId: '#dfsa_pleaseuploadanysupportingdocuments_label',
+        triggerId: '#dfsa_isthereanyotherinformationthatthecandidate_1',
+        radioNoId: '#dfsa_isthereanyotherinformationthatthecandidate_0',
+        validatorId: 'dfsa_pleaseuploadanysupportingdocumentsValidator',
+        errorMessage: 'Supporting documents are required if the candidate has any other relevant information to disclose.',
+    }
+ ];
+
+  // Iterate through each configuration to dynamically set the label ID
+  signatureFieldsConfig.forEach((config, index) => {
+    const fieldId = config.fieldId;
+    let labelId = config.labelId; // Existing labelId if provided
+
+    // If labelId is already set, skip processing
+    if (labelId) {
+      return; // Skip this iteration
+    }
+
+    // Find the label associated with the field using 'for' attribute
+    const label = $('label[for="' + fieldId.replace('#', '') + '"]');
+
+    if (label.length > 0) {
+      // Generate a new label ID
+      labelId = fieldId.replace('#', '') + '_label';
+      config.labelId = '#' + labelId; // Store it properly formatted in the config
+
+      // Set the ID for the label
+      label.attr('id', labelId);
+    }
+  });
+
+  // Function to check if the related 'view-empty' div is visible
+  function isSubgridValid(fieldId) {
+    const row = $(fieldId).closest('tr'); // Find the closest table row
+    const emptyDiv = row.find('.view-empty.message'); // Find the empty message div
+
+    if (emptyDiv.length > 0) {
+      const isVisible = emptyDiv.is(':visible'); // Check if it's visible
+      return !isVisible; // Validation passes if the div is NOT visible
+    }
+
+    return true; // If no div is found, assume it's valid
+  }
+
+  // Function to toggle visibility and validation of signature fields
+  function toggleSignatureField(fieldId, labelId, triggerId) {
+    if ($(triggerId).is(':checked')) {
+      $(fieldId).attr('aria-required', 'true'); // Make required
+      $(labelId).addClass('required'); // Add required class
+      addAsterisk(labelId); // Add asterisk
+    } else {
+      $(fieldId).attr('aria-required', 'false'); // Remove required attribute
+      $(labelId).removeClass('required'); // Remove required class
+      removeAsterisk(labelId); // Remove asterisk
+    }
+  }
+
+  // Initialize validation for all signature fields
+  function initializeSignatureValidation(
+    signatureFieldId,
+    validatorId,
+    triggerId,
+    errorMessage
+  ) {
+    if (typeof Page_Validators == 'undefined') return;
+
+    var newValidator = document.createElement('span');
+    newValidator.style.display = 'none';
+    newValidator.id = validatorId;
+    newValidator.controltovalidate = signatureFieldId.substring(1);
+    newValidator.errormessage = errorMessage;
+    newValidator.evaluationfunction = function () {
+      if ($(triggerId).is(':checked')) {
+        // If it's a normal input field, check if it's filled
+        if (!$(signatureFieldId).is('.subgrid')) {
+          return $(signatureFieldId).val() !== '';
+        }
+        // If it's a subgrid, check if the view-empty div is hidden
+        return isSubgridValid(signatureFieldId);
+      }
+      return true;
+    };
+    newValidator.errorMessage.style.color = '#175F96';
+
+    // Add event listener to scroll to the field when error message is clicked
+    newValidator.errorMessage.addEventListener('click', function () {
+      const field = document.querySelector(signatureFieldId);
+      window.scrollTo({
+        top: field.offsetTop,
+        behavior: 'smooth',
+      });
+    });
+    Page_Validators.push(newValidator);
+  }
+
+  // Function to add/remove asterisks
+  function addAsterisk(labelSelector) {
+    if (!$(labelSelector).find('.required-asterisk').length) {
+      $(labelSelector).append(
+        '<span class="required-asterisk" style="color: #bf2e1a;"> *</span>'
+      );
+    }
+  }
+
+  function removeAsterisk(labelSelector) {
+    $(labelSelector).find('.required-asterisk').remove();
+  }
+
+  // Loop through each field in the configuration array and initialize accordingly
+  signatureFieldsConfig.forEach(function (config) {
+    // Toggle the field's visibility on page load
+    toggleSignatureField(config.fieldId, config.labelId, config.triggerId);
+
+    // Attach event listeners for radio buttons to toggle the field
+    $(config.radioNoId + ', ' + config.triggerId).change(function () {
+      toggleSignatureField(config.fieldId, config.labelId, config.triggerId);
+    });
+
+    // Initialize validation for the signature field
+    initializeSignatureValidation(
+      config.fieldId,
+      config.validatorId,
+      config.triggerId,
+      config.errorMessage
+    );
+  });
+
+  // Form validation on submit with correct error messages
+  $('form').on('submit', function (e) {
+    var errors = [];
+
+    // Loop through the signature fields and validate them
+    signatureFieldsConfig.forEach(function (config) {
+      if ($(config.triggerId).is(':checked')) {
+        if ($(config.fieldId).is('.subgrid')) {
+          // If it's a subgrid, validate based on view-empty message
+          if (!isSubgridValid(config.fieldId)) {
+            errors.push(config.errorMessage);
+          }
+        } else {
+          // If it's a regular field, check if it's filled
+          if (!$(config.fieldId).val()) {
+            errors.push(config.errorMessage);
+          }
+        }
+      }
+    });
+
+    // If errors exist, prevent form submission and alert the user
+    if (errors.length > 0) {
+      alert(errors.join('\n'));
+      e.preventDefault();
+    }
+  });
+});
+
+
+// $(document).ready(function() {
+//     // Clear the default selection of the radio button
+//     $("input[name='dfsa_beenconvictedforfoundguiltybyanycourt']:checked").prop('checked', false);
+    
+//     // You could add more logic to ensure that validation works:
+//     $('form').submit(function() {
+//         if (!$("input[name='dfsa_beenconvictedforfoundguiltybyanycourt']:checked").length) {
+//             alert("Please select Yes or No.");
+//             return false; // Prevent form submission
+//         }
+//     });
+// });

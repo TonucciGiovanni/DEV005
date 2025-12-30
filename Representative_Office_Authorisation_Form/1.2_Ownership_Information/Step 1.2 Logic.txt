@@ -1,0 +1,217 @@
+$(document).ready(function () {
+
+    const dfsa_roaf_pleaseuploadanorganigraminpdf_input_file = document.getElementById('dfsa_roaf_pleaseuploadanorganigraminpdf_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_pleaseuploadanorganigraminpdf_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+     dfsa_roaf_pleaseuploadanorganigraminpdf_input_file.value = null;
+   const   dfsa_roaf_pleaseuploadanorganigraminpdf_delete_button = document.getElementById('dfsa_roaf_pleaseuploadanorganigraminpdf_delete_button');
+
+     
+     deleteFile( dfsa_roaf_pleaseuploadanorganigraminpdf_delete_button , 'dfsa_roaf_pleaseuploadanorganigraminpdf');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+
+
+
+
+
+    onChangeEventQ80();
+$('#dfsa_roaf_isacontrolleroftheapplicanta').on("change", onChangeEventQ80);
+});
+
+
+function onChangeEventQ80() {
+    var varChangeQ80 = $('#dfsa_roaf_isacontrolleroftheapplicanta').find("input[type='radio']:checked").val();
+    if (varChangeQ80 == 1) {
+           
+       $('#dfsa_roaf_detailsapplicantacontrollerbo').parent().parent().show();$('#dfsa_roaf_wouldauthorisationoftheapplicantbo').parent().parent().show();$('#dfsa_roaf_detailedexplanationauthorisationbo').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_detailsapplicantacontrollerbo').parent().parent().hide();$('#dfsa_roaf_wouldauthorisationoftheapplicantbo').parent().parent().hide();$('#dfsa_roaf_detailedexplanationauthorisationbo').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ84();
+$('#dfsa_roaf_doestheapplicanthaveacloselinkbo').on("change", onChangeEventQ84);
+});
+ 
+function onChangeEventQ84() {
+    var varChangeQ84 = $('#dfsa_roaf_doestheapplicanthaveacloselinkbo').find("input[type='radio']:checked").val();
+    if (varChangeQ84 == 1) {
+      $("table[data-name='Please_provide_details_about_these_entities']").parent().show();  $('#dfsa_roaf_willanycloselinksremainoperationalbo').parent().parent().show();
+    }
+    else {
+       $("table[data-name='Please_provide_details_about_these_entities']").parent().hide();  $('#dfsa_roaf_willanycloselinksremainoperationalbo').parent().parent().hide();
+ 
+    }
+ 
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ86();
+$('#dfsa_roaf_willanycloselinksremainoperationalbo').on("change", onChangeEventQ86);
+});
+
+
+function onChangeEventQ86() {
+    var varChangeQ86 = $('#dfsa_roaf_willanycloselinksremainoperationalbo').find("input[type='radio']:checked").val();
+    if (varChangeQ86 == 1) {
+           
+       $('#dfsa_roaf_detailsremainoperationaloncethe').parent().parent().show();$('#dfsa_roaf_wouldauthorisationoftheapplicantbo').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_detailsremainoperationaloncethe').parent().parent().hide();$('#dfsa_roaf_wouldauthorisationoftheapplicantbo').parent().parent().hide();
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ88();
+$('#dfsa_roaf_wouldyouliketomakeanyadditional').on("change", onChangeEventQ88);
+});
+
+
+function onChangeEventQ88() {
+    var varChangeQ88 = $('#dfsa_roaf_wouldyouliketomakeanyadditional').find("input[type='radio']:checked").val();
+    if (varChangeQ88 == 1) {
+           
+       $('#dfsa_roaf_detailsadditionalcomments').parent().parent().show();$('#dfsa_roaf_wouldauthorisationoftheapplicantbo').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_detailsadditionalcomments').parent().parent().hide();$('#dfsa_roaf_wouldauthorisationoftheapplicantbo').parent().parent().hide();
+    }
+};
+
+$(document).ready(function() {
+
+$("table[data-name='ROAF_Ownership_information_Shareholder']").before("<div class='description desc-custom'><p><b>Using the table below, please input the details of those who own shares directly in the applicant.</b><br>In column 1, select a description of the shareholder/partner; corporate entity, public listed corporate entity or natural person.</p><ul><li>For natural persons, please quote their name as it appears in their passport.</li><li>For corporate shareholders, please quote the corporate entities' registered or incorporated name.</li></ul><p>This table should reflect the shareholders of the head office. Please do not refer to the Representative Office being owned by the head office.</p><p>If the shareholding or a division of shareholding cannot be defined due to a large amount of shareholders all holding a tiny amount of shares, please state no defined shareholding with the percentage of this collective shareholding.</p></div>");
+$("table[data-name='ROAF_Ownership_structure']").before("<div class='description desc-custom'><p><b>Please upload an “organigram” in PDF format of the applicant's complete ownership structure.</b></p> <p>If the structure includes any corporate entities, trusts or similar vehicles, these should be fully explained.  For trusts, include full details of the beneficiaries and settlors. </p><p>The ownership structure should include, at a minimum, the information listed below.</p><ul><li>All shareholders (corporate and non-corporate) from immediate through to the ultimate beneficial owners, showing all intervening companies (including non-operational companies);</li> <li>Each shareholder’s percentage of ownership;</li> <li>All Controllers; and</li> <li>Any companies within the overall Group that are regulated, noting the relevant jurisdiction/regulator.</li> </ul><p>Please also indicate the entities where the applicant will be providing marketing services.</p></div>");
+$("table[data-name='ROAF_Beneficial_owners']").before("<div class='description desc-custom'><p><b>Please complete the table below with all beneficial owners of the applicant.</b><br>Beneficial owner(s) are the natural person(s) who ultimately own the applicant either directly or indirectly. This will include a situation where ownership is exercised through a chain of ownership.</p><p>Should a shareholder be identified as a beneficial owner in question 5-1, their name will pull through and appear at the bottom of the table.</p><p>If the Firm is a public listed company, please state this in row 1 and include the percentage of public listing.</p></div>");    
+$("table[data-name='Title_General_Requirements']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Requirements</span><br><span class='stepnumber'>(1/2 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+$("div[id='Subgrid_ROAF_Shareholder']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total shareholders percentage</button></div>");
+$("div[id='Subgrid_ROAF_Beneficial_owners']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total beneficial owner\'s percentage</button></div>");
+// Charles
+// Make the Close Links part of the same heading
+let close_links = document.querySelector("fieldset[aria-label='Please provide details about these entities']");
+$("table[data-name='UAE_Business_Associations']").after(close_links);
+let close_links_details = document.querySelector("fieldset[aria-label='Beneficial owners 6']");
+$("table[data-name='Please_provide_details_about_these_entities']").after(close_links_details);
+});
+
+
+
+var totalRenderInterval = setInterval(function(){
+        if($("[data-attribute='dfsa_are_ois_percentageofholding']").length>0)
+        {
+            var totalAmount = 0;
+            $("[data-attribute='dfsa_are_ois_percentageofholding']").each(function(){
+                totalAmount+=Number($(this).attr("data-value"));
+            })
+            $("#dfsa_roaf_total_shareholders_percentage").val( + totalAmount);
+            $(".view-grid").find("tbody").append("<tr id='totalRow'></tr>"); 
+            $(".view-grid").find("tbody > tr:first").children('td').each(function(){
+                var totalRow = $(".view-grid").find("tbody > tr:last");
+                var currentTd = $(this).attr("data-attribute");
+                switch (currentTd){
+                case "dfsa_typeofshareholder":
+                    totalRow.append("<td>Total shareholders</td>");
+                    break;
+                case "dfsa_are_ois_percentageofholding":
+                    totalRow.append("<td>"+totalAmount+"</td>");
+                    break;
+                default:
+                    totalRow.append("<td></td>");
+                    break;
+                }
+            })
+            clearInterval(totalRenderInterval);
+        }else
+        {$("#dfsa_roaf_total_shareholders_percentage").val('');}
+
+
+    },100
+    
+    );  
+    
+
+var totalRenderIntervalBO = setInterval(function(){
+        if($("[data-attribute='dfsa_are_oibo_percentageofholding']").length>0)
+        {
+            var totalAmountBO = 0;
+            $("[data-attribute='dfsa_are_oibo_percentageofholding']").each(function(){
+                totalAmountBO+=Number($(this).attr("data-value"));
+            })
+
+                // Round to 4 decimal places
+                totalAmountBO = Number(totalAmountBO.toFixed(2));
+
+            $("#dfsa_roaf_totalbeneficialowners_percentage").val( + totalAmountBO);
+            $("#Subgrid_ROAF_Beneficial_owners .view-grid").find("tbody").append("<tr id='totalRow3'></tr>"); 
+            $("#Subgrid_ROAF_Beneficial_owners .view-grid").find("tbody > tr:first").children('td').each(function(){
+                var totalRow3 = $("#Subgrid_ROAF_Beneficial_owners .view-grid").find("tbody > tr:last");
+                var currentTd = $(this).attr("data-attribute");
+                switch (currentTd){
+                case "dfsa_are_oib_name":
+                    totalRow3.append("<td>Total Beneficial owners</td>");
+                    break;
+                case "dfsa_are_oibo_percentageofholding":
+                    totalRow3.append("<td>"+totalAmountBO+"</td>");
+                    break;
+                default:
+                    totalRow3.append("<td></td>");
+                    break;
+                }
+            })
+            clearInterval(totalRenderIntervalBO);
+        }else
+        {$("#dfsa_roaf_totalbeneficialowners_percentage").val('');}
+
+
+    },100
+    
+    );  
+    
+
+
+
+ 
+
+
+function refreshPage() {
+    window.location.reload();
+}

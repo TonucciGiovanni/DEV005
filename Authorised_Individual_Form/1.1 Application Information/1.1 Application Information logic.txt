@@ -1,0 +1,702 @@
+// default form logic for 22 to 25
+$(document).ready(function () {
+    // Hide all questions in the section by default
+   // $('#dfsa_pleaseselectthelicensedfunctiontobecarried').closest('tr').css('display', 'none'); // Q22
+    // $('#dfsa_pleasereviewandtickthepointsbelowtoconfirm').closest('tr').css('display', 'none'); // Q23
+    // $('#dfsa_pleaseindicateifthecandidatewillalsocarryo').closest('tr').css('display', 'none'); // Q24
+    // $('#dfsa_willthecandidatebeanexecutiveornonexecutiv').closest('tr').css('display', 'none'); // Q25
+    $('#dfsa_buildingnamenumber').attr('placeholder','Please provide your full address, including but not limited to, street name, building name, district and city')
+    $('#dfsa_postcode_pobox').attr('placeholder','Postcode \ PO box')
+    $('#dfsa_country2').attr('placeholder','Select Country')
+    $('#dfsa_stateothernames').attr('placeholder','State other names')
+    $('#dfsa_nameinnativelanguageifapplicable').attr('placeholder','Name in native language (if applicable)')
+    $('#dfsa_reasonforchangeofname').attr('placeholder','Reason for change of name')
+    $('#dfsa_whatisthecandidatesproposedjobtitle').attr('placeholder','What is the candidate’s proposed job title?')
+
+    $("table[data-name='career_history_matrix']").before("<div class='description desc-custom'><p><b>Please complete the information below using details provided in the principal passport used by the candidate.</b></p><p><ul><li>Senior Executive Officers, Compliance Officers, Money Laundering Reporting Officers and Principal Representatives must be UAE residents.  Please see GEN Rule 7.5.2 and REP Rule 4.2.2(1) for Principal Representatives.</li><li>The 'Name' field should be inputted exactly as shown in the principal passport.</li></ul></p></div>");   
+  var tableSection = $("fieldset[aria-label='Please complete the information below using details provided in the principal passport used by the candidate. ']");
+  $("table[data-name='Information_about_the_candidate']").after(tableSection);
+
+  var fieldsetSection = $("fieldset[aria-label=' Please complete the table below for the citizenships held by the candidate:']");
+  $(tableSection).after(fieldsetSection);
+
+  
+
+    var targetElementInsideRow = $('#dfsa_ml_seniorexecutiveofficer');
+
+    // Check if the element was found *before* trying .closest()
+    if (targetElementInsideRow.length > 0) {
+        var targetRow = targetElementInsideRow.closest('tr');
+        if (targetRow.length > 0) {
+            targetRow.before("<div><p class='label'>Please indicate if the candidate will also carry out any of the following mandatory Licensed Functions (<a href='https://dfsaen.thomsonreuters.com/' target='_blank' style='color: #A29061;'><u>GEN Rule 7.5.1</u></a>).</p></div>");
+            
+        } else {
+            console.error("--- DEBUG ERROR: Found the element but couldn't find its parent TR. ---"); // <--- More specific error
+        }
+    } else {
+        console.error("--- DEBUG ERROR: Could not find element with ID '#dfsa_ml_seniorexecutiveofficer'. Check ID spelling and timing. ---"); // Your original log, more specific
+    }
+
+     $('#dfsa_pleaseselectthelicensedfunctiontobecarried').on("change", handleQ22Logic);
+});
+
+
+  // New Section Logic - Applicant Info
+  //rep office x licensed functions fieldset
+$(document).ready(function () {
+
+  var repOfficeRadioName = 'ctl00$ContentContainer$WebFormControl_303dfd9083b0ef11b8e80022480cfee0$EntityFormView$dfsa_ai_isthecandidateapplyingonbehalfofarepres';
+
+  function handleRepOfficeChange() {
+      // *** FIX: Use the correct (long) name attribute ***
+      var repOfficeValue = $(`input[name="${repOfficeRadioName}"]:checked`).val();
+
+      console.log("rep office value:", repOfficeValue); // Log the retrieved value
+
+      // Ensure comparison is correct (often values are "1" for true/yes, "0" for false/no)
+      if (repOfficeValue === "1") { // Assuming "1" means "Yes"
+          console.log("Rep Office is Yes, showing dependent field.");
+          $('#dfsa_ai_pleaseindicatethefunctionsthecandidate').closest('tr').show();
+          $("fieldset[aria-label='Licensed Functions']").hide();
+
+      } else {
+          console.log("Rep Office is No or Undefined, hiding dependent field.");
+          $('#dfsa_ai_pleaseindicatethefunctionsthecandidate').closest('tr').hide();
+          $("fieldset[aria-label='Licensed Functions']").show();
+      }
+  }
+
+  // Attach the event listener using the correct name
+  // Using $(document).on(...) is good practice for dynamically loaded content
+  $(document).on('change', `input[name="${repOfficeRadioName}"]`, handleRepOfficeChange);
+
+  // Trigger the function on page load to set the initial state
+  // It's generally safe to call this within document.ready
+  handleRepOfficeChange();
+});
+
+//licensed function x executive
+// $(document).ready(function () {
+
+//   var licensedFunctionRadioName = 'ctl00$ContentContainer$WebFormControl_303dfd9083b0ef11b8e80022480cfee0$EntityFormView$dfsa_pleaseselectthelicensedfunctiontobecarried';
+
+//   function handleLicensedFunctionChange() {
+//       // *** FIX: Use the correct (long) name attribute ***
+//       var licensedFunctionValue = $(`input[name="${licensedFunctionRadioName}"]:checked`).val();
+
+//       console.log("licensed function value:", licensedFunctionValue); // Log the retrieved value
+
+//       // Ensure comparison is correct (often values are "1" for true/yes, "0" for false/no)
+//       if ((licensedFunctionValue === "1") || (licensedFunctionValue === "2")) { // Assuming "1" means "Yes"
+//           console.log("Licensed Function is Licensed Director, showing executive field.");
+//           $('#dfsa_ai_willthecandidatebeanexecutiveornonexecu').closest('tr').show();
+          
+
+//       } else {
+//           console.log("Licensed Function is not Licensed Director, hiding executive field.");
+//           $('#dfsa_ai_willthecandidatebeanexecutiveornonexecu').closest('tr').hide();
+          
+//       }
+
+//       if (licensedFunctionValue === "4") { // Assuming "1" means "Yes"
+//           console.log("Licensed Function is Responsible Officer, showing Responsible Officer field.");
+//           $('#dfsa_pleaseindicateifthecandidatewillalsocarryo').closest('tr').hide();
+
+//           $('#cr5f7_theapplicanthassignificantresponsibilityfort').closest('tr').show();
+//           $('#cr5f7_theapplicantexercisesasignificantinfluenceon').closest('tr').show();
+//           $('#cr5f7_theapplicantisnotanemployeeoftheauthorised').closest('tr').show();
+//       } else {
+//           console.log("Licensed Function is not Licensed Director, hiding Responsible Officerfield.");
+//           $('#dfsa_pleaseindicateifthecandidatewillalsocarryo').closest('tr').show();
+
+//           $('#cr5f7_theapplicanthassignificantresponsibilityfort').closest('tr').hide();
+//           $('#cr5f7_theapplicantexercisesasignificantinfluenceon').closest('tr').hide();
+//           $('#cr5f7_theapplicantisnotanemployeeoftheauthorised').closest('tr').hide();
+          
+//       }
+//   }
+
+//   // Attach the event listener using the correct name
+//   // Using $(document).on(...) is good practice for dynamically loaded content
+//   $(document).on('change', `input[name="${licensedFunctionRadioName}"]`, handleLicensedFunctionChange);
+
+//   // Trigger the function on page load to set the initial state
+//   // It's generally safe to call this within document.ready
+//   handleLicensedFunctionChange();
+// });
+
+// mandatory licensed function 
+$(document).ready(function () {
+
+  $("#dfsa_ml_seniorexecutiveofficer").change(function() {
+    if ($("#dfsa_ml_seniorexecutiveofficer").is(":checked")) {
+        $('#dfsa_ml_financeofficer').closest('tr').hide();
+        $('#dfsa_ml_complianceofficer1').closest('tr').hide();
+        $('#dfsa_ml_moneylaunderingreportingofficer').closest('tr').hide();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').hide();
+    } else {
+        $('#dfsa_ml_financeofficer').closest('tr').show();
+        $('#dfsa_ml_complianceofficer1').closest('tr').show();
+        $('#dfsa_ml_moneylaunderingreportingofficer').closest('tr').show();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').show();
+    }
+  })
+
+  $("#dfsa_ml_financeofficer").change(function() {
+    if ($("#dfsa_ml_financeofficer").is(":checked")) {
+        $('#dfsa_ml_seniorexecutiveofficer').closest('tr').hide();
+        $('#dfsa_ml_complianceofficer1').closest('tr').hide();
+        $('#dfsa_ml_moneylaunderingreportingofficer').closest('tr').hide();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').hide();
+    } else {
+        $('#dfsa_ml_seniorexecutiveofficer').closest('tr').show();
+        $('#dfsa_ml_complianceofficer1').closest('tr').show();
+        $('#dfsa_ml_moneylaunderingreportingofficer').closest('tr').show();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').show();
+    }
+  })
+
+  $("#dfsa_ml_complianceofficer1").change(function() {
+    if ($("#dfsa_ml_complianceofficer1").is(":checked")) {
+        $('#dfsa_ml_seniorexecutiveofficer').closest('tr').hide();
+        $('#dfsa_ml_financeofficer').closest('tr').hide();
+        $('#dfsa_ml_moneylaunderingreportingofficer').closest('tr').show();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').hide();
+    } else {
+        $('#dfsa_ml_seniorexecutiveofficer').closest('tr').show();
+        $('#dfsa_ml_financeofficer').closest('tr').show();
+        $('#dfsa_ml_moneylaunderingreportingofficer').closest('tr').show();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').show();
+    }
+  })
+
+  $("#dfsa_ml_moneylaunderingreportingofficer").change(function() {
+    if ($("#dfsa_ml_moneylaunderingreportingofficer").is(":checked")) {
+        $('#dfsa_ml_seniorexecutiveofficer').closest('tr').hide();
+        $('#dfsa_ml_financeofficer').closest('tr').hide();
+        $('#dfsa_ml_complianceofficer1').closest('tr').show();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').hide();
+    } else {
+        $('#dfsa_ml_seniorexecutiveofficer').closest('tr').show();
+        $('#dfsa_ml_financeofficer').closest('tr').show();
+        $('#dfsa_ml_complianceofficer1').closest('tr').show();
+        $('#dfsa_ml_nomandatoryfunction').closest('tr').show();
+    }
+  })
+  
+});
+
+
+
+
+$(document).ready(function() {
+    function updateColumnText() {
+        // Target only the table inside the specific subgrid with ID "Subgrid_new_1"
+        $('#Subgrid_new_1 .view-grid.table-responsive table thead th a').each(function() {
+            if ($(this).text().trim() === "Full Name(as it appears in the principal passport)") {
+                $(this).html('Full Name (as it appears in the principal passport)');
+            }
+        });
+    }
+
+    // Run once on page load
+    updateColumnText();
+
+    // Use MutationObserver to detect table updates dynamically
+    const targetNode = document.querySelector("#Subgrid_new_1");
+    if (targetNode) {
+        const observer = new MutationObserver(() => {
+            updateColumnText(); // Call function whenever the table updates
+        });
+
+        // Observer configuration
+        observer.observe(targetNode, { childList: true, subtree: true });
+    }
+});
+
+$(document).ready(function() {
+    // Create the new label element
+    // var newLabel = $('<label id="citizenship_info_label" class="field-label">Please complete the table below for the citizenships held by the candidate</label>');
+
+    // Find the legend element containing "Regulatory History" and insert the new label after it
+    $('legend.section-title:has(h3:contains("Regulatory History"))').after(newLabel);
+});
+
+$(document).ready(function () {
+    $('#dfsa_buildingnumber').attr('placeholder', 'Type Building name/number');
+    $('#dfsa_streetname').attr('placeholder', 'Type Street name');
+    $('#dfsa_district').attr('placeholder', 'Type District name');
+    $('#dfsa_address').attr('placeholder', 'Please provide your full address, including but not limited to, street name, building name, district and city.');
+    $('#dfsa_city').attr('placeholder', 'Type City name');
+    $('#dfsa_postcodepobox').attr('placeholder', 'Type Postcode/PO Box');
+    $('#dfsa_residentialtelephonenumber').attr('placeholder', 'Provide a telephone number');
+    $('#dfsa_mobiletelephonenumber').attr('placeholder', 'Type the mobile telephone number');
+    $('#dfsa_contactemailaddress').attr('placeholder', 'Type the contact Email address');
+});
+
+function handleQ22Logic() {
+    // Get the value of Q22
+    var q22Value = $('#dfsa_pleaseselectthelicensedfunctiontobecarried').val();
+    console.log("Q22 change detected. Current Q22 value:", q22Value);
+
+    // Define the fields
+    var q24Field = $('#dfsa_pleaseindicateifthecandidatewillalsocarryo').closest('tr');
+    var q25Field = $('#dfsa_ai_willthecandidatebeanexecutiveornonexecu').closest('tr');
+    var q26Field = $('#cr5f7_theapplicanthassignificantresponsibilityfort').closest('tr');
+    var q27Field = $('#cr5f7_theapplicantexercisesasignificantinfluenceon').closest('tr');
+    var q28Field = $('#cr5f7_theapplicantisnotanemployeeoftheauthorised').closest('tr');
+
+    // Hide all fields initially
+    q24Field.hide();
+    q25Field.hide();
+    q26Field.hide();
+    q27Field.hide();
+    q28Field.hide();
+
+    if (!q22Value) {
+        q24Field.show();
+        q25Field.hide();
+        q26Field.hide();
+        q27Field.hide();
+        q28Field.hide();
+    } else if (q22Value === "1" || q22Value === "2") {
+        // When "License Director" or "Licensed Partner" is selected
+        q24Field.show();
+        q25Field.show();
+    } else if (q22Value === "3") {
+        // When "Senior Manager" is selected
+        q24Field.show();
+    } else if (q22Value === "4") {
+        // When "Responsible Officer" is selected
+        q26Field.show();
+        q27Field.show();
+        q28Field.show();
+    }
+}
+
+$(document).ready(function() {
+    handleQ22Logic();
+    $('#dfsa_pleaseselectthelicensedfunctiontobecarried').change(handleQ22Logic);
+});
+
+
+$(document).ready(function () {
+    if ($('#dfsa_aiprf_iac_buildingnamenumber').length) {
+        $('#dfsa_aiprf_iac_buildingnamenumber').attr('placeholder', 'Type Building name/number');
+    } else {
+        console.log('Field not found: #dfsa_aiprf_iac_buildingnamenumber');
+    }
+});
+
+
+
+// Logic for synchronizing MLRO and Q22 logic
+// $(document).ready(function () {
+//     // Initialize visibility on page load
+//     handleMLROChange(); // Initialize based on the current MLRO value
+//     handleQ22Logic();   // Initialize based on the current Q22 value
+
+//     // Attach event listener for MLRO change
+//     $('#cr5f7_areyouapplyingasanmlro').on("change", handleMLROChange);
+
+//     // Attach event listener for Q22 change (always needed)
+//     $('#dfsa_pleaseselectthelicensedfunctiontobecarried').on("change", handleQ22Logic);
+// });
+
+// function handleMLROChange() {
+//     // Get the value of the MLRO question (radio button group)
+//     var mlroValue = $('#cr5f7_areyouapplyingasanmlro').find("input[type='radio']:checked").val();
+//     console.log("MLRO change detected. Current MLRO value:", mlroValue);
+
+//     if (mlroValue === "1") { // Use string comparison
+//         console.log("MLRO is 'Yes'. Using MLRO-specific logic.");
+//         handleMLROLogic();
+//     } else {
+//         console.log("MLRO is 'No'. Using default Q22 logic.");
+//         resetMLROFields(); // Reset MLRO-specific fields
+//         handleQ22Logic();  // Apply default Q22 logic
+//     }
+// }
+
+// function handleQ22Logic() {
+//     // Get the value of Q22
+//     var q22Value = $('#dfsa_pleaseselectthelicensedfunctiontobecarried').val();
+//     console.log("Q22 change detected. Current Q22 value:", q22Value);
+
+//     // Define the fields for Q23, Q24, and Q25
+//    // var q23Field = $('#').closest('tr'); // Q23
+//     var q23Field = $('#cr5f7_pleasereviewandtickthepointsbelowtoconfirm').closest('tr'); // Q23
+//     var q24Field = $('#dfsa_pleaseindicateifthecandidatewillalsocarryo').closest('tr');  // Q24
+//     var q25Field = $('#dfsa_willthecandidatebeanexecutiveornonexecutiv').closest('tr');  // Q25
+//     var q26Field = $('#cr5f7_theapplicanthassignificantresponsibilityfort').closest('tr');  
+//     var q27Field = $('#cr5f7_theapplicantexercisesasignificantinfluenceon').closest('tr'); 
+//     var q28Field = $('#cr5f7_theapplicantisnotanemployeeoftheauthorised').closest('tr');  
+
+//     // Logic for Q23: Show if Q22 == "4"
+//     if (q22Value === "4") {
+//         console.log("Q22 value is '4'. Showing Q23.");
+//         q23Field.css('display', 'table-row');
+//         q26Field.css('display', 'table-row');
+//         q27Field.css('display', 'table-row');
+//         q28Field.css('display', 'table-row');
+       
+//     } else {
+//         console.log("Q22 value is not '4'. Hiding Q23.");
+//         q23Field.css('display', 'none');
+//         q26Field.css('display', 'none');
+//         q27Field.css('display', 'none');
+//         q28Field.css('display', 'none');
+//     }
+
+//     // Logic for Q24: Hide if Q22 == "4", show otherwise
+//     if (q22Value === "4") {
+//         console.log("Q22 value is '4'. Hiding Q24.");
+//         q24Field.css('display', 'none');
+//     } else {
+//         console.log("Q22 value is not '4'. Showing Q24.");
+//         q24Field.css('display', 'table-row');
+//     }
+
+//     // Logic for Q25: Show if Q22 == "1" or "2", hide otherwise
+//     if (q22Value === "1" || q22Value === "2") {
+//         console.log("Q22 value is '1' or '2'. Showing Q25.");
+//         q25Field.css('display', 'table-row');
+//     } else {
+//         console.log("Q22 value is not '1' or '2'. Hiding Q25.");
+//         q25Field.css('display', 'none');
+//     }
+// }
+
+// function handleMLROLogic() {
+//     // Hide Q23, Q24, and Q25 (overrides Q22 logic)
+//     //$('#dfsa_pleasereviewandtickthepointsbelowtoconfirm').closest('tr').css('display', 'none'); // Q23
+//     $('#dfsa_pleasereviewandtickthepointsbelow').closest('tr').css('display', 'none'); // Q23
+//     $('#dfsa_pleaseindicateifthecandidatewillalsocarryo').closest('tr').css('display', 'none'); // Q24
+//     $('#dfsa_willthecandidatebeanexecutiveornonexecutiv').closest('tr').css('display', 'none'); // Q25
+
+//     // Hide Q26 specifically for MLRO = Yes
+//     $('#dfsa_whatisthecandidatesproposedjobtitle').closest('tr').css('display', 'none'); // Q26
+//     $("fieldset[aria-label='Licensed Functions']").css('display', 'none'); // Example fieldset
+// }
+
+// function resetMLROFields() {
+//     // Reset any MLRO-specific fields to default visibility
+//     $('#dfsa_whatisthecandidatesproposedjobtitle').closest('tr').css('display', ''); // Q26
+//     $("fieldset[aria-label='Licensed Functions']").css('display', ''); // Example fieldset
+// }
+
+
+// Form logic for Qn. 15
+$(document).ready(function () {
+    handleQ15Change();
+    $('#dfsa_hasthecandidateeverusedothernamesorchanged').on("change", handleQ15Change);
+    
+});
+
+function handleQ15Change() {
+    // Get the selected value for Q15
+    var q15Value = $('#dfsa_hasthecandidateeverusedothernamesorchanged').find("input[type='radio']:checked").val();
+    console.log("Q15 Value: ", q15Value); // Debugging log
+
+    // Define fields (hidden rows)
+    var q161Row = $('#dfsa_stateothernames').closest('tr');
+    var q162Row = $('#dfsa_nameinnativelanguageifapplicable').closest('tr');
+    //dfsa_nameinnativelanguageifapplicable
+    var q163Row = $('#cr5f7_datenamechanged1').closest('tr');
+    var q164Row = $('#dfsa_reasonforchangeofname').closest('tr');
+    
+
+    console.log("Target Rows: ", q161Row, q162Row, q163Row, q164Row); // Debugging log
+
+    // Show/Hide logic..
+    if (q15Value === "1") { // Yes selected
+        q161Row.css('display', 'table-row'); // Show row for Q16.1
+        q162Row.css('display', 'table-row'); // Show row for Q16.2
+        q163Row.css('display', 'table-row'); // Show row for Q16.3
+        q164Row.css('display', 'table-row'); // Show row for Q16.4
+        console.log("Fields are now visible.");
+    } else { // No selected
+        q161Row.css('display', 'none'); // Hide row for Q16.1
+        q162Row.css('display', 'none'); // Hide row for Q16.2
+        q163Row.css('display', 'none'); // Hide row for Q16.3
+        q164Row.css('display', 'none'); // Hide row for Q16.4
+        console.log("Fields are now hidden.");
+    }
+}
+
+// form logic for Previous Address
+$(document).ready(function () {
+    handleQ19Change();
+    handleQ20Change();
+
+    $('#cr5f7_howlonghasthecandidateresidedattheabov').on("change", handleQ19Change);
+    $('#new_ai_doyouhaveproposedstartingdate').on("change", handleQ20Change);
+});
+
+function handleQ19Change() {
+    // Get the selected value of Q19
+    var q19Value = $('#cr5f7_howlonghasthecandidateresidedattheabov').find("input[type='radio']:checked").val();
+    console.log("Selected Q19 Value: ", q19Value); // Debugging log
+
+    if (q19Value == 612320000) {
+       $("table[data-name='previous_address']").parent().show(); 
+    }
+    else {
+       $("table[data-name='previous_address']").parent().hide(); 
+ 
+    } 
+
+    
+}
+
+function handleQ20Change() {
+    var q20Value = $('#new_ai_doyouhaveproposedstartingdate').find("input[type='radio']:checked").val();
+    console.log(q20Value);
+    if (q20Value == 1) {
+      $('#cr5f7_whatisthecandidatesproposedstartingdate').closest('tr').show();
+      
+     $('#new_ai_pleaseexplain').closest('tr').hide();
+    }
+    else {
+      $('#cr5f7_whatisthecandidatesproposedstartingdate').closest('tr').hide();
+      $('#new_ai_pleaseexplain').closest('tr').show();
+    } 
+}
+
+$(document).ready(function() {
+    
+  $("table[data-name='candidate_info_matrix']").before("<div class='description desc-custom'><p><b>Please complete the information below using details provided in the principal passport used by the candidate.</b></p><p><ul><li>Senior Executive Officers, Compliance Officers, Money Laundering Reporting Officers and Principal Representatives must be UAE resident.  Please see GEN Rule 7.5.2 and REP Rule 4.2.2(1) for Principal Representatives.</li><li>The 'Name' field should be inputted exactly as shown in the principal passport.</li><li>'Other names' are those you may use/have used in the past i.e. pre marriage that are not shown in the principal passport.</li></ul></p></div>");
+
+  var tableSection = $("fieldset[aria-label='Please complete the information below using details provided in the principal passport used by the candidate. ']");
+  $("table[data-name='Candidate_Identity']").after(tableSection);
+
+    $("table[data-name='citizenship_info_matrix']").before("<div class='description desc-custom'><p><b>Please complete the table below for the citizenships held by the candidate:</b></p></div>");
+      var fieldsetSection = $("fieldset[aria-label=' Please complete the table below for the citizenships held by the candidate:']");
+      $(tableSection).before(fieldsetSection);
+  $('#cr5f7_expirydate1_datepicker_description').attr('readonly', true);
+
+
+});
+
+//conditional rules
+$(document).ready(function () {
+    // $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(0/1 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+    $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage active'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+    // onChangeEventQ10();
+    // $('#dfsa_hasthecandidatepreviouslyheldauthorisedindiv').on("change", onChangeEventQ10);
+
+    onChangeEventQ11();
+    $('#dfsa_hasthecandidatepreviouslyheldauthorisedindiv').on("change", onChangeEventQ11);
+
+    onChangeEventQ28();
+    $('#dfsa_doesthecandidateholdorhaspreviouslyheldin').on("change", onChangeEventQ28);
+
+    onChangeEventQ29();
+    $('#dfsa_regulator').on("change", onChangeEventQ29);
+});
+ 
+// function onChangeEventQ10() {
+//     var varChangeQ10 = $('#dfsa_hasthecandidatepreviouslyheldauthorisedindiv').find("input[type='radio']:checked").val();
+//     if (varChangeQ10 == 1) {
+//        $('#dfsa_pleaseselectcandidatefromthelis').parent().parent().show();
+//     }
+//     else {
+//        $('#dfsa_pleaseselectcandidatefromthelis').parent().parent().hide();
+ 
+//     } 
+// };
+
+ 
+function onChangeEventQ11() {
+    var Q10 = $('#dfsa_hasthecandidatepreviouslyheldauthorisedindiv').find("input[type='radio']:checked").val();
+    if (Q10 == 1) {
+       $("table[data-name='Candidate_Identity'] tr:eq(2)").show();
+    }
+    else {
+       $("table[data-name='Candidate_Identity'] tr:eq(2)").hide();
+    } 
+};
+
+ 
+function onChangeEventQ28() {
+    var varChangeQ28 = $('#dfsa_doesthecandidateholdorhaspreviouslyheldin').find("input[type='radio']:checked").val();
+    if (varChangeQ28 == 1) {
+       $('#dfsa_regulator').parent().parent().show();
+       $('#dfsa_datestarted').parent().parent().show();
+       $("table[data-name='career_history_matrix_1']").parent().show();
+    }
+    else {
+       $('#dfsa_regulator').parent().parent().hide();
+       $('#dfsa_datestarted').parent().parent().hide();
+       $("table[data-name='career_history_matrix_1']").parent().hide();
+ 
+    } 
+};
+
+function onChangeEventQ29() {
+    // Log that the function is being called
+    console.log('onChangeEventQ29 triggered');
+
+    // Get the selected value
+    var varChangeQ28 = $('#dfsa_regulator').val();
+    console.log('Selected value:', varChangeQ28);
+
+    // Check if the selected value matches "Other" (356960087)
+    if (varChangeQ28 === '356960087') {
+        // Show the column and log
+        $('#dfsa_regulatorrownumberinq28pleaseprovidedet').show();
+        console.log('Showing column: Please provide details');
+    } else {
+        // Hide the column and log
+        $('#dfsa_regulatorrownumberinq28pleaseprovidedet').hide();
+        console.log('Hiding column: Please provide details');
+    }
+}
+
+// Conditional Mandatory
+$(document).ready(function () {
+  // Configuration for each signature field
+  const signatureFieldsConfig = [
+    {
+      fieldId: '#dfsa_stateothernames',
+      labelId: '#dfsa_stateothernames_label',
+      triggerId: '#dfsa_hasthecandidateeverusedothernamesorchanged_1', // mostly the yes radio / other button is the trigger but can be adjusted if necessary
+      radioNoId: '#dfsa_hasthecandidateeverusedothernamesorchanged_0', // for hide/show
+      validatorId: 'stateothernamesValidator',
+      errorMessage:
+        "'State Other Names' under Candidate Other Names is required when 'Yes' is selected.",
+    },
+    {
+      fieldId: '#cr5f7_datenamechanged1',
+      labelId: '#cr5f7_datenamechanged1_label',
+      triggerId: '#dfsa_hasthecandidateeverusedothernamesorchanged_1', // mostly the yes radio / other button is the trigger but can be adjusted if necessary
+      radioNoId: '#dfsa_hasthecandidateeverusedothernamesorchanged_0',
+      validatorId: 'cr5f7_datenamechanged1Validator',
+      errorMessage:
+        "'Date name changed' under Candidate Other Names is required when 'Yes' is selected.",
+    },
+    {
+      fieldId: '#dfsa_reasonforchangeofname',
+      labelId: '#dfsa_reasonforchangeofname_label',
+      triggerId: '#dfsa_hasthecandidateeverusedothernamesorchanged_1', // mostly the yes radio / other button is the trigger but can be adjusted if necessary
+      radioNoId: '#dfsa_hasthecandidateeverusedothernamesorchanged_0',
+      validatorId: 'dfsa_reasonforchangeofnameValidator',
+      errorMessage:
+        "'Reason for change of name' under Candidate Other Names is required when 'Yes' is selected.",
+    },
+  ];
+
+  // Function to toggle visibility and validation of signature fields
+  function toggleSignatureField(fieldId, labelId, triggerId) {
+    if ($(triggerId).is(':checked')) {
+      $(fieldId).attr('aria-required', 'true'); // Make required
+      $(labelId).addClass('required'); // Add required class
+      addAsterisk(labelId); // Add asterisk
+      $(fieldId).closest('tr').show(); // Show row
+    } else {
+      $(fieldId).attr('aria-required', 'false'); // Remove required attribute
+      $(labelId).removeClass('required'); // Remove required class
+      removeAsterisk(labelId); // Remove asterisk
+      $(fieldId).closest('tr').hide(); // Hide row
+    }
+  }
+
+  // Initialize signature validation
+  function initializeSignatureValidation(
+    signatureFieldId,
+    validatorId,
+    triggerId,
+    errorMessage
+  ) {
+    if (typeof Page_Validators == 'undefined') return;
+
+    var newValidator = document.createElement('span');
+    newValidator.style.display = 'none';
+    newValidator.id = validatorId;
+    newValidator.controltovalidate = signatureFieldId.substring(1);
+    newValidator.errormessage = errorMessage;
+    newValidator.evaluationfunction = function () {
+      if ($(triggerId).is(':checked')) {
+        return $(signatureFieldId).val() !== '';
+      }
+      return true;
+    };
+    Page_Validators.push(newValidator);
+  }
+
+  // Function to add/remove asterisks
+  function addAsterisk(labelSelector) {
+    if (!$(labelSelector).find('.required-asterisk').length) {
+      $(labelSelector).append(
+        '<span class="required-asterisk" style="color: #bf2e1a;"> *</span>'
+      );
+    }
+  }
+
+  function removeAsterisk(labelSelector) {
+    $(labelSelector).find('.required-asterisk').remove();
+  }
+
+  // Loop through each field in the configuration array and initialize accordingly
+  signatureFieldsConfig.forEach(function (config) {
+    // Toggle the field's visibility on page load
+    toggleSignatureField(config.fieldId, config.labelId, config.triggerId);
+
+    // Attach event listeners for radio buttons to toggle the field
+    $(config.radioNoId + ', ' + config.triggerId).change(function () {
+      toggleSignatureField(config.fieldId, config.labelId, config.triggerId);
+    });
+
+    // Initialize validation for the signature field
+    initializeSignatureValidation(
+      config.fieldId,
+      config.validatorId,
+      config.triggerId,
+      config.errorMessage
+    );
+  });
+
+
+
+  // Form validation on submit with correct error messages
+  $('form').on('submit', function (e) {
+    var errors = [];
+
+    // Loop through the signature fields and validate them
+    signatureFieldsConfig.forEach(function (config) {
+      if ($(config.triggerId).is(':checked') && !$(config.fieldId).val()) {
+        errors.push(config.errorMessage);
+      }
+    });
+
+    // If errors exist, prevent form submission and alert the user
+    if (errors.length > 0) {
+      alert(errors.join('\n'));
+      e.preventDefault();
+    }
+  });
+});
+
+// Futur date validation
+$(document).ready(function () {
+  $('#cr5f7_expirydate1_datepicker_description').on('blur', function () {
+    const inputValue = $(this).val(); // Always in YYYY-MM-DD format from <input type="date">
+    console.log('Expiry date inputValue', inputValue)
+    if (!inputValue) return; // Empty input — maybe optional? Handle if needed
+
+    const inputDate = new Date(inputValue);
+    const today = new Date();
+
+    // Normalize both to midnight
+    inputDate.setHours(0, 0, 0, 0);
+    today.setHours(0, 0, 0, 0);
+
+    if (inputDate <= today) {
+      alert('The expiry date must be in the future.');
+      $(this).val('').addClass('invalid-date');
+    } else {
+      $(this).removeClass('invalid-date');
+    }
+  });
+});

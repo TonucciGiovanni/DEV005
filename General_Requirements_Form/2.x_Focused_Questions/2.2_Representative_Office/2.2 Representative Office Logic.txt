@@ -1,0 +1,306 @@
+$(document).ready(function() {
+  // $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(1/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+  $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+  
+   $('#cr5f7_pleasereviewandselfcertifythefollowingpoint').closest('tr').show();
+   $('label[for="cr5f7_pleasereviewandselfcertifythefollowingpoint"]').parent().show();
+
+   onChangeEventQ115();
+onChangeEventQ115B();
+
+// Attach Q115 handler
+$('#dfsa_ro_willtheapplicantundertakeanyunregulatedac').on('change', function() {
+    onChangeEventQ115();
+    onChangeEventQ115B(); // also run Q115B whenever Q115 changes
+});
+
+// Attach Q115B handler separately
+$('#dfsa_ingeneralwhatwilltheseunregulatedactivitie_Container').on('change', onChangeEventQ115B);
+
+   onChangeEventQ117();
+   $('#dfsa_ro_towhomwilltheapplicantprovidemarketing').on('change', onChangeEventQ117);
+
+   onChangeEventQxx();
+   $('#dfsa_ro_howfrequentlywillthisindividualcontactthe').on('change', onChangeEventQxx);
+
+   onChangeEventQ122();
+   $('#dfsa_ro_willtheapplicantmarketrestrictedspeculativ').on('change', onChangeEventQ122)
+
+   onChangeEventQ123();
+   $('#dfsa_ro_isitintendedthattheprincipalrepresentativ').on('change', onChangeEventQ123)
+
+   $('#dfsa_ro_individualsname').attr('placeholder', 'Individuals name');
+   $('#dfsa_ro_individualsposition').attr('placeholder', 'Individuals position');
+   $('#dfsa_contacttelephonenumber').attr('placeholder', 'Contact telephone number');
+   $('#dfsa_ro_contactemailaddress').attr('placeholder', 'Contact Email address');
+   $('#dfsa_ro_pleaseprovideanestimatedpercentagesplitfo').attr('placeholder', 'Estimated percentage split for marketing existing group clients');
+    $('#dfsa_ro_pleaseprovideanestimatedpercentagesplit2').attr('placeholder', 'Estimated percentage split for marketing to new introductions.');
+   $('#dfsa_ro_pleasedetailtheunregulatedactivities').attr('placeholder', ' Please detail the unregulated activities');
+});
+
+function onChangeEventQ115() {
+  var varChangeQ114 = $('#dfsa_ro_willtheapplicantundertakeanyunregulatedac').find("input[type='radio']:checked").val();
+  if (varChangeQ114 == 1) {
+    $('#dfsa_ro_whatpercentageofactivitieswillbeunregulat').closest('tr').show();
+    $('#dfsa_ro_pleasedetailtheunregulatedactivities').closest('tr').show();
+    $('#dfsa_pleaseconfirmthattheapplicantwillobtainprio').closest('tr').show();
+    $('#dfsa_ro_pleasedetailtheunregulatedactivities').closest('tr').show();
+    $('#dfsa_ingeneralwhatwilltheseunregulatedactivitie').closest('tr').show();
+    } else {
+    $('#dfsa_ro_whatpercentageofactivitieswillbeunregulat').closest('tr').hide();
+    $('#dfsa_ro_pleasedetailtheunregulatedactivities').closest('tr').hide();
+    $('#dfsa_pleaseconfirmthattheapplicantwillobtainprio').closest('tr').hide();
+    $('#dfsa_ro_pleasedetailtheunregulatedactivities').closest('tr').hide();
+    $('#dfsa_ingeneralwhatwilltheseunregulatedactivitie').closest('tr').hide();
+  }
+
+};
+
+function onChangeEventQ115B() {
+  var isPrioSelected = false;
+  var isDetailSelected = false;
+
+  // Loop over all checkboxes inside the multiselect container
+  $('#dfsa_ingeneralwhatwilltheseunregulatedactivitie_Container input[type="checkbox"]').each(function () {
+    if ($(this).is(':checked')) {
+      var val = $(this).val();
+      if (val === '356960003') {
+        isPrioSelected = true;
+      } else if (val === '356960004') {
+        isDetailSelected = true;
+      }
+    }
+  });
+
+  // Show/hide based on selections
+  if (isPrioSelected) {
+    $('#dfsa_pleaseconfirmthattheapplicantwillobtainprio').closest('tr').show();
+  } else {
+    $('#dfsa_pleaseconfirmthattheapplicantwillobtainprio').closest('tr').hide();
+  }
+
+  if (isDetailSelected) {
+    $('#dfsa_ro_pleasedetailtheunregulatedactivities').closest('tr').show();
+  } else {
+    $('#dfsa_ro_pleasedetailtheunregulatedactivities').closest('tr').hide();
+  }
+}
+
+
+
+
+
+function onChangeEventQ117() {
+  var varChangeQ116 = $('#dfsa_ro_towhomwilltheapplicantprovidemarketing').find("input[type='radio']:checked").val();
+
+  if (varChangeQ116 == 612320000) {
+    // Logic for Q117
+    $('#FS_RepOffQ119').closest('tr').show(); // Show the table row
+    $('label[for="FS_RepOffQ119"]').show();
+    
+    // Logic for Q118
+    $('#FS_RepOffQ120').closest('tr').hide(); // Hide the table row
+    $('label[for="FS_RepOffQ120"]').hide();
+    
+    // Logic for Q119
+    $("table[data-name='Marketing'] tr:eq(2), table[data-name='Marketing'] tr:eq(3)").hide();
+   
+  }
+  else if (varChangeQ116 == 612320001) {
+    // Logic for Q117
+    $('#FS_RepOffQ119').closest('tr').hide(); // Hide the table row
+    $('label[for="FS_RepOffQ119"]').hide();
+    
+    // Logic for Q118
+    $('#FS_RepOffQ120').closest('tr').show(); // Show the table row
+    $('label[for="FS_RepOffQ120"]').show();
+    
+    // Logic for Q119
+    $("table[data-name='Marketing'] tr:eq(2), table[data-name='Marketing'] tr:eq(3)").hide(); 
+  }
+  else if (varChangeQ116 == 612320002) {
+    // Logic for Q117
+    $('#FS_RepOffQ119').closest('tr').show(); // Show the table row
+    $('label[for="FS_RepOffQ119"]').show();
+    
+    // Logic for Q118
+    $('#FS_RepOffQ120').closest('tr').show(); // Show the table row
+    $('label[for="FS_RepOffQ120"]').show();
+    
+    // Logic for Q119
+    $("table[data-name='Marketing'] tr:eq(2), table[data-name='Marketing'] tr:eq(3)").show();
+  } else {
+    // Default case if none of the above conditions match
+     $("table[data-name='Marketing'] tr:eq(2), table[data-name='Marketing'] tr:eq(3)").hide(); // Hide specific rows
+    $('#FS_RepOffQ119').closest('tr').hide(); // Hide the table row
+    $('label[for="FS_RepOffQ119"]').hide();
+    $('#FS_RepOffQ120').closest('tr').hide(); // Hide the table row
+    $('label[for="FS_RepOffQ120"]').hide();
+  }
+}
+
+function onChangeEventQ122() {
+  var varChangeQ116 = $('#dfsa_ro_willtheapplicantmarketrestrictedspeculativ').find("input[type='radio']:checked").val();
+  if (varChangeQ116 == 1) {
+    $('#cr5f7_pleaseselfcertifythefollowingpoints').closest('tr').show();
+    $('label[for="cr5f7_pleaseselfcertifythefollowingpoints"]').parent().show();
+    $('#cr5f7_repoffice_upload11').closest('tr').show();
+    $('label[for="cr5f7_repoffice_upload11"]').parent().show();
+    $('#cr5f7_repoffice_upload21').closest('tr').show();
+    $('label[for="cr5f7_repoffice_upload21"]').parent().show();
+    $('#cr5f7_repoffice_upload31').closest('tr').show();
+    $('label[for="cr5f7_repoffice_upload31"]').parent().show();
+
+    $('#dfsa_rsismarketedareofferedbyarelatedpartyoft').closest('tr').show();
+    $('label[for="dfsa_rsismarketedareofferedbyarelatedpartyoft"]').parent().show();
+
+    $('#dfsa_ro_theapplicanthassatisfieditselfthattherel').closest('tr').show();
+    $('label[for="dfsa_ro_theapplicanthassatisfieditselfthattherel"]').parent().show();
+
+    $('#dfsa_ro_theapplicantwillnotofferorprovideanyinc').closest('tr').show();
+    $('label[for="dfsa_ro_theapplicantwillnotofferorprovideanyinc"]').parent().show();
+
+    // $('#cr5f7_repoffice_pleasecompleteanduploadadocument2').closest('tr').show();
+    // $('label[for="cr5f7_repoffice_pleasecompleteanduploadadocument2"]').parent().show();
+  } else {
+    $('#cr5f7_pleaseselfcertifythefollowingpoints').closest('tr').hide();
+    $('label[for="cr5f7_pleaseselfcertifythefollowingpoints"]').parent().hide();
+    $('#cr5f7_repoffice_upload11').closest('tr').hide();
+    $('label[for="cr5f7_repoffice_upload11"]').parent().hide();
+    $('#cr5f7_repoffice_upload21').closest('tr').hide();
+    $('label[for="cr5f7_repoffice_upload21"]').parent().hide();
+    $('#cr5f7_repoffice_upload31').closest('tr').hide();
+    $('label[for="cr5f7_repoffice_upload31"]').parent().hide();
+
+    $('#dfsa_rsismarketedareofferedbyarelatedpartyoft').closest('tr').hide();
+    $('label[for="dfsa_rsismarketedareofferedbyarelatedpartyoft"]').parent().hide();
+
+    $('#dfsa_ro_theapplicanthassatisfieditselfthattherel').closest('tr').hide();
+    $('label[for="dfsa_ro_theapplicanthassatisfieditselfthattherel"]').parent().hide();
+
+    $('#dfsa_ro_theapplicantwillnotofferorprovideanyinc').closest('tr').hide();
+    $('label[for="dfsa_ro_theapplicantwillnotofferorprovideanyinc"]').parent().hide();
+
+    // $('#cr5f7_repoffice_pleasecompleteanduploadadocument2').closest('tr').hide();
+    // $('label[for="cr5f7_repoffice_pleasecompleteanduploadadocument2"]').parent().hide();
+    
+  }
+}
+
+function onChangeEventQxx() {
+  var varChangeQ116 = $('#dfsa_ro_howfrequentlywillthisindividualcontactthe').find("input[type='radio']:checked").val();
+  if (varChangeQ116 == 356960004) {
+    $('#dfsa_ro_howfrequently').closest('tr').show();
+    $('label[for="dfsa_ro_howfrequently"]').parent().show();
+  } else {
+    $('#dfsa_ro_howfrequently').closest('tr').hide();
+    $('label[for="dfsa_ro_howfrequently"]').parent().hide();
+    
+  }
+}
+
+function onChangeEventQ123() {
+  var varChangeQ116 = $('#dfsa_ro_isitintendedthattheprincipalrepresentativ').find("input[type='radio']:checked").val();
+  if (varChangeQ116 == 1) {
+    $('#dfsa_pleaseprovidedetails').closest('tr').show();
+    // $("table[data-name='DIFC_proposed_operations'] tr:eq(2)").show();
+  } else {
+    // $("table[data-name='DIFC_proposed_operations'] tr:eq(2)").show();
+    $('#dfsa_pleaseprovidedetails').closest('tr').hide();
+  }
+}
+
+$(document).ready(function () {
+    onChangeEventQ125();
+    $('#dfsa_ro_willtheapplicantmarketinvestmentmutualfu').on('change', onChangeEventQ125);
+
+    // Initial call on page load
+    toggleMarketingFocusRows();
+
+    // Change listener for the multi-select
+    $("#dfsa_whatgeneralsectorswillmarketingfocusuponpl_Container").on('change', function () {
+        toggleMarketingFocusRows();
+    });
+
+    function toggleMarketingFocusRows() {
+        var isOtherSelected = false;
+        var isWealthOrAdvisorySelected = false;
+        var isWealthSelected = false;
+        var isAdvisorySelected = false;
+        var isWealthAndAdvisorySelected = false;
+
+        // Check selected checkboxes
+        $('#dfsa_whatgeneralsectorswillmarketingfocusuponpl_Container input[type="checkbox"]').each(function () {
+            if ($(this).is(':checked')) {
+                var val = $(this).val();
+                if (val === '356960013') {
+                    isOtherSelected = true;
+                } else if (val === '356960002') {
+                    isWealthSelected = true;
+                } else if (val === '356960003' || val === '356960007') {
+                    isAdvisorySelected = true;
+                }
+            }
+        });
+
+        isWealthOrAdvisorySelected = isWealthSelected || isAdvisorySelected;
+        isWealthAndAdvisorySelected = isWealthSelected && isAdvisorySelected;
+
+        // Show/hide rows based on selected options
+        $("tr").has("#dfsa_ro_pleasespecify").toggle(isOtherSelected);
+        $("tr").has("#dfsa_ro_willtheapplicantmarketinvestmentmutualfu_label").toggle(isWealthOrAdvisorySelected || isOtherSelected);
+        $("fieldset > legend:contains('Restricted Speculative Investments (RSIs) Marketing')").closest("fieldset").toggle(isWealthAndAdvisorySelected);
+        // Hide/show dependent rows
+        if (!isWealthOrAdvisorySelected) {
+            $('#dfsa_ro_willtheapplicantmarketinvestmentmutualfu').closest('tr').hide();
+            $('#cr5f7_pleaseselfcertifythefollowingpoints').closest('tr').hide();
+            $('label[for="cr5f7_pleaseselfcertifythefollowingpoints"]').parent().hide();
+            $('#cr5f7_repoffice_upload11').closest('tr').hide();
+            $('label[for="cr5f7_repoffice_upload11"]').parent().hide();
+            $('#cr5f7_repoffice_upload21').closest('tr').hide();
+            $('label[for="cr5f7_repoffice_upload21"]').parent().hide();
+            $('#cr5f7_repoffice_upload31').closest('tr').hide();
+            $('label[for="cr5f7_repoffice_upload31"]').parent().hide();
+            $('#dfsa_rsismarketedareofferedbyarelatedpartyoft').closest('tr').hide();
+            $('label[for="dfsa_rsismarketedareofferedbyarelatedpartyoft"]').parent().hide();
+            $('#dfsa_ro_theapplicanthassatisfieditselfthattherel').closest('tr').hide();
+            $('label[for="dfsa_ro_theapplicanthassatisfieditselfthattherel"]').parent().hide();
+            $('#dfsa_ro_theapplicantwillnotofferorprovideanyinc').closest('tr').hide();
+            $('label[for="dfsa_ro_theapplicantwillnotofferorprovideanyinc"]').parent().hide();
+            $('#FS_RepOffQ123').closest('tr').hide();
+            $('label[for="FS_RepOffQ123"]').hide();
+            $('fieldset[aria-label="Fund Marketing"]').hide();
+
+            // ADD THIS: Reset the radio button to "No" when Wealth/Advisory is not selected.
+            $('#dfsa_ro_willtheapplicantmarketinvestmentmutualfu').find("input[value='0']").prop('checked', true); // Assuming '0' is the value for 'No'
+        } else {
+            $('#dfsa_ro_willtheapplicantmarketinvestmentmutualfu').closest('tr').show();
+            onChangeEventQ122(); // Run the original onChangeEventQ122 to show/hide dependent rows
+        }
+    }
+    function onChangeEventQ125() {
+        var varChangeQ116 = $('#dfsa_ro_willtheapplicantmarketinvestmentmutualfu').find("input[type='radio']:checked").val();
+        if (varChangeQ116 == 1) {
+            $('#FS_RepOffQ123').closest('tr').show();
+            $('label[for="FS_RepOffQ123"]').show();
+            $('fieldset[aria-label="Fund Marketing"]').show();
+        } else {
+            $('#FS_RepOffQ123').closest('tr').hide();
+            $('label[for="FS_RepOffQ123"]').hide();
+            $('fieldset[aria-label="Fund Marketing"]').hide();
+        }
+    }
+});
+
+// Function to get query parameters from the URL
+function getQueryParam(param) {
+  var urlParams = new URLSearchParams(window.location.search);
+  return urlParams.get(param);
+}
+
+// Store record ID in url for use in basic forms
+$(document).ready(function () {
+  var entityId = getQueryParam('id'); // Get record ID from URL
+  localStorage.setItem('currentEntityId', entityId);
+});

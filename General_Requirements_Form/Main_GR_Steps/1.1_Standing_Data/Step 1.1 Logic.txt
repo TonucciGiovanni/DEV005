@@ -1,0 +1,1423 @@
+$(document).ready(function () {
+    
+    // $("table[data-name='title_introduction']").before(
+    //  "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(0/3 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>"
+    // );
+
+    $("table[data-name='title_introduction']").before(
+    "<div id='pathStep'>" +
+        "<ol start='0' class='stages'>" +
+            "<li class='stage'>" +
+                "<span>Introduction</span><br>" +
+                "<!-- Step number for Introduction -->" +
+                // "<span class='stepnumber'>(3/3 steps completed)</span>" +
+            "</li>" +
+            "<li class='stage active'>" +
+                "<span>General Information</span><br>" +
+                "<!-- Step number for General Information -->" +
+                // "<span class='stepnumber'>(0/3 steps completed)</span>" +
+            "</li>" +
+            "<li class='stage'>" +
+                "<span>Specific Information</span>" +
+            "</li>" +
+            "<li class='stage'>" +
+                "<span>Common Information</span>" +
+            "</li>" +
+        "</ol>" +
+    "</div>"
+    );
+
+    
+
+    // --- **FIXED Event Listeners** ---
+    $("#cr5f7_willtheapplicantbeapplyingforthefinancials_0, #cr5f7_willtheapplicantbeapplyingforthefinancials_1").change(toggleFormSectionsVisibility);
+    $("#cr5f7_pleaseselectthelegalstatusoftheapplicant_0, #cr5f7_pleaseselectthelegalstatusoftheapplicant_1").change(toggleFormSectionsVisibility);
+    $("#dfsa_difcentitiesistheapplicantastartupentit_0, #dfsa_difcentitiesistheapplicantastartupentit_1").change(toggleFormSectionsVisibility);
+
+    // Legal Status (The Please select the general structure of the applicant section)
+    $('input[id="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
+    $('input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_pleaseselectthegeneralstructureoftheapplica"]').change(function () {
+        if ($(this).val() === "356960004") {
+            $('input[id="cr5f7_pleaseprovidethedetails2"]').closest('tr').show();
+        } else {
+            $('input[id="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
+        }
+    });
+ // --- Conditional Mandatory Logic By Sammy & Evans---
+    // --- Conditional Mandatory Logic ---
+    // Configuration for conditional mandatory fields
+    const fieldsConfig = [
+      {
+        fieldId: 'cr5f7_pleaseselectthelegalstatusoftheapplicant',
+        labelId: 'cr5f7_pleaseselectthelegalstatusoftheapplicant_label',
+        triggerId: 'cr5f7_willtheapplicantbeapplyingforthefinancials_0',
+        validatorId: 'RequiredFieldValidatorcr5f7_pleaseselectthelegalstatusoftheapplicant',
+        errorMessage: "Please select the legal status of the applicants: is a required field.",
+      },
+      {
+        fieldId: 'dfsa_difcentitiesistheapplicantastartupentit',
+        labelId: 'dfsa_difcentitiesistheapplicantastartupentit_label',
+        triggerId: 'cr5f7_pleaseselectthelegalstatusoftheapplicant_0',
+        validatorId: 'RequiredFieldValidatordfsa_difcentitiesistheapplicantastartupentit',
+        errorMessage: "DIFC entities. Is the applicant a 'Start Up' entity? is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_pleasereadthedfsasriskbasedapproachtostar',
+        labelId: 'cr5f7_pleasereadthedfsasriskbasedapproachtostar_label',
+        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        validatorId: 'RequiredFieldValidatorcr5f7_pleasereadthedfsasriskbasedapproachtostar',
+        errorMessage: "Please read the DFSA's Risk-Based Approach to Start Up Entities is a required field.",
+      },
+      {
+        fieldId: 'dfsa_sd_mainpointofcontact',
+        labelId: 'dfsa_sd_mainpointofcontact_label',
+        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        validatorId: 'RequiredFieldValidatordfsa_sd_mainpointofcontact',
+        errorMessage: "Main point of contact is a required field.",
+      },
+      {
+        fieldId: 'dfsa_sd_contactemailaddress',
+        labelId: 'dfsa_sd_contactemailaddress_label',
+        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        validatorId: 'RequiredFieldValidatordfsa_sd_contactemailaddress',
+        errorMessage: "Contact Email address is a required field.",
+      },
+      {
+        fieldId: 'dfsa_sd_contacttelephone',
+        labelId: 'dfsa_sd_contacttelephone_label',
+        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        validatorId: 'RequiredFieldValidatordfsa_sd_contacttelephone',
+        errorMessage: "Contact telephone is a required field.",
+      },
+      {
+        fieldId: 'dfsa_sd_proposedorgivenname',
+        labelId: 'dfsa_sd_proposedorgivenname_label',
+        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        validatorId: 'RequiredFieldValidatordfsa_sd_proposedorgivenname',
+        errorMessage: "Proposed or given name is a required field.",
+      },
+    ];
+
+    // Function to make a field mandatory
+    function makeFieldMandatory(config) {
+      // Get elements
+      const field = $('#' + config.fieldId);
+      if (field.length === 0) return; // Field not found, exit
+      
+      const label = $('#' + config.labelId);
+      // Try to find table-info from label, or from field's parent row
+      const tableInfo = label.length > 0 
+        ? label.closest('.table-info') 
+        : field.closest('tr').find('.table-info');
+
+      // Update field attributes
+      field.attr('aria-required', 'true');
+      field.attr('title', config.errorMessage);
+
+      // Update CSS classes
+      if (tableInfo.length > 0) {
+        tableInfo.addClass('required');
+      }
+
+      // Show validator
+      $('#' + config.validatorId).show();
+    }
+
+    // Function to make a field optional
+    function makeFieldOptional(config) {
+      // Get elements
+      const field = $('#' + config.fieldId);
+      if (field.length === 0) return; // Field not found, exit
+      
+      const label = $('#' + config.labelId);
+      // Try to find table-info from label, or from field's parent row
+      const tableInfo = label.length > 0 
+        ? label.closest('.table-info') 
+        : field.closest('tr').find('.table-info');
+
+      // Update field attributes
+      field.attr('aria-required', 'false');
+      field.removeAttr('title');
+
+      // Update CSS classes and remove asterisk
+      if (tableInfo.length > 0) {
+        tableInfo.removeClass('required');
+      }
+      if (label.length > 0) {
+        label.find('.required-asterisk').remove();
+      }
+
+      // Hide validator
+      $('#' + config.validatorId).hide();
+    }
+
+    // Function to check which radio is selected and update fields accordingly
+    function updateFieldRequirements() {
+      fieldsConfig.forEach((config) => {
+        if ($('#' + config.triggerId).is(':checked')) {
+          makeFieldMandatory(config);
+        } else {
+          makeFieldOptional(config);
+        }
+      });
+    }
+
+    // Initialize validation for all fields
+    function setupValidators() {
+      if (typeof Page_Validators === 'undefined') return;
+
+      fieldsConfig.forEach((config) => {
+        // Remove existing validator if it exists
+        for (let i = 0; i < Page_Validators.length; i++) {
+          if (Page_Validators[i].id === config.validatorId) {
+            Page_Validators.splice(i, 1);
+            break;
+          }
+        }
+
+        // Create new validator
+        const newValidator = document.createElement('span');
+        newValidator.style.display = 'none';
+        newValidator.id = config.validatorId;
+        newValidator.controltovalidate = config.fieldId;
+        newValidator.errormessage = config.errorMessage;
+        newValidator.evaluationfunction = function () {
+          if ($('#' + config.triggerId).is(':checked')) {
+            const field = $('#' + config.fieldId);
+            
+            // Check if it's a text input field
+            if (field.is('input[type="text"], input[type="email"], input[type="tel"]')) {
+              const value = field.val();
+              return value !== null && value !== undefined && value.trim() !== '';
+            }
+            
+            // Check if it's a multi-select picklist (has checkboxes)
+            const selectedCheckboxes = field.closest('tr').find('input[type="checkbox"]:checked').not('#cr5f7_pleasereadthedfsasriskbasedapproachtostar_selectAll');
+            if (selectedCheckboxes.length > 0) {
+              return true; // At least one checkbox is selected
+            }
+            
+            // Check if any radio button in the field is selected
+            const selectedRadio = field.find('input[type="radio"]:checked');
+            if (selectedRadio.length > 0) {
+              return true;
+            }
+            
+            // Check if the hidden input has a value (for multi-select)
+            const hiddenInput = field.is('input[type="hidden"]') ? field : $('#' + config.fieldId);
+            if (hiddenInput.length && hiddenInput.val() && hiddenInput.val() !== '') {
+              return true;
+            }
+            
+            return false; // No selection found
+          }
+          return true;
+        };
+
+        // Add to page validators
+        Page_Validators.push(newValidator);
+      });
+    }
+
+    // Set up event listeners for the trigger radio buttons
+    $("#cr5f7_willtheapplicantbeapplyingforthefinancials_0, #cr5f7_willtheapplicantbeapplyingforthefinancials_1").on('change', function() {
+      updateFieldRequirements();
+    });
+    
+    // Also listen for legal status changes (triggers startup field requirement)
+    $("#cr5f7_pleaseselectthelegalstatusoftheapplicant_0, #cr5f7_pleaseselectthelegalstatusoftheapplicant_1").on('change', function() {
+      updateFieldRequirements();
+    });
+    
+    // Listen for startup field changes (triggers risk-based approach field requirement)
+    $("#dfsa_difcentitiesistheapplicantastartupentit_0, #dfsa_difcentitiesistheapplicantastartupentit_1").on('change', function() {
+      updateFieldRequirements();
+    });
+
+    // Setup validators
+    setupValidators();
+
+    // Initialize field states on page load
+    updateFieldRequirements();
+
+    // Form validation on submit
+    $('form').on('submit', function (e) {
+      let errors = [];
+
+      fieldsConfig.forEach((config) => {
+        if ($('#' + config.triggerId).is(':checked')) {
+          const field = $('#' + config.fieldId);
+          let isValid = false;
+          
+          // Check if it's a text input field
+          if (field.is('input[type="text"], input[type="email"], input[type="tel"]')) {
+            const value = field.val();
+            if (value !== null && value !== undefined && value.trim() !== '') {
+              isValid = true;
+            }
+          }
+          
+          // Check if it's a multi-select picklist (has checkboxes)
+          if (!isValid) {
+            const selectedCheckboxes = field.closest('tr').find('input[type="checkbox"]:checked').not('#cr5f7_pleasereadthedfsasriskbasedapproachtostar_selectAll');
+            if (selectedCheckboxes.length > 0) {
+              isValid = true;
+            }
+          }
+          
+          // Check if any radio button in the field is selected
+          if (!isValid) {
+            const selectedRadio = field.find('input[type="radio"]:checked');
+            if (selectedRadio.length > 0) {
+              isValid = true;
+            }
+          }
+          
+          // Check if the hidden input has a value (for multi-select)
+          if (!isValid) {
+            const hiddenInput = field.is('input[type="hidden"]') ? field : $('#' + config.fieldId);
+            if (hiddenInput.length && hiddenInput.val() && hiddenInput.val() !== '') {
+              isValid = true;
+            }
+          }
+          
+          if (!isValid) {
+            errors.push(config.errorMessage);
+          }
+        }
+      });
+
+      if (errors.length > 0) {
+        alert(errors.join('\n'));
+        e.preventDefault();
+        return false;
+      }
+    });
+
+
+    /// END OF CONDITIONAL SHOW HIDE LOGIC
+
+    // --- Call the visibility function on initial load ---
+    toggleFormSectionsVisibility();
+    
+    // Ensure startup field is optional after visibility changes (with delay to ensure DOM is ready)
+    setTimeout(makeStartupFieldOptional, 100);
+    setTimeout(makeStartupFieldOptional, 500);
+    
+    // Also ensure it's optional whenever toggleFormSectionsVisibility is called
+    // Hook into the existing event listeners to ensure field stays optional when visibility changes
+    $("#cr5f7_willtheapplicantbeapplyingforthefinancials_0, #cr5f7_willtheapplicantbeapplyingforthefinancials_1").on('change', function() {
+      setTimeout(makeStartupFieldOptional, 50);
+    });
+    $("#cr5f7_pleaseselectthelegalstatusoftheapplicant_0, #cr5f7_pleaseselectthelegalstatusoftheapplicant_1").on('change', function() {
+      setTimeout(makeStartupFieldOptional, 50);
+    });
+
+    
+
+    // --- Call the visibility function on initial load ---
+    toggleFormSectionsVisibility();
+
+    $('#dfsa_sd_headoffice_fullnameasshownonincorporation').attr('placeholder', 'Fullname');
+    $('#dfsa_sd_headoffice_tradingnames').attr('placeholder', 'Trading name');
+     $('#dfsa_sd_headoffice_placeofformationestablishment').attr('placeholder', 'Place of formation establishment');
+    $('#dfsa_sd_headoffice_generallegalstatuscompanypartne').attr('placeholder', 'Company/partnership');
+    $('#dfsa_sd_headoffice_buildingnamenumber').attr('placeholder', 'Building name/number');
+    $('#dfsa_sd_headoffice_streetname').attr('placeholder', 'Street name');
+    $('#dfsa_sd_headoffice_district').attr('placeholder', 'District');
+    $('#dfsa_sd_headoffice_city').attr('placeholder', 'City');
+    $('#dfsa_sd_headoffice_postcodepobox').attr('placeholder', 'Postcode\PO Box');
+    $('#dfsa_sd_headoffice_mainpointofcontact').attr('placeholder', 'Main point of contact');
+    $('#dfsa_sd_headoffice_contactemailaddress').attr('placeholder', 'Email address');
+    $('#dfsa_sd_headoffice_contacttelephone').attr('placeholder', 'Telephone');
+    $('#dfsa_sd_headoffice_websiteaddress').attr('placeholder', 'Website address');
+    $('#dfsa_sd_fullnameasshownonincorporationformation').attr('placeholder', 'Enter full name');
+    $('#dfsa_sd_tradingnames').attr('placeholder', 'Enter Trading name(s)');
+    $('#dfsa_sd_pleaseprovideanoverviewofbusinessconduct').attr('placeholder', 'Enter an overview of business conducted by the head office');
+    $('#cr5f7_regulatorname').attr('placeholder', 'Enter Regulator name');
+    $('#cr5f7_contactname').attr('placeholder', 'Enter Contact name');
+    $('#cr5f7_contactemailaddressregulatoryinformation').attr('placeholder', 'Enter Contact Email address');
+    $('#dfsa_sd_pleaseprovidethenameoftheauditor').attr('placeholder', 'Enter name of the Auditor');
+    $('#dfsa_sd_pleaseprovidethenameofthecontactperson').attr('placeholder', 'Enter name of the contact person at the Auditor');
+    $('#dfsa_sd_contactemailaddressforauditor').attr('placeholder', 'Enter Email address for Auditor');
+    $('#dfsa_sd_pleaseexplain').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain2').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain3').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain4').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain5').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain6').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain7').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain8').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain9').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain10').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain11').attr('placeholder', 'Enter explanation');
+    $('#dfsa_sd_pleaseexplain12').attr('placeholder', 'Enter explanation');
+
+    $('#cr5f7_officenumber').attr('placeholder', 'Office number');
+    $('#cr5f7_building').attr('placeholder', 'Building');
+    $('#cr5f7_difcdistrict').attr('placeholder', 'DIFC district');
+    $('#cr5f7_officetelephonenumber').attr('placeholder', 'Office telephone number');
+    $('#cr5f7_pleaseprovidethenameoftheauditor').attr('placeholder', 'Please provide the name of the proposed Audit Principal:');
+    $('#dfsa_sd_pleasenotebelowandbeginbyquotingtheques').attr('placeholder', 'Please note below and begin by quoting the question');
+
+$('#dfsa_sd_proposedorgivenname').attr('placeholder', 'Proposed or given name');
+$('#dfsa_sd_proposedtradingnames').attr('placeholder', 'Proposed trading name(s)');
+$('#dfsa_sd_mainpointofcontact').attr('placeholder', 'Main point of contact');
+$('#dfsa_sd_contactemailaddress').attr('placeholder', 'Contact Email Address');
+$('#dfsa_sd_websiteaddress').attr('placeholder', 'Website Address');
+$('#dfsa_sd_buildingnamenumber').attr('placeholder', 'Building name/number');
+$('#dfsa_sd_streetname').attr('placeholder', 'Street name');
+$('#dfsa_sd_district').attr('placeholder', 'District');
+$('#dfsa_sd_city').attr('placeholder', 'City');
+$('#dfsa_sd_postcodepobox').attr('placeholder', 'Postcode\PO Box');
+
+$('#cr5f7_pleaseprovidethedetails2').attr('placeholder', 'Please provide the details');
+$('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').attr('placeholder', 'Please provide details of whom regulates the applicant');
+
+
+
+
+    
+});
+
+
+
+function toggleFormSectionsVisibility() {
+    
+
+    // --- Get Input Values ---
+    const repOfficeYes = $("#cr5f7_willtheapplicantbeapplyingforthefinancials_1").prop("checked");
+    const repOfficeNo = $("#cr5f7_willtheapplicantbeapplyingforthefinancials_0").prop("checked");
+    const legalStatusEntityDIFC = $("#cr5f7_pleaseselectthelegalstatusoftheapplicant_0").prop("checked");
+    const legalStatusNonDIFC = $("#cr5f7_pleaseselectthelegalstatusoftheapplicant_1").prop("checked");
+    const isStartUpYes = $("#dfsa_difcentitiesistheapplicantastartupentit_1").prop("checked");
+    const isStartUpNo = $("#dfsa_difcentitiesistheapplicantastartupentit_0").prop("checked"); // If needed
+    const isNonDIFCAuditorNo = $("#cr5f7_nondifccompanieswillyoubeusingadfsaregi_0").prop("checked"); // If needed
+    const isNonDIFCAuditorYes = $("#cr5f7_nondifccompanieswillyoubeusingadfsaregi_1").prop("checked"); // If needed
+
+    
+
+
+    // --- Define Selectors ---
+    // Fieldsets (using aria-label, double-check these match exactly in HTML)
+    const fieldsets = {
+        generalInfo: $("fieldset[aria-label='General Information']"),
+        headOfficeInfoGeneral: $("fieldset[aria-label='Head office information, non-DIFC entities and subsidiaries - General Details']"),
+        headOfficeInfo: $("fieldset[aria-label='Head office information, non-DIFC entities and subsidiaries']"), 
+        headOfficeGroup: $("fieldset[aria-label='Information about Head Office and Group']"), 
+        regulatoryInfo: $("fieldset[aria-label='Regulatory Information']"),
+        externalAudit: $("fieldset[aria-label='External Audit']"),
+        generalInfo: $("fieldset[aria-label='General Information']"),
+        difcPremises: $("fieldset[aria-label='DIFC Premises']"),
+        itSystems: $("fieldset[aria-label='IT Systems']"),
+        cyberSecurity: $("fieldset[aria-label='Cyber Security']"),
+        additionalComments: $("fieldset[aria-label='Additional Comments']")
+    };
+
+    // Rows (containing specific fields - double-check IDs and structure)
+    const rows = {
+        legalStatus: $("tr").has("#cr5f7_pleaseselectthelegalstatusoftheapplicant"),
+        startUp: $("tr").has("#dfsa_difcentitiesistheapplicantastartupentit"),
+        riskBased: $("tr").has("#cr5f7_pleasereadthedfsasriskbasedapproachtostar"),
+        // otherDetails: $("tr").has("#cr5f7_pleaseprovidethedetails2"), // **FIXED: Uncommented** - Verify this ID exists in a TR
+        selectAuditors: $("tr").has("#dfsa_sd_auditor"),
+        auditPrinciple: $("tr").has("#cr5f7_pleaseprovidethenameoftheauditor"),
+        nonDIFCAuditor: $("tr").has("#cr5f7_nondifccompanieswillyoubeusingadfsaregi"),
+        auditorName: $("tr").has("#dfsa_sd_pleaseprovidethenameoftheauditor"),
+        auditorContact: $("tr").has("#dfsa_sd_pleaseprovidethenameofthecontactperson"),
+        auditorTelephone: $("tr").has("#dfsa_sd_contacttelephonenumberforauditor"),
+        auditorEmail: $("tr").has("#dfsa_sd_contactemailaddressforauditor"),
+    };
+
+    // Helper: Check if selectors found elements
+    Object.entries(rows).forEach(([key, $el]) => {
+        if ($el.length === 0) console.warn(`Row selector "${key}" did not find any elements.`);
+    });
+     Object.entries(fieldsets).forEach(([key, $el]) => {
+        if ($el.length === 0) console.warn(`Fieldset selector "${key}" did not find any elements.`);
+    });
+
+
+    // --- Logic Implementation (using if/else if structure) ---
+
+    // 1. Start by hiding all potentially conditional elements
+    
+    rows.legalStatus.show();
+    rows.startUp.hide();
+    rows.riskBased.hide();
+    // rows.otherDetails.hide(); // Hide this too now
+    fieldsets.generalInfo.hide();
+    fieldsets.headOfficeInfoGeneral.show();
+    fieldsets.headOfficeInfo.hide();
+    fieldsets.headOfficeGroup.hide();
+    fieldsets.regulatoryInfo.show(); // Hide initially, show where needed
+    fieldsets.externalAudit.show();
+    
+
+    // 2. Apply logic based on selections
+    if (repOfficeYes) {
+        
+        // Show
+        fieldsets.headOfficeInfo.show();
+        fieldsets.headOfficeGroup.show();
+        fieldsets.regulatoryInfo.show();
+        // Hide (already hidden by step 1, but explicit)
+        fieldsets.generalInfo.hide();
+        fieldsets.headOfficeInfoGeneral.hide(); // Hide this too now
+        fieldsets.externalAudit.hide();
+        rows.legalStatus.hide();
+        rows.startUp.hide();
+        rows.riskBased.hide();
+        rows.nonDIFCAuditor.hide();
+        // rows.otherDetails.hide();
+        // Reset
+        resetDependentFields(); // Call reset specific to this path
+
+    } else if (repOfficeNo) {
+        
+        // Base visibility for RepOffice=No
+        rows.legalStatus.show(); // Always show legal status if RepOffice=No
+        rows.nonDIFCAuditor.show();
+        fieldsets.headOfficeInfoGeneral.show();
+        fieldsets.regulatoryInfo.show(); // Always show Reg Info if RepOffice=No
+        fieldsets.externalAudit.show(); // Usually show Audit if RepOffice=No (overridden below if needed)
+
+        // Now refine based on Legal Status
+        if (legalStatusEntityDIFC) {
+            
+            // Show
+            fieldsets.headOfficeInfoGeneral.show(); 
+            fieldsets.regulatoryInfo.show();
+            fieldsets.externalAudit.show();
+            rows.startUp.show();
+            rows.selectAuditors.show(); 
+            rows.auditPrinciple.show(); 
+            // Hide (already hidden by step 1 or overridden)
+            fieldsets.generalInfo.hide();
+            fieldsets.headOfficeInfo.hide();
+            fieldsets.headOfficeGroup.hide();
+            rows.riskBased.hide(); // Ensure hidden unless startup=yes
+            // rows.otherDetails.hide();
+            rows.nonDIFCAuditor.hide(); 
+            rows.auditorName.hide(); 
+            rows.auditorContact.hide(); 
+            rows.auditorTelephone.hide(); 
+            rows.auditorEmail.hide(); 
+
+            // Further refine based on Startup status
+            if (isStartUpYes) {
+                
+                // Show
+                rows.riskBased.show();
+                fieldsets.generalInfo.show();
+                fieldsets.externalAudit.show();
+                rows.selectAuditors.show(); 
+                rows.auditPrinciple.show(); 
+                // Hide
+                // rows.otherDetails.hide(); // Explicitly hide this
+                fieldsets.headOfficeInfoGeneral.hide(); 
+                fieldsets.headOfficeInfo.hide();
+                fieldsets.headOfficeGroup.hide();
+                fieldsets.regulatoryInfo.hide();
+                rows.nonDIFCAuditor.hide(); 
+                rows.auditorName.hide(); 
+                rows.auditorContact.hide(); 
+                rows.auditorTelephone.hide(); 
+                rows.auditorEmail.hide();
+            } else if (isStartUpNo) {
+                
+                // Show
+                fieldsets.headOfficeInfo.show();
+                fieldsets.headOfficeGroup.show();
+                fieldsets.externalAudit.show();
+                rows.selectAuditors.show(); 
+                rows.auditPrinciple.show(); 
+                // Hide
+                rows.riskBased.hide(); // Explicitly hide this
+                // rows.otherDetails.hide(); // Explicitly hide this
+                fieldsets.generalInfo.hide();
+                fieldsets.headOfficeInfoGeneral.hide();
+                fieldsets.regulatoryInfo.show();
+                rows.nonDIFCAuditor.hide(); 
+                rows.auditorName.hide(); 
+                rows.auditorContact.hide(); 
+                rows.auditorTelephone.hide(); 
+                rows.auditorEmail.hide();
+            }
+
+        } else if (legalStatusNonDIFC) {
+            
+            // Show
+            fieldsets.headOfficeInfo.show();
+            fieldsets.headOfficeGroup.show();
+            fieldsets.externalAudit.show(); // Already shown above, but confirm here
+            fieldsets.regulatoryInfo.show(); // Already shown above
+            rows.nonDIFCAuditor.show(); // Show this for Non-DIFC entities
+            // Hide
+            fieldsets.generalInfo.hide();
+            fieldsets.headOfficeInfoGeneral.hide(); // Hide this too now
+            rows.startUp.hide();
+            rows.riskBased.hide();
+            // rows.otherDetails.hide();
+
+            if (isNonDIFCAuditorYes) {
+                
+                // Show
+                rows.selectAuditors.show();
+                rows.auditPrinciple.show();
+
+                // Hide
+                rows.auditorName.hide(); 
+                rows.auditorContact.hide(); 
+                rows.auditorTelephone.hide(); 
+                rows.auditorEmail.hide();
+
+            } else if (isNonDIFCAuditorNo) {
+                
+                // Show
+                rows.auditorName.show(); 
+                rows.auditorContact.show(); 
+                rows.auditorTelephone.show(); 
+                rows.auditorEmail.show(); 
+
+                // Hide
+                rows.selectAuditors.hide(); 
+                rows.auditPrinciple.hide(); 
+            }
+        } else {
+             
+             // Hide fields dependent on Legal Status if neither is selected
+             rows.startUp.hide();
+             rows.riskBased.hide();
+            //  rows.otherDetails.hide();
+             fieldsets.generalInfo.hide();
+             fieldsets.headOfficeInfo.hide();
+             fieldsets.headOfficeGroup.hide();
+            
+             // Keep Regulatory Info and External Audit visible as per base repOfficeNo logic? Or hide? Adjust as needed.
+             fieldsets.headOfficeInfoGeneral.show(); 
+             fieldsets.externalAudit.show(); // Keep visible
+            fieldsets.regulatoryInfo.show(); // Keep visible
+             
+        }
+
+    } else {
+        
+        // All conditional rows/fieldsets remain hidden (from Step 1)
+        // Consider if resetDependentFields() should be called here too if needed
+    }
+
+    // 3. Ensure always-visible fieldsets are shown
+    
+    fieldsets.difcPremises.show();
+    fieldsets.itSystems.show();
+    fieldsets.cyberSecurity.show();
+    fieldsets.additionalComments.show();
+
+    
+}
+
+function resetDependentFields() {
+    
+
+    // Clear radio button rows
+    $("input[name*='pleaseselectthelegalstatusoftheapplicant']").prop("checked", false);
+    $("input[name*='dfsa_difcentitiesistheapplicantastartupentit']").prop("checked", false);
+
+    
+
+    // Reset select dropdowns
+    $("select").each(function () {
+        this.selectedIndex = 0;
+    });
+
+    // Clear validation UI
+    $(".control").removeClass("dirty").attr("aria-invalid", "false");
+}
+
+
+
+//Information about Head Office and Group
+$(document).ready(function() {
+    // Initially check the selected radio button and show or hide the relevant row
+    toggleRatingRow();
+
+    // Listen for changes on the radio buttons for the long-term credit rating question
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doestheapplicantorparenthavealongtermcred']").change(function() {
+        toggleRatingRow();
+    });
+
+    function toggleRatingRow() {
+        // Check if "Yes" (value 1) is selected for the long-term credit rating question
+        if ($("#cr5f7_doestheapplicantorparenthavealongtermcred_1").prop("checked")) {
+            // Show the <tr> containing the div with ID 'Subgrid_ROAF_Rating'
+            $("tr").has("#Subgrid_ROAF_Rating").show();
+        } else {
+            // Hide the <tr> containing the div with ID 'Subgrid_ROAF_Rating'
+            $("tr").has("#Subgrid_ROAF_Rating").hide();
+        }
+    }
+});
+
+
+
+
+// Regulatory Information Section
+$(document).ready(function() {
+    // Initially hide the three rows
+    $('#dfsa_pleaseselecttheregulator').closest('tr').hide();
+    $('#cr5f7_istheapplicantregulatedbytheabovenotedfina').closest('tr').hide();
+    $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').hide();
+
+    // Add event listener for the first radio button group
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_istheapplicantfromajurisdictionwheretherei']").change(function() {
+        if ($(this).val() == "1") { // If "Yes" is clicked
+            // Show the first two rows
+            $('#dfsa_pleaseselecttheregulator').closest('tr').show();
+            $('#cr5f7_istheapplicantregulatedbytheabovenotedfina').closest('tr').show();
+            $('#cr5f7_regulatorname').closest('tr').hide();
+
+            // Nested check for the second radio button group
+            if ($("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_istheapplicantregulatedbytheabovenotedfina']:checked").val() == "0") { // If "No" is selected
+                // Show the details field
+                $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').show();
+            } else { // If "Yes" is selected
+                // Hide the details field
+                $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').hide();
+            }
+        } else { // If "No" is clicked on the first radio button group
+            // Hide all three rows
+            $('#cr5f7_regulatorname').closest('tr').show();
+            $('#dfsa_pleaseselecttheregulator').closest('tr').hide();
+            $('#cr5f7_istheapplicantregulatedbytheabovenotedfina').closest('tr').hide();
+            $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').hide();
+        }
+    });
+
+    // Add change listener for the second radio button group (for direct interaction)
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_istheapplicantregulatedbytheabovenotedfina']").change(function() {
+        // Check if "No" (value "0") is selected
+        if ($(this).val() == "0") {
+            // Show the details row
+            $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').show();
+        } else { // If "Yes" (or any other value that isn't "0") is selected
+            // Hide the details row
+            $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').hide();
+        }
+    });
+});
+
+
+// Regulatory Information metadata
+$(document).ready(function() {
+            var textContent = `
+                <div class="description">
+                    <div id="aiprf_int_3">
+                        <p>Please provide the following documents:</p>
+                        <ul>
+                            <li>Certificate of Incorporation/formation or equivalent</li>
+                            <li>Licensing/Authorisation document(s)</li>
+                            <li>A copy of the home state regulator’s approval for establishing a branch in the DIFC.</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            // Check if the text is already inserted, to avoid multiple insertions
+            if ($("div.description #aiprf_int_3").length === 0) {
+                $("tr").has("#dfsa_standing_regulatory_info_upload1").before(textContent);
+            }
+    
+});
+
+
+// External Audit
+$(document).ready(function() {
+    // Initially check the selected radio button and hide/show the relevant row
+    toggleAuditPrincipalRow();
+
+    // Listen for changes on the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_nondifccompanieswillyoubeusingadfsaregi']").change(function() {
+        toggleAuditPrincipalRow();
+    });
+
+    function toggleAuditPrincipalRow() {
+        if ($("#cr5f7_nondifccompanieswillyoubeusingadfsaregi_1").prop("checked")) {
+            // Hide the row containing the proposed audit principal if "Yes" is selected 
+            $("tr").has("#dfsa_sd_auditor").show();
+            $("tr").has("#cr5f7_pleaseprovidethenameoftheauditor").show();
+            $("tr").has("#dfsa_sd_pleaseprovidethenameoftheauditor").hide();
+            $("tr").has("#dfsa_sd_pleaseprovidethenameofthecontactperson").hide();
+            $("tr").has("#dfsa_sd_contacttelephonenumberforauditor").hide();
+            $("tr").has("#dfsa_sd_contactemailaddressforauditor").hide();
+            // $("tr").has("#dfsa_standing_registered_auditor").hide();
+        } else {
+            // Show the row containing the proposed audit principal if "No" is selected
+            $("tr").has("#dfsa_sd_auditor").hide();
+            $("tr").has("#cr5f7_pleaseprovidethenameoftheauditor").hide();
+            $("tr").has("#dfsa_sd_pleaseprovidethenameoftheauditor").show();
+            $("tr").has("#dfsa_sd_pleaseprovidethenameofthecontactperson").show();
+            $("tr").has("#dfsa_sd_contacttelephonenumberforauditor").show();
+            $("tr").has("#dfsa_sd_contactemailaddressforauditor").show();
+            // $("tr").has("#dfsa_standing_registered_auditor").show();
+        }
+    }
+});
+
+// DIFC Premises
+$(document).ready(function() {
+
+    // --- Define the elements we need to show or hide ---
+    // We select the input/control and find its parent table row (tr) to show/hide the whole line.
+    
+    // These are the rows that appear when the user has premises
+    var premiseDetailsRows = $("#cr5f7_officenumber, #cr5f7_building, #cr5f7_difcdistrict, #cr5f7_officetelephonenumber, #cr5f7_willthisofficebesharedwithanotherentit9").closest("tr");
+    
+    // This is the row for the 'no objection' question
+    var nocQuestionRow = $("#dfsa_sd_hasanoobjectiontosharingofficeslette").closest("tr");
+    
+    // This is the row for the 'no objection' file upload
+    var nocUploadRow = $("#dfsa_sd_pleaseuploadthenoobjectionletter").closest("tr");
+
+
+    /**
+     * This is the master function that checks all conditions and sets the visibility of all dependent fields.
+     */
+    function updateVisibility() {
+
+        // --- Condition 1: Does the applicant have premises? ---
+        // From your HTML, _1 is "Yes".
+        var hasPremises = $("#cr5f7_doestheapplicanthaveorhastheapplicantalre_1").is(":checked");
+
+        if (hasPremises) {
+            premiseDetailsRows.show();
+        } else {
+            // If they don't have premises, hide everything below it.
+            premiseDetailsRows.hide();
+            nocQuestionRow.hide();
+            nocUploadRow.hide();
+        }
+        
+        // --- Condition 2: Will the office be shared? ---
+        // This only runs if the above condition is true.
+        // From your logic, _0 and _1 are the "Yes" options.
+        var willShareOffice = $("#cr5f7_willthisofficebesharedwithanotherentit9_0").is(":checked") || $("#cr5f7_willthisofficebesharedwithanotherentit9_1").is(":checked");
+        
+        // The NOC question should only be visible if they HAVE premises AND will share.
+        if (hasPremises && willShareOffice) {
+            nocQuestionRow.show();
+        } else {
+            nocQuestionRow.hide();
+        }
+
+        // --- Condition 3: Has a 'no objection' letter been received? ---
+        // This depends on the previous two conditions.
+        // From your HTML, _1 is "Yes".
+        var hasNocLetter = $("#dfsa_sd_hasanoobjectiontosharingofficeslette_1").is(":checked");
+
+        // The upload field should only be visible if they HAVE premises AND will share AND have the letter.
+        if (hasPremises && willShareOffice && hasNocLetter) {
+            nocUploadRow.show();
+        } else {
+            nocUploadRow.hide();
+        }
+    }
+
+    // --- Event Listeners ---
+    // List all the radio button groups that should trigger an update.
+    var triggerNames = [
+        "ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doestheapplicanthaveorhastheapplicantalre",
+        "ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_willthisofficebesharedwithanotherentit9",
+        "ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_sd_hasanoobjectiontosharingofficeslette"
+    ];
+
+    // Listen for changes on any of these radio buttons.
+    $(document).on('change', `input[type='radio']`, function() {
+        // Check if the changed radio button is one of our triggers
+        if (triggerNames.includes($(this).attr('name'))) {
+            updateVisibility();
+        }
+    });
+
+    // --- Initial Call ---
+    // Run the function once when the page loads to set the correct initial visibility.
+    updateVisibility();
+
+});
+
+// IT Systems | Cyber Sec
+$(document).ready(function() {
+
+onChangeEventQ313();
+$('#cr5f7_pleasemakeaselectionbelowtoindicatehowmuch').on('change', onChangeEventQ313);
+
+onChangeEventQ314();
+$('#cr5f7_pleasemakeaselectionbelowtoindicatethecomp').on('change', onChangeEventQ314);
+
+onChangeEventQ315();
+$('#cr5f7_pleasemakeaselectionbelowtoindicatethevolu').on('change', onChangeEventQ315);
+
+onChangeEventQ316();
+$('#cr5f7_pleasemakeaselectionbelowtoindicatewhether').on('change', onChangeEventQ316);
+
+onChangeEventQ317();
+$('#cr5f7_pleasemakeselectionbelowtoindicatewhether').on('change', onChangeEventQ317);
+
+onChangeEventQ318();
+$('#cr5f7_pleasemakeselectionbelowtoindicatehether').on('change', onChangeEventQ318);
+
+onChangeEventQ319();
+$('#cr5f7_pleasemakeaselectionbelowtoindicatetheappl').on('change', onChangeEventQ319);
+
+onChangeEventQ320();
+$('#cr5f7_pleaseselectionbelowtoindicatetheappl').on('change', onChangeEventQ320);
+
+onChangeEventQ321();
+$('#cr5f7_it').on('change', onChangeEventQ321);
+
+onChangeEventQ323();
+$('#dfsa_sd_asecuritypolicyisunderdevelopment').on('change', onChangeEventQ323);
+
+onChangeEventQ324();
+$('#dfsa_sd_havecyberrisksthatrelatetotheapplicantb').on('change', onChangeEventQ324);
+
+onChangeEventQ325();
+$('#dfsa_sd_hastheapplicantimplementedacyberincident').on('change', onChangeEventQ325);
+
+});
+
+function onChangeEventQ313() {
+        if ($("#cr5f7_pleasemakeaselectionbelowtoindicatehowmuch_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain").hide();
+        }
+};
+
+function onChangeEventQ314() {
+        if ($("#cr5f7_pleasemakeaselectionbelowtoindicatethecomp_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain2").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain2").hide();
+        }
+};
+
+function onChangeEventQ315() {
+        if ($("#cr5f7_pleasemakeaselectionbelowtoindicatethevolu_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain3").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain3").hide();
+        }
+};
+
+function onChangeEventQ316() {
+        if ($("#cr5f7_pleasemakeaselectionbelowtoindicatewhether_3").prop("checked")) { 
+            $("tr").has("#dfsa_sd_pleaseexplain4").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain4").hide();
+        }
+};
+
+function onChangeEventQ317() {
+        if ($("#cr5f7_pleasemakeselectionbelowtoindicatewhether_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain5").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain5").hide();
+        }
+};
+
+function onChangeEventQ318() {
+        if ($("#cr5f7_pleasemakeselectionbelowtoindicatehether_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain6").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain6").hide();
+        }
+};
+
+function onChangeEventQ319() {
+        if ($("#cr5f7_pleasemakeaselectionbelowtoindicatetheappl_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain7").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain7").hide();
+        }
+};
+
+function onChangeEventQ320() {
+        if ($("#cr5f7_pleaseselectionbelowtoindicatetheappl_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain8").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain8").hide();
+        }
+};
+
+function onChangeEventQ321() {
+        if ($("#cr5f7_it_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain9").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain9").hide();
+        }
+};
+
+function onChangeEventQ323() {
+        if ($("#dfsa_sd_asecuritypolicyisunderdevelopment_3").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain10").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain10").hide();
+        }
+};
+
+function onChangeEventQ324() {
+        if ($("#dfsa_sd_havecyberrisksthatrelatetotheapplicantb_2").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain11").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain11").hide();
+        }
+};
+
+function onChangeEventQ325() {
+        if ($("#dfsa_sd_hastheapplicantimplementedacyberincident_2").prop("checked")) {
+            $("tr").has("#dfsa_sd_pleaseexplain12").show();
+        } else {
+            $("tr").has("#dfsa_sd_pleaseexplain12").hide();
+        }
+};
+
+
+
+// Additional comments
+$(document).ready(function() {
+    // Initially hide the second <tr> (comment section) by default
+    $("tr").has("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").next("tr").hide();
+
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        var parentTr = $(this).closest('tr');
+        
+        // Check if 'Yes' radio button is selected
+        if (parentTr.find("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            // Show the next <tr> (the one containing the textarea)
+            parentTr.next("tr").show();
+        } else {
+            // Hide the next <tr> (the one containing the textarea)
+            parentTr.next("tr").hide();
+        }
+    });
+});
+
+// Additional Information about Head Office and Group Logic
+// Wait until the DOM is fully loaded
+$(document).ready(function () {
+  console.log('Document ready - initializing toggleSubSectorRows');
+  
+  // Hide "Select All" checkbox with CSS
+  $('<style>')
+    .text('#cr5f7_whichsubsectorwithinyourchosenbusinesssect_selectAll { display: none !important; } .msos-selectall { display: none !important; }')
+    .appendTo('head');
+  
+  // Call the function on page load to set the initial visibility state
+  toggleSubSectorRows();
+  
+  // Attach change event listener to checkboxes in all 2 containers
+  $(
+    '#cr5f7_whatgeneralfinancialservicessectorsisthehea_Container, #cr5f7_whichsubsectorwithinyourchosenbusinesssect_Container'
+  ).on('change', 'input[type="checkbox"]', function () {
+    console.log('Checkbox changed:', $(this).val(), $(this).is(':checked'));
+    toggleSubSectorRows(); // Update visibility whenever any checkbox changes
+  });
+  
+  // Attach click handler to the dropdown toggle button for subsector
+  $(document).on('click', '#cr5f7_whichsubsectorwithinyourchosenbusinesssect_i .msos-caret-button', function() {
+    console.log('Dropdown button clicked - enforcing visibility');
+    // Small delay to let dropdown render
+    setTimeout(enforceItemVisibility, 10);
+  });
+  
+  // Also monitor when dropdown opens (aria-expanded changes)
+  const checkForDropdown = setInterval(function() {
+    const dropdown = $('#cr5f7_whichsubsectorwithinyourchosenbusinesssect_i .msos-inner-container')[0];
+    if (dropdown) {
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.attributeName === 'aria-expanded') {
+            const isExpanded = $(mutation.target).attr('aria-expanded') === 'true';
+            if (isExpanded) {
+              console.log('Dropdown expanded - enforcing visibility');
+              setTimeout(enforceItemVisibility, 10);
+            }
+          }
+        });
+      });
+      observer.observe(dropdown, { attributes: true });
+      clearInterval(checkForDropdown);
+    }
+  }, 500);
+  
+  // Function to enforce item visibility based on selected sectors
+  function enforceItemVisibility() {
+    const generalFSSelectedVals = [];
+    
+    $('#cr5f7_whatgeneralfinancialservicessectorsisthehea_Container input[type="checkbox"]:checked').each(function() {
+      generalFSSelectedVals.push($(this).val());
+    });
+    
+    console.log('Enforcing visibility for values:', generalFSSelectedVals);
+    
+    // Define which items should be visible for each value
+    const visibilityMap = {
+      '612320000': [1, 2, 3],
+      '612320001': [4, 5, 6, 7],
+      '612320002': [8, 9, 10, 11, 12],
+      '612320003': [13, 14, 15, 16],
+      '612320004': [17, 18, 19],
+      '612320005': [20, 16, 21],
+      '612320006': [22],
+      '612320007': [23],
+      '612320008': [24, 25, 26, 27],
+      '612320009': [28, 29],
+      '612320010': [30, 31, 32, 33, 34]
+    };
+    
+    // Determine which items should be visible
+    const visibleItems = new Set();
+    generalFSSelectedVals.forEach(val => {
+      if (visibilityMap[val]) {
+        visibilityMap[val].forEach(item => visibleItems.add(item));
+      }
+    });
+    
+    // Add item 35 for both 612320011 and 612320012
+    if (generalFSSelectedVals.includes('612320011') || generalFSSelectedVals.includes('612320012')) {
+      visibleItems.add(35);
+    }
+    
+    console.log('Items that should be visible:', Array.from(visibleItems));
+    
+    // Apply visibility to all items
+    for (let i = 1; i <= 35; i++) {
+      const $li = $(`#cr5f7_whichsubsectorwithinyourchosenbusinesssect_item${i}`).closest('li');
+      const currentDisplay = $li.css('display');
+      
+      if (visibleItems.has(i)) {
+        // Should be visible
+        if (currentDisplay === 'none') {
+          $li.css('display', 'flex');
+          console.log(`Fixed item ${i}: was hidden, now visible`);
+        }
+      } else {
+        // Should be hidden
+        if (currentDisplay !== 'none') {
+          $li.css('display', 'none');
+          console.log(`Fixed item ${i}: was ${currentDisplay}, now hidden`);
+        }
+      }
+    }
+  }
+  
+  // Function to toggle visibility of specific rows based on selected checkboxes
+  function toggleSubSectorRows() {
+    var isGeneralFSSelected = false;
+    const generalFSSelectedVals = [];
+    
+    // Iterate over all checkboxes in the independent containers
+    $(
+      '#cr5f7_whatgeneralfinancialservicessectorsisthehea_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked')) {
+        // Check the value of the selected checkboxes, if any selected change flag to true
+        isGeneralFSSelected = true;
+        generalFSSelectedVals.push($(this).val());
+      }
+    });
+    
+    console.log(
+      `isGeneralFSSelected: ${isGeneralFSSelected} | Vals : ${generalFSSelectedVals.join(', ')}`
+    );
+    
+    if (
+      (
+      isGeneralFSSelected &&
+      generalFSSelectedVals.length === 1 &&
+      generalFSSelectedVals.includes('612320013')
+      ) || generalFSSelectedVals.length === 0
+    ) {
+      $('tr').has('#cr5f7_whichsubsectorwithinyourchosenbusinesssect').hide();
+      console.log('Sub sector row hidden');
+    } else {
+      $('tr').has('#cr5f7_whichsubsectorwithinyourchosenbusinesssect').show();
+      console.log('Sub sector row shown');
+    }
+    
+    function toggleElements(condition, elementIds, label) {
+      const elements = elementIds.map(id => `#${id}`).join(', ');
+      const $lis = $(elements).closest('li');
+  
+      if (condition) {
+        $lis.css('display', 'flex');
+        console.log(`Showing ${label}:`, elementIds);
+      } else {
+        $lis.css('display', 'none');
+      }
+    }
+    
+    function toggleTableRow(condition, elementId) {
+      if (condition) {
+        $('tr').has(`#${elementId}`).css('display', 'block');
+      } else {
+        $('tr').has(`#${elementId}`).css('display', 'none');
+      }
+    }
+    
+    // FIRST: Hide ALL items by default
+    console.log('Hiding all items initially');
+    const allItemIds = [];
+    for (let i = 1; i <= 35; i++) {
+      allItemIds.push(`cr5f7_whichsubsectorwithinyourchosenbusinesssect_item${i}`);
+    }
+    toggleElements(false, allItemIds, 'ALL ITEMS (hiding)');
+    
+    // THEN: Show only the ones that match selected values
+    toggleElements(
+      generalFSSelectedVals.includes('612320000'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item1',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item2',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item3',
+      ],
+      'Banking items (1-3)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320001'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item4',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item5',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item6',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item7',
+      ],
+      'Insurance items (4-7)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320002'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item8',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item9',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item10',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item11',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item12',
+      ],
+      'Investment items (8-12)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320003'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item13',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item14',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item15',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item16',
+      ],
+      'Advisory items (13-16)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320004'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item17',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item18',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item19',
+      ],
+      'Securities items (17-19)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320005'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item20',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item16',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item21',
+      ],
+      'Crowdfunding + Digital Assets items (20, 16, 21)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320006'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item22',
+      ],
+      'Credit Rating items (22)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320007'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item23',
+      ],
+      'Virtual Currency items (23)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320008'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item24',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item25',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item26',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item27',
+      ],
+      'Crowdfunding types items (24-27)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320009'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item28',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item29',
+      ],
+      'Money Services items (28-29)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320010'), 
+      [
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item30',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item31',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item32',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item33',
+        'cr5f7_whichsubsectorwithinyourchosenbusinesssect_item34',
+      ],
+      'Ancillary Services items (30-34)'
+    );
+    
+    toggleElements(
+      generalFSSelectedVals.includes('612320011') ||
+        generalFSSelectedVals.includes('612320012'),
+      ['cr5f7_whichsubsectorwithinyourchosenbusinesssect_item35'],
+      'Other item (35)'
+    );
+    
+    toggleTableRow(
+      generalFSSelectedVals.includes('612320013'),
+      'dfsa_sd_pleasespecify_whatgeneralfsheadoffice'
+    );
+    
+    console.log('toggleSubSectorRows completed');
+  }
+});
+
+// // Function to enable or disable pointer-events for the specific license endorsement selection
+// function togglePointerEvents(isExpanded) {
+//   // Remove the "Select all" element if it exists (specific to license endorsement)
+//   $('#cr5f7_whichsubsectorwithinyourchosenbusinesssect_selectAll')
+//     .closest('label.msos-selectall')
+//     .remove();
+
+//   // Select the specific container by looking for elements with the unique ID prefix
+//   const container = $('.msos-selection-container').filter(function () {
+//     return (
+//       $(this).find('#cr5f7_whichsubsectorwithinyourchosenbusinesssect_selectAll').length > 0
+//     );
+//   });
+
+//   if (container.length) {
+//     // Find the action buttons div (contains the select all)
+//     const actionButtonsDiv = container.find('.msos-action-buttons');
+//     // Find all label elements within the selection list for this specific container
+//     const selectionLabels = container.find('.msos-selected-items .msos-label');
+
+//     if (isExpanded) {
+//       // When expanded, disable pointer events to prevent interaction
+//       actionButtonsDiv.css('pointer-events', 'none');
+//       selectionLabels.css('pointer-events', 'none');
+//       console.log(
+//         'License endorsement interactions disabled - dropdown expanded'
+//       );
+//     } else {
+//       // When collapsed, re-enable pointer events
+//       actionButtonsDiv.css('pointer-events', '');
+//       selectionLabels.css('pointer-events', '');
+//       console.log(
+//         'License endorsement interactions enabled - dropdown collapsed'
+//       );
+//     }
+//   } else {
+//     console.log('License endorsement selection container not found');
+//   }
+// }
+
+// // Function to find and monitor the parent element with aria-expanded for license endorsement
+// function setupAriaExpandedMonitoring() {
+//   // Look for a parent element that has aria-expanded and contains our specific license endorsement elements
+//   const parentWithAriaExpanded = $('[aria-expanded]').filter(function () {
+//     return (
+//       $(this).find('#cr5f7_whichsubsectorwithinyourchosenbusinesssect_selectAll').length > 0
+//     );
+//   });
+
+//   if (parentWithAriaExpanded.length) {
+//     console.log('Found parent with aria-expanded for license endorsement');
+//     const isExpanded = parentWithAriaExpanded.attr('aria-expanded') === 'true';
+//     togglePointerEvents(isExpanded);
+
+//     // Set up observer for this specific parent element
+//     const observer = new MutationObserver((mutations) => {
+//       mutations.forEach((mutation) => {
+//         if (
+//           mutation.type === 'attributes' &&
+//           mutation.attributeName === 'aria-expanded'
+//         ) {
+//           const isExpanded =
+//             parentWithAriaExpanded.attr('aria-expanded') === 'true';
+//           togglePointerEvents(isExpanded);
+//         }
+//       });
+//     });
+
+//     observer.observe(parentWithAriaExpanded[0], { attributes: true });
+//     return true;
+//   }
+//   return false;
+// }
+
+// // Document ready block - targets only the license endorsement selection
+// $(document).ready(function () {
+//   // Look for the specific license endorsement selection container
+//   const hasLicenseEndorsementElements =
+//     $('#cr5f7_whichsubsectorwithinyourchosenbusinesssect_selectAll').length > 0;
+
+//   if (hasLicenseEndorsementElements) {
+//     console.log('Found license endorsement selection elements');
+
+//     // Try to set up aria-expanded monitoring first
+//     if (!setupAriaExpandedMonitoring()) {
+//       // If no parent with aria-expanded found, apply disabled state immediately
+//       // (assuming the dropdown is expanded when visible)
+//       togglePointerEvents(true);
+//     }
+//   } else {
+//     // If elements don't exist yet, use polling to check for them
+//     console.log('License endorsement elements not found, starting polling...');
+
+//     const checkInterval = setInterval(function () {
+//       const hasElements =
+//         $('#cr5f7_whichsubsectorwithinyourchosenbusinesssect_selectAll').length > 0;
+//       if (hasElements) {
+//         clearInterval(checkInterval);
+//         console.log('Found license endorsement selectAll after polling');
+
+//         // Try to set up monitoring
+//         if (!setupAriaExpandedMonitoring()) {
+//           // Apply disabled state if no aria-expanded parent found
+//           togglePointerEvents(true);
+//         }
+//       }
+//     }, 500);
+
+//     // Stop polling after 5 seconds
+//     setTimeout(function () {
+//       clearInterval(checkInterval);
+//       console.log(
+//         'Stopped polling for license endorsement elements after 5 seconds'
+//       );
+//     }, 5000);
+//   }
+// });

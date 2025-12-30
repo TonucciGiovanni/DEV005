@@ -1,0 +1,71 @@
+$(document).ready(function () {
+    // $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(0/2 steps completed)</span></li><li class='stage'><span>Specific Information</span></li></ol></div>");
+    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage active'><span>General Requirements</span></li><li class='stage'><span>Specific Information</span></li></ol></div>");
+});
+
+
+$(document).ready(function () {
+    // Functionality for waiver/modification notice
+    $('input[name="ctl00$ContentContainer$WebFormControl_dabc70da57ceef118ee96045bd1480b0$EntityFormView$cr5f7_areyoucontentforthewaivermodificationnotice"]').change(function () {
+        if ($('#cr5f7_areyoucontentforthewaivermodificationnotice_0').is(':checked')) {
+            // Hide the next <tr> if "No" is selected
+            $('tr:has(#cr5f7_areyoucontentforthewaivermodificationnotice)').next('tr').show();
+        } else {
+            // Show the next <tr> if "Yes" is selected
+            $('tr:has(#cr5f7_areyoucontentforthewaivermodificationnotice)').next('tr').hide();
+        }
+    });
+
+    // Functionality for other information
+    $('input[name="ctl00$ContentContainer$WebFormControl_dabc70da57ceef118ee96045bd1480b0$EntityFormView$dfsa_isthereanyotherinformationyouwouldliketos"]').change(function () {
+        if ($('#dfsa_isthereanyotherinformationyouwouldliketos_0').is(':checked')) {
+            // Hide the next two <tr> elements if "No" is selected
+            $('tr:has(#dfsa_isthereanyotherinformationyouwouldliketos)').next('tr').hide()
+                .next('tr').hide();
+        } else {
+            // Show the next two <tr> elements if "Yes" is selected
+            $('tr:has(#dfsa_isthereanyotherinformationyouwouldliketos)').next('tr').show()
+                .next('tr').show();
+        }
+    });
+
+    // Trigger the change events on page load to handle the default state
+    $('input[name="ctl00$ContentContainer$WebFormControl_dabc70da57ceef118ee96045bd1480b0$EntityFormView$cr5f7_areyoucontentforthewaivermodificationnotice"]').trigger('change');
+    $('input[name="ctl00$ContentContainer$WebFormControl_dabc70da57ceef118ee96045bd1480b0$EntityFormView$dfsa_isthereanyotherinformationyouwouldliketos"]').trigger('change');
+
+    // Ensure Q27 is hidden by default.
+    $('#dfsa_providedetailsbelow_label').closest('tr').css('display', 'none'); // Q27
+    console.log("Q27 is hidden by default.");
+
+    // Attach a listener to detect changes in Q26's radio buttons
+    $('input[name="cr5f7_2a_rsincethedfsalastapprovedandissueda_label"]').on('change', function () {
+        // Get the selected value of Q26
+        var q26Value = $('input[name="cr5f7_2a_rsincethedfsalastapprovedandissueda"]:checked').val();
+        console.log("Q26 Value Changed: ", q26Value);
+
+        // Check if Q26 = "Yes" (value = "1")
+        if (q26Value === "1") { // "1" represents "Yes"
+            $('#dfsa_providedetailsbelow_label').closest('tr').css('display', ''); // Show Q27
+            console.log("Q27 is now visible.");
+        } else {
+            $('#dfsa_providedetailsbelow_label').closest('tr').css('display', 'none'); // Hide Q27
+            console.log("Q27 is now hidden.");
+        }
+    });
+
+    // Check Q26's value on page load (in case it's already set)
+    var initialQ26Value = $('input[name="cr5f7_2a_rsincethedfsalastapprovedandissueda_label"]:checked').val();
+    console.log("Initial Q26 Value: ", initialQ26Value);
+
+    if (initialQ26Value === "1") {
+        $('#dfsa_providedetailsbelow_label').closest('tr').css('display', ''); // Show Q27
+        console.log("Q27 is now visible (on page load).");
+    } else {
+        $('#dfsa_providedetailsbelow_label').closest('tr').css('display', 'none'); // Hide Q27
+        console.log("Q27 remains hidden (on page load).");
+    }
+
+    //Placeholders
+    $('#cr5f7_pleasestateyourreasonswhyweshouldnotpublis').attr('placeholder', 'Reasons why we should not publish the waiver/modification notice on our website.');
+    $('#cr5f7_pleaseaddtextandifrequireduploaddocuments').attr('placeholder', 'Add text');
+});

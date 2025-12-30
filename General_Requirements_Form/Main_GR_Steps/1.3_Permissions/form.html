@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.3 Permissions - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>1.3 Permissions</h1>
+        <p><strong>Form:</strong> General Requirements Form (Main Steps)</p>
+        <p><strong>Entity:</strong> dfsa_general_requirements_fomr | <strong>Model-Driven Form:</strong> 1.3_Permissions</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_newcolumn'>[{"LCID":1033,"Value":"Pass Record ID To Islamic Step"}] <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_newcolumn' name='dfsa_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>dfsa_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>title_introductio</strong></div>
+            <div class='section'><strong>Legal Advice</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_hastheapplicantreceivedlegaladviceinrelatio'>Has the applicant received legal advice in relatio <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_hastheapplicantreceivedlegaladviceinrelatio' name='cr5f7_hastheapplicantreceivedlegaladviceinrelatio'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_hastheapplicantreceivedlegaladviceinrelatio</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_whichfirmprovidedthelegaladvice'>Which firm provided the legal advice  </label>
+                <input type='text' class='field-input' id='cr5f7_whichfirmprovidedthelegaladvice' name='cr5f7_whichfirmprovidedthelegaladvice' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_whichfirmprovidedthelegaladvice</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_legaladviceauthor'>Legal advice author  </label>
+                <input type='text' class='field-input' id='cr5f7_legaladviceauthor' name='cr5f7_legaladviceauthor' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_legaladviceauthor</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_dateoflegaladvice'>Date of legal advice  </label>
+                <input type='date' class='field-input' id='cr5f7_dateoflegaladvice' name='cr5f7_dateoflegaladvice' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_dateoflegaladvice</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_permissions_pleaseuploadthelegaladvice'>cr5f7_permissions_pleaseuploadthelegaladvice  </label>
+                <input type='text' class='field-input' id='cr5f7_permissions_pleaseuploadthelegaladvice' name='cr5f7_permissions_pleaseuploadthelegaladvice' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_permissions_pleaseuploadthelegaladvice</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Sector</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_financialservicesbusinesssectors'>1.3_Financial services business sectors  <span class='options-count'>(8 options)</span></label>
+                <select class='field-input' id='dfsa_3_financialservicesbusinesssectors' name='dfsa_3_financialservicesbusinesssectors'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Banking, Investment, Insurance Intermediation business</option>
+                    <option value='356960001'>Insurance (General) Business</option>
+                    <option value='356960002'>Insurance (Life) Business</option>
+                    <option value='356960003'>Employee Money Purchase Scheme</option>
+                    <option value='356960004'>Money Services business </option>
+                    <option value='356960005'>Operating a Credit Rating Agency</option>
+                    <option value='356960006'>Operating an Alternative Trading System</option>
+                    <option value='356960007'>Protected Cell Company (Insurance)</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_financialservicesbusinesssectors</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Banking / Investment Business</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_acceptingdeposits'>1.3_Banking_Accepting Deposits  </label>
+                <select class='field-input' id='dfsa_3_banking_acceptingdeposits' name='dfsa_3_banking_acceptingdeposits'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_acceptingdeposits</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_advisingonfinancialproducts'>1.3_Banking_Advising on Financial Products  </label>
+                <select class='field-input' id='dfsa_3_banking_advisingonfinancialproducts' name='dfsa_3_banking_advisingonfinancialproducts'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_advisingonfinancialproducts</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_arrangingcreditandadvisingoncredi'>1.3_Banking_Arranging Credit and Advising on Credi  </label>
+                <select class='field-input' id='dfsa_3_banking_arrangingcreditandadvisingoncredi' name='dfsa_3_banking_arrangingcreditandadvisingoncredi'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_arrangingcreditandadvisingoncredi</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_arrangingcustody'>1.3_Banking_Arranging Custody  </label>
+                <select class='field-input' id='dfsa_3_banking_arrangingcustody' name='dfsa_3_banking_arrangingcustody'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_arrangingcustody</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_arrangingdealsininvestments'>1.3_Banking_Arranging Deals in Investments  </label>
+                <select class='field-input' id='dfsa_3_banking_arrangingdealsininvestments' name='dfsa_3_banking_arrangingdealsininvestments'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_arrangingdealsininvestments</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_dealingininvestmentsasagent'>1.3_Banking_Dealing in Investments as Agent  </label>
+                <select class='field-input' id='dfsa_3_banking_dealingininvestmentsasagent' name='dfsa_3_banking_dealingininvestmentsasagent'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_dealingininvestmentsasagent</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_dealingininvestmentsasprincipal'>1.3_Banking_Dealing in Investments as Principal  </label>
+                <select class='field-input' id='dfsa_3_banking_dealingininvestmentsasprincipal' name='dfsa_3_banking_dealingininvestmentsasprincipal'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_dealingininvestmentsasprincipal</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_insuranceintermediation'>1.3_Banking_Insurance Intermediation  </label>
+                <select class='field-input' id='dfsa_3_banking_insuranceintermediation' name='dfsa_3_banking_insuranceintermediation'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_insuranceintermediation</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_insurancemanagement'>1.3_Banking_Insurance Management  </label>
+                <select class='field-input' id='dfsa_3_banking_insurancemanagement' name='dfsa_3_banking_insurancemanagement'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_insurancemanagement</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_managingacollectiveinvestmentfund'>1.3_Banking_Managing a Collective Investment Fund  </label>
+                <select class='field-input' id='dfsa_3_banking_managingacollectiveinvestmentfund' name='dfsa_3_banking_managingacollectiveinvestmentfund'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_managingacollectiveinvestmentfund</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_managingaprofitsharinginvestment'>1.3_Banking_Managing a Profit Sharing Investment   </label>
+                <select class='field-input' id='dfsa_3_banking_managingaprofitsharinginvestment' name='dfsa_3_banking_managingaprofitsharinginvestment'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_managingaprofitsharinginvestment</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_managingassets'>1.3_Banking_Managing Assets  </label>
+                <select class='field-input' id='dfsa_3_banking_managingassets' name='dfsa_3_banking_managingassets'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_managingassets</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_operatingaclearinghouse'>1.3_Banking_Operating a Clearing House  </label>
+                <select class='field-input' id='dfsa_3_banking_operatingaclearinghouse' name='dfsa_3_banking_operatingaclearinghouse'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_operatingaclearinghouse</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_operatingacrowdfundingplatform'>1.3_Banking_Operating a Crowdfunding Platform  </label>
+                <select class='field-input' id='dfsa_3_banking_operatingacrowdfundingplatform' name='dfsa_3_banking_operatingacrowdfundingplatform'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_operatingacrowdfundingplatform</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_operatinganexchange'>1.3_Banking_Operating an Exchange  </label>
+                <select class='field-input' id='dfsa_3_banking_operatinganexchange' name='dfsa_3_banking_operatinganexchange'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_operatinganexchange</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_providingcredit'>1.3_Banking_Providing Credit  </label>
+                <select class='field-input' id='dfsa_3_banking_providingcredit' name='dfsa_3_banking_providingcredit'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_providingcredit</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_providingcustody'>1.3_Banking_Providing Custody  </label>
+                <select class='field-input' id='dfsa_3_banking_providingcustody' name='dfsa_3_banking_providingcustody'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_providingcustody</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_providingfundadministration'>1.3_Banking_Providing Fund Administration  </label>
+                <select class='field-input' id='dfsa_3_banking_providingfundadministration' name='dfsa_3_banking_providingfundadministration'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_providingfundadministration</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_providingtrustservices'>1.3_Banking_Providing Trust Services  </label>
+                <select class='field-input' id='dfsa_3_banking_providingtrustservices' name='dfsa_3_banking_providingtrustservices'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_providingtrustservices</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_banking_actingasthetrusteeofafund'>1.3_Banking_Acting as the Trustee of a Fund  </label>
+                <select class='field-input' id='dfsa_3_banking_actingasthetrusteeofafund' name='dfsa_3_banking_actingasthetrusteeofafund'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_banking_actingasthetrusteeofafund</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Insurance Business (General)</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_insgen_carryingoutcontractsofinsurance'>1.3_InsGen_Carrying out Contracts of Insurance  </label>
+                <select class='field-input' id='dfsa_3_insgen_carryingoutcontractsofinsurance' name='dfsa_3_insgen_carryingoutcontractsofinsurance'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_insgen_carryingoutcontractsofinsurance</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_insgen_effectingcontractsofinsurance'>1.3_InsGen_Effecting Contracts of Insurance  </label>
+                <select class='field-input' id='dfsa_3_insgen_effectingcontractsofinsurance' name='dfsa_3_insgen_effectingcontractsofinsurance'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_insgen_effectingcontractsofinsurance</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Insurance Business (Life)</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_inslife_carryingoutcontractsofinsurance'>1.3_InsLife_Carrying out Contracts of Insurance  </label>
+                <select class='field-input' id='dfsa_3_inslife_carryingoutcontractsofinsurance' name='dfsa_3_inslife_carryingoutcontractsofinsurance'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_inslife_carryingoutcontractsofinsurance</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_inslife_effectingcontractsofinsurance'>1.3_InsLife_Effecting Contracts of Insurance  </label>
+                <select class='field-input' id='dfsa_3_inslife_effectingcontractsofinsurance' name='dfsa_3_inslife_effectingcontractsofinsurance'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_inslife_effectingcontractsofinsurance</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Employee Money Purchase Scheme</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_emps_actingastheadministratorofanemploye'>1.3_EMPS_Acting as the Administrator of an Employe  </label>
+                <select class='field-input' id='dfsa_3_emps_actingastheadministratorofanemploye' name='dfsa_3_emps_actingastheadministratorofanemploye'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_emps_actingastheadministratorofanemploye</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_emps_operatinganemployeemoneypurchasesche'>1.3_EMPS_Operating an Employee Money Purchase Sche  </label>
+                <select class='field-input' id='dfsa_3_emps_operatinganemployeemoneypurchasesche' name='dfsa_3_emps_operatinganemployeemoneypurchasesche'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_emps_operatinganemployeemoneypurchasesche</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_emps_advisingonfinancialproductsemp'>1.3_EMPS_Advising on Financial Products-EMP  </label>
+                <select class='field-input' id='dfsa_3_emps_advisingonfinancialproductsemp' name='dfsa_3_emps_advisingonfinancialproductsemp'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_emps_advisingonfinancialproductsemp</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Money Services Business</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_msb_arrangingoradvisingonmoneyservices'>1.3_MSB_Arranging or Advising on Money Services  </label>
+                <select class='field-input' id='dfsa_3_msb_arrangingoradvisingonmoneyservices' name='dfsa_3_msb_arrangingoradvisingonmoneyservices'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_msb_arrangingoradvisingonmoneyservices</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3_msb_providingmoneyservices'>1.3_MSB_Providing Money Services  </label>
+                <select class='field-input' id='dfsa_3_msb_providingmoneyservices' name='dfsa_3_msb_providingmoneyservices'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3_msb_providingmoneyservices</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Restrictions to a Licence</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doyouwanttoaddarestriction'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_doyouwanttoaddarestriction' name='cr5f7_doyouwanttoaddarestriction'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_doyouwanttoaddarestriction</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doyouconsidertheproposedrestrictiontobesta'>[{"LCID":1033,"Value":"<div>\n<p><b>Do you consider the proposed restriction to be standard i.e. many firms have the same restriction or non-standard where the restriction will be bespoke for your firm?</b> </p>\n<p>Please review the DFSA Public Register and firms undertaking a business similar to your proposal. </p>\n</div>\n"}]  </label>
+                <select class='field-input' id='cr5f7_doyouconsidertheproposedrestrictiontobesta' name='cr5f7_doyouconsidertheproposedrestrictiontobesta'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_doyouconsidertheproposedrestrictiontobesta</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_permissions_pleaseselectthestandardrestrictio'>Permissions_ Please select the standard restrictio  </label>
+                <select class='field-input' id='cr5f7_permissions_pleaseselectthestandardrestrictio' name='cr5f7_permissions_pleaseselectthestandardrestrictio'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_permissions_pleaseselectthestandardrestrictio</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseaddtheproposednonstandardrestriction'>Please add the proposed non-standard restriction.  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseaddtheproposednonstandardrestriction' name='cr5f7_pleaseaddtheproposednonstandardrestriction' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseaddtheproposednonstandardrestriction</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_proposednonstandardrestriction'>Proposed non standard restriction  </label>
+                <input type='text' class='field-input' id='cr5f7_proposednonstandardrestriction' name='cr5f7_proposednonstandardrestriction' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_proposednonstandardrestriction</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Conditions</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doyouwanttoaddacondition'>Do you want to add a condition? <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_doyouwanttoaddacondition' name='cr5f7_doyouwanttoaddacondition'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_doyouwanttoaddacondition</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_conditiontype'>Condition type  </label>
+                <select class='field-input' id='cr5f7_conditiontype' name='cr5f7_conditiontype'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_conditiontype</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_proposednonstandardcondition'>Proposed non standard condition  </label>
+                <input type='text' class='field-input' id='cr5f7_proposednonstandardcondition' name='cr5f7_proposednonstandardcondition' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_proposednonstandardcondition</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Licence Endorsement</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doyouwanttoaddalicenseendorsement'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_doyouwanttoaddalicenseendorsement' name='cr5f7_doyouwanttoaddalicenseendorsement'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_doyouwanttoaddalicenseendorsement</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doyouwanttoaddalicenseendorsement'>POC_Do you want to add a License Endorsement?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doyouwanttoaddalicenseendorsement' name='dfsa_doyouwanttoaddalicenseendorsement'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Yes</option>
+                    <option value='356960001'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doyouwanttoaddalicenseendorsement</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_licenceendorsementselection'>License Endorsement selection  </label>
+                <select class='field-input' id='cr5f7_licenceendorsementselection' name='cr5f7_licenceendorsementselection'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_licenceendorsementselection</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_permissions_islamic'>Permissions_Islamic  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_permissions_islamic' name='dfsa_permissions_islamic'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_permissions_islamic</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_permissions_retail'>Permissions_Retail  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_permissions_retail' name='dfsa_permissions_retail'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_permissions_retail</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Rule waiver/modification</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3applicationforawaiverormodification'>1.3 Application for a waiver or modification <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_3applicationforawaiverormodification' name='dfsa_3applicationforawaiverormodification'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Yes</option>
+                    <option value='356960001'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3applicationforawaiverormodification</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Additional Comments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doyouhaveanyadditionalcommentstomakeonany'>Do you have any additional comments to make on any <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_doyouhaveanyadditionalcommentstomakeonany' name='cr5f7_doyouhaveanyadditionalcommentstomakeonany'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_doyouhaveanyadditionalcommentstomakeonany</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasenotebelowandbeginbyquotingthequestio'>Please note below and begin by quoting the questio  </label>
+                <input type='text' class='field-input' id='dfsa_pleasenotebelowandbeginbyquotingthequestio' name='dfsa_pleasenotebelowandbeginbyquotingthequestio' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasenotebelowandbeginbyquotingthequestio</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_additional_input_upload_13'>Additional_input_upload_1.3  </label>
+                <input type='text' class='field-input' id='dfsa_additional_input_upload_13' name='dfsa_additional_input_upload_13' />
+                <div class='metadata-info'>Attribute: <code>dfsa_additional_input_upload_13</code> | Type: FileType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

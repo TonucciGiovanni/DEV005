@@ -1,0 +1,427 @@
+$(document).ready(function () {
+    // $("table[data-name='title_introductio']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(1/3 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+    $("table[data-name='title_introductio']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage active'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+    onChangeEventQ2(); 
+    $('#cr5f7_wouldyouliketomakeanyadditionalcommentsrel').on("change", onChangeEventQ2);
+    $('#cr5f7_pleaseprovidedetailsbelow').attr('placeholder', 'Please provide details');
+    $('#cr5f7_pleaseprovideadetailedexplanationwhyyoubeli').attr('placeholder', 'Provide a detailed explanation why you believe this will or will not give rise to a material conflict of interest');
+    $('#cr5f7_name').attr('placeholder', 'Test value 1');
+    $('#dfsa_oi_totalbeneficialownerspercentage').attr('placeholder', 'Total beneficial owners percentage should be equal to 100') 
+    $('#dfsa_oi_totalshareholderspercentage').attr('placeholder', 'Total shareholders percentage should be equal to 100') 
+});
+
+function onChangeEventQ94() {
+    var q93Value = $('#cr5f7_wouldyouliketomakeanyadditionalcommentsrel').find("input[type='radio']:checked").val();
+    if (q93Value === '1'){
+        $("table[data-name='Additional_comments'] tr:eq(2)").show();
+    } else{
+        $("table[data-name='Additional_comments'] tr:eq(2)").hide();
+    }
+}
+
+
+function onChangeEventQ2(){
+    var varChangeQ2 = $('#cr5f7_wouldyouliketomakeanyadditionalcommentsrel').find("input[type='radio']:checked").val();
+    if (varChangeQ2 === '1'){
+        $("tr").has("#cr5f7_pleaseprovidedetailsbelow").closest("tr").show();
+    } else{
+        $("tr").has("#cr5f7_pleaseprovidedetailsbelow").closest("tr").hide();
+    }
+}
+
+$(document).ready(function() {
+    var text = "<div class='description desc-custom'><p><b>The applicant must provide a detailed breakdown of the origin of the initial capital, including percentages received from each source/contributor.</b></p> <p><u>Natural person.</u></p> <p>Each natural person contributing capital is required to upload a signed declaration of net worth statement. This should specify the amount of their contribution with relevant supporting documents/evidence, such as recent bank statements and salary letters, in evidence of their source of wealth.</p> <p><u>Corporate entities.</u></p> <p>Each corporate entity contributing capital is required to upload their most recent audited financial statements.</p></div>";
+    // Inserting the text above the specific table <tr>
+    $('tr:has(label#cr5f7_ownership_upload1_label)').before(text);
+});
+
+
+
+
+// New changes
+// 1. Shareholders section
+$(document).ready(function() {
+    $("tr").has("#gr_shareholder").before(
+  "<div class='description desc-custom'><p><b>Using the table below, please input the details of those who own shares directly in the applicant.</b><br>In column 1, select a description of the shareholder/partner: corporate entity, public listed corporate entity or natural person.</p><ul><li>For natural persons, please quote their name as it appears in their passport.</li><li>For corporate shareholders, please quote the corporate entities' registered or incorporated name.</li></ul><p>This table should reflect the shareholders of the head office. Please do not refer to branch being owned by the head office.</p><p>If the shareholding or a division of shareholding cannot be defined due to a large amount of shareholders all holding a tiny amount of shares, please state no defined shareholding with the percentage of this collective shareholding.</p></div>"
+    );
+
+     //Calculate button
+    $("div[id='gr_shareholder']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total shareholders percentage</button></div>");
+    $("div[id='Beneficial_Owners_Subgrid']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total beneficial owner\'s percentage</button></div>");
+
+
+});
+
+var totalRenderInterval = setInterval(function(){
+    if($("[data-attribute='dfsa_percentageofholding']").length>0)
+    {
+        var totalAmount = 0;
+        $("[data-attribute='dfsa_percentageofholding']").each(function(){
+            totalAmount+=Number($(this).attr("data-value"));
+        })
+
+        
+        $("#dfsa_oi_totalshareholderspercentage").val( + totalAmount);
+        // $(".view-grid").find("tbody").append("<tr id='totalRow'></tr>"); 
+        // $(".view-grid").find("tbody > tr:first").children('td').each(function(){
+        //     var totalRow = $(".view-grid").find("tbody > tr:last");
+        //     var currentTd = $(this).attr("data-attribute");
+        //     switch (currentTd){
+        //     case "dfsa_nameofshareholder":
+        //         totalRow.append("<td>Total shareholders</td>");
+        //         break;
+        //     case "dfsa_percentageofholding":
+        //         totalRow.append("<td>"+totalAmount+"</td>");
+        //         break;
+        //     default:
+        //         totalRow.append("<td></td>");
+        //         break;
+        //     }
+        // })
+        clearInterval(totalRenderInterval);
+    }else
+    {$("#dfsa_oi_totalshareholderspercentage").val('');}
+
+
+},100
+
+);  
+
+// var totalRenderIntervalBO = setInterval(function() {
+//     if ($("[data-attribute='cr5f7_percentageofholding']").length > 0) {
+//         var totalAmountBO = 0;
+//         $("[data-attribute='cr5f7_percentageofholding']").each(function() {
+//             totalAmountBO += Number($(this).attr("data-value"));
+//         })
+
+        
+
+//         $("#dfsa_oi_totalbeneficialownerspercentage").val(totalAmountBO);
+//         clearInterval(totalRenderIntervalBO);
+//     } else {
+//         $("#dfsa_oi_totalbeneficialownerspercentage").val('');
+//     }
+// }, 100
+
+// );
+
+var totalRenderIntervalBO = setInterval(function() {
+    if ($("[data-attribute='cr5f7_percentageofholding']").length > 0) {
+        var totalAmountBO = 0;
+        $("[data-attribute='cr5f7_percentageofholding']").each(function() {
+            totalAmountBO += Number($(this).attr("data-value"));
+        });
+
+        // Round down to the nearest whole number
+        var roundedTotalAmountBO = Math.floor(totalAmountBO);
+
+        $("#dfsa_oi_totalbeneficialownerspercentage").val(roundedTotalAmountBO);
+        clearInterval(totalRenderIntervalBO);
+    } else {
+        $("#dfsa_oi_totalbeneficialownerspercentage").val('');
+    }
+}, 100);
+
+
+
+// var totalRenderIntervalBO = setInterval(function(){
+//     if($("[data-attribute='cr5f7_percentageofholding']").length>0)
+//     {
+//         var totalAmountBO = 0;
+//         $("[data-attribute='cr5f7_percentageofholding']").each(function(){
+//             totalAmountBO+=Number($(this).attr("data-value"));
+//         })
+
+        
+
+//         $("#dfsa_oi_totalbeneficialownerspercentage").val( + totalAmountBO);
+//         // $("#Subgrid_ROAF_Beneficial_owners .view-grid").find("tbody").append("<tr id='totalRow3'></tr>"); 
+//         // $("#Subgrid_ROAF_Beneficial_owners .view-grid").find("tbody > tr:first").children('td').each(function(){
+//         //     var totalRow3 = $("#Subgrid_ROAF_Beneficial_owners .view-grid").find("tbody > tr:last");
+//         //     var currentTd = $(this).attr("data-attribute");
+//         //     switch (currentTd){
+//         //     case "dfsa_are_oib_name":
+//         //         totalRow3.append("<td>Total Beneficial owners</td>");
+//         //         break;
+//         //     case "dfsa_are_oibo_percentageofholding":
+//         //         totalRow3.append("<td>"+totalAmountBO+"</td>");
+//         //         break;
+//         //     default:
+//         //         totalRow3.append("<td></td>");
+//         //         break;
+//         //     }
+//         // })
+//         clearInterval(totalRenderIntervalBO);
+//     }else
+//     {$("#dfsa_oi_totalbeneficialownerspercentage").val('');} 
+
+
+// },100
+
+// ); 
+
+function refreshPage() {
+    window.location.reload();
+}
+
+
+// 2. Ownership Strucure
+$(document).ready(function() {
+    const text = "<div class='description desc-custom'><p><b>Please upload an “organigram” in PDF format of the applicant's complete ownership structure.</b></p> <p>If the structure includes any corporate entities, trusts or similar vehicles, these should be fully explained.  For trusts, include full details of the beneficiaries and settlors. </p><p>The ownership structure should include, at a minimum, the information listed below.</p><ul><li>All shareholders (corporate and non-corporate) from immediate through to the ultimate beneficial owners, showing all intervening companies (including non-operational companies);</li> <li>Each shareholder’s percentage of ownership;</li> <li>All Controllers; and</li> <li>Any companies within the overall Group that are regulated, noting the relevant jurisdiction/regulator.</li> </ul><p>Please also indicate the entities where the applicant will be providing marketing services.</p></div>";
+
+    // Inserting the text above the specific table <tr>
+    $('tr:has(label#cr5f7_ownership_structure_upload1_label)').before(text);
+});
+
+// 3. Beneficial Owners
+$(document).ready(function() {
+    $("table[data-name='Beneficial Owners Section']").before(
+  "<div class='description desc-custom'><p><b>Please complete the table below with all beneficial owners of the applicant.</b><br>Beneficial owner(s) are the natural person(s) who ultimately own the applicant either directly or indirectly. This will include a situation where ownership is exercised through a chain of ownership.</p><p>If the Firm is a public listed company, please state this in row 1 and include the percentage of public listing.</p><p>The DFSA may require applicants with a complex structure to separately submit additional information to identify all Controllers and beneficial owners. This may incur additional fees as specified in <a href='https://dfsaen.thomsonreuters.com/rulebook/fer-211' target='_blank'>FER 2.1.1(3)</a>.</p></div>");
+
+});
+
+
+// 4. Controller Information...not download 
+$(document).ready(function () {
+    onChangeEventQ84();
+    onChangeEventQ86();
+
+    // Listen for changes in the radio button selection
+    $('#cr5f7_isacontrolleroftheapplicantacontrollerofa input').change(function() {
+        onChangeEventQ84();
+    });
+
+    onChangeEventQ86();
+    $('#cr5f7_wouldauthorisationoftheapplicantgiveriseto input').on("change", onChangeEventQ86);
+
+    function onChangeEventQ84() {
+        // var varChangeQ84 = $('#cr5f7_isacontrolleroftheapplicantacontrollerofa').find("input[type='radio']:checked").val();
+        var isSelectedYes = $('#cr5f7_isacontrolleroftheapplicantacontrollerofa_1').is(':checked');
+        if (isSelectedYes) {
+        $("tr").has("#cr5f7_pleaseprovidedetailsiedfsareferencenumbe").show();
+        $("tr").has("#cr5f7_wouldauthorisationoftheapplicantgiveriseto").show();
+        onChangeEventQ86();
+        }
+        else {
+        $("tr").has("#cr5f7_pleaseprovidedetailsiedfsareferencenumbe").hide();
+        $("tr").has("#cr5f7_wouldauthorisationoftheapplicantgiveriseto").hide();
+        $("tr").has("#cr5f7_pleaseprovideadetailedexplanationwhyyoubeli").hide();
+        }
+    };
+
+    function onChangeEventQ86() {
+        var varChangeQ86 = $('#cr5f7_wouldauthorisationoftheapplicantgiveriseto').find("input[type='radio']:checked").val();
+        if (varChangeQ86 == 1) {
+        $("tr").has("#cr5f7_pleaseprovideadetailedexplanationwhyyoubeli").show();
+        }
+        else {
+        $("tr").has("#cr5f7_pleaseprovideadetailedexplanationwhyyoubeli").hide();
+        } 
+    };
+
+    $('#cr5f7_pleaseprovidedetailsiedfsareferencenumbe').attr('placeholder', ' DFSA reference number and name of other Authorised Person(s)');
+
+
+});
+ 
+
+// 5. Close Links
+$(document).ready(function() {
+    // Run on page load
+    toggleCloseLinksDetails();
+    toggleOperationalLinksDetails();
+
+    // Bind event listeners to radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doestheapplicanthaveacloselinkstoanother']").change(function() {
+        toggleCloseLinksDetails();
+    });
+
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_willanycloselinksremainoperationaloncethea']").change(function() {
+        toggleOperationalLinksDetails();
+    });
+
+    function toggleCloseLinksDetails() {
+        var closeLinksValue = $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doestheapplicanthaveacloselinkstoanother']:checked").val();
+        
+        if (closeLinksValue === "0") { // "No" selected (default)
+            // Hide all rows following this question within this section
+            $("#cr5f7_pleaseprovidedetailsabouttheseentitiessuch").closest("tr").hide();
+            $("#cr5f7_willanycloselinksremainoperationaloncethea").closest("tr").hide();
+            // $("#cr5f7_pleaseprovidedetails").closest("tr").hide();
+        } else { // "Yes" selected
+            // Show relevant rows
+            $("#cr5f7_pleaseprovidedetailsabouttheseentitiessuch").closest("tr").show();
+            $("#cr5f7_willanycloselinksremainoperationaloncethea").closest("tr").show();
+
+            // Now check the secondary question "Will any close links remain operational once the applicant has been Authorised?"
+            toggleOperationalLinksDetails();
+        }
+    }
+
+    function toggleOperationalLinksDetails() {
+        var operationalLinksValue = $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_willanycloselinksremainoperationaloncethea']:checked").val();
+
+        if (operationalLinksValue === "0") { // "No" selected (default)
+            $("#cr5f7_pleaseprovidedetails").closest("tr").hide();
+        } else { // "Yes" selected
+            $("#cr5f7_pleaseprovidedetails").closest("tr").show();
+        }
+    }
+    $('#cr5f7_pleaseprovidedetailsabouttheseentitiessuch').attr('placeholder', ' Name(s), Business undertaken, When established, Number of staff, Any proposed business links to the applicant');
+    $('#cr5f7_pleaseprovidedetails').attr('placeholder', 'Please provide a detailed explanation.');
+    
+});
+
+
+
+ 
+
+// Cross-step logic - Start-up entities and Head office (Branch)/parent company (Subsidiary) documentation 
+$(document).ready(function () {
+    var entityId = getQueryParam("id"); // Get record ID from URL
+
+    if (!entityId) {
+       
+        return;
+    }
+
+    // Define all columns needed across all UI update functions
+    var allColumnsToSelect = [
+        "cr5f7_willtheapplicantbeapplyingforthefinancials",
+        "cr5f7_pleaseselectthelegalstatusoftheapplicant",
+        "dfsa_difcentitiesistheapplicantastartupentit"         
+    ].join(',');
+
+    var fetchUrl = "/_api/dfsa_general_requirements_fomrs(" + entityId + ")?$select=" + allColumnsToSelect;
+    
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        dataType: "json",
+        success: function (data) {
+            
+            if (data) {
+                // Call individual UI update functions, passing the fetched data
+                updateStartUpEntities(data);
+                updateAuditedAccounts(data);
+            } else {
+                console.warn("Received empty data object from main API call for entity ID " + entityId + ".");
+                // Optionally, hide all sections if data is empty/null
+                
+                $("fieldset[aria-label='Start up Entities - Initial Capital ']").hide();
+                $("fieldset[aria-label='Head office (Branch)/parent company (Subsidiary) documentation']").hide();
+            }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            console.error("Fatal Error fetching main data for entity ID " + entityId + ":", { status: textStatus, error: errorThrown, response: xhr ? xhr.responseText : 'N/A' });
+            // Consider hiding all conditional sections or showing an error message to the user
+            $("fieldset[aria-label='Start up Entities - Initial Capital ']").hide();
+            $("fieldset[aria-label='Head office (Branch)/parent company (Subsidiary) documentation']").hide();
+        }
+    });
+});
+
+// Function to show/hide Start-up entities
+function updateStartUpEntities(data) {
+    var repOfficeValue = data["cr5f7_willtheapplicantbeapplyingforthefinancials"];
+    var legalStatusValue = data["cr5f7_pleaseselectthelegalstatusoftheapplicant"];
+    var startUpValue = data["dfsa_difcentitiesistheapplicantastartupentit"]; 
+
+    console.log("repOfficeValue", repOfficeValue);
+    console.log("legalStatusValue", legalStatusValue);
+    console.log("startUpValue", startUpValue);
+
+    // StartUpEntities Logic
+    var targetRepOfficeValue = false; 
+    var targetDIFCLegalStatusValue = 612320000; 
+    var targetIsStartUpValue = true;
+
+    var isCorrectRepOffice = (repOfficeValue === targetRepOfficeValue);
+    var isCorrectLegalStatus = (legalStatusValue === targetDIFCLegalStatusValue);
+    var isCorrectStartUp = (startUpValue === targetIsStartUpValue)
+
+    var shouldShowFieldset = isCorrectRepOffice && isCorrectLegalStatus && isCorrectStartUp;
+
+    var $fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset with aria-label='Start up Entities - Initial Capital'. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to show/hide Audited Accunts
+function updateAuditedAccounts(data) {
+    var repOfficeValue = data["cr5f7_willtheapplicantbeapplyingforthefinancials"];
+    var legalStatusValue = data["cr5f7_pleaseselectthelegalstatusoftheapplicant"];
+    var startUpValue = data["dfsa_difcentitiesistheapplicantastartupentit"]; 
+
+    // Audited Accounts Logic
+    var targetRepOfficeValue = false; 
+    var targetDIFCLegalStatusValue = 612320000; 
+    var targetNonDIFCLegalStatusValue = 612320001; 
+    var targetIsStartUpValue = false;
+
+    var isCorrectRepOffice = (repOfficeValue === targetRepOfficeValue);
+    var isCorrectDIFCLegalStatus = (legalStatusValue === targetDIFCLegalStatusValue);
+    var isCorrectNonDIFCLegalStatus = (legalStatusValue === targetNonDIFCLegalStatusValue);
+    var isCorrectStartUp = (startUpValue === targetIsStartUpValue)
+
+    var shouldShowFieldset = ((isCorrectRepOffice && isCorrectDIFCLegalStatus && isCorrectStartUp) || (isCorrectRepOffice && isCorrectNonDIFCLegalStatus));
+
+    var $fieldset = $("fieldset[aria-label='Head office (Branch)/parent company (Subsidiary) documentation']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset with aria-label='Head office (Branch)/parent company (Subsidiary) documentation'. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to safely execute AJAX requests (Reused from your function)
+function safeAjax(ajaxOptions) {
+    var deferredAjax = $.Deferred();
+
+    shell.getTokenDeferred().done(function (token) {
+        if (!ajaxOptions.headers) {
+            $.extend(ajaxOptions, {
+                headers: { "__RequestVerificationToken": token }
+            });
+        } else {
+            ajaxOptions.headers["__RequestVerificationToken"] = token;
+        }
+        $.ajax(ajaxOptions)
+            .done(function (data, textStatus, jqXHR) {
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+            })
+            .fail(deferredAjax.reject);
+    }).fail(function () {
+        deferredAjax.rejectWith(this, arguments);
+    });
+
+    return deferredAjax.promise();
+}
+
+// Function to get query parameters from the URL
+function getQueryParam(param) {
+    var urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+}

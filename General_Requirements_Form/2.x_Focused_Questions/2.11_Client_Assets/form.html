@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.11 Client Assets - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.11 Client Assets <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> dfsa_clientassets | <strong>Model-Driven Form:</strong> Client Assets Form</p>
+        
+        <form id="WebFormPanel">
+            <h2>Client Assets</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_name' name='dfsa_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>Business Activities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplainfullytherationaleforseekingthe'>Please explain fully the rationale for seeking the  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplainfullytherationaleforseekingthe' name='dfsa_pleaseexplainfullytherationaleforseekingthe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplainfullytherationaleforseekingthe</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplainhowtheapplicantfirmproposesto'>Please explain how the applicant firm proposes to   </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplainhowtheapplicantfirmproposesto' name='dfsa_pleaseexplainhowtheapplicantfirmproposesto' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplainhowtheapplicantfirmproposesto</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_willtheapplicantfirmonlycontrolclientassets'>Will the applicant firm only control Client Assets  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_willtheapplicantfirmonlycontrolclientassets' name='dfsa_willtheapplicantfirmonlycontrolclientassets'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_willtheapplicantfirmonlycontrolclientassets</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplainthesystemsandcontrolsinplace'>Please explain the systems and controls in place.  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplainthesystemsandcontrolsinplace' name='dfsa_pleaseexplainthesystemsandcontrolsinplace' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplainthesystemsandcontrolsinplace</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_willtheapplicantfirmobtainapowerofattorney'>Will the applicant firm obtain a power of attorney  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_willtheapplicantfirmobtainapowerofattorney' name='dfsa_willtheapplicantfirmobtainapowerofattorney'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_willtheapplicantfirmobtainapowerofattorney</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasehighlightthenatureofthepowersought'>Please highlight the nature of the power sought.  </label>
+                <input type='text' class='field-input' id='dfsa_pleasehighlightthenatureofthepowersought' name='dfsa_pleasehighlightthenatureofthepowersought' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasehighlightthenatureofthepowersought</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadexamplesofthepowerofattorneydr'>Please upload examples of the power of attorney dr  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadexamplesofthepowerofattorneydr' name='dfsa_pleaseuploadexamplesofthepowerofattorneydr' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadexamplesofthepowerofattorneydr</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidethenamesofthirdpartyagentstha'>Please provide the names of Third Party Agents tha  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidethenamesofthirdpartyagentstha' name='dfsa_pleaseprovidethenamesofthirdpartyagentstha' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidethenamesofthirdpartyagentstha</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_hasasuitabilityassessmentbeenconductedonthe'>Has a suitability assessment been conducted on the <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_hasasuitabilityassessmentbeenconductedonthe' name='dfsa_hasasuitabilityassessmentbeenconductedonthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_hasasuitabilityassessmentbeenconductedonthe</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplainwhytheapplicantfirmhasnotcond'>Please explain why the applicant firm has not cond  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplainwhytheapplicantfirmhasnotcond' name='dfsa_pleaseexplainwhytheapplicantfirmhasnotcond' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplainwhytheapplicantfirmhasnotcond</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_pleaseticktoconfirmthattheassessmentcomp'>CA_Please tick to confirm that the assessment comp  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_pleaseticktoconfirmthattheassessmentcomp' name='dfsa_ca_pleaseticktoconfirmthattheassessmentcomp'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_pleaseticktoconfirmthattheassessmentcomp</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_willtheapplicantfirmholdorcontrolclient'>CA_Will the applicant firm hold or control Client   </label>
+                <select class='field-input' id='dfsa_ca_willtheapplicantfirmholdorcontrolclient' name='dfsa_ca_willtheapplicantfirmholdorcontrolclient'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_willtheapplicantfirmholdorcontrolclient</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_willtheapplicantfirmholdorcontrolyesno'>Will the applicant firm hold or control (YES/NO) <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_willtheapplicantfirmholdorcontrolyesno' name='dfsa_willtheapplicantfirmholdorcontrolyesno'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_willtheapplicantfirmholdorcontrolyesno</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideinformationonthefundmanagerand'>Please provide information on the Fund Manager and  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovideinformationonthefundmanagerand' name='dfsa_pleaseprovideinformationonthefundmanagerand' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideinformationonthefundmanagerand</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theproposedactivitieswillcomplywithdfsas'>CA_The proposed activities will comply with DFSA's  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theproposedactivitieswillcomplywithdfsas' name='dfsa_ca_theproposedactivitieswillcomplywithdfsas'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theproposedactivitieswillcomplywithdfsas</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theproposedactivitiescomplywithdfsascob'>CA_The proposed activities comply with DFSA's COB   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theproposedactivitiescomplywithdfsascob' name='dfsa_ca_theproposedactivitiescomplywithdfsascob'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theproposedactivitiescomplywithdfsascob</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theactivitywillbeconductedonreferralbasi'>CA_The activity will be conducted on referral basi  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theactivitywillbeconductedonreferralbasi' name='dfsa_ca_theactivitywillbeconductedonreferralbasi'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theactivitywillbeconductedonreferralbasi</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Policies and Procedures</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_completepoliciesproceduresconcerningthea'>CA_Complete policies & procedures concerning the a <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_completepoliciesproceduresconcerningthea' name='dfsa_ca_completepoliciesproceduresconcerningthea'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_completepoliciesproceduresconcerningthea</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_thepoliciesandprocedurescoveralltheactiv'>CA_The policies and procedures cover all the activ <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_thepoliciesandprocedurescoveralltheactiv' name='dfsa_ca_thepoliciesandprocedurescoveralltheactiv'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_thepoliciesandprocedurescoveralltheactiv</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_thepoliciesandproceduresareinlinewithth'>CA_The policies and procedures are in line with th <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_thepoliciesandproceduresareinlinewithth' name='dfsa_ca_thepoliciesandproceduresareinlinewithth'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_thepoliciesandproceduresareinlinewithth</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasedescribetheapplicantfirmstransactionm'>Please describe the applicant firm's transaction m  </label>
+                <input type='text' class='field-input' id='dfsa_pleasedescribetheapplicantfirmstransactionm' name='dfsa_pleasedescribetheapplicantfirmstransactionm' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasedescribetheapplicantfirmstransactionm</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_furthertoquestion32pleasedescribethesyste'>Further to question 3-2, please describe the syste  </label>
+                <input type='text' class='field-input' id='dfsa_furthertoquestion32pleasedescribethesyste' name='dfsa_furthertoquestion32pleasedescribethesyste' />
+                <div class='metadata-info'>Attribute: <code>dfsa_furthertoquestion32pleasedescribethesyste</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasedescribetheapplicantfirmscomplaintsha'>Please describe the applicant firm's complaints ha  </label>
+                <input type='text' class='field-input' id='dfsa_pleasedescribetheapplicantfirmscomplaintsha' name='dfsa_pleasedescribetheapplicantfirmscomplaintsha' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasedescribetheapplicantfirmscomplaintsha</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidethenamesandpositionsofthe'>Please provide the name(s) and position(s) of the   </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidethenamesandpositionsofthe' name='dfsa_pleaseprovidethenamesandpositionsofthe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidethenamesandpositionsofthe</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_pleaseticktheboxesbelowtoindicatethetyp'>CA_Please tick the boxes below to indicate the typ  </label>
+                <select class='field-input' id='dfsa_ca_pleaseticktheboxesbelowtoindicatethetyp' name='dfsa_ca_pleaseticktheboxesbelowtoindicatethetyp'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_pleaseticktheboxesbelowtoindicatethetyp</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_individualclientaccountspleaseprovideabrief'>Individual Client Accounts, please provide a brief  </label>
+                <input type='text' class='field-input' id='dfsa_individualclientaccountspleaseprovideabrief' name='dfsa_individualclientaccountspleaseprovideabrief' />
+                <div class='metadata-info'>Attribute: <code>dfsa_individualclientaccountspleaseprovideabrief</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_omnibusaccountspleaseprovideabriefexplanati'>Omnibus accounts, please provide a brief explanati  </label>
+                <input type='text' class='field-input' id='dfsa_omnibusaccountspleaseprovideabriefexplanati' name='dfsa_omnibusaccountspleaseprovideabriefexplanati' />
+                <div class='metadata-info'>Attribute: <code>dfsa_omnibusaccountspleaseprovideabriefexplanati</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplaintheapplicantfirmsclientreporti'>Please explain the applicant firm's Client reporti  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplaintheapplicantfirmsclientreporti' name='dfsa_pleaseexplaintheapplicantfirmsclientreporti' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplaintheapplicantfirmsclientreporti</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasedescribetheapplicantfirmsreconciliatio'>Please describe the applicant firm's reconciliatio  </label>
+                <input type='text' class='field-input' id='dfsa_pleasedescribetheapplicantfirmsreconciliatio' name='dfsa_pleasedescribetheapplicantfirmsreconciliatio' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasedescribetheapplicantfirmsreconciliatio</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasedescribetheapplicantfirmsseniormanage'>Please describe the applicant firm's senior manage  </label>
+                <input type='text' class='field-input' id='dfsa_pleasedescribetheapplicantfirmsseniormanage' name='dfsa_pleasedescribetheapplicantfirmsseniormanage' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasedescribetheapplicantfirmsseniormanage</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantfirmhasappropriatepoliciesand'>CA_The applicant firm has appropriate policies and <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantfirmhasappropriatepoliciesand' name='dfsa_ca_theapplicantfirmhasappropriatepoliciesand'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantfirmhasappropriatepoliciesand</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_clientagreementswillincludethedisclosures'>CA_Client Agreements will include the disclosures  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_clientagreementswillincludethedisclosures' name='dfsa_ca_clientagreementswillincludethedisclosures'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_clientagreementswillincludethedisclosures</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantfirmwillmaintaindocumentedlis'>CA_The applicant firm will maintain documented lis <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantfirmwillmaintaindocumentedlis' name='dfsa_ca_theapplicantfirmwillmaintaindocumentedlis'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantfirmwillmaintaindocumentedlis</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantfirmsemployeesandstaffarekn'>CA_The applicant firm's employees and staff are kn <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantfirmsemployeesandstaffarekn' name='dfsa_ca_theapplicantfirmsemployeesandstaffarekn'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantfirmsemployeesandstaffarekn</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_clientassetswillbepartoftheapplicantfir'>CA_Client Assets will be part of the applicant fir <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_clientassetswillbepartoftheapplicantfir' name='dfsa_ca_clientassetswillbepartoftheapplicantfir'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_clientassetswillbepartoftheapplicantfir</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_writtenpoliciesandproceduresconcerninghold'>CA_Written policies and procedures concerning hold <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_writtenpoliciesandproceduresconcerninghold' name='dfsa_ca_writtenpoliciesandproceduresconcerninghold'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_writtenpoliciesandproceduresconcerninghold</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_acknowledgementlettersfromthirdpartyagents'>CA_Acknowledgement letters from Third Party Agents <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_acknowledgementlettersfromthirdpartyagents' name='dfsa_ca_acknowledgementlettersfromthirdpartyagents'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_acknowledgementlettersfromthirdpartyagents</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantfirmwillrefrainfrommakingcli'>CA_The applicant firm will refrain from making Cli <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantfirmwillrefrainfrommakingcli' name='dfsa_ca_theapplicantfirmwillrefrainfrommakingcli'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantfirmwillrefrainfrommakingcli</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantfirmwilldosetheclientaccount'>CA_The applicant firm will dose the Client Account <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantfirmwilldosetheclientaccount' name='dfsa_ca_theapplicantfirmwilldosetheclientaccount'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantfirmwilldosetheclientaccount</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantfirmwillproducebothclientmon'>CA_The applicant firm will produce both Client Mon  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantfirmwillproducebothclientmon' name='dfsa_ca_theapplicantfirmwillproducebothclientmon'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantfirmwillproducebothclientmon</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_allclientassetsheldbytheapplicantwillbe'>CA_All Client Assets held by the applicant will be  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_allclientassetsheldbytheapplicantwillbe' name='dfsa_ca_allclientassetsheldbytheapplicantwillbe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_allclientassetsheldbytheapplicantwillbe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantwillmaintainsystemsandcontrol'>CA_The applicant will maintain systems and control <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantwillmaintainsystemsandcontrol' name='dfsa_ca_theapplicantwillmaintainsystemsandcontrol'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantwillmaintainsystemsandcontrol</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ca_theapplicantfirmwillcommunicatenoncomplia'>CA_The applicant firm will communicate non-complia <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ca_theapplicantfirmwillcommunicatenoncomplia' name='dfsa_ca_theapplicantfirmwillcommunicatenoncomplia'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ca_theapplicantfirmwillcommunicatenoncomplia</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214'>Data Sync - GR 2.14 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr214' name='dfsa_datasyncgr214'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

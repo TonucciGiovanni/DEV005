@@ -1,0 +1,11 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(1/4 steps completed)</span></li></ol></div>");
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+   $(".tab-title").hide(); 
+});
+
+$(document).ready(function() {
+    // Hide the radio buttons and their labels, but keep the text visible
+    $("#cr5f7_oncedfsahasreceivedacompletedapplication input[type='radio']").hide(); // Hide radio buttons
+    $("#cr5f7_oncedfsahasreceivedacompletedapplication label").hide(); // Hide corresponding labels
+});

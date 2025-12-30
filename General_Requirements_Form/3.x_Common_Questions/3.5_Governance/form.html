@@ -1,0 +1,802 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.5 Governance - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #107c10; border-bottom: 2px solid #107c10; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #107c10; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #0078d4; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #f0fff0; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #107c10; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #107c10; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.5 Governance <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (3.x Common Questions)</p>
+        <p><strong>Entity:</strong> dfsa_governance | <strong>Model-Driven Form:</strong> Governance_Form</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>Introduction</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>Governing Body</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_buildingnamenumber'>Building name/number  </label>
+                <input type='text' class='field-input' id='dfsa_buildingnamenumber' name='dfsa_buildingnamenumber' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_buildingnamenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_streetname'>Street name  </label>
+                <input type='text' class='field-input' id='dfsa_streetname' name='dfsa_streetname' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_streetname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_district'>District  </label>
+                <input type='text' class='field-input' id='dfsa_district' name='dfsa_district' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_district</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_city'>City  </label>
+                <input type='text' class='field-input' id='dfsa_city' name='dfsa_city' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_city</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_postcodepobox'>Postcode/PO box  </label>
+                <input type='text' class='field-input' id='dfsa_postcodepobox' name='dfsa_postcodepobox' />
+                <div class='field-hint'>Validation: <code>^[a-zA-Z0-9\s\-]+$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_postcodepobox</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_telephone_number'>Telephone_number  </label>
+                <input type='text' class='field-input' id='dfsa_telephone_number' name='dfsa_telephone_number' />
+                <div class='metadata-info'>Attribute: <code>dfsa_telephone_number</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_contactemailaddress'>Contact Email address  </label>
+                <input type='text' class='field-input' id='dfsa_contactemailaddress' name='dfsa_contactemailaddress' />
+                <div class='field-hint'>Validation: <code>^[\w\.-]+@[\w\.-]+\.\w{2,}$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_contactemailaddress</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_country'> Country <span class='required'>*</span> <span class='options-count'>(248 options)</span></label>
+                <select class='field-input' id='dfsa_country' name='dfsa_country'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Afghanistan</option>
+                    <option value='356960001'>Aland Islands</option>
+                    <option value='356960002'>Albania</option>
+                    <option value='356960003'>Algeria</option>
+                    <option value='356960004'>American Samoa</option>
+                    <option value='356960005'>Andorra</option>
+                    <option value='356960006'>Angola</option>
+                    <option value='356960007'>Anguilla</option>
+                    <option value='356960008'>Antarctica</option>
+                    <option value='356960009'>Antigua and Barbuda</option>
+                    <option value='356960010'>Argentina</option>
+                    <option value='356960011'>Armenia</option>
+                    <option value='356960012'>Aruba</option>
+                    <option value='356960013'>Australia</option>
+                    <option value='356960014'>Austria</option>
+                    <option value='356960015'>Azerbaijan</option>
+                    <option value='356960016'>Bahamas</option>
+                    <option value='356960017'>Bahrain</option>
+                    <option value='356960018'>Bangladesh</option>
+                    <option value='356960019'>Barbados</option>
+                    <option value='356960020'>Belarus</option>
+                    <option value='356960021'>Belgium</option>
+                    <option value='356960022'>Belize</option>
+                    <option value='356960023'>Benin</option>
+                    <option value='356960024'>Bermuda</option>
+                    <option value='356960025'>Bhutan</option>
+                    <option value='356960026'>Bolivia</option>
+                    <option value='356960027'>Bosnia and Herzegovina</option>
+                    <option value='356960028'>Botswana</option>
+                    <option value='356960029'>Bouvet Island</option>
+                    <option value='356960030'>Brazil</option>
+                    <option value='356960031'>British Indian Ocean Territory</option>
+                    <option value='356960032'>British Virgin Islands</option>
+                    <option value='356960033'>Brunei Darussalam</option>
+                    <option value='356960034'>Bulgaria</option>
+                    <option value='356960035'>Burkina Faso</option>
+                    <option value='356960036'>Burundi</option>
+                    <option value='356960037'>Cambodia</option>
+                    <option value='356960038'>Cameroon</option>
+                    <option value='356960039'>Canada</option>
+                    <option value='356960040'>Cape Verde</option>
+                    <option value='356960041'>Cayman Islands</option>
+                    <option value='356960042'>Central African Republic</option>
+                    <option value='356960043'>Chad</option>
+                    <option value='356960044'>Chile</option>
+                    <option value='356960045'>China</option>
+                    <option value='356960046'>Christmas Island</option>
+                    <option value='356960047'>Cocos (Keeling) Islands</option>
+                    <option value='356960048'>Colombia</option>
+                    <option value='356960049'>Comoros</option>
+                    <option value='356960050'>Congo (Brazzaville)</option>
+                    <option value='356960051'>Congo (Kinshasa)</option>
+                    <option value='356960052'>Cook Islands</option>
+                    <option value='356960053'>Costa Rica</option>
+                    <option value='356960054'>C&#244;te d&#39;Ivoire</option>
+                    <option value='356960055'>Croatia</option>
+                    <option value='356960056'>Cuba</option>
+                    <option value='356960057'>Cyprus</option>
+                    <option value='356960058'>Czech Republic</option>
+                    <option value='356960059'>Denmark</option>
+                    <option value='356960060'>Djibouti</option>
+                    <option value='356960061'>Dominica</option>
+                    <option value='356960062'>Dominican Republic</option>
+                    <option value='356960063'>Ecuador</option>
+                    <option value='356960064'>Egypt</option>
+                    <option value='356960065'>El Salvador</option>
+                    <option value='356960066'>Equatorial Guinea</option>
+                    <option value='356960067'>Eritrea</option>
+                    <option value='356960068'>Estonia</option>
+                    <option value='356960069'>Eswatini</option>
+                    <option value='356960070'>Ethiopia</option>
+                    <option value='356960071'>Falkland Islands (Malvinas)</option>
+                    <option value='356960072'>Faroe Islands</option>
+                    <option value='356960073'>Fiji</option>
+                    <option value='356960074'>Finland</option>
+                    <option value='356960075'>France</option>
+                    <option value='356960076'>French Guiana</option>
+                    <option value='356960077'>French Polynesia</option>
+                    <option value='356960078'>French Southern Territories</option>
+                    <option value='356960079'>Gabon</option>
+                    <option value='356960080'>Gambia</option>
+                    <option value='356960081'>Georgia</option>
+                    <option value='356960082'>Germany</option>
+                    <option value='356960083'>Ghana</option>
+                    <option value='356960084'>Gibraltar</option>
+                    <option value='356960085'>Greece</option>
+                    <option value='356960086'>Greenland</option>
+                    <option value='356960087'>Grenada</option>
+                    <option value='356960088'>Guadeloupe</option>
+                    <option value='356960089'>Guam</option>
+                    <option value='356960090'>Guatemala</option>
+                    <option value='356960091'>Guernsey</option>
+                    <option value='356960092'>Guinea</option>
+                    <option value='356960093'>Guinea-Bissau</option>
+                    <option value='356960094'>Guyana</option>
+                    <option value='356960095'>Haiti</option>
+                    <option value='356960096'>Heard and Mcdonald Islands</option>
+                    <option value='356960097'>Holy See (Vatican City State)</option>
+                    <option value='356960098'>Honduras</option>
+                    <option value='356960099'>Hong Kong, SAR China</option>
+                    <option value='356960100'>Hungary</option>
+                    <option value='356960101'>Iceland</option>
+                    <option value='356960102'>India</option>
+                    <option value='356960103'>Indonesia</option>
+                    <option value='356960104'>Iran, Islamic Republic of</option>
+                    <option value='356960105'>Iraq</option>
+                    <option value='356960106'>Ireland</option>
+                    <option value='356960107'>Isle of Man</option>
+                    <option value='356960108'>Israel</option>
+                    <option value='356960109'>Italy</option>
+                    <option value='356960110'>Jamaica</option>
+                    <option value='356960111'>Japan</option>
+                    <option value='356960112'>Jersey</option>
+                    <option value='356960113'>Jordan</option>
+                    <option value='356960114'>Kazakhstan</option>
+                    <option value='356960115'>Kenya</option>
+                    <option value='356960116'>Kiribati</option>
+                    <option value='356960117'>Korea (North)</option>
+                    <option value='356960118'>Korea (South)</option>
+                    <option value='356960119'>Kosovo</option>
+                    <option value='356960120'>Kuwait</option>
+                    <option value='356960121'>Kyrgyzstan</option>
+                    <option value='356960122'>Laos</option>
+                    <option value='356960123'>Latvia</option>
+                    <option value='356960124'>Lebanon</option>
+                    <option value='356960125'>Lesotho</option>
+                    <option value='356960126'>Liberia</option>
+                    <option value='356960127'>Libya</option>
+                    <option value='356960128'>Liechtenstein</option>
+                    <option value='356960129'>Lithuania</option>
+                    <option value='356960130'>Luxembourg</option>
+                    <option value='356960131'>Macao, SAR China</option>
+                    <option value='356960132'>Macedonia, Republic of</option>
+                    <option value='356960133'>Madagascar</option>
+                    <option value='356960134'>Malawi</option>
+                    <option value='356960135'>Malaysia</option>
+                    <option value='356960136'>Maldives</option>
+                    <option value='356960137'>Mali</option>
+                    <option value='356960138'>Malta</option>
+                    <option value='356960139'>Marshall Islands</option>
+                    <option value='356960140'>Martinique</option>
+                    <option value='356960141'>Mauritania</option>
+                    <option value='356960142'>Mauritius</option>
+                    <option value='356960143'>Mayotte</option>
+                    <option value='356960144'>Mexico</option>
+                    <option value='356960145'>Micronesia, Federated States of</option>
+                    <option value='356960146'>Moldova</option>
+                    <option value='356960147'>Monaco</option>
+                    <option value='356960148'>Mongolia</option>
+                    <option value='356960149'>Montenegro</option>
+                    <option value='356960150'>Montserrat</option>
+                    <option value='356960151'>Morocco</option>
+                    <option value='356960152'>Mozambique</option>
+                    <option value='356960153'>Myanmar</option>
+                    <option value='356960154'>Namibia</option>
+                    <option value='356960155'>Nauru</option>
+                    <option value='356960156'>Nepal</option>
+                    <option value='356960157'>Netherlands</option>
+                    <option value='356960158'>Netherlands Antilles</option>
+                    <option value='356960159'>New Caledonia</option>
+                    <option value='356960160'>New Zealand</option>
+                    <option value='356960161'>Nicaragua</option>
+                    <option value='356960162'>Niger</option>
+                    <option value='356960163'>Nigeria</option>
+                    <option value='356960164'>Niue</option>
+                    <option value='356960165'>Norfolk Island</option>
+                    <option value='356960166'>Northern Mariana Islands</option>
+                    <option value='356960167'>Norway</option>
+                    <option value='356960168'>Oman</option>
+                    <option value='356960169'>Pakistan</option>
+                    <option value='356960170'>Palau</option>
+                    <option value='356960171'>Palestinian Territory</option>
+                    <option value='356960172'>Panama</option>
+                    <option value='356960173'>Papua New Guinea</option>
+                    <option value='356960174'>Paraguay</option>
+                    <option value='356960175'>Peru</option>
+                    <option value='356960176'>Philippines</option>
+                    <option value='356960177'>Pitcairn</option>
+                    <option value='356960178'>Poland</option>
+                    <option value='356960179'>Portugal</option>
+                    <option value='356960180'>Puerto Rico</option>
+                    <option value='356960181'>Qatar</option>
+                    <option value='356960182'>R&#233;union</option>
+                    <option value='356960183'>Romania</option>
+                    <option value='356960184'>Russian Federation</option>
+                    <option value='356960185'>Rwanda</option>
+                    <option value='356960186'>Saint Helena</option>
+                    <option value='356960187'>Saint Kitts and Nevis</option>
+                    <option value='356960188'>Saint Lucia</option>
+                    <option value='356960189'>Saint Pierre and Miquelon</option>
+                    <option value='356960190'>Saint Vincent and Grenadines</option>
+                    <option value='356960191'>Saint-Barth&#233;lemy</option>
+                    <option value='356960192'>Saint-Martin (French part)</option>
+                    <option value='356960193'>Samoa</option>
+                    <option value='356960194'>San Marino</option>
+                    <option value='356960195'>Sao Tome and Principe</option>
+                    <option value='356960196'>Saudi Arabia</option>
+                    <option value='356960197'>Senegal</option>
+                    <option value='356960198'>Serbia</option>
+                    <option value='356960199'>Seychelles</option>
+                    <option value='356960200'>Sierra Leone</option>
+                    <option value='356960201'>Singapore</option>
+                    <option value='356960202'>Slovakia</option>
+                    <option value='356960203'>Slovenia</option>
+                    <option value='356960204'>Solomon Islands</option>
+                    <option value='356960205'>Somalia</option>
+                    <option value='356960206'>South Africa</option>
+                    <option value='356960207'>South Georgia and the South Sandwich Islands</option>
+                    <option value='356960208'>South Sudan</option>
+                    <option value='356960209'>Spain</option>
+                    <option value='356960210'>Sri Lanka</option>
+                    <option value='356960211'>Sudan</option>
+                    <option value='356960212'>Suriname</option>
+                    <option value='356960213'>Svalbard and Jan Mayen Islands</option>
+                    <option value='356960214'>Sweden</option>
+                    <option value='356960215'>Switzerland</option>
+                    <option value='356960216'>Syrian Arab Republic (Syria)</option>
+                    <option value='356960217'>Taiwan, Republic of China</option>
+                    <option value='356960218'>Tajikistan</option>
+                    <option value='356960219'>Tanzania, United Republic of</option>
+                    <option value='356960220'>Thailand</option>
+                    <option value='356960221'>Timor-Leste</option>
+                    <option value='356960222'>Togo</option>
+                    <option value='356960223'>Tokelau</option>
+                    <option value='356960224'>Tonga</option>
+                    <option value='356960225'>Trinidad and Tobago</option>
+                    <option value='356960226'>Tunisia</option>
+                    <option value='356960227'>Turkey</option>
+                    <option value='356960228'>Turkmenistan</option>
+                    <option value='356960229'>Turks and Caicos Islands</option>
+                    <option value='356960230'>Tuvalu</option>
+                    <option value='356960231'>Uganda</option>
+                    <option value='356960232'>Ukraine</option>
+                    <option value='356960233'>United Arab Emirates</option>
+                    <option value='356960234'>United Kingdom</option>
+                    <option value='356960235'>United States of America</option>
+                    <option value='356960236'>Uruguay</option>
+                    <option value='356960237'>US Minor Outlying Islands</option>
+                    <option value='356960238'>Uzbekistan</option>
+                    <option value='356960239'>Vanuatu</option>
+                    <option value='356960240'>Venezuela (Bolivarian Republic)</option>
+                    <option value='356960241'>Viet Nam</option>
+                    <option value='356960242'>Virgin Islands, US</option>
+                    <option value='356960243'>Wallis and Futuna Islands</option>
+                    <option value='356960244'>Western Sahara</option>
+                    <option value='356960245'>Yemen</option>
+                    <option value='356960246'>Zambia</option>
+                    <option value='356960247'>Zimbabwe</option>
+                </select>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_country</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doesacharterforthegoverningbodyexist'> Does a charter for the Governing Body exist? <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doesacharterforthegoverningbodyexist' name='dfsa_doesacharterforthegoverningbodyexist'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doesacharterforthegoverningbodyexist</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideadetailedexplanation1'> Please provide a detailed explanation1.  </label>
+                <textarea class='field-input' id='dfsa_pleaseprovideadetailedexplanation1' name='dfsa_pleaseprovideadetailedexplanation1'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideadetailedexplanation1</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doesadocumentedandagreedmechanismexisttom'> Does a documented and agreed mechanism exist to m <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doesadocumentedandagreedmechanismexisttom' name='dfsa_doesadocumentedandagreedmechanismexisttom'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doesadocumentedandagreedmechanismexisttom</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetails'>Please provide details.  </label>
+                <textarea class='field-input' id='dfsa_pleaseprovidedetails' name='dfsa_pleaseprovidedetails'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetails</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_intheeventofatiedvotepleaseexplainwhowi'>In the event of a tied vote, please explain who wi <span class='required'>*</span> </label>
+                <textarea class='field-input' id='dfsa_intheeventofatiedvotepleaseexplainwhowi' name='dfsa_intheeventofatiedvotepleaseexplainwhowi'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_intheeventofatiedvotepleaseexplainwhowi</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_inthefirst12monthsafterlicensinghowfreque'>In the first 12 months after licensing, how freque <span class='required'>*</span> <span class='options-count'>(4 options)</span></label>
+                <select class='field-input' id='dfsa_inthefirst12monthsafterlicensinghowfreque' name='dfsa_inthefirst12monthsafterlicensinghowfreque'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Quarterly</option>
+                    <option value='356960001'>Bimonthly</option>
+                    <option value='356960002'>Monthly</option>
+                    <option value='356960003'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_inthefirst12monthsafterlicensinghowfreque</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_gov_pleasespecify'>Gov_Please specify  </label>
+                <input type='text' class='field-input' id='dfsa_gov_pleasespecify' name='dfsa_gov_pleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_gov_pleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_3'>Subgrid_new_3  </label>
+                <input type='text' class='field-input' id='Subgrid_new_3' name='Subgrid_new_3' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_3</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_9pleasedescribehowthegoverningbodyandco'>2-9. Please describe how the Governing Body and co <span class='required'>*</span> </label>
+                <textarea class='field-input' id='dfsa_9pleasedescribehowthegoverningbodyandco' name='dfsa_9pleasedescribehowthegoverningbodyandco'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_9pleasedescribehowthegoverningbodyandco</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadanorganisationchartthatdisplays'>Please upload an organisation chart that displays  <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadanorganisationchartthatdisplays' name='dfsa_pleaseuploadanorganisationchartthatdisplays' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadanorganisationchartthatdisplays</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_chartertermsofreferenceforthegoverningbody'>Charter/terms of reference for the Governing Body  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_chartertermsofreferenceforthegoverningbody' name='dfsa_chartertermsofreferenceforthegoverningbody'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_chartertermsofreferenceforthegoverningbody</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_charterstermsofreferencefortheproposedcom'>Charter(s)/terms of reference for the proposed com <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_charterstermsofreferencefortheproposedcom' name='dfsa_charterstermsofreferencefortheproposedcom'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_charterstermsofreferencefortheproposedcom</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_boarddisputeresolutionpoliciesandproceduresh'>Board dispute resolution policies and procedures h <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_boarddisputeresolutionpoliciesandproceduresh' name='dfsa_boarddisputeresolutionpoliciesandproceduresh'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_boarddisputeresolutionpoliciesandproceduresh</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong> Senior Management</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_5'>Subgrid_new_5  </label>
+                <input type='text' class='field-input' id='Subgrid_new_5' name='Subgrid_new_5' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_5</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_6'>Subgrid_new_6  </label>
+                <input type='text' class='field-input' id='Subgrid_new_6' name='Subgrid_new_6' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_6</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_allstaffinvolvedwithdifcoperationshavebeen1'>	All staff involved with DIFC operationshave been1 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_allstaffinvolvedwithdifcoperationshavebeen1' name='dfsa_allstaffinvolvedwithdifcoperationshavebeen1'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_allstaffinvolvedwithdifcoperationshavebeen1</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_allstaffinvolvedwithdifcoperationshavebeen2'>All staff involved with DIFC operationshave been2  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_allstaffinvolvedwithdifcoperationshavebeen2' name='dfsa_allstaffinvolvedwithdifcoperationshavebeen2'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_allstaffinvolvedwithdifcoperationshavebeen2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_allstaffinvolvedwithdifcoperationswillbeap'>All staff involved with DIFC operations will be ap <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_allstaffinvolvedwithdifcoperationswillbeap' name='dfsa_allstaffinvolvedwithdifcoperationswillbeap'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_allstaffinvolvedwithdifcoperationswillbeap</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_theapplicantfirmhaspoliciesandatrainingpla'>The applicant firm has policies and a training pla <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_theapplicantfirmhaspoliciesandatrainingpla' name='dfsa_theapplicantfirmhaspoliciesandatrainingpla'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_theapplicantfirmhaspoliciesandatrainingpla</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_4howwillseniormanagementandtheboarddeci'>3-4. How will senior management and the Board deci <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_4howwillseniormanagementandtheboarddeci' name='dfsa_4howwillseniormanagementandtheboarddeci' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_4howwillseniormanagementandtheboarddeci</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Management information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_4'>Subgrid_new_4  </label>
+                <input type='text' class='field-input' id='Subgrid_new_4' name='Subgrid_new_4' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_4</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_isthereanyothermanagementinformationthatis'>Is there any other management information that is  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_isthereanyothermanagementinformationthatis' name='dfsa_isthereanyothermanagementinformationthatis'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_isthereanyothermanagementinformationthatis</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideinformationontheadditionalrepo'> Please provide information on the additional repo  </label>
+                <textarea class='field-input' id='dfsa_pleaseprovideinformationontheadditionalrepo' name='dfsa_pleaseprovideinformationontheadditionalrepo'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideinformationontheadditionalrepo</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailsonwhohasresponsibilities'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> </label>
+                <textarea class='field-input' id='dfsa_pleaseprovidedetailsonwhohasresponsibilities' name='dfsa_pleaseprovidedetailsonwhohasresponsibilities'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailsonwhohasresponsibilities</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3pleaseprovidedetailsonmanagementinformat'>4-3. Please provide details on management informat <span class='required'>*</span> </label>
+                <textarea class='field-input' id='dfsa_3pleaseprovidedetailsonmanagementinformat' name='dfsa_3pleaseprovidedetailsonmanagementinformat'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_3pleaseprovidedetailsonmanagementinformat</code> | Type: MemoType</div>
+            </div>
+            <div class='section'><strong>Internal Audit</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_1pleaseconfirmwhowillbetheinternalaudit'>5-1. Please confirm who will be the internal audit <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_1pleaseconfirmwhowillbetheinternalaudit' name='dfsa_1pleaseconfirmwhowillbetheinternalaudit' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_1pleaseconfirmwhowillbetheinternalaudit</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseconfirmthattheinternalauditorselected'>Please confirm that the internal auditor selected   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseconfirmthattheinternalauditorselected' name='dfsa_pleaseconfirmthattheinternalauditorselected'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseconfirmthattheinternalauditorselected</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_2whenwillthefirstinternalaudittakeplace'>5-2. When will the first internal audit take place <span class='required'>*</span> <span class='options-count'>(6 options)</span></label>
+                <select class='field-input' id='dfsa_2whenwillthefirstinternalaudittakeplace' name='dfsa_2whenwillthefirstinternalaudittakeplace'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Within 3 months of obtaining a DFSA Licence</option>
+                    <option value='356960001'>Within 6 months of obtaining a DFSA Licence</option>
+                    <option value='356960002'>Within 9 months of obtaining a DFSA Licence</option>
+                    <option value='356960003'>Within 12 months of obtaining a DFSA Licence</option>
+                    <option value='356960004'>More than 12 months after obtaining a DFSA Licence</option>
+                    <option value='356960005'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_2whenwillthefirstinternalaudittakeplace</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasespecify'>Please specify   </label>
+                <input type='text' class='field-input' id='dfsa_pleasespecify' name='dfsa_pleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3whatwillbethefrequencyofinternalaudits'>5-3. What will be the frequency of internal audits <span class='required'>*</span> <span class='options-count'>(6 options)</span></label>
+                <select class='field-input' id='dfsa_3whatwillbethefrequencyofinternalaudits' name='dfsa_3whatwillbethefrequencyofinternalaudits'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Quarterly</option>
+                    <option value='356960001'>Semi-annual</option>
+                    <option value='356960002'>Annual</option>
+                    <option value='356960003'>Every 2 years</option>
+                    <option value='356960004'> More than every 2 years</option>
+                    <option value='356960005'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3whatwillbethefrequencyofinternalaudits</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa__governance_internal_audit_other_frequency'>35_Governance_Internal_Audit_Other_Frequency  </label>
+                <input type='text' class='field-input' id='dfsa__governance_internal_audit_other_frequency' name='dfsa__governance_internal_audit_other_frequency' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa__governance_internal_audit_other_frequency</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseconfirmthatinternalauditfindingswill'> Please confirm that internal audit findings will   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseconfirmthatinternalauditfindingswill' name='dfsa_pleaseconfirmthatinternalauditfindingswill'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseconfirmthatinternalauditfindingswill</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa__governa_pleaseticktheboxesbelowtoindicate'>35_Governa_Please tick the boxes below to indicate <span class='required'>*</span> </label>
+                <select class='field-input' id='dfsa__governa_pleaseticktheboxesbelowtoindicate' name='dfsa__governa_pleaseticktheboxesbelowtoindicate'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa__governa_pleaseticktheboxesbelowtoindicate</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasespecify2'>Please specify 2  </label>
+                <input type='text' class='field-input' id='dfsa_pleasespecify2' name='dfsa_pleasespecify2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasespecify2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_5pleaseuploadanorganisationchartthatshow'>dfsa_5pleaseuploadanorganisationchartthatshow  </label>
+                <input type='text' class='field-input' id='dfsa_5pleaseuploadanorganisationchartthatshow' name='dfsa_5pleaseuploadanorganisationchartthatshow' />
+                <div class='metadata-info'>Attribute: <code>dfsa_5pleaseuploadanorganisationchartthatshow</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Additional Comments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doyouhaveanyadditionalcommentstomakeonany'>Do you have any additional comments to make on any  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doyouhaveanyadditionalcommentstomakeonany' name='dfsa_doyouhaveanyadditionalcommentstomakeonany'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doyouhaveanyadditionalcommentstomakeonany</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasenotebelowandbeginbyquotingthequestio'>Please note below and begin by quoting the questio  </label>
+                <input type='text' class='field-input' id='dfsa_pleasenotebelowandbeginbyquotingthequestio' name='dfsa_pleasenotebelowandbeginbyquotingthequestio' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasenotebelowandbeginbyquotingthequestio</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_additional_input_upload_35'>Additional_input_upload_3.5  </label>
+                <input type='text' class='field-input' id='dfsa_additional_input_upload_35' name='dfsa_additional_input_upload_35' />
+                <div class='metadata-info'>Attribute: <code>dfsa_additional_input_upload_35</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Business Activities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_22pleaseprovidecontactdetailsforthechair'> 2-2. Please provide contact details for the chair <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_22pleaseprovidecontactdetailsforthechair' name='dfsa_22pleaseprovidecontactdetailsforthechair' />
+                <div class='metadata-info'>Attribute: <code>dfsa_22pleaseprovidecontactdetailsforthechair</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3doesacharterforthegoverningbodyexist'>2-3. Does a charter for the Governing Body exist?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_3doesacharterforthegoverningbodyexist' name='dfsa_3doesacharterforthegoverningbodyexist'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3doesacharterforthegoverningbodyexist</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovideadetailedexplanation'>Please provide a detailed explanation.  </label>
+                <textarea class='field-input' id='dfsa_pleaseprovideadetailedexplanation' name='dfsa_pleaseprovideadetailedexplanation'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovideadetailedexplanation</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_4doesadocumentedandagreedmechanismexist'>2-4. Does a documented and agreed mechanism exist   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_4doesadocumentedandagreedmechanismexist' name='dfsa_4doesadocumentedandagreedmechanismexist'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_4doesadocumentedandagreedmechanismexist</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Over the Counter Instruments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasedetailanyothercommitteestheirfrequenc'>Please detail any other committees, their frequenc  </label>
+                <textarea class='field-input' id='dfsa_pleasedetailanyothercommitteestheirfrequenc' name='dfsa_pleasedetailanyothercommitteestheirfrequenc'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasedetailanyothercommitteestheirfrequenc</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_210pleaseuploadanorganisationchartthatdi'> 2-10. Please upload an organisation chart that di <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_210pleaseuploadanorganisationchartthatdi' name='dfsa_210pleaseuploadanorganisationchartthatdi' />
+                <div class='metadata-info'>Attribute: <code>dfsa_210pleaseuploadanorganisationchartthatdi</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_11pleaseticktheboxesbelowtoconfirmthef'>2-11. Please tick the boxes below to confirm the f  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_11pleaseticktheboxesbelowtoconfirmthef' name='dfsa_11pleaseticktheboxesbelowtoconfirmthef'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Charter/terms of reference for the Governing Body has been created and is ready to be inspected.</option>
+                    <option value='356960001'>Charter(s)/terms of reference for the proposed committee(s) have been created and are ready to be inspected.</option>
+                    <option value='356960002'> Board dispute resolution policies and procedures have been created and are ready to be inspected.</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_11pleaseticktheboxesbelowtoconfirmthef</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_1pleasecompletethequestionsbelowtoindica'>3-1. Please complete the questions below to indica  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_1pleasecompletethequestionsbelowtoindica' name='dfsa_1pleasecompletethequestionsbelowtoindica'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_1pleasecompletethequestionsbelowtoindica</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_wouldyouliketoaddanotherauthorisedindividua'>Would you like to add another Authorised Individua  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_wouldyouliketoaddanotherauthorisedindividua' name='dfsa_wouldyouliketoaddanotherauthorisedindividua'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_wouldyouliketoaddanotherauthorisedindividua</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_authorisedindividual2doestheproposedauthori'>Authorised Individual 2: Does the proposed Authori  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_authorisedindividual2doestheproposedauthori' name='dfsa_authorisedindividual2doestheproposedauthori'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_authorisedindividual2doestheproposedauthori</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_proposedauthorisedindividualsname'>Proposed Authorised Individual's name:  </label>
+                <input type='text' class='field-input' id='dfsa_proposedauthorisedindividualsname' name='dfsa_proposedauthorisedindividualsname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_proposedauthorisedindividualsname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doestheproposedauthorisedindividualhold2'>Does the proposed Authorised Individual hold,2  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doestheproposedauthorisedindividualhold2' name='dfsa_doestheproposedauthorisedindividualhold2'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doestheproposedauthorisedindividualhold2</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseselecttheindividualfromthelistusingt'>dfsa_pleaseselecttheindividualfromthelistusingt  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseselecttheindividualfromthelistusingt' name='dfsa_pleaseselecttheindividualfromthelistusingt' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseselecttheindividualfromthelistusingt</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_addanotherauthorisedindividualauthorisedindiv'>Add Another Authorised Individual?Authorised Indiv  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_addanotherauthorisedindividualauthorisedindiv' name='dfsa_addanotherauthorisedindividualauthorisedindiv'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_addanotherauthorisedindividualauthorisedindiv</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_wouldyouliketoaddanotherauthorised4'>Would you like to add another Authorised4  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_wouldyouliketoaddanotherauthorised4' name='dfsa_wouldyouliketoaddanotherauthorised4'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_wouldyouliketoaddanotherauthorised4</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doestheproposedauthorisedindividualholdor45'>Does the proposed Authorised Individual hold,or4,5  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doestheproposedauthorisedindividualholdor45' name='dfsa_doestheproposedauthorisedindividualholdor45'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doestheproposedauthorisedindividualholdor45</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseselecttheindividualfromthelistusing5'>dfsa_pleaseselecttheindividualfromthelistusing5  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseselecttheindividualfromthelistusing5' name='dfsa_pleaseselecttheindividualfromthelistusing5' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseselecttheindividualfromthelistusing5</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_proposedlicensedfunctions'>Proposed Licensed Functions  </label>
+                <input type='text' class='field-input' id='dfsa_proposedlicensedfunctions' name='dfsa_proposedlicensedfunctions' />
+                <div class='metadata-info'>Attribute: <code>dfsa_proposedlicensedfunctions</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_3pleaseticktheboxesbelowtoconfirm'>3-3. Please tick the boxes below to confirm.  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_3pleaseticktheboxesbelowtoconfirm' name='dfsa_3pleaseticktheboxesbelowtoconfirm'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>All staff involved with DIFC operations have been assessed as fit and proper in accordance with GEN Rule 5.3.19</option>
+                    <option value='356960001'>All staff involved with DIFC operations will be appropriately trained, at the point of licensing, in respect of applicable legislation requirements in the DIFC including, but not limited to, DFSA administered laws and Rules</option>
+                    <option value='356960002'>The applicant firm has policies and a training plan to ensure all staff maintain their competency. Please refer to GEN Chapter 7.</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_3pleaseticktheboxesbelowtoconfirm</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_1genrule5317requirestheapplicantfirmt'>4-1. GEN Rule 5.3.17 requires the applicant firm t  <span class='options-count'>(14 options)</span></label>
+                <select class='field-input' id='dfsa_1genrule5317requirestheapplicantfirmt' name='dfsa_1genrule5317requirestheapplicantfirmt'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>&#39;Compliance reports i.e. regulatory developments</option>
+                    <option value='356960001'>Results from compliance monitoring</option>
+                    <option value='356960002'>Reports from the Money Laundering</option>
+                    <option value='356960003'>Reporting Officer</option>
+                    <option value='356960004'>Reports from the Finance Officer</option>
+                    <option value='356960005'>Risk management reports from the appointed individual under GEN 5.3.6(1)</option>
+                    <option value='356960006'>Information on completed transactions</option>
+                    <option value='356960007'>Information on transactions in progress</option>
+                    <option value='356960008'> Information on the business pipeline</option>
+                    <option value='356960009'> Information on prospective Clients</option>
+                    <option value='356960010'> Information on staffing,</option>
+                    <option value='356960011'>training and remuneration</option>
+                    <option value='356960012'>Information on existing and new products and services</option>
+                    <option value='356960013'> Information from Parent or Group entities where appropriate</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_1genrule5317requirestheapplicantfirmt</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseconfirmthatinternalauditfindingswillb'>Please confirm that internal audit findings will b <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseconfirmthatinternalauditfindingswillb' name='dfsa_pleaseconfirmthatinternalauditfindingswillb'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseconfirmthatinternalauditfindingswillb</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='statecode'>Status <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='statecode' name='statecode'>
+                    <option value=''>-- Select --</option>
+                    <option value='0'>Active</option>
+                    <option value='1'>Inactive</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>statecode</code> | Type: StateType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

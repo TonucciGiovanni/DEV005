@@ -1,0 +1,73 @@
+$(document).ready(function() {
+    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage active'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(1/2 steps completed)</span></li></ol></div>");
+});
+
+
+
+$(document).ready(function () {
+    onChangeEventOprQ171();
+$('#cr5f7_sig_alternativelyisanuploadedfilecontaini').on("change", onChangeEventOprQ171);
+
+      var button = $("#NextButton"); // Select button element with ID "NextButton"
+           
+        var baseUrl = window.location.origin + "/_api/contacts({{user.id}})";
+        // debugger;
+        // Hide button initially
+        button.hide();
+      
+        // Use $.getJSON for simpler JSON retrieval
+        $.getJSON(baseUrl)
+          .done(function(response) {
+            if (response.dfsa_usertype && response.dfsa_usertype === 356960000) {
+              // User type matches, keep button hidden
+              return;
+            }
+      
+         
+            
+            // User type doesn't match, show the button
+            button.show();
+          })
+          .fail(function(error) {
+            console.error("Error fetching data:", error);
+          });
+            
+});
+ 
+function onChangeEventOprQ171() {
+    var varChangeOprQ171 = $('#cr5f7_sig_alternativelyisanuploadedfilecontaini').find("input[type='radio']:checked").val();
+    if (varChangeOprQ171 == 1) {
+      $("table[data-name='uploadsignature']").parent().show();
+    }
+    else {
+       $("table[data-name='uploadsignature']").parent().hide();
+ 
+    }
+ 
+};
+
+// Download button
+$(document).ready(function () {
+  $('.actions .col-md-6').append(
+    '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;"><button type="button" class="btn button pdf-btn" style="background-color: #a29061; border-color: #a29061; color: #fff;"><i class="fa fa-download" aria-hidden="true"></i> Download PDF</button></div>'
+  );
+
+  // You can add cursor: not-allowed; to both rules below if you don't want user to submit
+  $('<style>')
+    .prop('type', 'text/css')
+    .html(
+      `
+    .pdf-btn {
+      background-color: #a29061 !important;
+      border-color: #a29061 !important;
+      color: #fff !important;
+    }
+    .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
+      background-color: #bf2e1a !important;
+      border-color: #bf2e1a !important;
+      color: #fff !important;
+    }
+  `
+    )
+    .appendTo('head');
+});

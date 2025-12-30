@@ -1,0 +1,531 @@
+$(document).ready(function() {
+    // Add path step navigation before the title table
+    // $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(0/8 steps completed)</span></li></ol></div>");
+    
+    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+    
+    $('#dfsa_pleaseprovideoverviewofoutsourcingarrangement').attr('placeholder', 'Please provide overview of outsourcing arrangements');
+    $('#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe').attr('placeholder', 'Please specify');
+    $('#dfsa_rbp_pleasespecifyhowwillnonclientfacingstaf').attr('placeholder', 'Please specify');
+    $('#dfsa_describehowyouwillensurethatremunerationpol').attr('placeholder', 'Describe how you will ensure that remuneration policies for front office staff will not encourage a culture of excessive risk taking');
+    $('#dfsa_rbp_pleaseprovideanexplanationofwhyournotes').attr('placeholder', 'Please provide an explanation of why our notes have not been followed');
+    $('#dfsa_rbp_brieflymaptheproposedbusinessmodel').attr('placeholder', 'Briefly map the proposed business model against all the Financial Services activities selected and the type of products and/or services the applicant proposes to offer.');
+    $('#dfsa_rbp_consideringtheexpectedcompetitionwhatmak').attr('placeholder', 'Considering the expected competition, what makes your proposed business model viable in the market?');
+    
+ 
+    //Capitalize unordered list
+    // $("ul li").each(function() {
+    //     var text = $(this).text(); // Get the text of the list item
+    //     $(this).text(text.charAt(0).toUpperCase() + text.slice(1)); // Capitalize the first letter
+    // });
+
+
+    // Call all the change event functions
+    onChangeEventQ1();
+    $('#dfsa_rbp_willtheapplicantfirmundertakeanyunregula').on('change', onChangeEventQ1);
+
+
+    onChangeEventQ3();
+    $('#dfsa_willanylicensedfunctionneoutsourced').on('change', onChangeEventQ3);
+
+    onChangeEventQ4();
+    $('#dfsa_willtheexternaladvisorsconsultantsbehiredas').on('change', onChangeEventQ4);
+
+    onChangeEventQ5();
+    $('#dfsa_willtheapplicantfirmpayreferralfeestothe').on('change', onChangeEventQ5);
+
+    onChangeEventQ6();
+    $('#dfsa_willtheapplicantfirmapplymonetarycaponthe').on('change', onChangeEventQ6);
+
+    onChangeEventQ7();
+    $('#dfsa_willanylicensedfunctionneoutsourced').on('change', onChangeEventQ7);
+
+    onChangeEventQ8();
+    $('#dfsa_willanykeyservicesbeoutsourcedorprovidedby').on('change', onChangeEventQ8);
+
+    onChangeEventQ9();
+    $('#dfsa_rbp_inpreparingtheregulatorybusinessplanhav').on('change', onChangeEventQ9);
+
+    // onChangeEventQ10();
+    // $('#dfsa_rbp_theapplicantfirmconfirmsthatithasareg').on('change', onChangeEventQ10);
+
+
+
+  
+
+    // Call toggle functions for other visibility
+    // toggleActivities();
+    // $("#dfsa_rbp_ingeneralwhatwilltheseunregulatedactiv_Container").on('change', function() { toggleActivities(); });
+
+    toggleclient();
+    $("#dfsa_rbp_howwillclientfacingstaffberemunerated_Container").on('change', function() { toggleclient(); });
+
+    toggleQuestions();
+    $("#dfsa_rbp_howwillnonclientfacingstaffberemunerate_Container, #dfsa_rbp_howwillclientfacingstaffberemunerated_Container").on('change', function() { toggleQuestions(); });
+
+    togglePS1();
+    $("#dfsa_rbp_howwillclientfacingstaffberemunerated_Container").on('change', function() { togglePS1(); });
+
+    togglePS2();
+    $("#dfsa_rbp_howwillnonclientfacingstaffberemunerate_Container").on('change', function() { togglePS2(); });
+
+    toggleOutsourcingOverview();
+    $("#dfsa_willanylicensedfunctionneoutsourced_1, #dfsa_willanykeyservicesbeoutsourcedorprovidedby_1, #dfsa_willanylicensedfunctionneoutsourced_0, #dfsa_willanykeyservicesbeoutsourcedorprovidedby_0").on("change", toggleOutsourcingOverview);
+
+
+   
+
+    console.log("document ready");
+
+    // Function definitions for show/hide actions
+    function onChangeEventQ1() {
+        if ($("#dfsa_rbp_willtheapplicantfirmundertakeanyunregula_1").prop("checked")) {
+            $("tr").has("#dfsa_rbp_whatpercentageoftimewillbespentunderta").show();
+            $("tr").has("#dfsa_rbp_unregulatedactivities").show();
+            // $("tr").has("#dfsa_rbp_pleasespecify").hide();
+        } else {
+            $("tr").has("#dfsa_rbp_whatpercentageoftimewillbespentunderta").hide();
+            $("tr").has("#dfsa_rbp_unregulatedactivities").hide();
+            $("tr").has("#dfsa_rbp_pleasespecify").hide();
+            $("tr").has("#cr5f7_pleaseconfirmthattheapplicantwillobtainprio").hide();
+        }
+    }
+
+
+
+    function onChangeEventQ3() {
+        var q3Value = $('#dfsa_willanylicensedfunctionneoutsourced').find("input[type='radio']:checked").val();
+        var q4Value = $('#dfsa_willanykeyservicesbeoutsourcedorprovidedby').find("input[type='radio']:checked").val();
+        if ((q3Value == 1) && (q4Value == 1)) {
+            $("table[data-name='Unregulated Activities'] tr:eq(11)").show();
+        } else {
+            $("table[data-name='Unregulated Activities'] tr:eq(11)").hide();
+        }
+    }
+
+    function onChangeEventQ4() {
+        if ($("#dfsa_willtheexternaladvisorsconsultantsbehiredas_1").prop("checked")) {
+            $("tr").has("#dfsa_willtheapplicantfirmpayreferralfeestothe").show();
+            $("tr").has("#dfsa_whatisthetypicalpercentageofadvisory").hide();
+           
+           console.log("Evans: Testing");
+        } else {
+            $("tr").has("#dfsa_willtheapplicantfirmpayreferralfeestothe").hide();
+            $("tr").has("#dfsa_whatisthetypicalpercentageofadvisoryreferr").hide();
+            console.log("Evans: Testing when false");
+        }
+    }
+ 
+
+    function onChangeEventQ5() {
+        if ($("#dfsa_willtheapplicantfirmpayreferralfeestothe_1").prop("checked")) {
+            $("tr").has("#dfsa_whatisthetypicalpercentageofadvisoryreferr").show();
+        } else {
+            $("tr").has("#dfsa_whatisthetypicalpercentageofadvisoryreferr").hide();
+        }
+    }
+
+    function onChangeEventQ6() {
+        if ($("#dfsa_willtheapplicantfirmapplymonetarycaponthe_1").prop("checked")) {
+            $("tr").has("#dfsa_rbp_pleaseprovidethecappercentageamount").show();
+        } else {
+            $("tr").has("#dfsa_rbp_pleaseprovidethecappercentageamount").hide();
+        }
+    }
+
+
+    function onChangeEventQ7() {
+        if ($("#dfsa_willanylicensedfunctionneoutsourced_1").prop("checked")) {
+            $("tr").has("#RBP_O_Licensed_Function_table").show();
+        } else {
+            $("tr").has("#RBP_O_Licensed_Function_table").hide();
+        }
+    }
+
+    function onChangeEventQ8() {
+        if ($("#dfsa_willanykeyservicesbeoutsourcedorprovidedby_1").prop("checked")) {
+            $("tr").has("#RBP_O_OutsourAced_key_services_table").show();
+        } else {
+            $("tr").has("#RBP_O_OutsourAced_key_services_table").hide();
+        }
+    }
+
+    function onChangeEventQ9() {
+        if ($("#dfsa_rbp_inpreparingtheregulatorybusinessplanhav_0").prop("checked")) {
+            $("tr").has("#dfsa_rbp_pleaseprovideanexplanationofwhyournotes").show();
+        } else {
+            $("tr").has("#dfsa_rbp_pleaseprovideanexplanationofwhyournotes").hide();
+        }
+    }
+
+    // function onChangeEventQ10() {
+    //     if ($("#dfsa_rbp_theapplicantfirmconfirmsthatithasareg_0").prop("checked")) {
+    //         $("tr").has("#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory").show();
+    //     } else {
+    //         $("tr").has("#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory").hide();
+    //     }
+    // }
+    // function onChangeEventQ11() {
+    //     if ($("#dfsa_willtheapplicantfirmpayreferralfeestothe_1").prop("checked")) {
+    //         $("tr").has("#dfsa_whatisthetypicalpercentageofadvisoryreferr").show();
+    //     } else {
+    //         $("tr").has("#dfsa_whatisthetypicalpercentageofadvisoryreferr").hide();
+    //     }
+    // }
+
+
+
+    function toggleclient() {
+        var isotherSelected = false;
+        $('#dfsa_rbp_howwillclientfacingstaffberemunerated_Container input[type="checkbox"]').each(function() {
+            if ($(this).is(':checked')) {
+                if ($(this).val() === '356960001') {
+                    isotherSelected = true;
+                }
+            }
+        });
+        if (isotherSelected) {
+            $("tr").has("#dfsa_describehowyouwillensurethatremunerationpol").show();
+        } else {
+            $("tr").has("#dfsa_describehowyouwillensurethatremunerationpol").hide();
+        }
+    }
+
+    function toggleQuestions() {
+        var nonClientCommission = $('#dfsa_rbp_howwillnonclientfacingstaffberemunerate_Container input[type="checkbox"][value="356960001"]').is(':checked');
+        var clientCommission = $('#dfsa_rbp_howwillclientfacingstaffberemunerated_Container input[type="checkbox"][value="356960001"]').is(':checked');
+        if (nonClientCommission || clientCommission) {
+            $("tr").has("#dfsa_describehowyouwillensurethatremunerationpol").show();
+            $("tr").has("#dfsa_pleaseticktoconfirmthattheapplicantfirmhas").hide();
+        } else {
+            $("tr").has("#dfsa_describehowyouwillensurethatremunerationpol").hide();
+            $("tr").has("#dfsa_pleaseticktoconfirmthattheapplicantfirmhas").show();
+        }
+    }
+
+
+
+
+    function toggleOutsourcingOverview() {
+        var isLicensedOutsourced = $("#dfsa_willanylicensedfunctionneoutsourced_1").prop("checked");
+        var isKeyServicesOutsourced = $("#dfsa_willanykeyservicesbeoutsourcedorprovidedby_1").prop("checked");
+        var isLicensedOutsourcedNo = $("#dfsa_willanylicensedfunctionneoutsourced_0").prop("checked");
+        var isKeyServicesOutsourcedNo = $("#dfsa_willanykeyservicesbeoutsourcedorprovidedby_0").prop("checked");
+
+        if (isLicensedOutsourced || isKeyServicesOutsourced) {
+            $("tr").has("#dfsa_pleaseprovideoverviewofoutsourcingarrangement").show();
+        } else if (isLicensedOutsourcedNo && isKeyServicesOutsourcedNo) {
+            $("tr").has("#dfsa_pleaseprovideoverviewofoutsourcingarrangement").hide();
+        } else {
+            $("tr").has("#dfsa_pleaseprovideoverviewofoutsourcingarrangement").hide();
+        }
+    }
+
+    // Cross-step logic
+$(document).ready(function() {
+    // Call the main function to evaluate conditions and control field visibility.
+    evaluateRegulatoryConditions();
+});
+
+/**
+ * Fetches data from the current Dataverse record and shows/hides fields based on complex logic.
+ */
+function evaluateRegulatoryConditions() {
+    var entityId = getQueryParam("id");
+    console.log("Starting regulatory condition evaluation for record ID:", entityId);
+
+    if (!entityId) {
+        console.log("No record ID found in URL. Halting script.");
+        return;
+    }
+
+    // --- 1. HIDE aall target fields by default ---
+    // This simplifies the logic to only showing fields if conditions are met.
+    // The .closest('tr') selector is robust for hiding the field label and control in a standard portal form.
+    $('#dfsa_rbp_theapplicantfirmconfirmsthatithasareg').closest('tr').hide();
+    $('#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory').closest('tr').hide();
+    console.log("Target fields hidden by default. Awaiting data from API...");
+
+    // --- 2. DEFINE all columns needed for the conditions ---
+    // This makes the API call efficient by only requesting the necessary data.
+    var columnsToSelect = [
+        "dfsa_3_financialservicesbusinesssectors",
+        // Fields for the first condition
+        "dfsa_3_banking_acceptingdeposits",
+        "dfsa_3_banking_dealingininvestmentsasagent",
+        "dfsa_3_banking_dealingininvestmentsasprincipal",
+        "dfsa_3_banking_managingaprofitsharinginvestment",
+        "dfsa_3_banking_operatingaclearinghouse",
+        "dfsa_3_banking_operatingacrowdfundingplatform",
+        "dfsa_3_banking_operatinganexchange",
+        "dfsa_3_banking_providingcredit",
+        "dfsa_3_banking_providingcustody",
+        "dfsa_3_banking_providingfundadministration",
+        "dfsa_3_banking_providingtrustservices",
+        "dfsa_3_banking_actingasthetrusteeofafund",
+        // Fields for the second condition
+        "dfsa_3_banking_advisingonfinancialproducts",
+        "dfsa_3_banking_arrangingcreditandadvisingoncredi",
+        "dfsa_3_banking_arrangingcustody",
+        "dfsa_3_banking_arrangingdealsininvestments",
+        "dfsa_3_banking_insuranceintermediation",
+        "dfsa_3_banking_insurancemanagement",
+        "dfsa_3_banking_managingacollectiveinvestmentfund",
+        "dfsa_3_banking_managingassets"
+    ].join(",");
+
+    // The logical name of the entity you are querying.
+    var entityName = "dfsa_general_requirements_fomrs";
+    var fetchUrl = "/_api/" + entityName + "(" + entityId + ")?$select=" + columnsToSelect;
+
+    console.log("Fetching data from URL:", fetchUrl);
+
+    // --- 3. EXECUTE secure AJAX call to get data ---
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        success: function(data) {
+            if (!data) {
+                console.log("API returned no data. Fields will remain hidden.");
+                return;
+            }
+
+            console.log("Data received:", data);
+            var sector = data["dfsa_3_financialservicesbusinesssectors"];
+            console.log("Sector value:", sector);
+
+            // --- 4. EVALUATE conditions and show/hide fields ---
+
+            
+            // LOGIC FOR: dfsa_rbp_pleaseprovideuploadacopyoftheregulatory
+            var condition1A = (sector === 356960000 && (
+                data["dfsa_3_banking_acceptingdeposits"] ||
+                data["dfsa_3_banking_dealingininvestmentsasagent"] ||
+                data["dfsa_3_banking_dealingininvestmentsasprincipal"] ||
+                data["dfsa_3_banking_managingaprofitsharinginvestment"] ||
+                data["dfsa_3_banking_operatingaclearinghouse"] ||
+                data["dfsa_3_banking_operatingacrowdfundingplatform"] ||
+                data["dfsa_3_banking_operatinganexchange"] ||
+                data["dfsa_3_banking_providingcredit"] ||
+                data["dfsa_3_banking_providingcustody"] ||
+                data["dfsa_3_banking_providingfundadministration"] ||
+                data["dfsa_3_banking_providingtrustservices"] ||
+                data["dfsa_3_banking_actingasthetrusteeofafund"]
+            ));
+
+            var condition1B = [356960001, 356960002, 356960003, 356960005, 356960006, 356960007].includes(sector);
+
+            if (condition1A || condition1B) {
+                console.log("Condition MET for 'pleaseprovideuploadacopyoftheregulatory'. Showing field.");
+                $('#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory').closest('tr').show();
+            } else {
+                console.log("Condition NOT MET for 'pleaseprovideuploadacopyoftheregulatory'. Field remains hidden.");
+            }
+
+            // LOGIC FOR: dfsa_rbp_theapplicantfirmconfirmsthatithasareg
+            var condition2A = (sector === 356960000 && (
+                data["dfsa_3_banking_advisingonfinancialproducts"] ||
+                data["dfsa_3_banking_arrangingcreditandadvisingoncredi"] ||
+                data["dfsa_3_banking_arrangingcustody"] ||
+                data["dfsa_3_banking_arrangingdealsininvestments"] ||
+                data["dfsa_3_banking_insuranceintermediation"] ||
+                data["dfsa_3_banking_insurancemanagement"] ||
+                data["dfsa_3_banking_managingacollectiveinvestmentfund"] ||
+                data["dfsa_3_banking_managingassets"]
+            ));
+
+            var condition2B = (sector === 356960004);
+
+            if (condition2A || condition2B) {
+                console.log("Condition MET for 'theapplicantfirmconfirmsthatithasareg'. Showing field.");
+                $('#dfsa_rbp_theapplicantfirmconfirmsthatithasareg').closest('tr').show();
+            } else {
+                console.log("Condition NOT MET for 'theapplicantfirmconfirmsthatithasareg'. Field remains hidden.");
+            }
+                
+        },
+        error: function(xhr, textStatus, errorThrown) {
+            console.error("Error fetching Dataverse data:", {
+                status: textStatus,
+                error: errorThrown,
+                response: xhr ? xhr.responseText : 'N/A'
+            });
+        }
+    });
+}
+
+    // safeAjax function
+function safeAjax(ajaxOptions) {
+  var deferredAjax = $.Deferred();
+
+  shell
+    .getTokenDeferred()
+    .done(function (token) {
+      if (!ajaxOptions.headers) {
+        $.extend(ajaxOptions, {
+          headers: { __RequestVerificationToken: token },
+        });
+      } else {
+        ajaxOptions.headers['__RequestVerificationToken'] = token;
+      }
+
+      $.ajax(ajaxOptions)
+
+        .done(function (data, textStatus, jqXHR) {
+          validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+        })
+
+        .fail(deferredAjax.reject);
+    })
+    .fail(function () {
+      deferredAjax.rejectWith(this, arguments);
+    });
+
+  return deferredAjax.promise();
+}
+
+
+    // Function to fetch the record ID from URL query parameters
+    function getQueryParam(param) {
+        var urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(param);
+    }
+
+    function togglePS1 () {
+        var isOtherSelected = false;
+        $('#dfsa_rbp_howwillclientfacingstaffberemunerated_Container input[type="checkbox"]').each(function () {
+            console.log($(this))
+            if ($(this).is(':checked')) {
+                if ($(this).val() == '356960006') {
+                    isOtherSelected = true;
+                }
+            }
+        });
+
+        if (isOtherSelected) {
+            $("tr").has("#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe").show();
+        } else {
+            $("tr").has("#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe").hide();
+        }
+    }
+
+    function togglePS2 () {
+        var isOtherSelected = false;
+        $('#dfsa_rbp_howwillnonclientfacingstaffberemunerate_Container input[type="checkbox"]').each(function() {
+            if ($(this).is(':checked') && $(this).val() == '356960006') {
+                isOtherSelected = true;
+            }
+            
+        });
+        if (isOtherSelected) {
+                $("tr").has("#dfsa_rbp_pleasespecifyhowwillnonclientfacingstaf").show();
+            } else {
+                $("tr").has("#dfsa_rbp_pleasespecifyhowwillnonclientfacingstaf").hide();
+        }
+    }
+
+});
+
+// Initial load
+$(document).ready(function () {
+    toggleOtherRow();
+
+    // Bind checkbox change inside container
+    $("#dfsa_rbp_unregulatedactivities_Container").on("change", "input[type='checkbox']", function () {
+        toggleOtherRow();
+    });
+});
+
+function toggleOtherRow() {
+    var isotherSelected = false;
+    var istelephone = false;
+
+    $("#dfsa_rbp_unregulatedactivities_Container input[type='checkbox']").each(function () {
+        var labelText = $(this).closest("label").text().trim().toLowerCase();
+        if ($(this).is(":checked") && labelText === "other") {
+            isotherSelected = true;
+        }
+
+         if ($(this).is(":checked") && labelText === "telephone marketing") {
+            istelephone = true;
+        }
+    });
+
+    console.log("is Other?", isotherSelected)
+
+    if (isotherSelected) {
+        $("tr").has("#dfsa_rbp_pleasespecify").show();
+    } else {
+        $("tr").has("#dfsa_rbp_pleasespecify").hide();
+    }
+
+     if (istelephone) {
+        $("tr").has("#cr5f7_pleaseconfirmthattheapplicantwillobtainprio").show();
+    } else {
+        $("tr").has("#cr5f7_pleaseconfirmthattheapplicantwillobtainprio").hide();
+    }
+}
+
+
+
+
+
+// $(document).ready(function() {
+// // $("tr").has('#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe').hide();
+// // $("tr").has('#dfsa_rbp_pleasespecifyhowwillnonclientfacingstaf').hide();
+//     // $('#dfsa_rbp_howwillclientfacingstaffberemunerated').on('change', function () {
+//     //     isOtherSelected = $(this).val() == '356960006'
+//     //     console.log('Is other selected', isOtherSelected);
+//     //     if (isOtherSelected) {
+//     //         $("tr").has('#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe').show();
+           
+//     //     } else {
+//     //          $("tr").has('#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe').hide();
+//     //     }
+//     // })
+
+//     // $('#dfsa_rbp_howwillnonclientfacingstaffberemunerate').on('change', function () {
+//     //     isOtherSelected = $(this).val() == '356960006'
+//     //     if (isOtherSelected) {
+//     //          $("tr").has('#dfsa_rbb_pleasespecifyhowwillnonclientfacingstaffbe').show();
+
+//     //     } else {
+//     //          $("tr").has('#dfsa_rbb_pleasespecifyhowwillnonclientfacingstaffbe').hide();
+
+//     //     }
+//     // })
+
+//     var isotherPS1Selected = false;
+//     var isOtherSelected = false;
+
+//         $('#dfsa_rbp_howwillclientfacingstaffberemunerated_Container input[type="checkbox"]').each(function () {
+//             console.log($(this))
+//             if ($(this).is(':checked')) {
+//                 if ($(this).val() == '356960006') {
+//                     isotherPS1Selected = true;
+//                 }
+//             }
+//         });
+
+//         if (isotherPS1Selected) {
+//             $("tr").has("#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe").show();
+//         } else {
+//             $("tr").has("#dfsa_rbb_pleasespecifyhowwillclientfacingstaffbe").hide();
+//         }
+
+
+//     // Iterate over checkboxes to find if 'Other' is selected
+//     $('#dfsa_rbp_howwillnonclientfacingstaffberemunerate_Container input[type="checkbox"]').each(function() {
+//         if ($(this).is(':checked') && $(this).val() == '356960006') {
+//             isOtherSelected = true;
+//         }
+//     });
+
+//     // Show or hide the row based on the 'Other' checkbox selection
+//     if (isOtherSelected) {
+//         $("tr").has("#dfsa_rbp_pleasespecifyhowwillnonclientfacingstaf").show();
+//     } else {
+//         $("tr").has("#dfsa_rbp_pleasespecifyhowwillnonclientfacingstaf").hide();
+//     }
+// })

@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.8 Declaration - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #107c10; border-bottom: 2px solid #107c10; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #107c10; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #0078d4; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #f0fff0; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #107c10; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #107c10; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.8 Declaration <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (3.x Common Questions)</p>
+        <p><strong>Entity:</strong> cr5f7_final_stages | <strong>Model-Driven Form:</strong> 4.4 Declaration</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_newcolumn' name='cr5f7_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_name' name='cr5f7_name' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_name</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>Declaration</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_declaration_name'>Declaration_Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_declaration_name' name='dfsa_declaration_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_declaration_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_datereviewed'>Date Reviewed <span class='required'>*</span> </label>
+                <input type='date' class='field-input' id='cr5f7_datereviewed' name='cr5f7_datereviewed' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_datereviewed</code> | Type: DateTimeType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseselectthebasisofyourauthoritytosign'>Please select the basis of your authority to sign  <span class='required'>*</span> <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='cr5f7_pleaseselectthebasisofyourauthoritytosign' name='cr5f7_pleaseselectthebasisofyourauthoritytosign'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>Proposed Senior Executive Officer/Principal Representative</option>
+                    <option value='612320001'>Proposed Director/Partner</option>
+                    <option value='612320002'>Director/Partner of head office/or Controller </option>
+                    <option value='612320003'>Senior Manager of head office entity</option>
+                    <option value='612320004'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseselectthebasisofyourauthoritytosign</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovideanexplanation'>Please provide an explanation.  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovideanexplanation' name='cr5f7_pleaseprovideanexplanation' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovideanexplanation</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ideclarethattothebestofmyknowledgeandbe'>I declare that, to the best of my knowledge and be <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ideclarethattothebestofmyknowledgeandbe' name='dfsa_ideclarethattothebestofmyknowledgeandbe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ideclarethattothebestofmyknowledgeandbe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_iunderstandthatitisacontraventionofarticle'>I understand that it is a contravention of Article <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_iunderstandthatitisacontraventionofarticle' name='dfsa_iunderstandthatitisacontraventionofarticle'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_iunderstandthatitisacontraventionofarticle</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_iagreetoprovidetothedfsamoredetailedinfor'>I agree to provide to the DFSA more detailed infor <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_iagreetoprovidetothedfsamoredetailedinfor' name='dfsa_iagreetoprovidetothedfsamoredetailedinfor'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_iagreetoprovidetothedfsamoredetailedinfor</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_iconfirmthatihavethelegalcapacityandautho'>I confirm that I have the legal capacity and autho <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_iconfirmthatihavethelegalcapacityandautho' name='dfsa_iconfirmthatihavethelegalcapacityandautho'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_iconfirmthatihavethelegalcapacityandautho</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_forthepurposesofcomplyingwithdifcdataprote'>For the purposes of complying with DIFC Data Prote <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_forthepurposesofcomplyingwithdifcdataprote' name='dfsa_forthepurposesofcomplyingwithdifcdataprote'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_forthepurposesofcomplyingwithdifcdataprote</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Signature</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_signatureofsection4a1'>Signature of (Section.4.A1)  </label>
+                <textarea class='field-input' id='cr5f7_signatureofsection4a1' name='cr5f7_signatureofsection4a1'></textarea>
+                <div class='metadata-info'>Attribute: <code>cr5f7_signatureofsection4a1</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_alternativelypleaseselectyesbelowtouploada'>Alternatively, please select yes below to upload a <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_alternativelypleaseselectyesbelowtouploada' name='cr5f7_alternativelypleaseselectyesbelowtouploada'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_alternativelypleaseselectyesbelowtouploada</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Upload Signature</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_uploadafileheadofficerepresentative'>Upload a file (head office representative).  </label>
+                <input type='text' class='field-input' id='cr5f7_uploadafileheadofficerepresentative' name='cr5f7_uploadafileheadofficerepresentative' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_uploadafileheadofficerepresentative</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>I confirm</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fs_ihavereadandunderstoodtheinstructionspro'>FS_I have read and understood the instructions pro <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fs_ihavereadandunderstoodtheinstructionspro' name='dfsa_fs_ihavereadandunderstoodtheinstructionspro'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960001'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fs_ihavereadandunderstoodtheinstructionspro</code> | Type: PicklistType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

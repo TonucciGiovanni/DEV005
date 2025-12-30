@@ -1,0 +1,894 @@
+// Adding Placeholders/ hints  Trade Monitoring
+$(document).ready(function () {
+  $('#dfsa_2whowillberesponsiblefortrademonitoring').attr('placeholder', 'Name');
+   $('#cr5f7_salestrading_position').attr('placeholder', 'Position');
+   $('#dfsa_name2').attr('placeholder', 'Name');
+   $('#dfsa_position2').attr('placeholder', 'Position');
+   $('#dfsa_st_pleaseprovideanexplanationifanswered_q7').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q15').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q27').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_qq').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q17').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q11').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q13').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q29').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q19').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q21').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q31').attr('placeholder', 'Please provide an explanation');
+   $('#dfsa_st_pleaseprovideanexplanation_q2').attr('placeholder', 'Please provide an explanation');
+    $('#dfsa_st_pleaseprovideanexplanation_q5').attr('placeholder', 'Please provide an explanation');
+   
+
+});
+
+$(document).ready(function() {
+  //  $("table[data-name='title_introduction']").before(
+  //   "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(6/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>"
+  // );
+
+  $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+  onChangeEventQ110();
+  $('#dfsa_doesthefirmintendtoprepareandpubishinves').on('change', onChangeEventQ110)
+
+  onChangeEventQ111();
+  $('#dfsa_33doesthefirmintendtoaggregateorders').on('change', onChangeEventQ111)
+
+  onChangeEventQ112();
+  $('#dfsa_1willyoubeprovidingmarginfinance').on('change', onChangeEventQ112);
+
+  onChangeEventQ113();
+  $('#dfsa_510isitintendedthatanyunderwritingactivi').on('change', onChangeEventQ113);
+
+  onChangeEventQ114();
+  $('#dfsa_st_arethevaluationmethodologiessubjecttoover').on('change', onChangeEventQ114);
+
+  onChangeEventQ115();
+  $('#dfsa_st_willtheapplicanthaveappropriatecontrols2').on('change', onChangeEventQ115);
+  
+  onChangeEventQ116();
+  $('#dfsa_st_willtheapplicanthavecontrolsinplacetoen').on('change', onChangeEventQ116);
+});
+// changed the question been.
+function onChangeEventQ110() {
+    var q15Value = $('#dfsa_doesthefirmintendtoprepareandpubishinves').find("input[type='radio']:checked").val();
+    if (q15Value == 1) {
+        // $("tr").has("#dfsa_pleaseuploadacopyoftheapplicantspoliciesan_label").closest("tr").show();
+        $("tr").has("#dfsa_st_pleaseticktoconfirmthattheapplicantspol_label").closest("tr").show();
+    } else {
+        // $("tr").has("#dfsa_pleaseuploadacopyoftheapplicantspoliciesan_label").closest("tr").hide();
+        $("tr").has("#dfsa_st_pleaseticktoconfirmthattheapplicantspol_label").closest("tr").hide();
+    }
+}
+
+function onChangeEventQ111() {
+    var q15Value = $('#dfsa_33doesthefirmintendtoaggregateorders').find("input[type='radio']:checked").val();
+    if (q15Value == 1) {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").show();
+        $('#dfsa_st_pleaseticktoconfirmthattheapplicantsp2').closest('tr').show();
+    } else {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").hide();
+        $('#dfsa_st_pleaseticktoconfirmthattheapplicantsp2').closest('tr').hide();
+    }
+}
+
+function onChangeEventQ112() {
+var q15Value = $('#dfsa_1willyoubeprovidingmarginfinance').find("input[type='radio']:checked").val();
+    // var $rows = $("table[data-name='Margin_Finance'] tr");
+    if (q15Value == 1) {
+        // $rows.slice(2, 11).show();
+        $('#dfsa_st_pleaseticktoconfirmthattheapplicantsmar').closest('tr').show();
+        $('#dfsa_st_typesofcollateral').closest('tr').show();
+        $('#dfsa_st_confirmcriteriaforgrantingmarginfinancear').closest('tr').show();
+        $('#dfsa_st_confirmrateofinterestisaddressedinmargin').closest('tr').show();
+        $('#dfsa_st_proceduresforcomputingmarginshortfallsmak').closest('tr').show();
+        $('#dfsa_st_personnelresponsibleforcomputingmarginshor').closest('tr').show();
+        $('#dfsa_dateoflastreviewandfrequencyofreviews').closest('tr').show();
+    } else {
+        // $rows.slice(2, 11).hide();
+        $('#dfsa_st_pleaseticktoconfirmthattheapplicantsmar').closest('tr').hide();
+        $('#dfsa_st_typesofcollateral').closest('tr').hide();
+        $('#dfsa_st_confirmcriteriaforgrantingmarginfinancear').closest('tr').hide();
+        $('#dfsa_st_confirmrateofinterestisaddressedinmargin').closest('tr').hide();
+        $('#dfsa_st_proceduresforcomputingmarginshortfallsmak').closest('tr').hide();
+        $('#dfsa_st_personnelresponsibleforcomputingmarginshor').closest('tr').hide();
+        $('#dfsa_dateoflastreviewandfrequencyofreviews').closest('tr').hide();
+    }
+}
+
+function onChangeEventQ113() {
+    var q15Value = $('#dfsa_510isitintendedthatanyunderwritingactivi').find("input[type='radio']:checked").val();
+    if (q15Value == 1){
+        $("tr").has("#dfsa_pleaseprovideadescriptionoftheseactivitiesa").closest("tr").show();
+    } else {
+        $("tr").has("#dfsa_pleaseprovideadescriptionoftheseactivitiesa").closest("tr").hide();
+    }
+}
+
+function onChangeEventQ114() {
+    var q15Value = $('#dfsa_st_arethevaluationmethodologiessubjecttoover').find("input[type='radio']:checked").val();
+    if (q15Value == 356960001) {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").show();
+        $('#dfsa_st_pleaseprovideanexplanation_q5').closest('tr').show();
+    } else {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").hide();
+        $('#dfsa_st_pleaseprovideanexplanation_q5').closest('tr').hide();
+    }
+}
+
+function onChangeEventQ115() {
+    var q15Value = $('#dfsa_st_willtheapplicanthaveappropriatecontrols2').find("input[type='radio']:checked").val();
+    if (q15Value == 356960001) {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").show();
+        $('#dfsa_st_pleaseprovideanexplanationifanswered_q7').closest('tr').show();
+    } else {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").hide();
+        $('#dfsa_st_pleaseprovideanexplanationifanswered_q7').closest('tr').hide();
+    }
+}
+
+function onChangeEventQ116() {
+    var q15Value = $('#dfsa_st_willtheapplicanthavecontrolsinplacetoen').find("input[type='radio']:checked").val();
+    if (q15Value == 356960001) {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").show();
+        $('#dfsa_st_pleaseprovideanexplanation_q21').closest('tr').show();
+    } else {
+        // $("tr").has("#dfsa_33doesthefirmintendtoaggregateordersfro_label").closest("tr").hide();
+        $('#dfsa_st_pleaseprovideanexplanation_q21').closest('tr').hide();
+    }
+}
+
+$(document).ready(function () {
+  toggleRows();
+
+  $('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container').on('change', function () {
+    toggleRows();
+  });
+
+  $('#dfsa_st_invesments_agent_Container').on('change', function () {
+    toggleRows();
+  });
+
+  function isSelected(containerId, value) {
+    var isSelected = false;
+    $(containerId + ' input[type="checkbox"]').each(function () {
+      if ($(this).is(':checked') && $(this).val() === value) {
+        isSelected = true;
+      }
+    });
+    return isSelected;
+  }
+
+  function toggleRows() {
+    var isPreExchangeOtherSelected = isSelected('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container', '356960000');
+    var isInvestmentOtherSelected = isSelected('#dfsa_st_invesments_agent_Container', '356960000');
+
+    // Toggle rows related to Investment Agent
+    if (isInvestmentOtherSelected) {
+      $("fieldset[aria-label='Exchange traded securities']").show();
+      $('tr').has('#dfsa_st_securities_agent').show();
+      $('tr').has('#dfsa_st_securities_agent_percentvolume').show();
+      $('tr').has('#dfsa_st_securities_agent_expectedvalueusd').show();
+      $('tr').has('#dfsa_st_securities_tradingexchanges').show();
+    } else {
+      $('tr').has('#dfsa_st_securities_agent').hide();
+      $('tr').has('#dfsa_st_securities_agent_percentvolume').hide();
+      $('tr').has('#dfsa_st_securities_agent_expectedvalueusd').hide();
+    }
+
+    // Toggle rows related to Pre-Exchange
+    if (isPreExchangeOtherSelected) {
+      $('tr').has('#dfsa_st_securities_principal').show();
+      $('tr').has('#dfsa_st_securities_principal_percentvolume').show();
+      $('tr').has('#dfsa_st_securities_principal_expectedvalueusd').show();
+      $('tr').has('#dfsa_st_securities_tradingexchanges').show();
+    } else {
+      $('tr').has('#dfsa_st_securities_principal').hide();
+      $('tr').has('#dfsa_st_securities_principal_percentvolume').hide();
+      $('tr').has('#dfsa_st_securities_principal_expectedvalueusd').hide();
+    }
+
+    // Hide the fieldset if no options are selected
+    if (!isInvestmentOtherSelected && !isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Exchange traded securities']").hide();
+      $('tr').has('#dfsa_st_securities_tradingexchanges').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  toggleExchangeTradedDerivativesFields();
+
+  // Event listeners for both containers
+  $('#dfsa_st_invesments_agent_Container').on('change', function () {
+    toggleExchangeTradedDerivativesFields();
+  });
+  $('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container').on('change', function () {
+    toggleExchangeTradedDerivativesFields();
+  });
+
+  // Helper function to check if a value is selected in a container
+  function isSelected(containerId, value) {
+    var isSelected = false;
+    $(containerId + ' input[type="checkbox"]').each(function () {
+      if ($(this).is(':checked') && $(this).val() === value) {
+        isSelected = true;
+      }
+    });
+    return isSelected;
+  }
+
+  // Main function to toggle rows based on checkbox selections
+  function toggleExchangeTradedDerivativesFields() {
+    var isAgentOtherSelected = isSelected('#dfsa_st_invesments_agent_Container', '356960001');
+    var isPreExchangeOtherSelected = isSelected('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container', '356960001');
+
+    // Toggle rows related to Investment Agent
+    if (isAgentOtherSelected) {
+      $("fieldset[aria-label='Exchange traded derivatives']").show();
+    //   $('tr').has('#dfsa_st_derivatives_agent').show();
+      $('tr').has('#dfsa_st_derivatives_agent_percentvolume').show();
+      $('tr').has('#dfsa_st_derivatives_agent_expectedvalueusd').show();
+      $('tr').has('#dfsa_b2whichexchangeswilltradingtakeplace').show();
+    } else {
+    //   $('tr').has('#dfsa_st_derivatives_agent').hide();
+      $('tr').has('#dfsa_st_derivatives_agent_percentvolume').hide();
+      $('tr').has('#dfsa_st_derivatives_agent_expectedvalueusd').hide();
+    }
+
+    // Toggle rows related to Pre-Exchange
+    if (isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Exchange traded derivatives']").show();
+    //   $('tr').has('#dfsa_st_derivatives_principal').show();
+      $('tr').has('#dfsa_st_derivatives_principal_percentvolume').show();
+      $('tr').has('#dfsa_st_derivatives_expected_value_principal').show();
+      $('tr').has('#dfsa_b2whichexchangeswilltradingtakeplace').show();
+    } else {
+    //   $('tr').has('#dfsa_st_derivatives_principal').hide();
+      $('tr').has('#dfsa_st_derivatives_principal_percentvolume').hide();
+      $('tr').has('#dfsa_st_derivatives_expected_value_principal').hide();
+    }
+
+    // Hide the "Exchange traded derivatives" fieldset if neither selection is made
+    if (!isAgentOtherSelected && !isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Exchange traded derivatives']").hide();
+      $('tr').has('#dfsa_b2whichexchangeswilltradingtakeplace').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  toggleOverTheCounterFields();
+
+  // Event listeners for both containers
+  $('#dfsa_st_invesments_agent_Container').on('change', function () {
+    toggleOverTheCounterFields();
+  });
+  $('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container').on('change', function () {
+    toggleOverTheCounterFields();
+  });
+
+  // Helper function to check if a value is selected in a container
+  function isSelected(containerId, value) {
+    var isSelected = false;
+    $(containerId + ' input[type="checkbox"]').each(function () {
+      if ($(this).is(':checked') && $(this).val() === value) {
+        isSelected = true;
+      }
+    });
+    return isSelected;
+  }
+
+  // Main function to toggle rows based on checkbox selections
+  function toggleOverTheCounterFields() {
+    var isAgentOtherSelected = isSelected('#dfsa_st_invesments_agent_Container', '356960002');
+    var isPreExchangeOtherSelected = isSelected('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container', '356960002');
+
+    // Toggle rows related to Investment Agent
+    if (isAgentOtherSelected) {
+      $("fieldset[aria-label='Over the Counter instruments']").show();
+      $('tr').has('#dfsa_st_otc_agent').show();
+      $('tr').has('#dfsa_st_otc_agent_percentvolume').show();
+      $('tr').has('#dfsa_st_otc_agent_expectedvalueusd').show();
+      $('tr').has('#cr5f7_salestrading_whichexchangeswilltradingtakepla').show();
+    } else {
+      $('tr').has('#dfsa_st_otc_agent').hide();
+      $('tr').has('#dfsa_st_otc_agent_percentvolume').hide();
+      $('tr').has('#dfsa_st_otc_agent_expectedvalueusd').hide();
+    }
+
+    // Toggle rows related to Pre-Exchange
+    if (isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Over the Counter instruments']").show();
+      $('tr').has('#dfsa_st_otc_principal').show();
+      $('tr').has('#dfsa_st_otc_principal_percentvolume').show();
+      $('tr').has('#dfsa_st_otc_principal_expectedvalueusd').show();
+      $('tr').has('#cr5f7_salestrading_whichexchangeswilltradingtakepla').show();
+    } else {
+      $('tr').has('#dfsa_st_otc_principal').hide();
+      $('tr').has('#dfsa_st_otc_principal_percentvolume').hide();
+      $('tr').has('#dfsa_st_otc_principal_expectedvalueusd').hide();
+    }
+
+    // Hide the "Over the Counter instruments" fieldset if neither selection is made
+    if (!isAgentOtherSelected && !isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Over the Counter instruments']").hide();
+      $('tr').has('#cr5f7_salestrading_whichexchangeswilltradingtakepla').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  toggleRestrictedSpeculativeInvestmentFields();
+
+  // Event listeners for both containers
+  $('#dfsa_st_invesments_agent_Container').on('change', function () {
+    toggleRestrictedSpeculativeInvestmentFields();
+  });
+  $('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container').on('change', function () {
+    toggleRestrictedSpeculativeInvestmentFields();
+  });
+
+  // Helper function to check if a value is selected in a container
+  function isSelected(containerId, value) {
+    var isSelected = false;
+    $(containerId + ' input[type="checkbox"]').each(function () {
+      if ($(this).is(':checked') && $(this).val() === value) {
+        isSelected = true;
+      }
+    });
+    return isSelected;
+  }
+
+  // Main function to toggle rows based on checkbox selections
+  function toggleRestrictedSpeculativeInvestmentFields() {
+    var isAgentOtherSelected = isSelected('#dfsa_st_invesments_agent_Container', '356960003');
+    var isPreExchangeOtherSelected = isSelected('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container', '356960003');
+
+    // Toggle rows related to Investment Agent
+    if (isAgentOtherSelected) {
+      $("fieldset[aria-label='Restricted Speculative Investments']").show();
+      $('tr').has('#dfsa_st_restricted_agent').show();
+      $('tr').has('#dfsa_st_restricted_agent_percentvolume').show();
+      $('tr').has('#dfsa_st_restricted_agent_expectedvalueusd').show();
+      $('tr').has('#dfsa_salestrading_pleaseprovideanoverviewoftheex').show();
+      $('tr').has('#cr5f7_salestrading_pleasecommentbelowuponhowcobrul').show();
+      $('tr').has('#cr5f7_salestrading_fileupload55').show();
+    } else {
+      $('tr').has('#dfsa_st_restricted_agent').hide();
+      $('tr').has('#dfsa_st_restricted_agent_percentvolume').hide();
+      $('tr').has('#dfsa_st_restricted_agent_expectedvalueusd').hide();
+      $('tr').has('#cr5f7_salestrading_pleasecommentbelowuponhowcobrul').hide();
+      $('tr').has('#cr5f7_salestrading_fileupload55').hide();
+    }
+
+    // Toggle rows related to Pre-Exchange
+    if (isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Restricted Speculative Investments']").show();
+      $('tr').has('#dfsa_st_restricted_principal').show();
+      $('tr').has('#dfsa_st_restricted_principal_percentvolume').show();
+      $('tr').has('#dfsa_st_restricted_principal_expectedvalueusd').show();
+      $('tr').has('#dfsa_salestrading_pleaseprovideanoverviewoftheex').show();
+      $('tr').has('#cr5f7_salestrading_pleasecommentbelowuponhowcobrul').show();
+      $('tr').has('#cr5f7_salestrading_fileupload55').show();
+    } else {
+      $('tr').has('#dfsa_st_restricted_principal').hide();
+      $('tr').has('#dfsa_st_restricted_principal_percentvolume').hide();
+      $('tr').has('#dfsa_st_restricted_principal_expectedvalueusd').hide();
+      $('tr').has('#cr5f7_salestrading_pleasecommentbelowuponhowcobrul').hide();
+      $('tr').has('#cr5f7_salestrading_fileupload55').hide();
+    }
+
+    // Hide the "Restricted Speculative Investments" fieldset if neither selection is made
+    if (!isAgentOtherSelected && !isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Restricted Speculative Investments']").hide();
+      $('tr').has('#dfsa_salestrading_pleaseprovideanoverviewoftheex').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  toggleCollectiveInvestmentFields();
+
+  // Event listeners for both containers
+  $('#dfsa_st_invesments_agent_Container').on('change', function () {
+    toggleCollectiveInvestmentFields();
+  });
+  $('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container').on('change', function () {
+    toggleCollectiveInvestmentFields();
+  });
+
+  // Helper function to check if a value is selected in a container
+  function isSelected(containerId, value) {
+    var isSelected = false;
+    $(containerId + ' input[type="checkbox"]').each(function () {
+      if ($(this).is(':checked') && $(this).val() === value) {
+        isSelected = true;
+      }
+    });
+    return isSelected;
+  }
+
+  // Main function to toggle rows based on checkbox selections
+  function toggleCollectiveInvestmentFields() {
+    var isAgentOtherSelected = isSelected('#dfsa_st_invesments_agent_Container', '356960004');
+    var isPreExchangeOtherSelected = isSelected('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container', '356960004');
+
+    // Toggle rows related to Investment Agent
+    if (isAgentOtherSelected) {
+      $("fieldset[aria-label='Collective Investment Funds']").show();
+      $('tr').has('#dfsa_st_collective_agent').show();
+      $('tr').has('#dfsa_st_collective_agent_percentvolume').show();
+      $('tr').has('#dfsa_st_collective_agent_expectedvalueusd').show();
+      $('tr').has('#cr5f7_salestrading_pleaseprovideanoverviewoftheexp').show();
+    } else {
+      $('tr').has('#dfsa_st_collective_agent').hide();
+      $('tr').has('#dfsa_st_collective_agent_percentvolume').hide();
+      $('tr').has('#dfsa_st_collective_agent_expectedvalueusd').hide();
+    }
+
+    // Toggle rows related to Pre-Exchange
+    if (isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Collective Investment Funds']").show();
+      $('tr').has('#dfsa_st_collective_principal').show();
+      $('tr').has('#dfsa_st_collective_principal_percentvolume').show();
+      $('tr').has('#dfsa_st_collective_principal_expectedvalueusd').show();
+      $('tr').has('#cr5f7_salestrading_pleaseprovideanoverviewoftheexp').show();
+    } else {
+      $('tr').has('#dfsa_st_collective_principal').hide();
+      $('tr').has('#dfsa_st_collective_principal_percentvolume').hide();
+      $('tr').has('#dfsa_st_collective_principal_expectedvalueusd').hide();
+    }
+
+    // Hide the "Collective Investment Funds" fieldset if neither selection is made
+    if (!isAgentOtherSelected && !isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Collective Investment Funds']").hide();
+      $('tr').has('#cr5f7_salestrading_pleaseprovideanoverviewoftheexp').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  toggleDerivativeFields();
+
+  // Event listeners for both containers
+  $('#dfsa_st_invesments_agent_Container').on('change', function () {
+    toggleDerivativeFields();
+  });
+  $('#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container').on(
+    'change',
+    function () {
+      toggleDerivativeFields();
+    }
+  );
+
+  // Helper function to check if a value is selected in a container
+  function isSelected(containerId, value) {
+    var isSelected = false;
+    $(containerId + ' input[type="checkbox"]').each(function () {
+      if ($(this).is(':checked') && $(this).val() === value) {
+        isSelected = true;
+      }
+    });
+    return isSelected;
+  }
+
+  // Main function to toggle rows based on checkbox selections
+  function toggleDerivativeFields() {
+    var isAgentOtherSelected = isSelected(
+      '#dfsa_st_invesments_agent_Container',
+      '356960005'
+    );
+    var isPreExchangeOtherSelected = isSelected(
+      '#dfsa_st_invesments_prexchangetradedsecuritiesexcha_Container',
+      '356960005'
+    );
+
+    // Toggle rows related to Investment Agent
+    if (isAgentOtherSelected) {
+      $('tr').has('#dfsa_st_other_agent').show();
+      $("fieldset[aria-label='Other']").show();
+      $('tr').has('#dfsa_st_other_agent_percentvolume').show();
+      $('tr').has('#dfsa_st_other_agent_expectedvalueusd').show();
+      $('tr').has('#cr5f7_salestrading_pleaseprovideanoverview').show();
+    } else {
+      $('tr').has('#dfsa_st_other_agent').hide();
+      $('tr').has('#dfsa_st_other_agent_percentvolume').hide();
+      $('tr').has('#dfsa_st_other_agent_expectedvalueusd').hide();
+      $('tr').has('#cr5f7_salestrading_pleaseprovideanoverview').hide();
+    }
+
+    // Toggle rows related to Pre-Exchange
+    if (isPreExchangeOtherSelected) {
+      $('tr').has('#dfsa_st_other_principal').show();
+      $("fieldset[aria-label='Other']").show();
+      $('tr').has('#dfsa_st_derivatives_principal_expectedvalueusd').show();
+      $('tr').has('#dfsa_st_securities_principal_expectedvalueusd_base').show();
+      $('tr').has('#cr5f7_salestrading_pleaseprovideanoverview').show();
+    } else {
+      $('tr').has('#dfsa_st_other_principal').hide();
+      $('tr').has('#dfsa_st_derivatives_principal_expectedvalueusd').hide();
+      $('tr').has('#dfsa_st_securities_principal_expectedvalueusd_base').hide();
+    }
+
+    // Hide the "Other" fieldset if neither selection is made
+    if (!isAgentOtherSelected && !isPreExchangeOtherSelected) {
+      $("fieldset[aria-label='Other']").hide();
+      $('tr').has('#cr5f7_salestrading_pleaseprovideanoverview').hide();
+    }
+  }
+});
+
+// Cross-step Conditional logic based on selection in step 1.3 permission
+$(document).ready(function () {
+    var entityId = getQueryParam("id"); // Get record ID from URL
+
+    // Define selectors for the fieldset and column containers
+    // Ensure these selectors correctly target your HTML elements.
+    var $businessActivitiesFieldset = $("fieldset[aria-label='Business Activities']");
+    var $agentColumnTr = $('tr:has(#dfsa_st_invesments_agent)');
+    var $principalColumnTr = $('tr:has(#dfsa_st_invesments_prexchangetradedsecuritiesexcha)');
+
+    // // Function to update the visibility of the 'Business Activities' fieldset
+    // function updateBusinessActivitiesFieldsetVisibility() {
+    //     if (!$businessActivitiesFieldset.length) {
+    //         console.warn("Fieldset 'Business Activities' not found. Cannot update its visibility.");
+    //         return;
+    //     }
+
+    //     // Check if both column TRs are currently not visible
+    //     // var isAgentColumnHidden = !$agentColumnTr.is(':visible');
+    //     // var isPrincipalColumnHidden = !$principalColumnTr.is(':visible');
+
+    //     // if (isAgentColumnHidden && isPrincipalColumnHidden) {
+            
+    //     //     $businessActivitiesFieldset.hide();
+    //     // } else {
+            
+    //     //     $businessActivitiesFieldset.show();
+    //     // }
+    // }
+
+    if (!entityId) {
+        
+        $agentColumnTr.hide();
+        $principalColumnTr.hide();
+        // updateBusinessActivitiesFieldsetVisibility(); // Update fieldset based on hidden columns
+        return;
+    }
+
+    var allColumnsToSelect = [
+        "dfsa_3_financialservicesbusinesssectors", // Sectors
+        "dfsa_3_banking_dealingininvestmentsasagent", //FS.A6 dealing in investment as agent
+        "dfsa_3_banking_dealingininvestmentsasprincipal", //FS.A7 dealing investment as principal
+    ].join(',');
+
+    var fetchUrl = "/_api/dfsa_general_requirements_fomrs(" + entityId + ")?$select=" + allColumnsToSelect;
+    
+
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        dataType: "json",
+        success: function (data) {
+            
+            if (data) {
+                // Call individual UI update functions, passing the fetched data and their respective column TRs
+                updateInvestmentAgent(data, $agentColumnTr);
+                updateInvestmentPrincipal(data, $principalColumnTr);
+            } else {
+                console.warn("Received empty data object from main API call for entity ID " + entityId + ".");
+                $agentColumnTr.hide();
+                $principalColumnTr.hide();
+            }
+            // updateBusinessActivitiesFieldsetVisibility(); // Update fieldset after column states are set
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            console.error("Fatal Error fetching main data for entity ID " + entityId + ":", { status: textStatus, error: errorThrown, response: xhr ? xhr.responseText : 'N/A' });
+            $agentColumnTr.hide();
+            $principalColumnTr.hide();
+            // updateBusinessActivitiesFieldsetVisibility(); // Update fieldset on error
+        }
+    });
+});
+
+// Function to update the "Dealing In Investments as Agent" column visibility
+function updateInvestmentAgent(data, $columnTr) { // Accept the column TR as a parameter
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var fsaInvestmentAgentValueString = data["dfsa_3_banking_dealingininvestmentsasagent"];
+
+    var targetSectorValue = 356960000;
+    var anyValidFsaInvestmentAgentValue = ["356960001", "356960002", "356960003", "356960004", "356960005", "356960006", "356960007"];
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    var isFsaInvestmentAgentSelected = false;
+    if (fsaInvestmentAgentValueString !== null && fsaInvestmentAgentValueString !== undefined) {
+        var selectedFsa6Values = String(fsaInvestmentAgentValueString).split(',');
+        isFsaInvestmentAgentSelected = selectedFsa6Values.some(function(selectedValue) {
+            return anyValidFsaInvestmentAgentValue.includes(selectedValue.trim());
+        });
+    }
+
+    var shouldShowColumn = isCorrectSector && isFsaInvestmentAgentSelected;
+
+    if (!$columnTr.length) {
+        console.warn("Could not find column container TR for 'Dealing In Investments as Agent'.");
+        return;
+    }
+
+    if (shouldShowColumn) {
+        
+        $columnTr.show();
+    } else {
+        
+        $columnTr.hide();
+    }
+}
+
+// Function to update the "Dealing In Investments as Principal" column visibility
+function updateInvestmentPrincipal(data, $columnTr) { // Accept the column TR as a parameter
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var fsaInvestmentPrincipalValueString = data["dfsa_3_banking_dealingininvestmentsasprincipal"];
+
+    var targetSectorValue = 356960000;
+    var anyValidFsaInvestmentPrincipalValue = ["356960001", "356960002", "356960003", "356960004", "356960005", "356960006", "356960007"];
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    var isFsaInvestmentPrincipalSelected = false;
+    if (fsaInvestmentPrincipalValueString !== null && fsaInvestmentPrincipalValueString !== undefined) {
+        var selectedFsa7Values = String(fsaInvestmentPrincipalValueString).split(',');
+        isFsaInvestmentPrincipalSelected = selectedFsa7Values.some(function(selectedValue) {
+            return anyValidFsaInvestmentPrincipalValue.includes(selectedValue.trim());
+        });
+    }
+
+    var shouldShowColumn = isCorrectSector && isFsaInvestmentPrincipalSelected;
+
+    if (!$columnTr.length) {
+        console.warn("Could not find column container TR for 'Dealing In Investments as Principal'.");
+        return;
+    }
+
+    if (shouldShowColumn) {
+        
+        $columnTr.show();
+    } else {
+        
+        $columnTr.hide();
+    }
+}
+
+// safeAjax function
+function safeAjax(ajaxOptions) { 
+
+    var deferredAjax = $.Deferred(); 
+
+
+    shell.getTokenDeferred().done(function (token) { 
+
+        if (!ajaxOptions.headers) { 
+
+            $.extend(ajaxOptions, { 
+
+                headers: { "__RequestVerificationToken": token } 
+
+            }); 
+
+        } else { 
+
+            ajaxOptions.headers["__RequestVerificationToken"] = token; 
+
+        } 
+
+        $.ajax(ajaxOptions) 
+
+            .done(function (data, textStatus, jqXHR) { 
+
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve); 
+
+            }) 
+
+            .fail(deferredAjax.reject); 
+
+    }).fail(function () { 
+
+        deferredAjax.rejectWith(this, arguments); 
+
+    }); 
+
+  
+
+    return deferredAjax.promise(); 
+
+} 
+
+
+// Function to get query parameters from the URL 
+
+function getQueryParam(param) { 
+
+    var urlParams = new URLSearchParams(window.location.search); 
+
+    return urlParams.get(param); 
+
+}
+
+//Logic for  Systems sections
+
+$(document).ready(function () {
+    // Hide all explanation rows initially
+    $('#dfsa_st_pleaseprovideanexplanation_q19').closest('tr').css('display', 'none');
+    $('#dfsa_st_pleaseprovideanexplanation_q31').closest('tr').css('display', 'none');
+
+    // Run logic on load
+    handleQ1Logic();
+    handleQ3Logic();
+
+    // Attach change handlers
+    $('#dfsa_st_willtheapplicantuseestablishedsystemsorv input[type="radio"]').on('change', handleQ1Logic);
+    $('#dfsa_st_willtheapplicanthavesystemsandcontrolsto input[type="radio"]').on('change', handleQ3Logic);
+});
+
+// Question 1: Use systems/vendors? → Yes/No (binary: 1 = Yes, 0 = No)
+function handleQ1Logic() {
+    var value = $('#dfsa_st_willtheapplicantuseestablishedsystemsorv input[type="radio"]:checked').val();
+    if (value === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q19').closest('tr').show();
+    } else {
+        $('#dfsa_st_pleaseprovideanexplanation_q19').closest('tr').hide();
+    }
+}
+
+// Question 2: Controls for market data? → Has 3 options (Yes/No/Not Applicable), needs exact value
+// Values:
+// 356960000 = Yes
+// 356960001 = No
+// 356960002 = Not Applicable
+
+
+// Question 3: Trading controls? → Yes/No (binary: 1 = Yes, 0 = No)
+function handleQ3Logic() {
+    var value = $('#dfsa_st_willtheapplicanthavesystemsandcontrolsto input[type="radio"]:checked').val();
+    if (value === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q31').closest('tr').show();
+    } else {
+        $('#dfsa_st_pleaseprovideanexplanation_q31').closest('tr').hide();
+    }
+}
+$(document).ready(function () {
+  // Call on page load
+  toggleExplanationFields();
+
+  // Attach change listener to the radio button container
+  $('#dfsa_st_whatfrequencyaretradingbookpositionsvalue').on('change', 'input[type="radio"]', function () {
+    toggleExplanationFields();
+  });
+
+  // Function to toggle the visibility
+  function toggleExplanationFields() {
+    // Get the selected value from the checked radio button
+    var selectedValue = $('#dfsa_st_whatfrequencyaretradingbookpositionsvalue input[type="radio"]:checked').val();
+
+    // Hide both explanation fields initially
+    $('#dfsa_st_pleaseexplainwhythisfrequencyisappropriat').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q2').closest('tr').hide();
+
+    // Show explanation fields based on the selected value
+    if (selectedValue === '356960001' || selectedValue === '356960002' || selectedValue === '356960003') {
+      // Show explanation for Weekly, Monthly, or Quarterly
+      $('#dfsa_st_pleaseexplainwhythisfrequencyisappropriat').closest('tr').show();
+    } else if (selectedValue === '356960004' || selectedValue === '356960005') {
+      // Show explanation for Not applicable or Other (assuming 356960005 is 'Other')
+      $('#dfsa_st_pleaseprovideanexplanation_q2').closest('tr').show();
+    }
+  }
+});
+
+
+// logic for quiz Are there, will applicant..
+
+// $(document).ready(function () {
+//     // Initially hide all explanation fields
+//     $('#dfsa_st_pleaseprovideanexplanation_q5').closest('tr').hide();
+//     $('#dfsa_st_pleaseprovideanexplanationifanswered_q7').closest('tr').hide();
+
+//     // Run the logic on page load
+//     toggleExplanationFields();
+
+//     // Bind the change event to trigger the toggle function when a new selection is made
+//     $('#dfsa_st_arethevaluationmethodologiessubjecttoover').on('change', toggleExplanationFields); // For first question
+//     $('#dfsa_st_willtheapplicanthaveappropriatecontrols2').on('change', toggleExplanationFields); // For second question
+// });
+
+// function toggleExplanationFields() {
+//     // Get the selected value from the first radio button group
+//     var selectedValueQ5 = $('#dfsa_st_arethevaluationmethodologiessubjecttoover').find("input[type='radio']:checked").val();
+
+//     // Get the selected value from the second radio button group
+//     var selectedValueQ7 = $('#dfsa_st_willtheapplicanthaveappropriatecontrols2').find("input[type='radio']:checked").val();
+
+//     // Hide both explanation fields by default
+//     $('#dfsa_st_pleaseprovideanexplanation_q5').closest('tr').hide();
+//     $('#dfsa_st_pleaseprovideanexplanationifanswered_q7').closest('tr').hide();
+
+//     // Show explanation fields based on the selected value for the first question
+//     if (selectedValueQ5 === '356960001') {  // If 'No' selected for the first question
+//         $('#dfsa_st_pleaseprovideanexplanation_q5').closest('tr').show();
+//     }
+
+//     // Show explanation fields based on the selected value for the second question
+//     if (selectedValueQ7 === '356960001') {  // If 'No' selected for the second question
+//         $('#dfsa_st_pleaseprovideanexplanationifanswered_q7').closest('tr').show();
+//     }
+// }
+
+
+
+// All remaining questions here on trade monitoring.
+
+$(document).ready(function () {
+    // Initially hide all the explanation fields
+    $('#dfsa_st_pleaseprovideanexplanation_q15').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q27').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_qq').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q17').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q11').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q13').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q29').closest('tr').hide(); // New question field
+    
+    // Run the logic on page load
+    toggleExplanationFields();
+
+    // Bind the change event to trigger the toggle function when a new selection is made
+    $('#dfsa_st_willtheapplicanthaveprocessesinplacetoe').on('change', toggleExplanationFields); // First question
+    $('#dfsa_st_willtheapplicanthaveadocumentedorderexec').on('change', toggleExplanationFields); // Second question
+    $('#dfsa_st_willtheapplicanthaveadocumentedprocessfo').on('change', toggleExplanationFields); // Third question
+    $('#dfsa_st_willtheapplicantreviewandescalateerrortr').on('change', toggleExplanationFields); // Fourth question
+    $('#dfsa_st_willtheapplicantmonitorsettlementstatusan').on('change', toggleExplanationFields); // Fifth question
+    $('#dfsa_st_willtheapplicanthaveprocedurestoescalate').on('change', toggleExplanationFields); // Sixth question
+    $('#dfsa_st_willtheapplicanthavecontrolstoidentifyan').on('change', toggleExplanationFields); // New question field
+});
+
+function toggleExplanationFields() {
+    // Get the selected value for each question (Yes=1, No=0)
+    var selectedValueQ15 = $('#dfsa_st_willtheapplicanthaveprocessesinplacetoe').find("input[type='radio']:checked").val();
+    var selectedValueQ27 = $('#dfsa_st_willtheapplicanthaveadocumentedorderexec').find("input[type='radio']:checked").val();
+    var selectedValueQq = $('#dfsa_st_willtheapplicanthaveadocumentedprocessfo').find("input[type='radio']:checked").val();
+    var selectedValueQ17 = $('#dfsa_st_willtheapplicantreviewandescalateerrortr').find("input[type='radio']:checked").val();
+    var selectedValueQ11 = $('#dfsa_st_willtheapplicantmonitorsettlementstatusan').find("input[type='radio']:checked").val();
+    var selectedValueQ13 = $('#dfsa_st_willtheapplicanthaveprocedurestoescalate').find("input[type='radio']:checked").val();
+    var selectedValueQ29 = $('#dfsa_st_willtheapplicanthavecontrolstoidentifyan').find("input[type='radio']:checked").val(); // New question
+
+    // Hide all explanation fields by default
+    $('#dfsa_st_pleaseprovideanexplanation_q15').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q27').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_qq').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q17').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q11').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q13').closest('tr').hide();
+    $('#dfsa_st_pleaseprovideanexplanation_q29').closest('tr').hide(); // Hide new question's explanation field
+
+    // Show explanation field if 'No' (value 0) is selected (binary logic)
+    if (selectedValueQ15 === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q15').closest('tr').show();  // Show for question 1
+    }
+    if (selectedValueQ27 === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q27').closest('tr').show();  // Show for question 2
+    }
+    if (selectedValueQq === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_qq').closest('tr').show();  // Show for question 3
+    }
+    if (selectedValueQ17 === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q17').closest('tr').show();  // Show for question 4
+    }
+    if (selectedValueQ11 === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q11').closest('tr').show();  // Show for question 5
+    }
+    if (selectedValueQ13 === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q13').closest('tr').show();  // Show for question 6
+    }
+    if (selectedValueQ29 === '0') {
+        $('#dfsa_st_pleaseprovideanexplanation_q29').closest('tr').show();  // Show for new question
+    }
+}

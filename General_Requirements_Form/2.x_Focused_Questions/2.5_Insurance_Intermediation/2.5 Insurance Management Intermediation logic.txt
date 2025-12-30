@@ -1,0 +1,515 @@
+$(document).ready(function() {
+    // $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(4/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+    onChangeEventQ138(); 
+    $('#dfsa_withrespecttoadvisingonorarrangingrightsun').on("change", onChangeEventQ138);
+
+    onChangeEventQ145(); 
+    $('#dfsa_istheaboverationaleformallydocumentedinyour').on("change", onChangeEventQ145);
+
+    onChangeEventQ146(); 
+    $('#dfsa_havearrangementsbeenmadeforproducinganinsur').on("change", onChangeEventQ146);
+
+    onChangeEventQ147(); 
+    $('#dfsa_haveyouidentifiedaneligiblebankwhereyouwil').on("change", onChangeEventQ147);
+
+    onChangeEventQ154(); 
+    $('#dfsa_haveappropriatestaffbeenrecruited').on("change", onChangeEventQ154);
+
+     $('#dfsa_asyouareseekinginsuranceintermediationandin').attr('placeholder', 'If you are seeking Insurance Intermediation and Insurance Management permissions, what systems and controls do you have to address any conflicts of interests that arise in that context');
+   
+    $('#dfsa_pleaseprovidefurtherdetails').attr('placeholder', 'Please provide further details');
+    $('#dfsa_pleaseprovidedetailsoftheproposedclaimsmana').attr('placeholder', 'Please provide details of the proposed claims management and payment activities.');
+    $('#dfsa_pleaseprovidedetailsoftheproposedplacement').attr('placeholder', 'Please provide details of the proposed placement activities');
+    $('#dfsa_pleaseprovidedetailsoftheproposeunderwriting').attr('placeholder', 'Please provide details of the propose underwriting activities');
+    $('#dfsa_pleaseprovidedetailsoftheproposedprovidinga').attr('placeholder', 'Please provide details of the proposed providing and ongoing services');
+    $('#dfsa_pleaseprovidefurtherdetailsinsurancemanagemen').attr('placeholder', 'Please provide further details');
+    $('#dfsa_pleaseprovideadescriptionoftheirexpertise').attr('placeholder', 'Please provide a description of their expertise');
+    $('#dfsa_pleasefullyexplaintherationaleforseekingah').attr('placeholder', 'Please fully explain the rationale for seeking a Holding Insurance Monies Endorsement');
+    $('#dfsa_pleaseexplainwhyaboverationalefullydocumente').attr('placeholder', 'Please explain why above rationale not formally documented');
+    $('#dfsa_pleaseprovidedetailsofthebankandaccount').attr('placeholder', 'Please provide details of the  Bank and Account');
+    $('#dfsa_pleaseexplainwhyaneligiblebankhasnotbeeni').attr('placeholder', 'Please explain why an Eligible Bank has not been identified and when this is expected to occur.');
+    $('#dfsa_pleaseprovidedetailsoftheauditor').attr('placeholder', 'Please provide details of the Auditor.');
+    $('#dfsa_pleaseprovideanexplanation').attr('placeholder', 'Please provide an explanation.');
+    $('#dfsa_pleaseprovideanexplanationandindicationupon').attr('placeholder', 'Please provide an explanation and indication upon when staff will be recruited.');
+    $('#dfsa_pleaseprovideanoverviewoftherecruitmentproc').attr('placeholder', 'Please provide an overview of the recruitment process and selection criteria.');
+    $('#dfsa_pleasebrieflydescribehowstaffwillbetrained').attr('placeholder', 'Please briefly describe how staff will be trained to ensure they are competent to handle insurance monies. Your response must include how GEN Rule 5.3.19 will be complied with.');
+    $('#dfsa_brieflydescribeseniormanagementsresponsibilit').attr('placeholder', "Briefly describe senior management's responsibilities with respect to holding insurance monies.");
+    
+    // Q112 Attach event listener to detect changes in the multi-select field
+    // Listen for changes on any checkbox inside the PCF container
+    $(document).on("change", "#dfsa_pleasetickthosethatapplytostatewhichclasse_i input.msos-checkbox", function() {
+        toggleIntermediatingRow();
+    });
+
+    // Run once on page load
+    toggleIntermediatingRow();
+    
+ 
+});
+
+//Q112 Function to retrieve selected numeric values
+function getSelectedMultiSelectNumericValues() {
+    var selectedValues = [];
+
+    // Search only inside the PCF container to avoid duplicates
+    $("#dfsa_pleasetickthosethatapplytostatewhichclasse_i")
+        .find("input.msos-checkbox:checked")
+        .each(function() {
+            selectedValues.push(this.value);
+        });
+
+    
+    return selectedValues;
+}
+
+//Q112 Function to show/hide sections based on selected values
+function toggleIntermediatingRow() {
+    var selectedValues = getSelectedMultiSelectNumericValues(); 
+
+    
+
+    var Q112 = "356960002"; 
+
+    if (selectedValues.includes(Q112)) {
+        $("tr").has("#dfsa_pleaseprovidefurtherdetails").show();
+    } else {
+        $("tr").has("#dfsa_pleaseprovidefurtherdetails").hide();
+    }
+
+  
+}
+
+// Long Term Insurance Endorsement
+function onChangeEventQ138() {
+  var Q138 = $('#dfsa_withrespecttoadvisingonorarrangingrightsun').find("input[type='radio']:checked").val();
+  if (Q138 === '1') {
+    $("table[data-name='Long Term Insurance Endorsement'] tr:eq(6)").show(); 
+  } else {
+    $("table[data-name='Long Term Insurance Endorsement'] tr:eq(6)").hide(); 
+  }
+}
+
+// Holding Insurance Monies
+function onChangeEventQ145() {
+  var Q145 = $('#dfsa_istheaboverationaleformallydocumentedinyour').find("input[type='radio']:checked").val();
+  if (Q145 === '0') {
+    $("table[data-name='Holding Insurance Monies'] tr:eq(5)").show(); 
+  } else {
+    $("table[data-name='Holding Insurance Monies'] tr:eq(5)").hide(); 
+  }
+}
+
+function onChangeEventQ147() {
+  var Q147 = $('#dfsa_haveyouidentifiedaneligiblebankwhereyouwil').find("input[type='radio']:checked").val();
+  if (Q147 === '1') {
+    $("table[data-name='Holding Insurance Monies'] tr:eq(7)").show();
+    $("table[data-name='Holding Insurance Monies'] tr:eq(8)").hide();
+  } else {
+    $("table[data-name='Holding Insurance Monies'] tr:eq(7)").hide();
+    $("table[data-name='Holding Insurance Monies'] tr:eq(8)").show();
+  }
+}
+
+function onChangeEventQ146() {
+  var Q147 = $('#dfsa_havearrangementsbeenmadeforproducinganinsur').find("input[type='radio']:checked").val();
+  if (Q147 === '1') {
+    $("table[data-name='Holding Insurance Monies'] tr:eq(10)").show();
+    $("table[data-name='Holding Insurance Monies'] tr:eq(11)").hide();
+  } else {
+    $("table[data-name='Holding Insurance Monies'] tr:eq(10)").hide();
+    $("table[data-name='Holding Insurance Monies'] tr:eq(11)").show();
+  }
+}
+
+function onChangeEventQ154() {
+  var Q154 = $('#dfsa_haveappropriatestaffbeenrecruited').find("input[type='radio']:checked").val();
+  if (Q154 === '1') {
+    $("tr").has("#dfsa_pleaseprovideanoverviewoftherecruitmentproc").show();
+    $("tr").has("#dfsa_pleaseprovideanexplanationandindicationupon").hide();
+  } else {
+    $("tr").has("#dfsa_pleaseprovideanoverviewoftherecruitmentproc").hide();
+    $("tr").has("#dfsa_pleaseprovideanexplanationandindicationupon").show();
+  }
+}
+
+
+$(document).ready(function() {
+    // Initially check if the options are selected on page load and show/hide rows accordingly
+    toggleProductDevelopmentRows();
+
+    // Listen for changes in the multi-select control
+    $("#dfsa_pleasetickthosethatapplytoshowifyouwillb_Container").on(
+    'change',
+    function () {
+      toggleProductDevelopmentRows();
+    }
+  );
+    // Function to toggle visibility of the rows based on the selected options
+
+    function toggleProductDevelopmentRows() {
+    // Read the state of each checkbox
+        var isOption1Selected = $('#dfsa_pleasetickthosethatapplytoshowifyouwillb_Container input[value="356960000"]').is(':checked');
+        var isOption2Selected = $('#dfsa_pleasetickthosethatapplytoshowifyouwillb_Container input[value="356960001"]').is(':checked');
+        var isOption3Selected = $('#dfsa_pleasetickthosethatapplytoshowifyouwillb_Container input[value="356960002"]').is(':checked');
+        var isOption4Selected = $('#dfsa_pleasetickthosethatapplytoshowifyouwillb_Container input[value="356960003"]').is(':checked');
+        var isOption5Selected = $('#dfsa_pleasetickthosethatapplytoshowifyouwillb_Container input[value="356960004"]').is(':checked');
+
+        // Show or hide the corresponding table rows
+        $("tr").has("#dfsa_pleaseprovidedetailsoftheproposedpricingact").toggle(isOption1Selected);
+        $("tr").has("#dfsa_pleaseprovidedetailsoftheproposedclaimsmana").toggle(isOption2Selected);
+        $("tr").has("#dfsa_pleaseprovidedetailsoftheproposedplacement").toggle(isOption3Selected);
+        $("tr").has("#dfsa_pleaseprovidedetailsoftheproposeunderwriting").toggle(isOption4Selected);
+        $("tr").has("#dfsa_pleaseprovidedetailsoftheproposedprovidinga").toggle(isOption5Selected);
+    }
+});
+
+$(document).ready(function() {
+    toggleProductDevelopmentRows();
+    $("#dfsa_pleasetickthosethatapplytoclarifywhichclas_Container").on(
+    'change',
+    function () {
+      toggleProductDevelopmentRows();
+    }
+  );
+
+    function toggleProductDevelopmentRows() {
+        var isOption1Selected = false;
+
+        $('#dfsa_pleasetickthosethatapplytoclarifywhichclas_Container input[type="checkbox"]').each(function () {
+            if ($(this).is(':checked')) {
+                if ($(this).val() === '356960002') {
+                    isOption1Selected = true;
+                }
+            }
+        });
+
+        if (isOption1Selected) {
+            $("tr").has("#dfsa_pleaseprovidefurtherdetailsinsurancemanagemen").show();
+        }
+         else {
+            $("tr").has("#dfsa_pleaseprovidefurtherdetailsinsurancemanagemen").hide();
+        }
+    }
+});
+
+// Cross-Step Logic - 1.3 Permissions to 2.5 Insurance Management/Intermediation.
+ 
+$(document).ready(function () {
+    var entityId = getQueryParam("id"); // Get record ID from URL
+
+    if (!entityId) {
+        
+        // Optionally, you might want to hide all conditional sections by default here
+        // if no ID is present, or show a message.
+        $("fieldset[aria-label='Insurance Intermediation']").hide();
+        $("fieldset[aria-label='Insurance Management']").hide();
+        $("fieldset[aria-label='Holding Insurance Monies']").hide();
+        $("fieldset[aria-label='Long Term Insurance Endorsement']").hide();
+        return;
+    }
+
+    // Define all columns needed across all UI update functions
+    var allColumnsToSelect = [
+        "dfsa_3_financialservicesbusinesssectors", // Sectors
+        "dfsa_3_banking_insurancemanagement",            
+        "dfsa_3_banking_insuranceintermediation",                       
+        "cr5f7_doyouwanttoaddalicenseendorsement",
+        "cr5f7_licenceendorsementselection"          
+    ].join(',');
+
+    var fetchUrl = "/_api/dfsa_general_requirements_fomrs(" + entityId + ")?$select=" + allColumnsToSelect;
+
+    
+
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        dataType: "json",
+        success: function (data) {
+
+            console.log("data", data);
+            
+            if (data) {
+                // Call individual UI update functions, passing the fetched data
+                updateInsuranceIntermediation(data);
+                updateInsuranceManagement(data);
+                updateLongTermInsuranceEndorsement(data);
+                updateHoldingInsuranceMonies(data);
+            } else {
+                console.warn("Received empty data object from main API call for entity ID " + entityId + ".");
+                // Optionally, hide all sections if data is empty/null
+                
+                $("fieldset[aria-label='Insurance Intermediation']").hide();
+                $("fieldset[aria-label='Insurance Management']").hide();
+                $("fieldset[aria-label='Holding Insurance Monies']").hide();
+                $("fieldset[aria-label='Long Term Insurance Endorsement']").hide();
+            }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            console.error("Fatal Error fetching main data for entity ID " + entityId + ":", { status: textStatus, error: errorThrown, response: xhr ? xhr.responseText : 'N/A' });
+            // Consider hiding all conditional sections or showing an error message to the user
+            $("fieldset[aria-label='Insurance Intermediation']").hide();
+            $("fieldset[aria-label='Insurance Management']").hide();
+            $("fieldset[aria-label='Holding Insurance Monies']").hide();
+            $("fieldset[aria-label='Long Term Insurance Endorsement']").hide();
+        }
+    });
+});
+
+// Function to update the "Insurance Intermediation" Fieldset visibility
+function updateInsuranceIntermediation(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var fsa8ValueString = data["dfsa_3_banking_insuranceintermediation"]; // Field: Advising on financial products
+
+   
+
+    var targetSectorValue = 356960000; // Specific sector value
+    var validFsa8ValuesForDealingInvest = ["356960000", "356960001", "356960002", "356960003", "356960004", "356960005", "356960006", "356960007"]; 
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+
+    // Ensure fsa8Value is not null/undefined before calling String() or includes()
+
+    var isFsa8Match = false; // Default to false
+    if (fsa8ValueString !== null && fsa8ValueString !== undefined) {
+        var selectedFsa8Values = String(fsa8ValueString).split(','); // Split the string into an array of selected values
+        
+        // Check if ANY of the selected values exist in our array
+        isFsa8Match = selectedFsa8Values.some(function(selectedValue) {
+            return validFsa8ValuesForDealingInvest.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+
+    var shouldShowFieldset = isCorrectSector && isFsa8Match;
+
+    var $fieldset = $("fieldset[aria-label='Insurance Intermediation']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("updateLongTermInsuranceSectionUI: Could not find fieldset with aria-label='Insurance Intermediation'. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to update the "Insurance Management" Fieldset visibility
+function updateInsuranceManagement(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var fsa9ValueString = data["dfsa_3_banking_insurancemanagement"]; 
+
+   
+
+    var targetSectorValue = 356960000; // Specific sector value
+    var validFsa9ValuesForInsIntermed = ["356960000"]; 
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+
+    
+
+    var isFsa9Match = false; // Default to false
+    if (fsa9ValueString !== null && fsa9ValueString !== undefined) {
+        var selectedFsa9Values = String(fsa9ValueString).split(','); // Split the string into an array of selected values
+        
+        // Check if ANY of the selected values exist in our array
+        isFsa9Match = selectedFsa9Values.some(function(selectedValue) {
+            return validFsa9ValuesForInsIntermed.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+
+    var shouldShowFieldset = isCorrectSector && isFsa9Match;
+
+    var $fieldset = $("fieldset[aria-label='Insurance Management']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset with aria-label='Insurance Management'. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to update the "Long Term Insurance Endorsement" Fieldset visibility
+function updateLongTermInsuranceEndorsement(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var wantEndorsementValue = data["cr5f7_doyouwanttoaddalicenseendorsement"]; 
+    var endorsementSelectionValueString = data["cr5f7_licenceendorsementselection"]; 
+         
+
+   
+
+    var targetSectorValue = 356960000; // Specific sector value
+    var targetWantEndorsementValue = true;
+    var validEndorsementSelection = ["612320004"]; 
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    var wantEndorsement = (wantEndorsementValue === targetWantEndorsementValue);
+
+   
+
+    var isEndorsementMatch = false; // Default to false
+    if (endorsementSelectionValueString !== null && endorsementSelectionValueString !== undefined) {
+        var selectedEndorsementValues = String(endorsementSelectionValueString).split(','); // Split the string into an array of selected values
+        
+        // Check if ANY of the selected values exist 
+        isEndorsementMatch = selectedEndorsementValues.some(function(selectedValue) {
+            return validEndorsementSelection.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+
+    var shouldShowFieldset = isCorrectSector && wantEndorsement && isEndorsementMatch;
+
+    var $fieldset = $("fieldset[aria-label='Long Term Insurance Endorsement']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset with aria-label='Long Term Insurance Endorsement'. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to update the "Holding Insurance Monies" Fieldset visibility
+function updateHoldingInsuranceMonies(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var wantEndorsementValue = data["cr5f7_doyouwanttoaddalicenseendorsement"]; 
+    var endorsementSelectionValueString = data["cr5f7_licenceendorsementselection"]; 
+
+    var targetSectorValue = 356960000; // Specific sector value
+    var targetWantEndorsementValue = true;
+    var validEndorsementSelection = ["612320003"]; 
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+    var wantEndorsement = (wantEndorsementValue === targetWantEndorsementValue);
+
+   
+
+    var isEndorsementMatch = false; // Default to false
+    if (endorsementSelectionValueString !== null && endorsementSelectionValueString !== undefined) {
+        var selectedEndorsementValues = String(endorsementSelectionValueString).split(','); // Split the string into an array of selected values
+        
+        // Check if ANY of the selected values exist 
+        isEndorsementMatch = selectedEndorsementValues.some(function(selectedValue) {
+            return validEndorsementSelection.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+
+    var shouldShowFieldset = isCorrectSector && wantEndorsement && isEndorsementMatch;
+
+    var $fieldset = $("fieldset[aria-label='Holding Insurance Monies']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset with aria-label='Holding Insurance Monies'. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+ 
+
+
+// Function to safely execute AJAX requests with token
+ 
+function safeAjax(ajaxOptions) {
+ 
+    var deferredAjax = $.Deferred();
+ 
+ 
+    shell.getTokenDeferred().done(function (token) {
+ 
+        if (!ajaxOptions.headers) {
+ 
+            $.extend(ajaxOptions, {
+ 
+                headers: { "__RequestVerificationToken": token }
+ 
+            });
+ 
+        } else {
+ 
+            ajaxOptions.headers["__RequestVerificationToken"] = token;
+ 
+        }
+ 
+        $.ajax(ajaxOptions)
+ 
+            .done(function (data, textStatus, jqXHR) {
+ 
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+ 
+            })
+ 
+            .fail(deferredAjax.reject);
+ 
+    }).fail(function () {
+ 
+        deferredAjax.rejectWith(this, arguments);
+ 
+    });
+ 
+ 
+ 
+    return deferredAjax.promise();
+ 
+}
+
+// Function to get query parameters from the URL
+ 
+function getQueryParam(param) {
+ 
+    var urlParams = new URLSearchParams(window.location.search);
+ 
+    return urlParams.get(param);
+ 
+}
+
+//  This is for Insurance intermediation subgrid.
+$(document).ready(function() {
+    // Initially hide the subgrid section
+    $('#Insurer_Intermediation_Subgrid1').closest('td.clearfix.cell.subgrid-cell').hide();
+
+    // Function to toggle subgrid visibility
+    function toggleSubgrid() {
+        // Get selected radio button value
+        var selectedValue = $('#dfsa_willyouenterintoinsuranceagencyagreements').find("input[type='radio']:checked").val();
+
+        if (selectedValue === '1') {  // 'Yes' option value is usually '1'
+            $('#Insurer_Intermediation_Subgrid1').closest('td.clearfix.cell.subgrid-cell').show();
+        } else {
+            $('#Insurer_Intermediation_Subgrid1').closest('td.clearfix.cell.subgrid-cell').hide();
+        }
+    }
+
+    // Run toggle function on page load in case value is pre-selected
+    toggleSubgrid();
+
+    // Bind change event to the radio buttons for the question
+    $('#dfsa_willyouenterintoinsuranceagencyagreements input[type="radio"]').on('change', toggleSubgrid);
+});

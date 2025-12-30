@@ -1,0 +1,369 @@
+$(document).ready(function() {
+  
+//    $("table[data-name='title_introduction']").before(
+//     "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(10/11 steps completed)</span></li><li class='stage'><span>Common Information</span></li></ol></div>"
+//   );
+
+ $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+   onChangeEventQ1();
+   $('#dfsa_willtheapplicantfirmonlycontrolclientassets').on('change', onChangeEventQ1);
+
+   onChangeEventQ2();
+   $('#dfsa_willtheapplicantfirmobtainapowerofattorney').on('change', onChangeEventQ2);
+
+   onChangeEventQ3();
+   $('#dfsa_hasasuitabilityassessmentbeenconductedonthe').on('change', onChangeEventQ3);
+
+   onChangeEventQ4();
+   $('#dfsa_willtheapplicantfirmholdorcontrolyesno').on('change', onChangeEventQ4);
+
+   $('#dfsa_pleaseexplainfullytherationaleforseekingthe').attr('placeholder', 'Please explain fully the rationale for seeking the endorsement to hold or control Client Assets in line with your proposed Financial Services.');
+   $('#dfsa_pleaseexplainhowtheapplicantfirmproposesto').attr('placeholder', 'Please explain how the applicant firm proposes to hold and/or control Client Assets Le. describe the proposed activity under the endorsement.');
+   $('#dfsa_pleaseexplainthesystemsandcontrolsinplace').attr('placeholder', 'Please explain the systems and controls in place.');
+   $('#dfsa_pleasehighlightthenatureofthepowersought').attr('placeholder', 'Please highlight the nature of the power sought.');
+   $('#dfsa_pleaseexplainwhytheapplicantfirmhasnotcond').attr('placeholder', 'Please explain why the applicant firm has not conducted a suitability assessment.');
+   $('#dfsa_pleaseprovidethenamesofthirdpartyagentstha').attr('placeholder', 'Please provide the names of Third Party Agents that have been selected for holding Client Assets.');
+   $('#dfsa_pleaseprovideinformationonthefundmanagerand').attr('placeholder', "Please provide information on the Fund Manager and underlying Funds, including domicile and regulatory status with the financial regulator's name");
+$('#dfsa_pleasedescribetheapplicantfirmstransactionm').attr(
+  'placeholder',
+  "Please describe the applicant's transaction monitoring process. E.g., withdrawals, authorised personnel, consent checks, no debit balances, client asset separation."
+);
+   $('#dfsa_furthertoquestion32pleasedescribethesyste').attr('placeholder', "Please describe the systems and controls that will be in place");
+   $('#dfsa_pleasedescribetheapplicantfirmscomplaintsha').attr('placeholder', "Please describe the applicant firm's complaints handling procedure");
+   $('#dfsa_pleaseprovidethenamesandpositionsofthe').attr('placeholder', "Please provide the name(s) and position(s) of the individual(s) who will be responsible for monitoring Client Assets activities and overall compliance");
+   $('#dfsa_pleaseexplaintheapplicantfirmsclientreporti').attr('placeholder', "Please explain the applicant firm's Client reporting process highlighting the frequency and nature of reporting");
+   $('#dfsa_pleasedescribetheapplicantfirmsreconciliatio').attr('placeholder', "Please describe the applicant firm's reconciliation process highlighting who within the applicant firm will be responsible for preparing, conducting, reviewing");
+   $('#dfsa_pleasedescribetheapplicantfirmsseniormanage').attr('placeholder', "Please describe the applicant firm's senior management responsibilities with respect to holding or controlling Client Assets.");
+
+
+});
+
+$(document).ready(function() {
+     $('#dfsa_pleasedescribetheapplicantfirmstransactionm').closest('tr').hide();
+    $("#dfsa_ca_completepoliciesproceduresconcerningthea").on('change', onChangeEventQ125);
+});
+
+function onChangeEventQ125() {
+    const isChecked = $('#dfsa_ca_completepoliciesproceduresconcerningthea_0').prop('checked');
+    console.log(isChecked);
+
+    if (isChecked) {
+        $('#dfsa_pleasedescribetheapplicantfirmstransactionm').closest('tr').show();
+    } else {
+        $('#dfsa_pleasedescribetheapplicantfirmstransactionm').closest('tr').hide();
+    }
+}
+
+
+$(document).ready(function () {
+  // Initial check on page load
+  toggleCASections();
+
+  // Attach event listener to detect changes in the multiselect field
+  $(document).on(
+    'change',
+    '#dfsa_ca_pleaseticktheboxesbelowtoindicatethetyp_Container input[type="checkbox"]',
+    function () {
+      toggleCASections();
+    }
+  );
+
+  function toggleCASections() {
+    var individualClientSelected = false;
+    var omnibusAccountsSelected = false;
+
+    // Loop through checkboxes to see what's selected
+    $('#dfsa_ca_pleaseticktheboxesbelowtoindicatethetyp_Container input[type="checkbox"]').each(function () {
+      if ($(this).is(':checked')) {
+        if ($(this).val() === '356960000') {
+          individualClientSelected = true; // Individual Client Accounts
+        }
+        if ($(this).val() === '356960001') {
+          omnibusAccountsSelected = true; // Omnibus accounts
+        }
+      }
+    });
+
+    // Toggle Individual Client Accounts explanation field
+    if (individualClientSelected) {
+      $('tr').has('#dfsa_individualclientaccountspleaseprovideabrief').show();
+    } else {
+      $('tr').has('#dfsa_individualclientaccountspleaseprovideabrief').hide();
+    }
+
+    // Toggle Omnibus accounts explanation field
+    if (omnibusAccountsSelected) {
+      $('tr').has('#dfsa_omnibusaccountspleaseprovideabriefexplanati').show();
+    } else {
+      $('tr').has('#dfsa_omnibusaccountspleaseprovideabriefexplanati').hide();
+    }
+  }
+});
+
+// logic also affecting 2 i confirm type question on procedures section
+function onChangeEventQ1() {
+        if ($("#dfsa_willtheapplicantfirmonlycontrolclientassets_1").prop("checked")) {
+            $("tr").has("#dfsa_pleaseexplainthesystemsandcontrolsinplace").show();
+            $("tr").has("#dfsa_ca_theapplicantfirmwillproducebothclientmon").hide();
+            $("tr").has("#dfsa_ca_allclientassetsheldbytheapplicantwillbe").hide();
+
+        } else {
+            $("tr").has("#dfsa_pleaseexplainthesystemsandcontrolsinplace").hide();
+            $("tr").has("#dfsa_ca_theapplicantfirmwillproducebothclientmon").show();
+            $("tr").has("#dfsa_ca_allclientassetsheldbytheapplicantwillbe").show();
+        }
+}
+
+function onChangeEventQ2() {
+        if ($("#dfsa_willtheapplicantfirmobtainapowerofattorney_0").prop("checked")) {
+            $("tr").has("#dfsa_pleasehighlightthenatureofthepowersought").hide();
+            $("tr").has("#dfsa_pleaseuploadexamplesofthepowerofattorneydr").hide();
+        } else {
+            $("tr").has("#dfsa_pleasehighlightthenatureofthepowersought").show();
+            $("tr").has("#dfsa_pleaseuploadexamplesofthepowerofattorneydr").show();
+            
+        }
+}
+
+function onChangeEventQ3() {
+        if ($("#dfsa_hasasuitabilityassessmentbeenconductedonthe_1").prop("checked")) {
+            $("tr").has("#dfsa_pleaseexplainwhytheapplicantfirmhasnotcond").hide();
+            $("tr").has("#dfsa_ca_pleaseticktoconfirmthattheassessmentcomp").show();
+        } else {
+            $("tr").has("#dfsa_pleaseexplainwhytheapplicantfirmhasnotcond").show();
+            $("tr").has("#dfsa_ca_pleaseticktoconfirmthattheassessmentcomp").hide();
+        }
+}
+
+function onChangeEventQ4() {
+        if ($("#dfsa_willtheapplicantfirmholdorcontrolyesno_1").prop("checked")) {
+            $("tr").has("#dfsa_pleaseprovideinformationonthefundmanagerand").show();
+        } else {
+            $("tr").has("#dfsa_pleaseprovideinformationonthefundmanagerand").hide();
+        }
+}
+
+
+
+
+// Cross-Step Logic - 1.3 Permissions to 2.11 Client Assets
+
+
+/**
+ * Checks if any of the selected values in a comma-separated string (or a single value)
+ * exist in an array of valid target values.
+ * @param {string|number|null|undefined} selectedValues - The value(s) from Dataverse.
+ * @param {string[]} validTargetValuesArray - An array of strings representing valid values.
+ * @returns {boolean} True if a match is found, otherwise false.
+ */
+function checkMultiSelectContainsAny(selectedValues, validTargetValuesArray) {
+    if (selectedValues === null || selectedValues === undefined) {
+        return false;
+    }
+    // Ensure selectedValues is treated as a string for split, as Dataverse might return numbers.
+    const selectedItems = String(selectedValues).split(',');
+    return selectedItems.some(item => validTargetValuesArray.includes(item.trim()));
+}
+
+/**
+ * Toggles the visibility of a DOM element based on a condition and logs the action.
+ * @param {object} elementConfig - Configuration object { selector: string, name: string }.
+ * @param {boolean} shouldShow - True to show the element, false to hide.
+ */
+function toggleElementVisibility(elementConfig, shouldShow) {
+    const $element = $(elementConfig.selector);
+    if ($element.length === 0) {
+        console.warn(`Element '${elementConfig.name}' not found using selector: ${elementConfig.selector}`);
+        return;
+    }
+
+    const action = shouldShow ? "Showing" : "Hiding";
+    const reason = shouldShow ? "Condition met" : "Condition not met";
+    
+
+    if (shouldShow) {
+        $element.show();
+    } else {
+        $element.hide();
+    }
+}
+
+// ---------------------------------------------------------------------------
+// CONFIGURATION FOR THIS SPECIFIC LOGIC
+// ---------------------------------------------------------------------------
+
+const clientAssetAndCustodyElements = {
+    clientAssetControl: {
+        selector: "tr:has(#dfsa_ca_willtheapplicantfirmholdorcontrolclient)",
+        name: "Client Assets Control Question"
+    },
+    arrangingCustodyComplyDFSA: {
+        selector: "tr:has(#dfsa_ca_theproposedactivitieswillcomplywithdfsas)",
+        name: "Arranging Custody - Comply with DFSA's Rules Question"
+    },
+    arrangingCustodyComplyCOB: {
+        selector: "tr:has(#dfsa_ca_theproposedactivitiescomplywithdfsascob)",
+        name: "Arranging Custody - Comply with COB Module Question"
+    },
+    arrangingCustodyReferral: {
+        selector: "tr:has(#dfsa_ca_theactivitywillbeconductedonreferralbasi)",
+        name: "Arranging Custody - Referral Basis Only Question"
+    }
+};
+
+/**
+ * Hides all configured elements related to Client Assets and Custody.
+ * Used for initial setup or on error.
+ * @param {string} reasonPrefix - A prefix for console log messages.
+ */
+function hideClientAssetAndCustodyElements(reasonPrefix = "Initially") {
+    
+    for (const key in clientAssetAndCustodyElements) {
+        if (clientAssetAndCustodyElements.hasOwnProperty(key)) {
+            const config = clientAssetAndCustodyElements[key];
+            const $element = $(config.selector);
+            if ($element.length > 0) {
+                $element.hide();
+            } else {
+                // Log only if not found during an explicit hide operation,
+                // toggleElementVisibility will log if not found during conditional show/hide.
+                console.warn(`${reasonPrefix} - Element '${config.name}' not found for hiding (selector: ${config.selector}).`);
+            }
+        }
+    }
+}
+
+// ---------------------------------------------------------------------------
+// MAIN LOGIC
+// ---------------------------------------------------------------------------
+
+$(document).ready(function () {
+    var entityId = getQueryParam("id"); // Get record ID from URL
+
+    if (!entityId) {
+        
+        hideClientAssetAndCustodyElements("No Entity ID found,");
+        return;
+    }
+
+    // Define all unique columns needed for this combined logic
+    const uniqueColumns = [
+        "cr5f7_pleaseselectfromthelistbelowageneraldescri", // sectorsValue
+        "cr5f7_managingassets",                             // fsa12Value
+        "cr5f7_arrangingcustody"                            // fsa4Value
+    ];
+    const columnsToSelect = uniqueColumns.join(',');
+    const fetchUrl = `/_api/dfsa_general_requirements_fomrs(${entityId})?$select=${columnsToSelect}`;
+
+    
+
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        dataType: "json",
+        success: function (data) {
+            if (data) {
+                
+                processClientAssetAndCustodyVisibility(data);
+            } else {
+                console.warn("Received empty data object from API call for Client Assets/Custody.");
+                hideClientAssetAndCustodyElements("Empty data received,");
+            }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            console.error("Error fetching data for Client Assets/Custody:", { status: textStatus, error: errorThrown, response: xhr ? xhr.responseText : 'N/A' });
+            hideClientAssetAndCustodyElements("AJAX Error,");
+        }
+    });
+});
+
+/**
+ * Processes the fetched data to determine visibility for Client Asset and Custody related sections.
+ * @param {object} data - The data object fetched from Dataverse.
+ */
+function processClientAssetAndCustodyVisibility(data) {
+    const sectorsValue = data["cr5f7_pleaseselectfromthelistbelowageneraldescri"]; // Assuming this is a number
+    const fsa12Value = data["cr5f7_managingassets"];   // Managing Assets field
+    const fsa4Value = data["cr5f7_arrangingcustody"];    // Arranging Custody field
+
+    const targetSectorValue = 612320000;
+    // Assuming sectorsValue is a number for direct comparison.
+    // If it can be a string from data, use parseInt(sectorsValue, 10) or String() comparison.
+    const isCorrectSector = (sectorsValue === targetSectorValue);
+
+    // --- Logic for "Client Assets Control" TR (from original hideClientAssetCol) ---
+    // Original validfsa12Values had "612320005" duplicated. Removed for clarity as it has no logical effect.
+    const validFsa12Values = ["612320000", "612320001", "612320002", "612320003", "612320004", "612320005", "612320007"];
+    const isFsa12Match = checkMultiSelectContainsAny(fsa12Value, validFsa12Values);
+    const shouldShowClientAssetControlTR = isCorrectSector && isFsa12Match;
+    toggleElementVisibility(clientAssetAndCustodyElements.clientAssetControl, shouldShowClientAssetControlTR);
+
+    // --- Logic for "Arranging Custody" TRs (from original fetchArrangingCustodyValue) ---
+    const validFsa4Values = ["612320000", "612320001", "612320002", "612320003", "612320004", "612320005", "612320006", "612320007"];
+    const isFsa4Match = checkMultiSelectContainsAny(fsa4Value, validFsa4Values);
+    const shouldShowArrangingCustodyTRs = isCorrectSector && isFsa4Match;
+
+    toggleElementVisibility(clientAssetAndCustodyElements.arrangingCustodyComplyDFSA, shouldShowArrangingCustodyTRs);
+    toggleElementVisibility(clientAssetAndCustodyElements.arrangingCustodyComplyCOB, shouldShowArrangingCustodyTRs);
+    toggleElementVisibility(clientAssetAndCustodyElements.arrangingCustodyReferral, shouldShowArrangingCustodyTRs);
+}
+
+
+// Function to safely execute AJAX requests with token 
+
+function safeAjax(ajaxOptions) { 
+
+    var deferredAjax = $.Deferred(); 
+
+
+    shell.getTokenDeferred().done(function (token) { 
+
+        if (!ajaxOptions.headers) { 
+
+            $.extend(ajaxOptions, { 
+
+                headers: { "__RequestVerificationToken": token } 
+
+            }); 
+
+        } else { 
+
+            ajaxOptions.headers["__RequestVerificationToken"] = token; 
+
+        } 
+
+        $.ajax(ajaxOptions) 
+
+            .done(function (data, textStatus, jqXHR) { 
+
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve); 
+
+            }) 
+
+            .fail(deferredAjax.reject); 
+
+    }).fail(function () { 
+
+        deferredAjax.rejectWith(this, arguments); 
+
+    }); 
+
+  
+
+    return deferredAjax.promise(); 
+
+} 
+
+  
+
+// Function to get query parameters from the URL 
+
+function getQueryParam(param) { 
+
+    var urlParams = new URLSearchParams(window.location.search); 
+
+    return urlParams.get(param); 
+
+}

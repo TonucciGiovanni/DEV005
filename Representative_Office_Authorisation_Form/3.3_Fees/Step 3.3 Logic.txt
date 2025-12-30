@@ -1,0 +1,79 @@
+if(isKeyRemoved("IsLast") === null)
+{
+  window.location.href =window.location.origin+"/profile/summary-dashboard/";
+}
+function isKeyRemoved(key) {
+  // Try to retrieve the value using localStorage.getItem
+  const value = localStorage.getItem(key);
+
+  // Check if the retrieval returned null (indicating removal) or the actual value
+  return value === null;
+}
+$(document).ready(function() {
+  
+  
+  $("table[data-name='Marketing_activities_fees']").before("<div class='description desc-custom' id='fees_intr'><p>Once the DFSA has received a completed application, an invoice for the required fees ($4,000) will be sent to the individual noted as the main contact.</p><ul><li>Please see the <a href='https://dfsaen.thomsonreuters.com/rulebook/fees-module-fer-ver2801-23' target='_blank' >Fees module</a> of the DFSA Rulebook for further details on application fees and those from whom the DFSA can accept payments.</li><li>Applications will not be processed until the relevant fee is paid in full.</li><li>Please do not forward any payments to the DFSA prior to receiving an invoice.</li></ul></div>");
+  $("table[data-name='Title_Other_Information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Requirements</span><br><span class='stepnumber'>(2/2 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Other Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li></ol></div>");
+  $("#NextButton").click(function() {
+    // Check if a value was entered
+    //  localStorage.setItem("IsLast",false); // Replace "myVariable" with your desired variable name
+      localStorage.removeItem("IsLast");
+  });
+
+
+     if (window.location.search.indexOf('submitted') !== -1) {
+         $("#EntityFormView :input").prop("disabled", true);
+         $("#NextButton").hide();
+        }
+    else    {
+   // Handle button visibility based on user type
+       var button = $("#NextButton"); // Select button element with ID "NextButton"
+       
+    var baseUrl = window.location.origin + "/_api/contacts({{user.id}})";
+    // debugger;
+    // Hide button initially
+    button.hide();
+  
+    // Use $.getJSON for simpler JSON retrieval
+    $.getJSON(baseUrl)
+      .done(function(response) {
+        if (response.dfsa_usertype && response.dfsa_usertype === 356960000) {
+          // User type matches, keep button hidden
+          return;
+        }  
+        // User type doesn't match, show the button
+        button.show();
+      })
+      .fail(function(error) {
+        console.error("Error fetching data:", error);
+      });
+        }
+
+
+  });
+
+// Download button
+$(document).ready(function () {
+  $('.actions .col-md-6').append(
+    '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;"><button type="button" class="btn button pdf-btn" style="background-color: #a29061; border-color: #a29061; color: #fff;"><i class="fa fa-download" aria-hidden="true"></i> Download PDF</button></div>'
+  );
+
+  // You can add cursor: not-allowed; to both rules below if you don't want user to submit
+  $('<style>')
+    .prop('type', 'text/css')
+    .html(
+      `
+    .pdf-btn {
+      background-color: #a29061 !important;
+      border-color: #a29061 !important;
+      color: #fff !important;
+    }
+    .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
+      background-color: #bf2e1a !important;
+      border-color: #bf2e1a !important;
+      color: #fff !important;
+    }
+  `
+    )
+    .appendTo('head');
+});

@@ -1,0 +1,18 @@
+$(document).ready(function() {
+    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage active'><span>Introduction</span><br><span class='stepnumber'></span></li><li class='stage'><span>General Information</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+});
+
+// $(document).ready(function () {
+//     // Hide the specific radio buttons by their value
+//     $("input[type='radio'][value='356960000']").hide();
+//     $("input[type='radio'][value='356960001']").hide();
+
+//     // Hide their labels too (for cleaner UI)
+//     $("input[type='radio'][value='356960000']").closest('label').hide();
+//     $("input[type='radio'][value='356960001']").closest('label').hide();
+
+//     $("#dfsa_disclosure_doyouconsenttothedisclosureofthe input[type='radio']").removeAttr("required");
+
+//     // Show the additional disclosure content
+//     // $("#roaf_dis_theprovisionofcertaininformation").show();
+// });

@@ -1,0 +1,275 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2 Clients (Guidelines) - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #107c10; border-bottom: 2px solid #107c10; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #107c10; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #0078d4; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #f0fff0; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #107c10; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #107c10; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>3.2 Clients (Guidelines) <span class="step-type guidelines">Guidelines</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (3.x Common Questions)</p>
+        <p><strong>Entity:</strong> dfsa_clientsform | <strong>Model-Driven Form:</strong> 3.2. Introduction</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_newcolumn' name='dfsa_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>dfsa_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>Clients and Onboarding</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_6'>Subgrid_new_6  </label>
+                <input type='text' class='field-input' id='Subgrid_new_6' name='Subgrid_new_6' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_6</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_pleaseconfirmthatonboardingofclientstrans'>CO_Please confirm that onboarding of Clients trans <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_pleaseconfirmthatonboardingofclientstrans' name='dfsa_co_pleaseconfirmthatonboardingofclientstrans'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_pleaseconfirmthatonboardingofclientstrans</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_arethereassignedclientssourcedfromarela'>CO_ Are the reassigned Clients sourced from a rela  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_arethereassignedclientssourcedfromarela' name='dfsa_co_arethereassignedclientssourcedfromarela'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_arethereassignedclientssourcedfromarela</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_pleaseprovidefurtherdetailsincludingname'>CO_Please provide further details including name,   </label>
+                <input type='text' class='field-input' id='dfsa_co_pleaseprovidefurtherdetailsincludingname' name='dfsa_co_pleaseprovidefurtherdetailsincludingname' />
+                <div class='metadata-info'>Attribute: <code>dfsa_co_pleaseprovidefurtherdetailsincludingname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_pleaseprovidedetailsof'>CO_Please provide details of  </label>
+                <input type='text' class='field-input' id='dfsa_co_pleaseprovidedetailsof' name='dfsa_co_pleaseprovidedetailsof' />
+                <div class='metadata-info'>Attribute: <code>dfsa_co_pleaseprovidedetailsof</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_howistheapplicantfirmchargingitsclients'>CO_How is the applicant firm charging its Clients <span class='required'>*</span> </label>
+                <select class='field-input' id='dfsa_co_howistheapplicantfirmchargingitsclients' name='dfsa_co_howistheapplicantfirmchargingitsclients'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_howistheapplicantfirmchargingitsclients</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_pleasespecify'>CO_Please specify  </label>
+                <input type='text' class='field-input' id='dfsa_co_pleasespecify' name='dfsa_co_pleasespecify' />
+                <div class='metadata-info'>Attribute: <code>dfsa_co_pleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidemoreinformationoneachofthecha'>CO_Please provide more information on each of the  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidemoreinformationoneachofthecha' name='dfsa_pleaseprovidemoreinformationoneachofthecha' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidemoreinformationoneachofthecha</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_7'>Subgrid_new_7  </label>
+                <input type='text' class='field-input' id='Subgrid_new_7' name='Subgrid_new_7' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_7</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_8'>Subgrid_new_8  </label>
+                <input type='text' class='field-input' id='Subgrid_new_8' name='Subgrid_new_8' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_8</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_areanyoftheproposedclientspoliticallyexpose'>CO_Are any of the proposed Clients Politically <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_areanyoftheproposedclientspoliticallyexpose' name='dfsa_areanyoftheproposedclientspoliticallyexpose'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_areanyoftheproposedclientspoliticallyexpose</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetailedoverview'>CO_Please provide detailed overview  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetailedoverview' name='dfsa_pleaseprovidedetailedoverview' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetailedoverview</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_areanyoftheproposedclientsfromjurisdictions'>CO_Are any of the proposed Clients from jurisdict <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_areanyoftheproposedclientsfromjurisdictions' name='dfsa_areanyoftheproposedclientsfromjurisdictions'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_areanyoftheproposedclientsfromjurisdictions</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_providedetailsforclientsfromhighriskjurisdi'>CO_Provide details overview  </label>
+                <input type='text' class='field-input' id='dfsa_providedetailsforclientsfromhighriskjurisdi' name='dfsa_providedetailsforclientsfromhighriskjurisdi' />
+                <div class='metadata-info'>Attribute: <code>dfsa_providedetailsforclientsfromhighriskjurisdi</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_howwilltheapplicantfirmdeterminewhichjurisd'>CO_How will the applicant firm determine which <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_howwilltheapplicantfirmdeterminewhichjurisd' name='dfsa_howwilltheapplicantfirmdeterminewhichjurisd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_howwilltheapplicantfirmdeterminewhichjurisd</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_listjurisdictionstheapplicantfirmwillnotacc'>CO_Please list the jurisdictions that the applic <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_listjurisdictionstheapplicantfirmwillnotacc' name='dfsa_listjurisdictionstheapplicantfirmwillnotacc' />
+                <div class='metadata-info'>Attribute: <code>dfsa_listjurisdictionstheapplicantfirmwillnotacc</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_2'>Subgrid_new_2  </label>
+                <input type='text' class='field-input' id='Subgrid_new_2' name='Subgrid_new_2' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_2</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_doestheapplicantfirmexpecttomaintaino'>CO_Does the applicant firm expect to maintain o  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_doestheapplicantfirmexpecttomaintaino' name='dfsa_co_doestheapplicantfirmexpecttomaintaino'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_doestheapplicantfirmexpecttomaintaino</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidefurtherdetailsincludingnamenat'>CO_Please provide detailed overview.  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidefurtherdetailsincludingnamenat' name='dfsa_pleaseprovidefurtherdetailsincludingnamenat' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidefurtherdetailsincludingnamenat</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doestheapplicantfirmexpecttoconductbu'>CO_Does the applicant firm expect to conduct bu <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doestheapplicantfirmexpecttoconductbu' name='dfsa_doestheapplicantfirmexpecttoconductbu'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doestheapplicantfirmexpecttoconductbu</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_providedetailsforpoliticallyexposedpersonsif'>CO_Please provide detailed overview.  </label>
+                <input type='text' class='field-input' id='dfsa_providedetailsforpoliticallyexposedpersonsif' name='dfsa_providedetailsforpoliticallyexposedpersonsif' />
+                <div class='metadata-info'>Attribute: <code>dfsa_providedetailsforpoliticallyexposedpersonsif</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_policiesandproceduresfortheonboardingof'>CO_Policies and procedures for the on-boarding of  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_policiesandproceduresfortheonboardingof' name='dfsa_co_policiesandproceduresfortheonboardingof'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_policiesandproceduresfortheonboardingof</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_whereappropriatepoliciesandprocedurestoe'>CO_Where appropriate, policies and procedures to e <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_whereappropriatepoliciesandprocedurestoe' name='dfsa_co_whereappropriatepoliciesandprocedurestoe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_whereappropriatepoliciesandprocedurestoe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_aclientagreementhasbeencreatedandisread'>CO_A Client Agreement has been created and is read <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_aclientagreementhasbeencreatedandisread' name='dfsa_co_aclientagreementhasbeencreatedandisread'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_aclientagreementhasbeencreatedandisread</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_alistofjurisdictionsfromwheretheapplican'>CO_A list of jurisdictions from where the applican <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_alistofjurisdictionsfromwheretheapplican' name='dfsa_co_alistofjurisdictionsfromwheretheapplican'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_alistofjurisdictionsfromwheretheapplican</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Complaints Handling and Dispute Resolution</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_chapter9ofthegenmoduleofthedfsaruleboo'>CO_Chapter 9 of the GEN Module of the DFSA Ruleboo <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_chapter9ofthegenmoduleofthedfsaruleboo' name='dfsa_co_chapter9ofthegenmoduleofthedfsaruleboo'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_chapter9ofthegenmoduleofthedfsaruleboo</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_atauthorisationtheapplicantfirmwillhave'>CO_At authorisation, the applicant firm will have  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_atauthorisationtheapplicantfirmwillhave' name='dfsa_co_atauthorisationtheapplicantfirmwillhave'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_atauthorisationtheapplicantfirmwillhave</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_co_trainingoncomplainthandlingpoliciesandpro'>CO_Training on Complaint handling policies and pro <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_co_trainingoncomplainthandlingpoliciesandpro' name='dfsa_co_trainingoncomplainthandlingpoliciesandpro'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_co_trainingoncomplainthandlingpoliciesandpro</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasebrieflydescribethecomplaintsrights'>CO_Please briefly describe the Complaints rights <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_pleasebrieflydescribethecomplaintsrights' name='dfsa_pleasebrieflydescribethecomplaintsrights' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasebrieflydescribethecomplaintsrights</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Guidelines for Common Information Steps</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_introduction_yesno'>Introduction_Yes/No  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_introduction_yesno' name='dfsa_introduction_yesno'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_introduction_yesno</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_introduction_confirm'>Introduction_Confirm <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_introduction_confirm' name='dfsa_introduction_confirm'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I do not confirm</option>
+                    <option value='356960001'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_introduction_confirm</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr33visibility'>Data Sync - GR 3.3 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr33visibility' name='dfsa_datasyncgr33visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr33visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

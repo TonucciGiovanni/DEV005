@@ -178,10 +178,11 @@ async function getFormSteps(config, accessToken, formId, formName) {
     
     // Query form steps that belong to this multi-step form
     // The relationship is through mspp_webform lookup field
+    // Note: Column names vary by environment - using safe subset
     const endpoint = 'mspp_webformsteps?' + new URLSearchParams({
-        '$select': 'mspp_webformstepid,mspp_name,mspp_stepnumber,mspp_targetentitylogicalname,mspp_customjavascript,mspp_registerstartupscript',
+        '$select': 'mspp_webformstepid,mspp_name,mspp_targetentitylogicalname,mspp_registerstartupscript',
         '$filter': `_mspp_webform_value eq '${formId}'`,
-        '$orderby': 'mspp_stepnumber'
+        '$orderby': 'mspp_name'
     }).toString();
 
     const response = await dataverseRequest(config, accessToken, endpoint);
@@ -217,13 +218,13 @@ function processFormSteps(formName, steps) {
         formName: formName,
         extractedAt: new Date().toISOString(),
         stepCount: steps.length,
-        steps: steps.map(step => ({
+        steps: steps.map((step, index) => ({
             stepId: step.mspp_webformstepid,
             name: step.mspp_name,
-            stepNumber: step.mspp_stepnumber,
+            stepNumber: index + 1,
             targetEntity: step.mspp_targetentitylogicalname,
-            hasCustomJavaScript: !!step.mspp_customjavascript,
-            customJavaScript: step.mspp_customjavascript || null,
+            hasCustomJavaScript: !!step.mspp_registerstartupscript,
+            customJavaScript: step.mspp_registerstartupscript || null,
             startupScript: step.mspp_registerstartupscript || null
         }))
     };

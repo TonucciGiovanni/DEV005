@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.6 Asset Management - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.6 Asset Management <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> cr5f7_assetmanagement | <strong>Model-Driven Form:</strong> Asset Management</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_newcolumn' name='cr5f7_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>Business Activities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='GR_Asset_Management_AUM_Tracking'>GR_Asset_Management_AUM_Tracking  </label>
+                <input type='text' class='field-input' id='GR_Asset_Management_AUM_Tracking' name='GR_Asset_Management_AUM_Tracking' />
+                <div class='metadata-info'>Attribute: <code>GR_Asset_Management_AUM_Tracking</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantfirmemployleverageasa'>AM_Will the applicant firm employ leverage as a  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantfirmemployleverageasa' name='cr5f7_willtheapplicantfirmemployleverageasa'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantfirmemployleverageasa</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_pleaseselectthetypicalleverageasamultip'>AM_ Please select the typical leverage as a multip  <span class='options-count'>(12 options)</span></label>
+                <select class='field-input' id='dfsa_am_pleaseselectthetypicalleverageasamultip' name='dfsa_am_pleaseselectthetypicalleverageasamultip'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>1x</option>
+                    <option value='612320001'>2x</option>
+                    <option value='612320002'>3x</option>
+                    <option value='612320003'>4x</option>
+                    <option value='612320004'>5x</option>
+                    <option value='612320005'>6x</option>
+                    <option value='612320006'>7x</option>
+                    <option value='612320007'>8x</option>
+                    <option value='612320008'>9x</option>
+                    <option value='612320009'>10x</option>
+                    <option value='612320010'>N/A</option>
+                    <option value='612320011'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_pleaseselectthetypicalleverageasamultip</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_typicalaverageasamultiplepleasespecify'>AM_Typical Average as a multiplePlease Specify  </label>
+                <input type='text' class='field-input' id='dfsa_am_typicalaverageasamultiplepleasespecify' name='dfsa_am_typicalaverageasamultiplepleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_typicalaverageasamultiplepleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_whichgeographicalareatypicallywillinvest'>AM_Which geographical area typically will invest <span class='required'>*</span> </label>
+                <select class='field-input' id='cr5f7_whichgeographicalareatypicallywillinvest' name='cr5f7_whichgeographicalareatypicallywillinvest'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_whichgeographicalareatypicallywillinvest</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_geographicalareastypicallypleasespecify'>AM_Geographical areas typically Please Specify  </label>
+                <input type='text' class='field-input' id='dfsa_am_geographicalareastypicallypleasespecify' name='dfsa_am_geographicalareastypicallypleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_geographicalareastypicallypleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_assetmanagement_hasanindexprindicesbeen'>AM_AssetManagement_Has an index pr indices been   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_assetmanagement_hasanindexprindicesbeen' name='dfsa_am_assetmanagement_hasanindexprindicesbeen'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_assetmanagement_hasanindexprindicesbeen</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_pleaseprovidedetailsoftheindexorindices'>AM_Please provide details of the Index or Indices  </label>
+                <input type='text' class='field-input' id='dfsa_am_pleaseprovidedetailsoftheindexorindices' name='dfsa_am_pleaseprovidedetailsoftheindexorindices' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_pleaseprovidedetailsoftheindexorindices</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Business Model</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_assetmanagement_doestheapplicantfirmhavean'>AM_AssetManagement_Does the applicant firm have an  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_assetmanagement_doestheapplicantfirmhavean' name='dfsa_am_assetmanagement_doestheapplicantfirmhavean'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_assetmanagement_doestheapplicantfirmhavean</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_providefurtherinformation'>AM_Provide Further Information  </label>
+                <input type='text' class='field-input' id='dfsa_am_providefurtherinformation' name='dfsa_am_providefurtherinformation' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_providefurtherinformation</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheinvestmentteamwillbebasedinthe'>AM_Will the investment team will be based in the <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheinvestmentteamwillbebasedinthe' name='cr5f7_willtheinvestmentteamwillbebasedinthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheinvestmentteamwillbebasedinthe</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_pleaseexplainhowinvestmentdetailswillbed'>AM_Please explain how investment details will be d  </label>
+                <input type='text' class='field-input' id='dfsa_am_pleaseexplainhowinvestmentdetailswillbed' name='dfsa_am_pleaseexplainhowinvestmentdetailswillbed' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_pleaseexplainhowinvestmentdetailswillbed</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_assetmanagement_willtheapplicantfirmhavea'>AM_AssetManagement_ Will the applicant firm have a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_assetmanagement_willtheapplicantfirmhavea' name='dfsa_am_assetmanagement_willtheapplicantfirmhavea'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_assetmanagement_willtheapplicantfirmhavea</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_whoisabletomakethefinalinvestmentdeci'>Who is able to make the final investment deci <span class='required'>*</span> <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='cr5f7_whoisabletomakethefinalinvestmentdeci' name='cr5f7_whoisabletomakethefinalinvestmentdeci'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>Chief Investment Officer</option>
+                    <option value='612320001'>Investment Committee</option>
+                    <option value='612320002'>Investment Manager</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_whoisabletomakethefinalinvestmentdeci</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Information regarding the role of the Authorised Firm and Associated Entities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_fromanoperationalperspectivedoestheapp'>AM_From an operational perspective, does the app <span class='required'>*</span> </label>
+                <select class='field-input' id='dfsa_am_fromanoperationalperspectivedoestheapp' name='dfsa_am_fromanoperationalperspectivedoestheapp'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_fromanoperationalperspectivedoestheapp</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_pleasespecify'>AM_Operational_PerspectivePlease Specify  </label>
+                <input type='text' class='field-input' id='dfsa_am_pleasespecify' name='dfsa_am_pleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_pleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_doestheapplicantfirmareceiveanyinstru'>AM_Does the Applicant Firm a Receive any  Instru <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_doestheapplicantfirmareceiveanyinstru' name='dfsa_am_doestheapplicantfirmareceiveanyinstru'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_doestheapplicantfirmareceiveanyinstru</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_aretheseinstructionsrecordedinwriting'>AM_Are These Instructions Recorded in Writing?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_aretheseinstructionsrecordedinwriting' name='dfsa_am_aretheseinstructionsrecordedinwriting'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_aretheseinstructionsrecordedinwriting</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_provideadetailedexplanationofinstructions'>AM_Provide a Detailed Explanation of Instructions  </label>
+                <input type='text' class='field-input' id='dfsa_am_provideadetailedexplanationofinstructions' name='dfsa_am_provideadetailedexplanationofinstructions' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_provideadetailedexplanationofinstructions</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_doestheapplicantfirmreceiveadviceandre'>AM_Does the Applicant Firm Receive Advice and Re <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_doestheapplicantfirmreceiveadviceandre' name='dfsa_am_doestheapplicantfirmreceiveadviceandre'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_doestheapplicantfirmreceiveadviceandre</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_aretheseinstructionsrecordedinwriting2'>AM_Are These Instructions Recorded in Writing2?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_aretheseinstructionsrecordedinwriting2' name='dfsa_am_aretheseinstructionsrecordedinwriting2'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_aretheseinstructionsrecordedinwriting2</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_assetmanagement_inrelationtoanydelegatedse'>AM_AssetManagement_In relation to any delegated se <span class='required'>*</span> </label>
+                <select class='field-input' id='dfsa_am_assetmanagement_inrelationtoanydelegatedse' name='dfsa_am_assetmanagement_inrelationtoanydelegatedse'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_assetmanagement_inrelationtoanydelegatedse</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_pleasespecify3'>AM_delegated_services_the_appli_Please Specify  </label>
+                <input type='text' class='field-input' id='dfsa_am_pleasespecify3' name='dfsa_am_pleasespecify3' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_pleasespecify3</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_doestheapplicantfirmhaveamandateforenga'>AM_Does the Applicant Firm Have a Mandate for Enga <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_doestheapplicantfirmhaveamandateforenga' name='dfsa_am_doestheapplicantfirmhaveamandateforenga'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_doestheapplicantfirmhaveamandateforenga</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_assetmanagement_istheapplicantfirmpaidfor'>AM_AssetManagement_Is the Applicant Firm Paid for   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_assetmanagement_istheapplicantfirmpaidfor' name='dfsa_am_assetmanagement_istheapplicantfirmpaidfor'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_assetmanagement_istheapplicantfirmpaidfor</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_assetmanagement_howarethesefeespaid'>AM_AssetManagement_How Are These Fees Paid?  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_am_assetmanagement_howarethesefeespaid' name='dfsa_am_assetmanagement_howarethesefeespaid'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>From Fund Manager’s Own Resources</option>
+                    <option value='612320001'>From the Relevant Fund Resources</option>
+                    <option value='612320002'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_assetmanagement_howarethesefeespaid</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_thesefeespaidpleasespecify'>AM_TheseFeesPaidPlease Specify  </label>
+                <input type='text' class='field-input' id='dfsa_am_thesefeespaidpleasespecify' name='dfsa_am_thesefeespaidpleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_thesefeespaidpleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Operations - Management of the Applicant Firm</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_fundmanagers'>AM_Fund Managers <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_fundmanagers' name='dfsa_am_fundmanagers' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_fundmanagers</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_fundadministrators'>AM_Fund Administrators <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_fundadministrators' name='dfsa_am_fundadministrators' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_fundadministrators</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_frontofficestaffinvestmentadvisors'>AM_front office staff (Investment advisors) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_frontofficestaffinvestmentadvisors' name='dfsa_am_frontofficestaffinvestmentadvisors' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_frontofficestaffinvestmentadvisors</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_frontofficestaffinvestorrelations'>AM_front office staff (Investor relations) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_frontofficestaffinvestorrelations' name='dfsa_am_frontofficestaffinvestorrelations' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_frontofficestaffinvestorrelations</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_frontofficestaffothersfunctions'>AM_front office staff (Others functions) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_frontofficestaffothersfunctions' name='dfsa_am_frontofficestaffothersfunctions' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_frontofficestaffothersfunctions</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_middlebackofficestafffundadministrators'>AM_middle-back office staff (Fund Administrators) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_middlebackofficestafffundadministrators' name='dfsa_am_middlebackofficestafffundadministrators' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_middlebackofficestafffundadministrators</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_middlebackofficestaffcustodyservices'>AM_middle-back office staff (Custody services) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_middlebackofficestaffcustodyservices' name='dfsa_am_middlebackofficestaffcustodyservices' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_middlebackofficestaffcustodyservices</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_middlebackofficestaffothersfunctions'>AM_middle-back office staff (Others functions) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_middlebackofficestaffothersfunctions' name='dfsa_am_middlebackofficestaffothersfunctions' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_middlebackofficestaffothersfunctions</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_supportstaffhumanresources'>AM_support staff(Human resources) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_supportstaffhumanresources' name='dfsa_am_supportstaffhumanresources' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_supportstaffhumanresources</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_finance'>AM_Finance <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_finance' name='dfsa_am_finance' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_finance</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_supportstaffit'>AM_support staff (IT) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_supportstaffit' name='dfsa_am_supportstaffit' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_supportstaffit</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_supportstaffothersfunctions'>AM_support staff (Others functions) <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_am_supportstaffothersfunctions' name='dfsa_am_supportstaffothersfunctions' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_supportstaffothersfunctions</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_boardmemberforanyothergroupfunds'>AM_Board member for any other Group Funds?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_boardmemberforanyothergroupfunds' name='dfsa_am_boardmemberforanyothergroupfunds'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_boardmemberforanyothergroupfunds</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_boardmemberfortheparententityoranyot'>AM_Board member for the Parent entity or any ot  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_boardmemberfortheparententityoranyot' name='dfsa_am_boardmemberfortheparententityoranyot'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_boardmemberfortheparententityoranyot</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_memberofaninvestmentcommitteeforthepar'>AM_Member of an Investment committee for the Par  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_memberofaninvestmentcommitteeforthepar' name='dfsa_am_memberofaninvestmentcommitteeforthepar'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_memberofaninvestmentcommitteeforthepar</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_memberofanyoperationalcommitteesforthepa'>AM_Member of any operational committees for the Pa  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_am_memberofanyoperationalcommitteesforthepa' name='dfsa_am_memberofanyoperationalcommitteesforthepa'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_memberofanyoperationalcommitteesforthepa</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_am_pleasedescribehowandwheretheboardandboa'>AM_Please describe how and where the Board and Boa <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_am_pleasedescribehowandwheretheboardandboa' name='dfsa_am_pleasedescribehowandwheretheboardandboa' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_am_pleasedescribehowandwheretheboardandboa</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Marketing, disclosures and applicant representation</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_thefundprospectusprovidesdisclosuresregarding'>The Fund prospectus provides disclosures regarding  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_thefundprospectusprovidesdisclosuresregarding' name='dfsa_thefundprospectusprovidesdisclosuresregarding'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_thefundprospectusprovidesdisclosuresregarding</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_thefundprospectusprovidesdisclosureregarding'>The Fund prospectus provides disclosure regarding   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_thefundprospectusprovidesdisclosureregarding' name='dfsa_thefundprospectusprovidesdisclosureregarding'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_thefundprospectusprovidesdisclosureregarding</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_thefundprospectusprovidesdisclosureregarding2'>The Fund prospectus provides disclosure regarding2  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_thefundprospectusprovidesdisclosureregarding2' name='dfsa_thefundprospectusprovidesdisclosureregarding2'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_thefundprospectusprovidesdisclosureregarding2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_thefundprospectusprovidesdisclosureregarding3'>The Fund prospectus provides disclosure regarding3  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_thefundprospectusprovidesdisclosureregarding3' name='dfsa_thefundprospectusprovidesdisclosureregarding3'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_thefundprospectusprovidesdisclosureregarding3</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_forthosemembersofstaffwhoholddualrolesat'>For those members of staff who hold dual roles at   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_forthosemembersofstaffwhoholddualrolesat' name='dfsa_forthosemembersofstaffwhoholddualrolesat'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_forthosemembersofstaffwhoholddualrolesat</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_allstaffknowandunderstandwhichentitiesthey'>All staff know and understand which entities they   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_allstaffknowandunderstandwhichentitiesthey' name='dfsa_allstaffknowandunderstandwhichentitiesthey'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_allstaffknowandunderstandwhichentitiesthey</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr26'>Data Sync - GR 2.6 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr26' name='dfsa_datasyncgr26'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr26</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr27visibility'>Data Sync - GR 2.7 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr27visibility' name='dfsa_datasyncgr27visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr27visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr210visibility'>Data Sync - GR 2.10 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr210visibility' name='dfsa_datasyncgr210visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr210visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr211visibility'>Data Sync - GR 2.11 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr211visibility' name='dfsa_datasyncgr211visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr211visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr213visibility'>Data Sync - GR 2.13 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr213visibility' name='dfsa_datasyncgr213visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr213visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214visibility'>Data Sync - GR 2.14 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr214visibility' name='dfsa_datasyncgr214visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

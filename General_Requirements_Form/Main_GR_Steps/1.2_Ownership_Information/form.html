@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.2 Ownership Information - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>1.2 Ownership Information</h1>
+        <p><strong>Form:</strong> General Requirements Form (Main Steps)</p>
+        <p><strong>Entity:</strong> dfsa_general_requirements_fomr | <strong>Model-Driven Form:</strong> GR_Ownsership_Info</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_newcolumn'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_newcolumn' name='dfsa_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>dfsa_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>title_introductio</strong></div>
+            <div class='section'><strong>Shareholders</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='gr_shareholder'>gr_shareholder  </label>
+                <input type='text' class='field-input' id='gr_shareholder' name='gr_shareholder' />
+                <div class='metadata-info'>Attribute: <code>gr_shareholder</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_oi_totalshareholderspercentage'>OI_Total Shareholders Percentage  </label>
+                <input type='number' class='field-input' id='dfsa_oi_totalshareholderspercentage' name='dfsa_oi_totalshareholderspercentage' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_oi_totalshareholderspercentage</code> | Type: DecimalType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_totalshareholderspercentage'>cr5f7_totalshareholderspercentage  </label>
+                <input type='text' class='field-input' id='cr5f7_totalshareholderspercentage' name='cr5f7_totalshareholderspercentage' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_totalshareholderspercentage</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Ownership Structure</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_ownership_structure_upload1'>cr5f7_ownership_structure_upload1  </label>
+                <input type='text' class='field-input' id='cr5f7_ownership_structure_upload1' name='cr5f7_ownership_structure_upload1' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_ownership_structure_upload1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_oi_copyofownershipstructure'>OI_Copy of ownership structure  </label>
+                <input type='text' class='field-input' id='dfsa_oi_copyofownershipstructure' name='dfsa_oi_copyofownershipstructure' />
+                <div class='metadata-info'>Attribute: <code>dfsa_oi_copyofownershipstructure</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Beneficial Owners</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Beneficial_Owners_Subgrid'>Beneficial_Owners_Subgrid  </label>
+                <input type='text' class='field-input' id='Beneficial_Owners_Subgrid' name='Beneficial_Owners_Subgrid' />
+                <div class='metadata-info'>Attribute: <code>Beneficial_Owners_Subgrid</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_oi_totalbeneficialownerspercentage'>OI_Total Beneficial owners Percentage <span class='required'>*</span> </label>
+                <input type='number' class='field-input' id='dfsa_oi_totalbeneficialownerspercentage' name='dfsa_oi_totalbeneficialownerspercentage' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_oi_totalbeneficialownerspercentage</code> | Type: DecimalType</div>
+            </div>
+            <div class='section'><strong>Controller Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_isacontrolleroftheapplicantacontrollerofa'>TBC_Is a Controller of the applicant a Control  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_isacontrolleroftheapplicantacontrollerofa' name='cr5f7_isacontrolleroftheapplicantacontrollerofa'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_isacontrolleroftheapplicantacontrollerofa</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovidedetailsiedfsareferencenumbe'>Please provide the details ie DFSA reference numbe  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovidedetailsiedfsareferencenumbe' name='cr5f7_pleaseprovidedetailsiedfsareferencenumbe' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovidedetailsiedfsareferencenumbe</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_wouldauthorisationoftheapplicantgiveriseto'>Would Authorisation of the applicant give rise to   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_wouldauthorisationoftheapplicantgiveriseto' name='cr5f7_wouldauthorisationoftheapplicantgiveriseto'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_wouldauthorisationoftheapplicantgiveriseto</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovideadetailedexplanationwhyyoubeli'>Please provide a detailed explanation why you beli  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovideadetailedexplanationwhyyoubeli' name='cr5f7_pleaseprovideadetailedexplanationwhyyoubeli' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovideadetailedexplanationwhyyoubeli</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Close Links</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doestheapplicanthaveacloselinkstoanother'>Does the applicant have a close links to another  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_doestheapplicanthaveacloselinkstoanother' name='cr5f7_doestheapplicanthaveacloselinkstoanother'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_doestheapplicanthaveacloselinkstoanother</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovidedetailsabouttheseentitiessuch'>Please provide details about these entities, such   </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovidedetailsabouttheseentitiessuch' name='cr5f7_pleaseprovidedetailsabouttheseentitiessuch' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovidedetailsabouttheseentitiessuch</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willanycloselinksremainoperationaloncethea'>Will any close links remain operational once the  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willanycloselinksremainoperationaloncethea' name='cr5f7_willanycloselinksremainoperationaloncethea'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willanycloselinksremainoperationaloncethea</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovidedetails'>Please provide a detailed explanation.  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovidedetails' name='cr5f7_pleaseprovidedetails' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovidedetails</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Start up Entities - Initial Capital</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_ownership_upload1'>cr5f7_ownership_upload1  </label>
+                <input type='text' class='field-input' id='cr5f7_ownership_upload1' name='cr5f7_ownership_upload1' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_ownership_upload1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_ownership_upload2'>cr5f7_ownership_upload2  </label>
+                <input type='text' class='field-input' id='cr5f7_ownership_upload2' name='cr5f7_ownership_upload2' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_ownership_upload2</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_ownership_upload3'>cr5f7_ownership_upload3  </label>
+                <input type='text' class='field-input' id='cr5f7_ownership_upload3' name='cr5f7_ownership_upload3' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_ownership_upload3</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_oi_financialstatements'>OI_Financial statements  </label>
+                <input type='text' class='field-input' id='dfsa_oi_financialstatements' name='dfsa_oi_financialstatements' />
+                <div class='metadata-info'>Attribute: <code>dfsa_oi_financialstatements</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Head office (Branch)/parent company (Subsidiary) documentation</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_oi_pleaseuploadthefollowingitems'>OI_Please upload the following items:  </label>
+                <input type='text' class='field-input' id='dfsa_oi_pleaseuploadthefollowingitems' name='dfsa_oi_pleaseuploadthefollowingitems' />
+                <div class='metadata-info'>Attribute: <code>dfsa_oi_pleaseuploadthefollowingitems</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Additional Comments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_wouldyouliketomakeanyadditionalcommentsrel'>Would you like to make any additional comments rel <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_wouldyouliketomakeanyadditionalcommentsrel' name='cr5f7_wouldyouliketomakeanyadditionalcommentsrel'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_wouldyouliketomakeanyadditionalcommentsrel</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseprovidedetailsbelow'>Please provide details below:  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseprovidedetailsbelow' name='cr5f7_pleaseprovidedetailsbelow' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseprovidedetailsbelow</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_additional_input_upload_12'>Additional_input_upload_1.2  </label>
+                <input type='text' class='field-input' id='dfsa_additional_input_upload_12' name='dfsa_additional_input_upload_12' />
+                <div class='metadata-info'>Attribute: <code>dfsa_additional_input_upload_12</code> | Type: FileType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

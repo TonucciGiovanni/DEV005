@@ -1,0 +1,103 @@
+$(document).ready(function() {
+    
+  $("table[data-name='career_history_matrix']").before("<div class='description desc-custom'><p><b>Please provide full details of the candidate's career activities covering the last ten years, starting with the candidate’s current or most recent activity.</b><br>The full ten year period must be detailed.  Any gaps in activity of more than one month must be included and relevant details provided e.g. career break, unemployment, etc.</p></div>");
+
+});
+
+$(document).ready(function() {
+    $("table[data-name='title_specific_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(0/4 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+
+const dfsa_aiprf_ch_curriculumvitae_input_file = document.getElementById('dfsa_aiprf_ch_curriculumvitae_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_aiprf_ch_curriculumvitae_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+     dfsa_aiprf_ch_curriculumvitae_input_file.value = null;
+   const   dfsa_aiprf_ch_curriculumvitae_delete_button = document.getElementById('dfsa_aiprf_ch_curriculumvitae_delete_button');
+
+     
+     deleteFile( dfsa_aiprf_ch_curriculumvitae_delete_button , 'dfsa_aiprf_ch_curriculumvitae');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+const dfsa_aiprf_ch_jobdescription_input_file = document.getElementById('dfsa_aiprf_ch_jobdescription_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_aiprf_ch_jobdescription_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+     dfsa_aiprf_ch_jobdescription_input_file.value = null;
+   const   dfsa_aiprf_ch_jobdescription_delete_button = document.getElementById('dfsa_aiprf_ch_jobdescription_delete_button');
+
+     
+     deleteFile( dfsa_aiprf_ch_jobdescription_delete_button , 'dfsa_aiprf_ch_jobdescription');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+
+
+
+
+
+
+
+});

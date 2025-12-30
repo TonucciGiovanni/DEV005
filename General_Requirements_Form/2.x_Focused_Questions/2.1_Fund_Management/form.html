@@ -1,0 +1,805 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1 Fund Management - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.1 Fund Management <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> cr5f7_fundmanagement | <strong>Model-Driven Form:</strong> 2.1 Fund Management</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_newcolumn' name='cr5f7_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_grlookup'>GR Lookup  </label>
+                <input type='text' class='field-input' id='cr5f7_grlookup' name='cr5f7_grlookup' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_grlookup</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_gr_to_fundmanagement'>GR_to_FundManagement  </label>
+                <input type='text' class='field-input' id='cr5f7_gr_to_fundmanagement' name='cr5f7_gr_to_fundmanagement' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_gr_to_fundmanagement</code> | Type: LookupType</div>
+            </div>
+            <div class='section'><strong>Fund Management</strong></div>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_conditionalnavigationvisibilityflag'>Conditional Navigation Visibility Flag  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_conditionalnavigationvisibilityflag' name='dfsa_conditionalnavigationvisibilityflag'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_conditionalnavigationvisibilityflag</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseselectthetypesoffundsthatyouwillman'>FM_Please select the types of Funds that you will  </label>
+                <select class='field-input' id='cr5f7_pleaseselectthetypesoffundsthatyouwillman' name='cr5f7_pleaseselectthetypesoffundsthatyouwillman'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseselectthetypesoffundsthatyouwillman</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_willyoumanagethesetypesoffundstickbox'>FM_Will you manage these types of funds? Tick box(  </label>
+                <select class='field-input' id='dfsa_fm_willyoumanagethesetypesoffundstickbox' name='dfsa_fm_willyoumanagethesetypesoffundstickbox'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_willyoumanagethesetypesoffundstickbox</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Public Fund</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_fullnameofthepublicfundtowhichthisregistr'>cr5f7_fullnameofthepublicfundtowhichthisregistr  </label>
+                <input type='text' class='field-input' id='cr5f7_fullnameofthepublicfundtowhichthisregistr' name='cr5f7_fullnameofthepublicfundtowhichthisregistr' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_fullnameofthepublicfundtowhichthisregistr</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseadvisewhichoftheelementsofthecriteri'>cr5f7_pleaseadvisewhichoftheelementsofthecriteri  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseadvisewhichoftheelementsofthecriteri' name='cr5f7_pleaseadvisewhichoftheelementsofthecriteri' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseadvisewhichoftheelementsofthecriteri</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseconfirmthefundslegalstructure'>cr5f7_pleaseconfirmthefundslegalstructure  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseconfirmthefundslegalstructure' name='cr5f7_pleaseconfirmthefundslegalstructure' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseconfirmthefundslegalstructure</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseadvisewhetherthepublicfundyoupropose'>cr5f7_pleaseadvisewhetherthepublicfundyoupropose  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseadvisewhetherthepublicfundyoupropose' name='cr5f7_pleaseadvisewhetherthepublicfundyoupropose' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseadvisewhetherthepublicfundyoupropose</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleasespecify2'>cr5f7_pleasespecify2  </label>
+                <input type='text' class='field-input' id='cr5f7_pleasespecify2' name='cr5f7_pleasespecify2' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleasespecify2</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willthefundinvestinderivatives'>cr5f7_willthefundinvestinderivatives  </label>
+                <input type='text' class='field-input' id='cr5f7_willthefundinvestinderivatives' name='cr5f7_willthefundinvestinderivatives' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_willthefundinvestinderivatives</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaselisttypesofderivatives'>cr5f7_pleaselisttypesofderivatives  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaselisttypesofderivatives' name='cr5f7_pleaselisttypesofderivatives' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaselisttypesofderivatives</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willthefundborrow'>cr5f7_willthefundborrow  </label>
+                <input type='text' class='field-input' id='cr5f7_willthefundborrow' name='cr5f7_willthefundborrow' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_willthefundborrow</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseexplainthefundsborrowingrestrictions'>cr5f7_pleaseexplainthefundsborrowingrestrictions  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseexplainthefundsborrowingrestrictions' name='cr5f7_pleaseexplainthefundsborrowingrestrictions' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseexplainthefundsborrowingrestrictions</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_doesthefundplantolistonanauthorisedmarket'>cr5f7_doesthefundplantolistonanauthorisedmarket  </label>
+                <input type='text' class='field-input' id='cr5f7_doesthefundplantolistonanauthorisedmarket' name='cr5f7_doesthefundplantolistonanauthorisedmarket' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_doesthefundplantolistonanauthorisedmarket</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseselectauthorisedmarketsinstitutions'>cr5f7_pleaseselectauthorisedmarketsinstitutions  </label>
+                <input type='text' class='field-input' id='cr5f7_pleaseselectauthorisedmarketsinstitutions' name='cr5f7_pleaseselectauthorisedmarketsinstitutions' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseselectauthorisedmarketsinstitutions</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willthefundcomplywiththeadditionalrequireme'>cr5f7_willthefundcomplywiththeadditionalrequireme  </label>
+                <input type='text' class='field-input' id='cr5f7_willthefundcomplywiththeadditionalrequireme' name='cr5f7_willthefundcomplywiththeadditionalrequireme' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_willthefundcomplywiththeadditionalrequireme</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willthefundbeinvestingintherangeofpropert'>cr5f7_willthefundbeinvestingintherangeofpropert  </label>
+                <input type='text' class='field-input' id='cr5f7_willthefundbeinvestingintherangeofpropert' name='cr5f7_willthefundbeinvestingintherangeofpropert' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_willthefundbeinvestingintherangeofpropert</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willthefundusespecialpurposevehicleseither'>cr5f7_willthefundusespecialpurposevehicleseither  </label>
+                <input type='text' class='field-input' id='cr5f7_willthefundusespecialpurposevehicleseither' name='cr5f7_willthefundusespecialpurposevehicleseither' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_willthefundusespecialpurposevehicleseither</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleaseconfirmthattheprospectuscomplieswitht'>Please confirm that the prospectus complies with t  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_pleaseconfirmthattheprospectuscomplieswitht' name='cr5f7_pleaseconfirmthattheprospectuscomplieswitht'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleaseconfirmthattheprospectuscomplieswitht</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Self Certify</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_theapplicantconfirmsthatithasaregulatory'>FM_The applicant confirms that it has a regulatory  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_theapplicantconfirmsthatithasaregulatory' name='dfsa_fm_theapplicantconfirmsthatithasaregulatory'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_theapplicantconfirmsthatithasaregulatory</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_theapplicantacknowledgesthatfundmanager'>FM_The applicant acknowledges that Fund Manager <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_theapplicantacknowledgesthatfundmanager' name='dfsa_fm_theapplicantacknowledgesthatfundmanager'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_theapplicantacknowledgesthatfundmanager</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_theapplicantacknowledgesthatfundmanagerso'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_theapplicantacknowledgesthatfundmanagerso' name='dfsa_fm_theapplicantacknowledgesthatfundmanagerso'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_theapplicantacknowledgesthatfundmanagerso</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Prospective Funds</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_togetherwiththefinancialserviceofmanagi'>FM_Together with the Financial Service of Managi  </label>
+                <select class='field-input' id='cr5f7_togetherwiththefinancialserviceofmanagi' name='cr5f7_togetherwiththefinancialserviceofmanagi'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_togetherwiththefinancialserviceofmanagi</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantmanageareit'>FM_Will the applicant manage a REIT?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantmanageareit' name='cr5f7_willtheapplicantmanageareit'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantmanageareit</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantmanageanislamicfund'>FM_Will the applicant manage an Islamic Fund?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantmanageanislamicfund' name='cr5f7_willtheapplicantmanageanislamicfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantmanageanislamicfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_willthefundmanagerhaveashariasupervisor'>FM_Will the Fund Manager have a Shari'a Supervisor  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_willthefundmanagerhaveashariasupervisor' name='dfsa_fm_willthefundmanagerhaveashariasupervisor'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_willthefundmanagerhaveashariasupervisor</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_dm_willthefundhaveashariasupervisoryboard'>FM_Will the Fund have a Shari’a Supervisory Board?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_dm_willthefundhaveashariasupervisoryboard' name='dfsa_dm_willthefundhaveashariasupervisoryboard'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_dm_willthefundhaveashariasupervisoryboard</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_pleaseconfirmthattheprospectuscomplieswi'>FM_Please confirm that the prospectus complies wi  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_pleaseconfirmthattheprospectuscomplieswi' name='dfsa_fm_pleaseconfirmthattheprospectuscomplieswi'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_pleaseconfirmthattheprospectuscomplieswi</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantmanageafeederfund'>FM_Will the applicant manage a Feeder Fund?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantmanageafeederfund' name='cr5f7_willtheapplicantmanageafeederfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantmanageafeederfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_pleaseticktoconfirmtheprospectuscomp'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_pleaseticktoconfirmtheprospectuscomp' name='dfsa_fm_pleaseticktoconfirmtheprospectuscomp'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_pleaseticktoconfirmtheprospectuscomp</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantmanageafundoffunds'>FM_Will the applicant manage a Fund of Funds?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantmanageafundoffunds' name='cr5f7_willtheapplicantmanageafundoffunds'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantmanageafundoffunds</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheapplicantmanageanumbrellafund'>FM_Will the applicant manage an umbrella Fund?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheapplicantmanageanumbrellafund' name='cr5f7_willtheapplicantmanageanumbrellafund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheapplicantmanageanumbrellafund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_6willtheapplicantmanageaspecialistfund'>FM_Will the applicant manage a Specialist Fund?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_6willtheapplicantmanageaspecialistfund' name='cr5f7_6willtheapplicantmanageaspecialistfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_6willtheapplicantmanageaspecialistfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_pleaseticktoconfirmthatthefundwillcompl'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_pleaseticktoconfirmthatthefundwillcompl' name='dfsa_fm_pleaseticktoconfirmthatthefundwillcompl'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_pleaseticktoconfirmthatthefundwillcompl</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Internally Managed Fund</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_internallymanagedfundanexternallymanaged'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_internallymanagedfundanexternallymanaged' name='cr5f7_internallymanagedfundanexternallymanaged'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_internallymanagedfundanexternallymanaged</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_investment_company_is_the_legal_structure_for_t'>FM_investment_company_is_the_legal_structure_for_t  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_investment_company_is_the_legal_structure_for_t' name='dfsa_fm_investment_company_is_the_legal_structure_for_t'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_investment_company_is_the_legal_structure_for_t</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_investment_company_will_not_have_any_directors'>FM_investment_company_will_not_have_any_directors  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_investment_company_will_not_have_any_directors' name='dfsa_fm_investment_company_will_not_have_any_directors'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_investment_company_will_not_have_any_directors</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_corporate_director_registered_under_difc_law'>fm_corporate_director_registered_under_difc_law  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_corporate_director_registered_under_difc_law' name='dfsa_fm_corporate_director_registered_under_difc_law'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_corporate_director_registered_under_difc_law</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_corporate_director_is_fund_manager_of_investmen'>fm_corporate_director_is_fund_manager_of_investmen  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_corporate_director_is_fund_manager_of_investmen' name='dfsa_fm_corporate_director_is_fund_manager_of_investmen'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_corporate_director_is_fund_manager_of_investmen</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_corporate_director_not_fm_of_other_funds'>fm_corporate_director_not_fm_of_other_funds  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_corporate_director_not_fm_of_other_funds' name='dfsa_fm_corporate_director_not_fm_of_other_funds'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_corporate_director_not_fm_of_other_funds</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_corporate_director_not_manage_assets_for_others'>fm_corporate_director_not_manage_assets_for_others  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_corporate_director_not_manage_assets_for_others' name='dfsa_fm_corporate_director_not_manage_assets_for_others'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_corporate_director_not_manage_assets_for_others</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_corporate_director_not_provide_other_fin_servic'>fm_corporate_director_not_provide_other_fin_servic  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_corporate_director_not_provide_other_fin_servic' name='dfsa_fm_corporate_director_not_provide_other_fin_servic'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_corporate_director_not_provide_other_fin_servic</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_director1'>FM_Director 1  </label>
+                <input type='text' class='field-input' id='cr5f7_director1' name='cr5f7_director1' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_director1</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_director2'>FM_Director 2  </label>
+                <input type='text' class='field-input' id='cr5f7_director2' name='cr5f7_director2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_director2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_director3'>FM_Director 3  </label>
+                <input type='text' class='field-input' id='cr5f7_director3' name='cr5f7_director3' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_director3</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_director4'>FM_Director 4  </label>
+                <input type='text' class='field-input' id='cr5f7_director4' name='cr5f7_director4' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_director4</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_director5'>FM_Director 5  </label>
+                <input type='text' class='field-input' id='cr5f7_director5' name='cr5f7_director5' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_director5</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>External Funds</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_1willtheapplicantmanageanexternalfund'>FM_Will the applicant manage an External Fund?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_1willtheapplicantmanageanexternalfund' name='cr5f7_1willtheapplicantmanageanexternalfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_1willtheapplicantmanageanexternalfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_pleaseselectthejurisdictioninwhich'>FM_Please select the jurisdiction in which  <span class='options-count'>(248 options)</span></label>
+                <select class='field-input' id='dfsa_fm_pleaseselectthejurisdictioninwhich' name='dfsa_fm_pleaseselectthejurisdictioninwhich'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Afghanistan</option>
+                    <option value='356960001'>Aland Islands</option>
+                    <option value='356960002'>Albania</option>
+                    <option value='356960003'>Algeria</option>
+                    <option value='356960004'>American Samoa</option>
+                    <option value='356960005'>Andorra</option>
+                    <option value='356960006'>Angola</option>
+                    <option value='356960007'>Anguilla</option>
+                    <option value='356960008'>Antarctica</option>
+                    <option value='356960009'>Antigua and Barbuda</option>
+                    <option value='356960010'>Argentina</option>
+                    <option value='356960011'>Armenia</option>
+                    <option value='356960012'>Aruba</option>
+                    <option value='356960013'>Australia</option>
+                    <option value='356960014'>Austria</option>
+                    <option value='356960015'>Azerbaijan</option>
+                    <option value='356960016'>Bahamas</option>
+                    <option value='356960017'>Bahrain</option>
+                    <option value='356960018'>Bangladesh</option>
+                    <option value='356960019'>Barbados</option>
+                    <option value='356960020'>Belarus</option>
+                    <option value='356960021'>Belgium</option>
+                    <option value='356960022'>Belize</option>
+                    <option value='356960023'>Benin</option>
+                    <option value='356960024'>Bermuda</option>
+                    <option value='356960025'>Bhutan</option>
+                    <option value='356960026'>Bolivia</option>
+                    <option value='356960027'>Bosnia and Herzegovina</option>
+                    <option value='356960028'>Botswana</option>
+                    <option value='356960029'>Bouvet Island</option>
+                    <option value='356960030'>Brazil</option>
+                    <option value='356960031'>British Indian Ocean Territory</option>
+                    <option value='356960032'>British Virgin Islands</option>
+                    <option value='356960033'>Brunei Darussalam</option>
+                    <option value='356960034'>Bulgaria</option>
+                    <option value='356960035'>Burkina Faso</option>
+                    <option value='356960036'>Burundi</option>
+                    <option value='356960037'>Cambodia</option>
+                    <option value='356960038'>Cameroon</option>
+                    <option value='356960039'>Canada</option>
+                    <option value='356960040'>Cape Verde</option>
+                    <option value='356960041'>Cayman Islands</option>
+                    <option value='356960042'>Central African Republic</option>
+                    <option value='356960043'>Chad</option>
+                    <option value='356960044'>Chile</option>
+                    <option value='356960045'>China</option>
+                    <option value='356960046'>Christmas Island</option>
+                    <option value='356960047'>Cocos (Keeling) Islands</option>
+                    <option value='356960048'>Colombia</option>
+                    <option value='356960049'>Comoros</option>
+                    <option value='356960050'>Congo (Brazzaville)</option>
+                    <option value='356960051'>Congo (Kinshasa)</option>
+                    <option value='356960052'>Cook Islands</option>
+                    <option value='356960053'>Costa Rica</option>
+                    <option value='356960054'>C&#244;te d&#39;Ivoire</option>
+                    <option value='356960055'>Croatia</option>
+                    <option value='356960056'>Cuba</option>
+                    <option value='356960057'>Cyprus</option>
+                    <option value='356960058'>Czech Republic</option>
+                    <option value='356960059'>Denmark</option>
+                    <option value='356960060'>Djibouti</option>
+                    <option value='356960061'>Dominica</option>
+                    <option value='356960062'>Dominican Republic</option>
+                    <option value='356960063'>Ecuador</option>
+                    <option value='356960064'>Egypt</option>
+                    <option value='356960065'>El Salvador</option>
+                    <option value='356960066'>Equatorial Guinea</option>
+                    <option value='356960067'>Eritrea</option>
+                    <option value='356960068'>Estonia</option>
+                    <option value='356960069'>Eswatini</option>
+                    <option value='356960070'>Ethiopia</option>
+                    <option value='356960071'>Falkland Islands (Malvinas)</option>
+                    <option value='356960072'>Faroe Islands</option>
+                    <option value='356960073'>Fiji</option>
+                    <option value='356960074'>Finland</option>
+                    <option value='356960075'>France</option>
+                    <option value='356960076'>French Guiana</option>
+                    <option value='356960077'>French Polynesia</option>
+                    <option value='356960078'>French Southern Territories</option>
+                    <option value='356960079'>Gabon</option>
+                    <option value='356960080'>Gambia</option>
+                    <option value='356960081'>Georgia</option>
+                    <option value='356960082'>Germany</option>
+                    <option value='356960083'>Ghana</option>
+                    <option value='356960084'>Gibraltar</option>
+                    <option value='356960085'>Greece</option>
+                    <option value='356960086'>Greenland</option>
+                    <option value='356960087'>Grenada</option>
+                    <option value='356960088'>Guadeloupe</option>
+                    <option value='356960089'>Guam</option>
+                    <option value='356960090'>Guatemala</option>
+                    <option value='356960091'>Guernsey</option>
+                    <option value='356960092'>Guinea</option>
+                    <option value='356960093'>Guinea-Bissau</option>
+                    <option value='356960094'>Guyana</option>
+                    <option value='356960095'>Haiti</option>
+                    <option value='356960096'>Heard and Mcdonald Islands</option>
+                    <option value='356960097'>Holy See (Vatican City State)</option>
+                    <option value='356960098'>Honduras</option>
+                    <option value='356960099'>Hong Kong, SAR China</option>
+                    <option value='356960100'>Hungary</option>
+                    <option value='356960101'>Iceland</option>
+                    <option value='356960102'>India</option>
+                    <option value='356960103'>Indonesia</option>
+                    <option value='356960104'>Iran, Islamic Republic of</option>
+                    <option value='356960105'>Iraq</option>
+                    <option value='356960106'>Ireland</option>
+                    <option value='356960107'>Isle of Man</option>
+                    <option value='356960108'>Israel</option>
+                    <option value='356960109'>Italy</option>
+                    <option value='356960110'>Jamaica</option>
+                    <option value='356960111'>Japan</option>
+                    <option value='356960112'>Jersey</option>
+                    <option value='356960113'>Jordan</option>
+                    <option value='356960114'>Kazakhstan</option>
+                    <option value='356960115'>Kenya</option>
+                    <option value='356960116'>Kiribati</option>
+                    <option value='356960117'>Korea (North)</option>
+                    <option value='356960118'>Korea (South)</option>
+                    <option value='356960119'>Kosovo</option>
+                    <option value='356960120'>Kuwait</option>
+                    <option value='356960121'>Kyrgyzstan</option>
+                    <option value='356960122'>Laos</option>
+                    <option value='356960123'>Latvia</option>
+                    <option value='356960124'>Lebanon</option>
+                    <option value='356960125'>Lesotho</option>
+                    <option value='356960126'>Liberia</option>
+                    <option value='356960127'>Libya</option>
+                    <option value='356960128'>Liechtenstein</option>
+                    <option value='356960129'>Lithuania</option>
+                    <option value='356960130'>Luxembourg</option>
+                    <option value='356960131'>Macao, SAR China</option>
+                    <option value='356960132'>Macedonia, Republic of</option>
+                    <option value='356960133'>Madagascar</option>
+                    <option value='356960134'>Malawi</option>
+                    <option value='356960135'>Malaysia</option>
+                    <option value='356960136'>Maldives</option>
+                    <option value='356960137'>Mali</option>
+                    <option value='356960138'>Malta</option>
+                    <option value='356960139'>Marshall Islands</option>
+                    <option value='356960140'>Martinique</option>
+                    <option value='356960141'>Mauritania</option>
+                    <option value='356960142'>Mauritius</option>
+                    <option value='356960143'>Mayotte</option>
+                    <option value='356960144'>Mexico</option>
+                    <option value='356960145'>Micronesia, Federated States of</option>
+                    <option value='356960146'>Moldova</option>
+                    <option value='356960147'>Monaco</option>
+                    <option value='356960148'>Mongolia</option>
+                    <option value='356960149'>Montenegro</option>
+                    <option value='356960150'>Montserrat</option>
+                    <option value='356960151'>Morocco</option>
+                    <option value='356960152'>Mozambique</option>
+                    <option value='356960153'>Myanmar</option>
+                    <option value='356960154'>Namibia</option>
+                    <option value='356960155'>Nauru</option>
+                    <option value='356960156'>Nepal</option>
+                    <option value='356960157'>Netherlands</option>
+                    <option value='356960158'>Netherlands Antilles</option>
+                    <option value='356960159'>New Caledonia</option>
+                    <option value='356960160'>New Zealand</option>
+                    <option value='356960161'>Nicaragua</option>
+                    <option value='356960162'>Niger</option>
+                    <option value='356960163'>Nigeria</option>
+                    <option value='356960164'>Niue</option>
+                    <option value='356960165'>Norfolk Island</option>
+                    <option value='356960166'>Northern Mariana Islands</option>
+                    <option value='356960167'>Norway</option>
+                    <option value='356960168'>Oman</option>
+                    <option value='356960169'>Pakistan</option>
+                    <option value='356960170'>Palau</option>
+                    <option value='356960171'>Palestinian Territory</option>
+                    <option value='356960172'>Panama</option>
+                    <option value='356960173'>Papua New Guinea</option>
+                    <option value='356960174'>Paraguay</option>
+                    <option value='356960175'>Peru</option>
+                    <option value='356960176'>Philippines</option>
+                    <option value='356960177'>Pitcairn</option>
+                    <option value='356960178'>Poland</option>
+                    <option value='356960179'>Portugal</option>
+                    <option value='356960180'>Puerto Rico</option>
+                    <option value='356960181'>Qatar</option>
+                    <option value='356960182'>R&#233;union</option>
+                    <option value='356960183'>Romania</option>
+                    <option value='356960184'>Russian Federation</option>
+                    <option value='356960185'>Rwanda</option>
+                    <option value='356960186'>Saint Helena</option>
+                    <option value='356960187'>Saint Kitts and Nevis</option>
+                    <option value='356960188'>Saint Lucia</option>
+                    <option value='356960189'>Saint Pierre and Miquelon</option>
+                    <option value='356960190'>Saint Vincent and Grenadines</option>
+                    <option value='356960191'>Saint-Barth&#233;lemy</option>
+                    <option value='356960192'>Saint-Martin (French part)</option>
+                    <option value='356960193'>Samoa</option>
+                    <option value='356960194'>San Marino</option>
+                    <option value='356960195'>Sao Tome and Principe</option>
+                    <option value='356960196'>Saudi Arabia</option>
+                    <option value='356960197'>Senegal</option>
+                    <option value='356960198'>Serbia</option>
+                    <option value='356960199'>Seychelles</option>
+                    <option value='356960200'>Sierra Leone</option>
+                    <option value='356960201'>Singapore</option>
+                    <option value='356960202'>Slovakia</option>
+                    <option value='356960203'>Slovenia</option>
+                    <option value='356960204'>Solomon Islands</option>
+                    <option value='356960205'>Somalia</option>
+                    <option value='356960206'>South Africa</option>
+                    <option value='356960207'>South Georgia and the South Sandwich Islands</option>
+                    <option value='356960208'>South Sudan</option>
+                    <option value='356960209'>Spain</option>
+                    <option value='356960210'>Sri Lanka</option>
+                    <option value='356960211'>Sudan</option>
+                    <option value='356960212'>Suriname</option>
+                    <option value='356960213'>Svalbard and Jan Mayen Islands</option>
+                    <option value='356960214'>Sweden</option>
+                    <option value='356960215'>Switzerland</option>
+                    <option value='356960216'>Syrian Arab Republic (Syria)</option>
+                    <option value='356960217'>Taiwan, Republic of China</option>
+                    <option value='356960218'>Tajikistan</option>
+                    <option value='356960219'>Tanzania, United Republic of</option>
+                    <option value='356960220'>Thailand</option>
+                    <option value='356960221'>Timor-Leste</option>
+                    <option value='356960222'>Togo</option>
+                    <option value='356960223'>Tokelau</option>
+                    <option value='356960224'>Tonga</option>
+                    <option value='356960225'>Trinidad and Tobago</option>
+                    <option value='356960226'>Tunisia</option>
+                    <option value='356960227'>Turkey</option>
+                    <option value='356960228'>Turkmenistan</option>
+                    <option value='356960229'>Turks and Caicos Islands</option>
+                    <option value='356960230'>Tuvalu</option>
+                    <option value='356960231'>Uganda</option>
+                    <option value='356960232'>Ukraine</option>
+                    <option value='356960233'>United Arab Emirates</option>
+                    <option value='356960234'>United Kingdom</option>
+                    <option value='356960235'>United States of America</option>
+                    <option value='356960236'>Uruguay</option>
+                    <option value='356960237'>US Minor Outlying Islands</option>
+                    <option value='356960238'>Uzbekistan</option>
+                    <option value='356960239'>Vanuatu</option>
+                    <option value='356960240'>Venezuela (Bolivarian Republic)</option>
+                    <option value='356960241'>Viet Nam</option>
+                    <option value='356960242'>Virgin Islands, US</option>
+                    <option value='356960243'>Wallis and Futuna Islands</option>
+                    <option value='356960244'>Western Sahara</option>
+                    <option value='356960245'>Yemen</option>
+                    <option value='356960246'>Zambia</option>
+                    <option value='356960247'>Zimbabwe</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_pleaseselectthejurisdictioninwhich</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_isthehostjurisdictionoftheexternalfund'>FM_Is the host jurisdiction of the External Fund  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_isthehostjurisdictionoftheexternalfund' name='cr5f7_isthehostjurisdictionoftheexternalfund'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_isthehostjurisdictionoftheexternalfund</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_willtheexternalfundbeopentoretailinvestors'>FM_Will the External Fund be open to retail  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_willtheexternalfundbeopentoretailinvestors' name='cr5f7_willtheexternalfundbeopentoretailinvestors'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_willtheexternalfundbeopentoretailinvestors</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_istheexternalfundregulated'>FM_Is the External Fund regulated?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_istheexternalfundregulated' name='cr5f7_istheexternalfundregulated'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_istheexternalfundregulated</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_external_fund_has_adequate_systems_and_controls'>fm_external_fund_has_adequate_systems_and_controls  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_external_fund_has_adequate_systems_and_controls' name='dfsa_fm_external_fund_has_adequate_systems_and_controls'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_external_fund_has_adequate_systems_and_controls</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_external_fund_conflicts_resolved_to_dfsa_satisf'>fm_external_fund_conflicts_resolved_to_dfsa_satisf  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_external_fund_conflicts_resolved_to_dfsa_satisf' name='dfsa_fm_external_fund_conflicts_resolved_to_dfsa_satisf'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_external_fund_conflicts_resolved_to_dfsa_satisf</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_fm_external_fund_complies_with_cir_disclosure_reqs'>fm_external_fund_complies_with_cir_disclosure_reqs  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_fm_external_fund_complies_with_cir_disclosure_reqs' name='dfsa_fm_external_fund_complies_with_cir_disclosure_reqs'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_fm_external_fund_complies_with_cir_disclosure_reqs</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr_21'>Data Sync - GR 2.1 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr_21' name='dfsa_datasyncgr_21'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr_21</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr23visibility'>Data Sync - GR 2.3 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr23visibility' name='dfsa_datasyncgr23visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr23visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr24visibility'>Data Sync - GR 2.4 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr24visibility' name='dfsa_datasyncgr24visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr24visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr25visibility'>Data Sync - GR 2.5 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr25visibility' name='dfsa_datasyncgr25visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr25visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr26visibility'>Data Sync - GR 2.6 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr26visibility' name='dfsa_datasyncgr26visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr26visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr27visibility'>Data Sync - GR 2.7 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr27visibility' name='dfsa_datasyncgr27visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr27visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr210visibility'>Data Sync - GR 2.10 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr210visibility' name='dfsa_datasyncgr210visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr210visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr211visibility'>Data Sync - GR 2.11 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr211visibility' name='dfsa_datasyncgr211visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr211visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr213visibility'>Data Sync - GR 2.13 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr213visibility' name='dfsa_datasyncgr213visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr213visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214visibility'>Data Sync - GR 2.14 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr214visibility' name='dfsa_datasyncgr214visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

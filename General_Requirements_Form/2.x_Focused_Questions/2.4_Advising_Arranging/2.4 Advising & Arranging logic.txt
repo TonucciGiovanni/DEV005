@@ -1,0 +1,1000 @@
+$(document).ready(function () {
+  //    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span> <br><span class='stepnumber'>(3/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+  $("table[data-name='title_introduction']").before(
+    "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>"
+  );
+    // strengthen hde of this nested logic..
+  $('#cr5f7_pleasenotebelowandbeginbyquotingthequestio').closest('tr').css('display', 'none');
+
+
+  onChangeEventQ110();
+  $('#cr5f7_pleasereviewthetablebelowandticktherelevan').on(
+    'change',
+    onChangeEventQ110
+  );
+
+  onChangeEventQ123();
+  $('#cr5f7_willyoumarketproductsdevelopedbyotherprovid').on(
+    'change',
+    onChangeEventQ123
+  );
+
+  onChangeEventQ124();
+  $('#cr5f7_willyoudevelopyourownproductstomarkettocl').on(
+    'change',
+    onChangeEventQ124
+  );
+
+  onChangeEventQ125();
+  $('#cr5f7_willtheapplicantfirmmarketcreditfunds').on(
+    'change',
+    onChangeEventQ125
+  );
+
+  onChangeEventQ126();
+  $('#dfsa_aa_doyouhaveanyadditionalcommentstomakeon').on(
+    'change',
+    onChangeEventQ126
+  );
+
+  onChangeEventQ127();
+  $('#cr5f7_doestheapplicantfirmintendtoprepareand').on(
+    'change',
+    onChangeEventQ127
+  );
+
+  onChangeEventQ129();
+  $('#cr5f7_willyoudevelopyourownproductstomarkettocl').on(
+    'change',
+    onChangeEventQ129
+  );
+  $('#dfsa_ana_explanation_arrangingdealsininvestments').attr(
+    'placeholder',
+    'Please provide an explanation of the other services that are proposed under Arranging Deals in Investments.'
+  );
+  $('#cr5f7_pleaseprovidefurtherdetailsinrelationtoorig').attr(
+    'placeholder',
+    'Please provide further details in relation to origination of the products?'
+  );
+  $('#cr5f7_pleasenotebelowandbeginbyquotingthequestio').attr(
+    'placeholder',
+    'Please note below and begin by quoting the question number'
+  );
+  $('#cr5f7_proposedbusiness').attr(
+    'placeholder',
+    'Map the proposed business model against the Financial Services activities selected and the type of products and/or services the applicant proposes to offer.'
+  );
+  $('#cr5f7_pleaseprovideanexplanationofotherservices').attr(
+    'placeholder',
+    'Please provide an Explanation'
+  );
+  $('#cr5f7_platformproductinclusions').attr(
+    'placeholder',
+    'Please provide an Explanation'
+  );
+  $('#cr5f7_provideanexplanation').attr(
+    'placeholder',
+    "How will the applicant ensure that its online investment platform does not offer any product that does not fall with the DFSA's regulatory regime?"
+  );
+  $('#cr5f7_pleasestatebelowthetradinghoursofthep').attr(
+    'placeholder',
+    'Please state below the trading hours of the platform and where they differ from the GCC, comment upon how this mismatch will be managed for GCC clients.'
+  );
+  $('#dfsa_aa_pleasespecify').attr('placeholder', 'Please specify.');
+});
+
+function onChangeEventQ110() {
+  var q15Value = $('#cr5f7_pleasereviewthetablebelowandticktherelevan')
+    .find("input[type='radio']:checked")
+    .val();
+  if (q15Value == 612320002) {
+    $('#cr5f7_pleaseprovideanexplanationofotherservices').closest('tr').show();
+    $('label[for="cr5f7_pleaseprovideanexplanationofotherservices"]')
+      .parent()
+      .show();
+  } else {
+    $('#cr5f7_pleaseprovideanexplanationofotherservices').closest('tr').hide();
+    $('label[for="cr5f7_pleaseprovideanexplanationofotherservices"]')
+      .parent()
+      .hide();
+  }
+}
+
+// Structured Products logic
+$(document).ready(function () {
+  // Check on page load
+  toggleStructuredOthersProductRows();
+  toggleStructuredownProductRows();
+
+  // Add event listener to the overall parent element (the radio button group)
+  $('#cr5f7_structuredproducts').on('change', function () {
+    toggleStructuredownProductRows();
+  });
+  // Add event listener to the overall parent element (the radio button group)
+  $('#cr5f7_willyoumarketproductsdevelopedbyotherprovid').on(
+    'change',
+    function () {
+      toggleStructuredOthersProductRows();
+    }
+  );
+
+  // Ensure the page loads correctly based on saved state:
+  // If "Yes" or "No" was selected before the user saved, it should show/hide the correct rows
+  // $(window).on('load', function() {
+  //     toggleStructuredownProductRows();  // Check the initial state for the product development question
+  //     toggleStructuredOthersProductRows();   // Check the initial state for marketing products question
+  // });
+
+  // Function to show/hide the rows based on the "Yes/No" selection for own Prods.
+  function toggleStructuredownProductRows() {
+    // Check if the "Yes" radio button (value = 1) is checked
+    var isYesSelected = $('#cr5f7_structuredproducts_1').prop('checked');
+
+    // If the user selected "Yes" (isYesSelected = true)
+    if (isYesSelected) {
+      // Show the rows for the "Yes" selection
+      $('tr').has('#cr5f7_pleaseprovidefurtherdetailsinrelationtoorig').show();
+      $('tr').has('#dfsa_aa_pleaseticktoconfirmthattheapplicantfirm').show();
+      $('tr').has('#cr5f7_willyoumarketproductsdevelopedbyotherprovid').hide();
+      $('tr').has('#dfsa_aa_theproposedactivitiesmeetthedfsasdefini2').hide();
+      $('tr').has('#dfsa_appropriatesuitabilityassessmentsandduedilige').hide();
+      $('tr').has('#dfsa_aa_thestaffwillhavetherelevantknowledgeand').hide();
+    }
+    // If the user selected "No" (isYesSelected = false)
+    else {
+      // Hide the rows for the "No" selection
+      $('tr').has('#cr5f7_pleaseprovidefurtherdetailsinrelationtoorig').hide();
+      $('tr').has('#dfsa_aa_pleaseticktoconfirmthattheapplicantfirm').hide();
+      $('tr').has('#cr5f7_willyoumarketproductsdevelopedbyotherprovid').show();
+
+      // Also check and update the state of "Will you market products developed by others?"
+      toggleStructuredOthersProductRows();
+    }
+  }
+
+  // Function to show/hide the rows based on the "Yes/No" selection for Other Prods
+  function toggleStructuredOthersProductRows() {
+    // Check if the "Yes" radio button (value = 1) is checked
+    var isYesSelected = $(
+      '#cr5f7_willyoumarketproductsdevelopedbyotherprovid_1'
+    ).prop('checked');
+
+    // If the user selected "Yes" (isYesSelected = true)
+    if (isYesSelected) {
+      // Show the rows for the "Yes" selection
+      $('tr').has('#dfsa_aa_theproposedactivitiesmeetthedfsasdefini2').show();
+      $('tr').has('#dfsa_appropriatesuitabilityassessmentsandduedilige').show();
+      $('tr').has('#dfsa_aa_thestaffwillhavetherelevantknowledgeand').show();
+    }
+    // If the user selected "No" (isYesSelected = false)
+    else {
+      // Hide the rows for the "No" selection
+      $('tr').has('#dfsa_aa_theproposedactivitiesmeetthedfsasdefini2').hide();
+      $('tr').has('#dfsa_appropriatesuitabilityassessmentsandduedilige').hide();
+      $('tr').has('#dfsa_aa_thestaffwillhavetherelevantknowledgeand').hide();
+    }
+  }
+});
+
+function onChangeEventQ123() {
+  var varChangeQ117 = $('#cr5f7_willyoumarketproductsdevelopedbyotherprovid')
+    .find("input[type='radio']:checked")
+    .val();
+  if (varChangeQ117 === '1') {
+    $('tr').has('#dfsa_aa_theproposedactivitiesmeetthedfsasdefini2').show();
+    $('tr').has('#dfsa_appropriatesuitabilityassessmentsandduedilige').show();
+    $('tr').has('#dfsa_aa_thestaffwillhavetherelevantknowledgeand').show();
+  } else {
+    $('tr').has('#dfsa_aa_theproposedactivitiesmeetthedfsasdefini2').hide();
+    $('tr').has('#dfsa_appropriatesuitabilityassessmentsandduedilige').hide();
+    $('tr').has('#dfsa_aa_thestaffwillhavetherelevantknowledgeand').hide();
+  }
+}
+// in this function insisting on string comparison..
+function onChangeEventQ124() {
+  var varChangeQ116 = $('#cr5f7_willyoudevelopyourownproductstomarkettocl')
+    .find("input[type='radio']:checked")
+    .val();
+  if (varChangeQ116 === '1') {
+    $('tr').has('#cr5f7_willtheapplicantfirmmarketgroupfunds').show();
+    $('tr').has('#dfsa_pleaseselectthefundsyouwillmarket').show();
+    $('tr').has('#cr5f7_willtheapplicantfirmmarketcreditfunds').show();
+    $('tr').has('#Subgrid_new_1').show();
+    $('tr').has('#dfsa_aa_pleaseensurethatthefundsprospectusinclud').show();
+    // $('tr').has('#dfsa_aa_doyouhaveanyadditionalcommentstomakeon').show();
+    $('tr').has('#dfsa_pleaseuploadsupportingdocument').show();
+    $('tr').has('#cr5f7_pleasenotebelowandbeginbyquotingthequestio').show();
+  } else {
+    $('tr').has('#cr5f7_willtheapplicantfirmmarketgroupfunds').hide();
+    $('tr').has('#dfsa_pleaseselectthefundsyouwillmarket').hide();
+    $('tr').has('#cr5f7_willtheapplicantfirmmarketcreditfunds').hide();
+    $('tr').has('#Subgrid_new_1').hide();
+    $('tr').has('#dfsa_aa_pleaseensurethatthefundsprospectusinclud').hide();
+    // $('tr').has('#dfsa_aa_doyouhaveanyadditionalcommentstomakeon').hide();
+    $('tr').has('#dfsa_pleaseuploadsupportingdocument').hide();
+    $('tr').has('#cr5f7_pleasenotebelowandbeginbyquotingthequestio').hide();
+  }
+}
+
+function onChangeEventQ125() {
+  var varChangeQ116 = $('#cr5f7_willtheapplicantfirmmarketcreditfunds')
+    .find("input[type='radio']:checked")
+    .val();
+
+  if (varChangeQ116 === '1') {
+    $('tr').has('#dfsa_aa_pleaseensurethatthefundsprospectusinclud').show();
+  } else {
+    $('tr').has('#dfsa_aa_pleaseensurethatthefundsprospectusinclud').hide();
+  }
+}
+
+function onChangeEventQ126() {
+  // get the selected radio value as a string
+  var varChangeQ116 = $('#dfsa_aa_doyouhaveanyadditionalcommentstomakeon')
+    .find("input[type='radio']:checked")
+    .val();
+
+  // If your "Yes" radio has value "1", compare to the string '1'
+  if (varChangeQ116 === '1') {
+    $('#cr5f7_pleasenotebelowandbeginbyquotingthequestio').closest('tr').show();
+  } else {
+    $('#cr5f7_pleasenotebelowandbeginbyquotingthequestio').closest('tr').hide();
+  }
+}
+
+function onChangeEventQ127() {
+  var varChangeQ116 = $('#cr5f7_doestheapplicantfirmintendtoprepareand')
+    .find("input[type='radio']:checked")
+    .val();
+
+  if (varChangeQ116 === '1') {
+    // Use strict equality and string comparison
+    $('tr').has('#dfsa_aa_pleaseticktoconfirmthattheapplicanthasp').show();
+  } else {
+    $('tr').has('#dfsa_aa_pleaseticktoconfirmthattheapplicanthasp').hide();
+  }
+}
+
+// Logic in LTI section
+$(document).ready(function () {
+  // Call on page dfsa_aa_whowilldevelopproductsthatwillbeoffered
+  toggleProductsOtherRow();
+
+  // Attach change listener to the multi-select container
+  $('#dfsa_aa_whichofthefollowingproductswillbeprovide_Container').on(
+    'change',
+    function () {
+      toggleProductsOtherRow();
+    }
+  );
+
+  // Function to toggle the visibility
+  function toggleProductsOtherRow() {
+    var isOtherSelected = false;
+
+    // Check all checkboxes inside the new container
+    $(
+      '#dfsa_aa_whichofthefollowingproductswillbeprovide_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked') && $(this).val() === '612320005') {
+        isOtherSelected = true;
+      }
+    });
+
+    // Show or hide the relevant <tr>
+    if (isOtherSelected) {
+      $('tr').has('#dfsa_aa_pleasespecify').show();
+    } else {
+      $('tr').has('#dfsa_aa_pleasespecify').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  // Call on page load
+  toggleFundsRow();
+
+  // Attach change listener to the multi-select container
+  $('#dfsa_pleaseselectthefundsyouwillmarket_Container').on(
+    'change',
+    function () {
+      toggleFundsRow();
+    }
+  );
+
+  // Function to toggle the visibility
+  function toggleFundsRow() {
+    var isOtherSelected = false;
+
+    // Check all checkboxes inside the new container
+    $(
+      '#dfsa_pleaseselectthefundsyouwillmarket_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked') && $(this).val() === '612320000') {
+        isOtherSelected = true;
+      }
+    });
+    // Show or hide the relevant <tr>
+    if (isOtherSelected) {
+      $('tr').has('#dfsa_aa_hemarketedforeignfundscomplywiththedfsa').show();
+      $('tr').has('#dfsa_aa_crossborderrequirementsinrespectofthemar').show();
+    } else {
+      $('tr').has('#dfsa_aa_hemarketedforeignfundscomplywiththedfsa').hide();
+      $('tr').has('#dfsa_aa_crossborderrequirementsinrespectofthemar').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  // Initially check if the options are selected on page load and show/hide rows accordingly
+  toggleRelevantServicesRows2();
+  // Initially check if the options are selected on page load and show/hide rows accordingly
+  toggleAdvisingOnFinancialProductsRow();
+  toggleArrangingDealsInInvestmentsRow();
+
+  // Listen for changes in the multi-select control
+  $('#dfsa_aa_advisingonfinancialproducts_Container').on('change', function () {
+    toggleRelevantServicesRows2();
+    toggleAdvisingOnFinancialProductsRow();
+  });
+  // Listen for changes in the multi-select control
+  $('#dfsa_aa_arrangingdealsininvestments_Container').on('change', function () {
+    toggleRelevantServicesRows2();
+    toggleArrangingDealsInInvestmentsRow();
+  });
+
+  function toggleRelevantServicesRows2() {
+    var isInvestmentsIntoOtherProductsSelected = false;
+    var isCorporateFinanceAssignmentsSelected = false;
+    // var isOtherChosen = false;
+
+    $('tr').has('#dfsa_productsdevelopedinhousepleasedescribethe').hide();
+    $('tr').has('#dfsa_pleaseticktoconfirmaproductserviceselection').hide();
+    $('tr').has('#dfsa_aa_productsservicesdevelopedbyothersplease').hide();
+    $('tr').has('#dfsa_pleaseticktoconfirmaproductservice').hide();
+    $('tr').has('#cr5f7_corporatefinanceactivities').hide();
+
+    $(
+      '#dfsa_aa_advisingonfinancialproducts_Container input[type="checkbox"], #dfsa_aa_arrangingdealsininvestments_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked')) {
+        console.log('Value: ', $(this).val());
+        if ($(this).val() === '356960001') {
+          isInvestmentsIntoOtherProductsSelected = true;
+        }
+
+        if ($(this).val() === '356960002') {
+          isCorporateFinanceAssignmentsSelected = true;
+        }
+      }
+    });
+
+    if (isInvestmentsIntoOtherProductsSelected) {
+      $('tr').has('#dfsa_aa_whowilldevelopproductsthatwillbeoffered').show();
+      // $('tr').has('#dfsa_aa_pleaseselectwhichofthefollowingcorporate').hide();
+    } else {
+      $('tr').has('#dfsa_aa_whowilldevelopproductsthatwillbeoffered').hide();
+    }
+
+    if (isCorporateFinanceAssignmentsSelected) {
+      // $('tr').has('#dfsa_aa_whowilldevelopproductsthatwillbeoffered').hide();
+      $('tr').has('#dfsa_aa_pleaseselectwhichofthefollowingcorporate').show();
+    } else {
+      $('tr').has('#dfsa_aa_pleaseselectwhichofthefollowingcorporate').hide();
+      $('tr').has('#dfsa_aa_provideanexplanationoftheothercoporatefi').hide();
+    }
+  }
+
+  // Function to toggle visibility of the "Advising on financial products" row based on the selected "Other" option
+  function toggleAdvisingOnFinancialProductsRow() {
+    // Check if "Other" (356960003) is selected in "Advising on financial products"
+    var isOtherSelected = false;
+
+    $(
+      '#dfsa_aa_advisingonfinancialproducts_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked') && $(this).val() === '356960003') {
+        isOtherSelected = true; // "Other" is selected
+      }
+    });
+
+    // Show/hide the row with id "dfsa_ana_explanation_advisingonfinancialproducts"
+    if (isOtherSelected) {
+      $('tr').has('#dfsa_ana_explanation_advisingonfinancialproducts').show(); // Show the row for "Other"
+    } else {
+      $('tr').has('#dfsa_ana_explanation_advisingonfinancialproducts').hide(); // Hide the row for "Other"
+    }
+  }
+
+  // Function to toggle visibility of the "Arranging deals in investments" row based on the selected "Other" option
+  function toggleArrangingDealsInInvestmentsRow() {
+    // Check if "Other" (356960003) is selected in "Arranging deals in investments"
+    var isOtherSelected = false;
+
+    $(
+      '#dfsa_aa_arrangingdealsininvestments_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked') && $(this).val() === '356960003') {
+        isOtherSelected = true; // "Other" is selected
+      }
+    });
+
+    // Show/hide the row with id "dfsa_ana_explanation_arrangingdealsininvestments"
+    if (isOtherSelected) {
+      $('tr').has('#dfsa_ana_explanation_arrangingdealsininvestments').show(); // Show the row for "Other"
+    } else {
+      $('tr').has('#dfsa_ana_explanation_arrangingdealsininvestments').hide(); // Hide the row for "Other"
+    }
+  }
+});
+
+// Proposed Business section logic
+$(document).ready(function () {
+  // Initially check if the options are selected on page load and show/hide rows accordingly
+  toggleProductDevelopmentRows();
+
+  // Listen for changes in the multi-select control
+  $('#dfsa_aa_whowilldevelopproductsthatwillbeoffered_Container').on(
+    'change',
+    function () {
+      toggleProductDevelopmentRows();
+    }
+  );
+
+  // Function to toggle visibility of the rows based on the selected options
+  function toggleProductDevelopmentRows() {
+    // Check if "Developed in house" (first option) is selected
+    var isDevelopedInHouseSelected = false;
+    var isDevelopedByOthersSelected = false;
+
+    // Iterate over the checkboxes inside the container
+    $(
+      '#dfsa_aa_whowilldevelopproductsthatwillbeoffered_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked')) {
+        // Check for the first option: "Developed in house"
+        if ($(this).val() === '612320000') {
+          isDevelopedInHouseSelected = true;
+        }
+        // Check for the second option: "Developed by others"
+        if ($(this).val() === '612320001') {
+          isDevelopedByOthersSelected = true;
+        }
+      }
+    });
+
+    if (isDevelopedInHouseSelected) {
+      // Show rows specific to "Developed in house" if only the first option is selected
+      $('tr').has('#dfsa_productsdevelopedinhousepleasedescribethe').show();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductserviceselection').show();
+      $('tr').has('#dfsa_aa_productsservicesdevelopedbyothersplease').hide();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductservice').hide();
+    }
+
+    if (isDevelopedByOthersSelected) {
+      // Show rows specific to "Developed by others" if only the second option is selected
+      $('tr').has('#dfsa_productsdevelopedinhousepleasedescribethe').hide();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductserviceselection').hide();
+      $('tr').has('#dfsa_aa_productsservicesdevelopedbyothersplease').show();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductservice').show();
+      $('tr').has('#cr5f7_corporatefinanceactivities').show();
+    }
+
+    // Show/hide the appropriate rows based on selections
+    if (isDevelopedInHouseSelected && isDevelopedByOthersSelected) {
+      // Show all four rows if both options are selected
+      $('tr').has('#dfsa_productsdevelopedinhousepleasedescribethe').show();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductserviceselection').show();
+      $('tr').has('#dfsa_aa_productsservicesdevelopedbyothersplease').show();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductservice').show();
+      $('tr').has('#cr5f7_corporatefinanceactivities').show();
+    } else {
+      // Hide all rows if neither option is selected
+      $('tr').has('#dfsa_productsdevelopedinhousepleasedescribethe').hide();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductserviceselection').hide();
+      $('tr').has('#dfsa_aa_productsservicesdevelopedbyothersplease').hide();
+      $('tr').has('#dfsa_pleaseticktoconfirmaproductservice').hide();
+      $('tr').has('#cr5f7_corporatefinanceactivities').hide();
+    }
+  }
+});
+
+$(document).ready(function () {
+  // Initially check if the "Other" option is selected on page load
+  toggleOtherCorporateFinanceExplanation();
+
+  // Listen for changes in the multi-select control for "dfsa_aa_pleaseselectwhichofthefollowingcorporate"
+  $('#dfsa_aa_pleaseselectwhichofthefollowingcorporate_Container').on(
+    'change',
+    function () {
+      toggleOtherCorporateFinanceExplanation();
+    }
+  );
+
+  function toggleOtherCorporateFinanceExplanation() {
+    var isOtherCorporateFinanceSelected = false;
+
+    // Iterate through the checkboxes in the "dfsa_aa_pleaseselectwhichofthefollowingcorporate" multi-select
+    $(
+      '#dfsa_aa_pleaseselectwhichofthefollowingcorporate_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked') && $(this).val() === '612320003') {
+        isOtherCorporateFinanceSelected = true;
+      }
+    });
+
+    // Show or hide the explanation row based on whether "Other" is selected
+    if (isOtherCorporateFinanceSelected) {
+      $('tr').has('#dfsa_aa_provideanexplanationoftheothercoporatefi').show();
+    } else {
+      $('tr').has('#dfsa_aa_provideanexplanationoftheothercoporatefi').hide();
+    }
+  }
+});
+
+
+// commented out to check the defiant text area quiz..
+
+// $(document).ready(function () {
+//   togglePleaseSpecif();
+
+//   $('#dfsa_aa_doyouhaveanyadditionalcommentstomakeon').change(function () {
+//     togglePleaseSpecif();
+//   });
+
+//   function togglePleaseSpecif() {
+//     var selectedValue = $('#dfsa_aa_doyouhaveanyadditionalcommentstomakeon')
+//       .find("input[type='radio']:checked")
+//       .val();
+//     var $pleaseSpecifyRow = $(
+//       '#cr5f7_pleasenotebelowandbeginbyquotingthequestio'
+//     ).closest('tr');
+//     var $pleaseSpecifyRow = $('#dfsa_pleaseuploadsupportingdocument').closest(
+//       'tr'
+//     );
+//     if (selectedValue === '1') {
+//       $pleaseSpecifyRow.show();
+//       $pleaseSpecifyRow.show();
+//     } else {
+//       $pleaseSpecifyRow.hide();
+//       $pleaseSpecifyRow.hide();
+//     }
+//   }
+// });
+
+function onChangeEventQ129() {
+  var varChangeQ116 = $(
+    '#cr5f7_willyoudevelopyourownproductstomarkettocl'
+  ).val();
+
+  if (varChangeQ116 === '1') {
+    $('tr')
+      .has('#dfsa_aa_pleaseensurethatthefundsprospectusinclud')
+      .closest('tr')
+      .show();
+  } else {
+    $('tr')
+      .has('#dfsa_aa_pleaseensurethatthefundsprospectusinclud')
+      .closest('tr')
+      .hide();
+  }
+}
+
+// Online Investment Platforms Section...not working on load for some reason
+$(document).ready(function () {
+  // Initial check on page load to show/hide the rows based on the current selection
+  toggleProductDevelopmentRowsOIPS();
+  toggleOnlineInvestmentPlatformRows();
+
+  // Listen for changes in the radio button selection and update the rows accordingly
+  $('#cr5f7_onlineinvestmentplatforms input[type="radio"]').on(
+    'change',
+    function () {
+      toggleOnlineInvestmentPlatformRows();
+    }
+  );
+
+  // Listen for changes in the checkboxes inside the container and update the rows accordingly
+  $('#dfsa_aa_doestheplatformincludeanyofthefollowing_Container').on(
+    'change',
+    function () {
+      toggleProductDevelopmentRowsOIPS();
+    }
+  );
+
+  // Function to show/hide the rows based on the "Yes/No" selection
+  function toggleOnlineInvestmentPlatformRows() {
+    // Check if the "Yes" radio button (value = 1) is checked
+    var isYesSelected = $('#cr5f7_onlineinvestmentplatforms_1').prop('checked');
+
+    // If the user selected "Yes" (isYesSelected = true)
+    if (isYesSelected) {
+      // Show the rows for the "Yes" selection
+      $('tr').has('#dfsa_aa_pleaseconfirmthattheapplicantwillonlyoff').show();
+      $('tr').has('#dfsa_aa_doestheplatformincludeanyofthefollowing').show();
+      $('tr').has('#dfsa_aa_pleaseconfirmthattheonlineinvestmentpla').show();
+      $('tr').has('#cr5f7_pleasestatebelowthetradinghoursofthep').show();
+
+      toggleProductDevelopmentRowsOIPS();
+    }
+    // If the user selected "No" (isYesSelected = false)
+    else {
+      // Hide the rows for the "No" selection
+      $('tr').has('#dfsa_aa_pleaseconfirmthattheapplicantwillonlyoff').hide();
+      $('tr').has('#dfsa_aa_doestheplatformincludeanyofthefollowing').hide();
+      $('tr').has('#cr5f7_platformproductinclusions').hide();
+      $('tr').has('#cr5f7_provideanexplanation').hide();
+      $('tr').has('#dfsa_aa_pleaseconfirmthattheonlineinvestmentpla').hide();
+      $('tr').has('#cr5f7_pleasestatebelowthetradinghoursofthep').hide();
+    }
+  }
+
+  // Function to show/hide product development rows based on checkbox selection
+  function toggleProductDevelopmentRowsOIPS() {
+    var isotherSelectedOIPS = false;
+    var isoption1_4Selected = false;
+
+    // Check the state of checkboxes inside the container
+    $(
+      '#dfsa_aa_doestheplatformincludeanyofthefollowing_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked')) {
+        if ($(this).val() === '612320004') {
+          isotherSelectedOIPS = true;
+        }
+        if (
+          $(this).val() === '612320000' ||
+          '612320001' ||
+          '612320002' ||
+          '612320003'
+        ) {
+          isoption1_4Selected = true;
+        }
+      }
+    });
+
+    // Show/hide rows based on the checkbox selections
+    if (isotherSelectedOIPS) {
+      $('tr').has('#cr5f7_platformproductinclusions').show();
+      $('tr').has('#cr5f7_provideanexplanation').show();
+    } else if (isoption1_4Selected) {
+      $('tr').has('#cr5f7_provideanexplanation').show();
+      $('tr').has('#cr5f7_platformproductinclusions').hide();
+    } else {
+      $('tr').has('#cr5f7_platformproductinclusions').hide();
+      $('tr').has('#cr5f7_provideanexplanation').hide();
+    }
+  }
+});
+
+// Cross-step Conditional logic based on selection in step 1.3 permission
+$(document).ready(function () {
+  var entityId = getQueryParam('id'); // Get record ID from URL
+
+  if (!entityId) {
+    // Optionally, you might want to hide all conditional sections by default here
+    // if no ID is present, or show a message.
+    $("fieldset[aria-label='Long Term Insurance']").hide();
+    $("fieldset[aria-label='Structured Products']").hide();
+    $("fieldset[aria-label='Units']").hide();
+    $('tr').has('#dfsa_aa_advisingonfinancialproducts').hide();
+    $('tr').has('#dfsa_aa_arrangingdealsininvestments').hide();
+    return;
+  }
+
+  // Define all columns needed across all UI update functions
+  var allColumnsToSelect = [
+    'dfsa_3_financialservicesbusinesssectors', // Sectors
+    'dfsa_3_banking_advisingonfinancialproducts', // FSA2 (Advising)
+    'dfsa_3_banking_arrangingdealsininvestments', // FSA5 (Arranging Deals - used in Structured Products, Units)
+  ].join(',');
+
+  var fetchUrl =
+    '/_api/dfsa_general_requirements_fomrs(' +
+    entityId +
+    ')?$select=' +
+    allColumnsToSelect;
+
+  safeAjax({
+    type: 'GET',
+    url: fetchUrl,
+    contentType: 'application/json',
+    dataType: 'json',
+    success: function (data) {
+      if (data) {
+        for (var key in data) {
+          console.log(`${key}: "${data[key]}"`);
+        }
+        // Call individual UI update functions, passing the fetched data
+        updateLongTermInsuranceSectionUI(data);
+        updateStructuredProductsSectionUI(data);
+        updateUnitsSectionUI(data);
+        updateProposedBusinessQUI(data);
+      } else {
+        console.warn(
+          'Received empty data object from main API call for entity ID ' +
+            entityId +
+            '.'
+        );
+        // Optionally, hide all sections if data is empty/null
+        $("fieldset[aria-label='Long Term Insurance']").hide();
+        $("fieldset[aria-label='Structured Products']").hide();
+        $("fieldset[aria-label='Units']").hide();
+        $('tr').has('#dfsa_aa_advisingonfinancialproducts').hide();
+        $('tr').has('#dfsa_aa_arrangingdealsininvestments').hide();
+      }
+    },
+    error: function (xhr, textStatus, errorThrown) {
+      console.error(
+        'Fatal Error fetching main data for entity ID ' + entityId + ':',
+        {
+          status: textStatus,
+          error: errorThrown,
+          response: xhr ? xhr.responseText : 'N/A',
+        }
+      );
+      // Consider hiding all conditional sections or showing an error message to the user
+      $("fieldset[aria-label='Long Term Insurance']").hide();
+      $("fieldset[aria-label='Structured Products']").hide();
+      $("fieldset[aria-label='Units']").hide();
+      $('tr').has('#dfsa_aa_advisingonfinancialproducts').hide();
+      $('tr').has('#dfsa_aa_arrangingdealsininvestments').hide();
+    },
+  });
+});
+
+// Function to update the "Long Term Insurance" Fieldset visibility
+function updateLongTermInsuranceSectionUI(data) {
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa2ValueString = data['dfsa_3_banking_advisingonfinancialproducts']; // Field: Advising on financial products
+
+  var targetSectorValue = 356960000; // Specific sector value
+  var validFsa2ValuesForLongTerm = ['356960005']; // Specific 'Advising on financial products' value for Long Term Insurance
+
+  var isCorrectSector = sectorsValue === targetSectorValue;
+
+  // Ensure fsa2Value is not null/undefined before calling String() or includes()
+
+  var isFsa2Match = false; // Default to false
+  if (fsa2ValueString !== null && fsa2ValueString !== undefined) {
+    var selectedFsa2Values = String(fsa2ValueString).split(','); // Split the string into an array of selected values
+
+    // Check if ANY of the selected values exist in our validFsa5CustodyValuesForStructured array
+    isFsa2Match = selectedFsa2Values.some(function (selectedValue) {
+      return validFsa2ValuesForLongTerm.includes(selectedValue.trim()); // .trim() to remove potential spaces
+    });
+  }
+
+  var shouldShowFieldset = isCorrectSector && isFsa2Match;
+
+  var $fieldset = $("fieldset[aria-label='Long Term Insurance']"); // Ensure this aria-label EXACTLY matches your HTML
+
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateLongTermInsuranceSectionUI: Could not find fieldset with aria-label='Long Term Insurance'. Check selector."
+    );
+    return;
+  }
+
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+// Function to update the "Structured Products" Fieldset visibility
+function updateStructuredProductsSectionUI(data) {
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa2ValueString = data['dfsa_3_banking_advisingonfinancialproducts']; // Field: Advising on financial products
+  var fsa5ArrDealsValueString = data['dfsa_3_banking_arrangingdealsininvestments']; // Field: Arranging Deals (original string)
+
+  var targetSectorValue = 356960000;
+  var validFsa2ValuesForStructured = ['356960006'];
+  var validFsa5CustodyValuesForStructured = ['356960005']; 
+
+  var isCorrectSector = sectorsValue === targetSectorValue;
+
+  var isFsa2Match = false; // Default to false
+  if (fsa2ValueString !== null && fsa2ValueString !== undefined) {
+    var selectedFsa2Values = String(fsa2ValueString).split(','); // Split the string into an array of selected values
+
+    // Check if ANY of the selected values exist in our validFsa5CustodyValuesForStructured array
+    isFsa2Match = selectedFsa2Values.some(function (selectedValue) {
+      return validFsa2ValuesForStructured.includes(selectedValue.trim()); // .trim() to remove potential spaces
+    });
+  }
+
+  var isFsa5ArrDealsMatch = false; // Default to false
+  if (fsa5ArrDealsValueString !== null && fsa5ArrDealsValueString !== undefined) {
+    var selectedCustodyValues = String(fsa5ArrDealsValueString).split(','); // Split the string into an array of selected values
+
+    // Check if ANY of the selected values exist in our validFsa5CustodyValuesForStructured array
+    isFsa5ArrDealsMatch = selectedCustodyValues.some(function (selectedValue) {
+      return validFsa5CustodyValuesForStructured.includes(selectedValue.trim()); // .trim() to remove potential spaces
+    });
+  }
+
+  var shouldShowFieldset =
+    isCorrectSector && (isFsa2Match || isFsa5ArrDealsMatch);
+  // With the sample data:
+  // isCorrectSector = true
+  // fsa2Value is null, so isFsa2Match = false
+  // fsa5ArrDealsValueString contains "612320005", so the new isFsa5ArrDealsMatch will be true.
+  // shouldShowFieldset = true && (false || true) => true
+
+  var $fieldset = $("fieldset[aria-label='Structured Products']");
+
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateStructuredProductsSectionUI: Could not find fieldset with aria-label='Structured Products'. Check selector."
+    );
+    return;
+  }
+
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+// Function to update the "Units" Fieldset visibility
+function updateUnitsSectionUI(data) {
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa2ValueString = data['dfsa_3_banking_advisingonfinancialproducts']; // Field: Advising on financial products
+  var fsa5ArrDealsValueString = data['dfsa_3_banking_arrangingdealsininvestments']; // Field: Arranging Custody
+
+  var targetSectorValue = 356960000;
+  var validFsa2ValuesForUnits = ['356960007'];
+  var validFsa5CustodyValuesForUnits = ['356960006'];
+
+  var isCorrectSector = sectorsValue === targetSectorValue;
+
+  var isFsa2Match = false; // Default to false
+  if (fsa2ValueString !== null && fsa2ValueString !== undefined) {
+    var selectedFsa2Values = String(fsa2ValueString).split(','); // Split the string into an array of selected values
+
+    // Check if ANY of the selected values exist in our validFsa5CustodyValuesForStructured array
+    isFsa2Match = selectedFsa2Values.some(function (selectedValue) {
+      return validFsa2ValuesForUnits.includes(selectedValue.trim()); // .trim() to remove potential spaces
+    });
+  }
+
+  var isFsa5ArrDealsMatch = false; // Default to false
+  if (fsa5ArrDealsValueString !== null && fsa5ArrDealsValueString !== undefined) {
+    var selectedCustodyValues = String(fsa5ArrDealsValueString).split(','); // Split the string into an array of selected values
+
+    // Check if ANY of the selected values exist in our validFsa5CustodyValuesForStructured array
+    isFsa5ArrDealsMatch = selectedCustodyValues.some(function (selectedValue) {
+      return validFsa5CustodyValuesForUnits.includes(selectedValue.trim()); // .trim() to remove potential spaces
+    });
+  }
+
+  var shouldShowFieldset =
+    isCorrectSector && (isFsa2Match || isFsa5ArrDealsMatch);
+
+  var $fieldset = $("fieldset[aria-label='Units']"); // Ensure this aria-label EXACTLY matches your HTML
+
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateUnitsSectionUI: Could not find fieldset with aria-label='Units'. Check selector."
+    );
+    return;
+  }
+
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+// Function to update the "Advising on financial products" and "Arranging deals in investments" columns visibility
+function updateProposedBusinessQUI(data) {
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa2ValueString = data['dfsa_3_banking_advisingonfinancialproducts']; // Field: Advising on financial products
+  var fsaArrangingDealsValueString = data['dfsa_3_banking_arrangingdealsininvestments']; // Field: Arranging deals in investments
+
+  var targetSectorValue = 356960000;
+
+  var anyValidFsaArrangingDealsValue = [
+    '356960001',
+    '356960002',
+    '356960003',
+    '356960004',
+    '356960005',
+    '356960006',
+    '356960007',
+  ];
+
+  var isCorrectSector = sectorsValue === targetSectorValue;
+
+  console.log(`fsa2ValueString: ${fsa2ValueString}`);
+
+  var isFsa2Selected = false; // Default to false
+  var isFsaArrangingDealsSelected = false; // Default to false
+
+  // Commented out since isFsa2Selected evaluates to false somehow...
+  // if (fsa2ValueString !== null && fsa2ValueString !== undefined) {
+  //   var selectedFsa2Values = String(fsa2ValueString).split(','); // Split the string into an array of selected values
+
+  //   // Check if ANY of the selected values exist in our validFsa5CustodyValuesForStructured array
+  //   isFsa2Selected = selectedFsa2Values.some(function (selectedValue) {
+  //     return anyValidFsa2Value.includes(selectedValue.trim()); // .trim() to remove potential spaces
+  //   });
+  // }
+
+  if (fsa2ValueString !== null && fsa2ValueString !== undefined) {
+    isFsa2Selected = true;
+  }
+
+  if (
+    fsaArrangingDealsValueString !== null &&
+    fsaArrangingDealsValueString !== undefined
+  ) {
+    var selectedFsa5Values = String(fsaArrangingDealsValueString).split(','); // Split the string into an array of selected values
+
+    // Check if ANY of the selected values exist in our validFsa5CustodyValuesForStructured array
+    isFsaArrangingDealsSelected = selectedFsa5Values.some(function (
+      selectedValue
+    ) {
+      return anyValidFsaArrangingDealsValue.includes(selectedValue.trim()); // .trim() to remove potential spaces
+    });
+  }
+
+  if (isCorrectSector && isFsa2Selected) {
+    console.log('1');
+    $('tr').has('#dfsa_aa_advisingonfinancialproducts').show();
+  } else {
+    console.log('2');
+    $('tr').has('#dfsa_aa_advisingonfinancialproducts').hide();
+  }
+
+  if (isCorrectSector && isFsaArrangingDealsSelected) {
+    $('tr').has('#dfsa_aa_arrangingdealsininvestments').show();
+    console.log('3');
+  } else {
+    $('tr').has('#dfsa_aa_arrangingdealsininvestments').hide();
+    console.log('4');
+  }
+}
+
+// safeAjax function
+function safeAjax(ajaxOptions) {
+  var deferredAjax = $.Deferred();
+
+  shell
+    .getTokenDeferred()
+    .done(function (token) {
+      if (!ajaxOptions.headers) {
+        $.extend(ajaxOptions, {
+          headers: { __RequestVerificationToken: token },
+        });
+      } else {
+        ajaxOptions.headers['__RequestVerificationToken'] = token;
+      }
+
+      $.ajax(ajaxOptions)
+
+        .done(function (data, textStatus, jqXHR) {
+          validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+        })
+
+        .fail(deferredAjax.reject);
+    })
+    .fail(function () {
+      deferredAjax.rejectWith(this, arguments);
+    });
+
+  return deferredAjax.promise();
+}
+
+// Function to get query parameters from the URL
+
+function getQueryParam(param) {
+  var urlParams = new URLSearchParams(window.location.search);
+
+  return urlParams.get(param);
+}

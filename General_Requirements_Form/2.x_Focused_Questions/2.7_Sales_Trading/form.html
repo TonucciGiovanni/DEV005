@@ -1,0 +1,702 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.7 Sales and Trading - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.7 Sales and Trading <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> dfsa_sales_and_trading | <strong>Model-Driven Form:</strong> sale_and_Trading_Form</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_newcolumn' name='dfsa_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>dfsa_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>Introduction</strong></div>
+            <div class='section'><strong>Business Activities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_invesments_agent'>ST_Invesments_ Agent  </label>
+                <select class='field-input' id='dfsa_st_invesments_agent' name='dfsa_st_invesments_agent'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_invesments_agent</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_invesments_prexchangetradedsecuritiesexcha'>Dealing In Investments as Principal  </label>
+                <select class='field-input' id='dfsa_st_invesments_prexchangetradedsecuritiesexcha' name='dfsa_st_invesments_prexchangetradedsecuritiesexcha'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_invesments_prexchangetradedsecuritiesexcha</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_st_pleaseprovideappropriatetransactionflow3'>ST_ST_Please provide appropriate Transaction flow3  </label>
+                <input type='text' class='field-input' id='dfsa_st_st_pleaseprovideappropriatetransactionflow3' name='dfsa_st_st_pleaseprovideappropriatetransactionflow3' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_st_pleaseprovideappropriatetransactionflow3</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Exchange traded securities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_securities_agent_percentvolume'>ST_Securities_Agent_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_securities_agent_percentvolume' name='dfsa_st_securities_agent_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_securities_agent_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_securities_agent_expectedvalueusd'>ST_Securities_Agent_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_securities_agent_expectedvalueusd' name='dfsa_st_securities_agent_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_securities_agent_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_securities_principal_percentvolume'>ST_Securities_Principal_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_securities_principal_percentvolume' name='dfsa_st_securities_principal_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_securities_principal_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_securities_principal_expectedvalueusd'>ST_Securities_Principal_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_securities_principal_expectedvalueusd' name='dfsa_st_securities_principal_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_securities_principal_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_securities_tradingexchanges'>ST_Securities_TradingExchanges  </label>
+                <input type='text' class='field-input' id='dfsa_st_securities_tradingexchanges' name='dfsa_st_securities_tradingexchanges' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_securities_tradingexchanges</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Exchange traded derivatives</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_derivatives_agent_percentvolume'>ST_Derivatives_Agent_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_derivatives_agent_percentvolume' name='dfsa_st_derivatives_agent_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_derivatives_agent_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_derivatives_agent_expectedvalueusd'>ST_Derivatives_Agent_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_derivatives_agent_expectedvalueusd' name='dfsa_st_derivatives_agent_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_derivatives_agent_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_derivatives_principal_percentvolume'>ST_Derivatives_Principal_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_derivatives_principal_percentvolume' name='dfsa_st_derivatives_principal_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_derivatives_principal_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_derivatives_expected_value_principal'>ST_Derivatives_Expected_Value_Principal  </label>
+                <input type='number' class='field-input' id='dfsa_st_derivatives_expected_value_principal' name='dfsa_st_derivatives_expected_value_principal' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_derivatives_expected_value_principal</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_b2whichexchangeswilltradingtakeplace'>2B-2, Which exchanges will trading take place   </label>
+                <textarea class='field-input' id='dfsa_b2whichexchangeswilltradingtakeplace' name='dfsa_b2whichexchangeswilltradingtakeplace'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_b2whichexchangeswilltradingtakeplace</code> | Type: MemoType</div>
+            </div>
+            <div class='section'><strong>Over the Counter instruments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_otc_agent_percentvolume'>ST_OTC_Agent_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_otc_agent_percentvolume' name='dfsa_st_otc_agent_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_otc_agent_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_otc_agent_expectedvalueusd'>ST_OTC_Agent_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_otc_agent_expectedvalueusd' name='dfsa_st_otc_agent_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_otc_agent_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_otc_principal_percentvolume'>ST_OTC_Principal_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_otc_principal_percentvolume' name='dfsa_st_otc_principal_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_otc_principal_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_otc_principal_expectedvalueusd'>ST_OTC_Principal_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_otc_principal_expectedvalueusd' name='dfsa_st_otc_principal_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_otc_principal_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_salestrading_whichexchangeswilltradingtakepla'>Please provide an overview of the expected process  </label>
+                <input type='text' class='field-input' id='cr5f7_salestrading_whichexchangeswilltradingtakepla' name='cr5f7_salestrading_whichexchangeswilltradingtakepla' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_salestrading_whichexchangeswilltradingtakepla</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Restricted Speculative Investments</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_restricted_agent_percentvolume'>ST_Restricted_Agent_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_restricted_agent_percentvolume' name='dfsa_st_restricted_agent_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_restricted_agent_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_restricted_agent_expectedvalueusd'>ST_Restricted_Agent_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_restricted_agent_expectedvalueusd' name='dfsa_st_restricted_agent_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_restricted_agent_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_restricted_principal_percentvolume'>ST_Restricted_Principal_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_restricted_principal_percentvolume' name='dfsa_st_restricted_principal_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_restricted_principal_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_restricted_principal_expectedvalueusd'>ST_Restricted_Principal_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_restricted_principal_expectedvalueusd' name='dfsa_st_restricted_principal_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_restricted_principal_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_salestrading_pleaseprovideanoverviewoftheex'>SalesTrading_Please provide an overview of the ex  </label>
+                <input type='text' class='field-input' id='dfsa_salestrading_pleaseprovideanoverviewoftheex' name='dfsa_salestrading_pleaseprovideanoverviewoftheex' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_salestrading_pleaseprovideanoverviewoftheex</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_salestrading_pleasecommentbelowuponhowcobrul'>SalesTrading_Please comment below upon how COB Rul  </label>
+                <input type='text' class='field-input' id='cr5f7_salestrading_pleasecommentbelowuponhowcobrul' name='cr5f7_salestrading_pleasecommentbelowuponhowcobrul' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_salestrading_pleasecommentbelowuponhowcobrul</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_salestrading_fileupload55'>SalesTrading_file upload 55  </label>
+                <input type='text' class='field-input' id='cr5f7_salestrading_fileupload55' name='cr5f7_salestrading_fileupload55' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_salestrading_fileupload55</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Collective Investment Funds</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_collective_agent_percentvolume'>ST_Collective_Agent_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_collective_agent_percentvolume' name='dfsa_st_collective_agent_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_collective_agent_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_collective_agent_expectedvalueusd'>ST_Collective_Agent_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_collective_agent_expectedvalueusd' name='dfsa_st_collective_agent_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_collective_agent_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_collective_principal_percentvolume'>ST_Collective_Principal_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_collective_principal_percentvolume' name='dfsa_st_collective_principal_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_collective_principal_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_collective_principal_expectedvalueusd'>ST_Collective_Principal_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_collective_principal_expectedvalueusd' name='dfsa_st_collective_principal_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_collective_principal_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_salestrading_pleaseprovideanoverviewoftheexp'>SalesTrading_Please provide an overview of the exp  </label>
+                <input type='text' class='field-input' id='cr5f7_salestrading_pleaseprovideanoverviewoftheexp' name='cr5f7_salestrading_pleaseprovideanoverviewoftheexp' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_salestrading_pleaseprovideanoverviewoftheexp</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Other</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_other_agent_percentvolume'>ST_Other_Agent_PercentVolume  </label>
+                <input type='number' class='field-input' id='dfsa_st_other_agent_percentvolume' name='dfsa_st_other_agent_percentvolume' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_other_agent_percentvolume</code> | Type: IntegerType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_other_agent_expectedvalueusd'>ST_Other_Agent_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_other_agent_expectedvalueusd' name='dfsa_st_other_agent_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_other_agent_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_derivatives_principal_expectedvalueusd'>ST_Other_Principal_ExpectedValueUSD  </label>
+                <input type='number' class='field-input' id='dfsa_st_derivatives_principal_expectedvalueusd' name='dfsa_st_derivatives_principal_expectedvalueusd' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_derivatives_principal_expectedvalueusd</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_other_expectedvalueusdprincipal'>ST_Other_Expected value USD$ (Principal)  </label>
+                <input type='number' class='field-input' id='dfsa_st_other_expectedvalueusdprincipal' name='dfsa_st_other_expectedvalueusdprincipal' />
+                <div class='metadata-info'>Attribute: <code>dfsa_st_other_expectedvalueusdprincipal</code> | Type: MoneyType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_salestrading_pleaseprovideanoverview'>SalesTrading_Please provide an overview:  </label>
+                <input type='text' class='field-input' id='cr5f7_salestrading_pleaseprovideanoverview' name='cr5f7_salestrading_pleaseprovideanoverview' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_salestrading_pleaseprovideanoverview</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Policies and Procedures</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseticktoconfirmthatpoliciesandproced'>ST_Please tick to confirm that policies and proced <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_pleaseticktoconfirmthatpoliciesandproced' name='dfsa_st_pleaseticktoconfirmthatpoliciesandproced'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseticktoconfirmthatpoliciesandproced</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_doesthefirmintendtoprepareandpubishinves'>Does the firm intend to prepare and  pub;ish inves <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_doesthefirmintendtoprepareandpubishinves' name='dfsa_doesthefirmintendtoprepareandpubishinves'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_doesthefirmintendtoprepareandpubishinves</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseticktoconfirmthattheapplicantspol'>ST_Please tick to confirm that the applicant’s pol  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_pleaseticktoconfirmthattheapplicantspol' name='dfsa_st_pleaseticktoconfirmthattheapplicantspol'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseticktoconfirmthattheapplicantspol</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_33doesthefirmintendtoaggregateorders'> 3-3. Does the firm intend to aggregate orders  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_33doesthefirmintendtoaggregateorders' name='dfsa_33doesthefirmintendtoaggregateorders'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_33doesthefirmintendtoaggregateorders</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseticktoconfirmthattheapplicantsp2'>ST_Please tick to confirm that the applicant’s p2  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_pleaseticktoconfirmthattheapplicantsp2' name='dfsa_st_pleaseticktoconfirmthattheapplicantsp2'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseticktoconfirmthattheapplicantsp2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseticktoconfirmthattheapplicantsp3'>ST_Please tick to confirm that the applicant’s p3 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_pleaseticktoconfirmthattheapplicantsp3' name='dfsa_st_pleaseticktoconfirmthattheapplicantsp3'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseticktoconfirmthattheapplicantsp3</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Margin Finance</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_1willyoubeprovidingmarginfinance'>4-1. Will you be providing Margin Finance? <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_1willyoubeprovidingmarginfinance' name='dfsa_1willyoubeprovidingmarginfinance'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_1willyoubeprovidingmarginfinance</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseticktoconfirmthattheapplicantsmar'>ST_Please tick to confirm that the applicant’s mar  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_pleaseticktoconfirmthattheapplicantsmar' name='dfsa_st_pleaseticktoconfirmthattheapplicantsmar'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseticktoconfirmthattheapplicantsmar</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_typesofcollateral'>ST_Types of Collateral  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_typesofcollateral' name='dfsa_st_typesofcollateral'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_typesofcollateral</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_confirmcriteriaforgrantingmarginfinancear'>ST_Confirm Criteria for Granting Margin Finance ar  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_confirmcriteriaforgrantingmarginfinancear' name='dfsa_st_confirmcriteriaforgrantingmarginfinancear'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_confirmcriteriaforgrantingmarginfinancear</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_confirmrateofinterestisaddressedinmargin'>ST_Confirm Rate of Interest is addressed in Margin  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_confirmrateofinterestisaddressedinmargin' name='dfsa_st_confirmrateofinterestisaddressedinmargin'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_confirmrateofinterestisaddressedinmargin</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_proceduresforcomputingmarginshortfallsmak'>ST_Procedures for computing margin shortfalls, mak  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_proceduresforcomputingmarginshortfallsmak' name='dfsa_st_proceduresforcomputingmarginshortfallsmak'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_proceduresforcomputingmarginshortfallsmak</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_personnelresponsibleforcomputingmarginshor'>ST_Personnel responsible for computing margin shor  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_personnelresponsibleforcomputingmarginshor' name='dfsa_st_personnelresponsibleforcomputingmarginshor'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_personnelresponsibleforcomputingmarginshor</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_dateoflastreviewandfrequencyofreviews'>Date of last review and frequency of reviews  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_dateoflastreviewandfrequencyofreviews' name='dfsa_dateoflastreviewandfrequencyofreviews'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_dateoflastreviewandfrequencyofreviews</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Trade Monitoring</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_2whowillberesponsiblefortrademonitoring'>Name: <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_2whowillberesponsiblefortrademonitoring' name='dfsa_2whowillberesponsiblefortrademonitoring' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_2whowillberesponsiblefortrademonitoring</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_salestrading_position'>SalesTrading_Position <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='cr5f7_salestrading_position' name='cr5f7_salestrading_position' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>cr5f7_salestrading_position</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseticktoconfirmthattheapplicantsp5'>ST_Please tick to confirm that the applicant’s p5 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_pleaseticktoconfirmthattheapplicantsp5' name='dfsa_st_pleaseticktoconfirmthattheapplicantsp5'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseticktoconfirmthattheapplicantsp5</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_whatfrequencyaretradingbookpositionsvalue'>ST_What frequency are trading book positions value <span class='required'>*</span> <span class='options-count'>(6 options)</span></label>
+                <select class='field-input' id='dfsa_st_whatfrequencyaretradingbookpositionsvalue' name='dfsa_st_whatfrequencyaretradingbookpositionsvalue'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Daily</option>
+                    <option value='356960001'>Weekly</option>
+                    <option value='356960002'>Monthly</option>
+                    <option value='356960003'>Quarterly</option>
+                    <option value='356960005'>Other</option>
+                    <option value='356960004'>Not applicable</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_whatfrequencyaretradingbookpositionsvalue</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseexplainwhythisfrequencyisappropriat'>ST_Please explain why this frequency is appropriat  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseexplainwhythisfrequencyisappropriat' name='dfsa_st_pleaseexplainwhythisfrequencyisappropriat'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseexplainwhythisfrequencyisappropriat</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q2'>ST_Please provide an explanation_Q2  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q2' name='dfsa_st_pleaseprovideanexplanation_q2'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q2</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_arethevaluationmethodologiessubjecttoover'>ST_Are the valuation methodologies subject to over <span class='required'>*</span> <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_st_arethevaluationmethodologiessubjecttoover' name='dfsa_st_arethevaluationmethodologiessubjecttoover'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Yes</option>
+                    <option value='356960001'>No</option>
+                    <option value='356960002'>Not applicable</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_arethevaluationmethodologiessubjecttoover</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q5'>ST_Please provide an explanation_Q5  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q5' name='dfsa_st_pleaseprovideanexplanation_q5'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q5</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthaveappropriatecontrols2'>ST_Will the applicant have appropriate controls2 <span class='required'>*</span> <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthaveappropriatecontrols2' name='dfsa_st_willtheapplicanthaveappropriatecontrols2'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Yes</option>
+                    <option value='356960001'>No</option>
+                    <option value='356960002'>Not applicable  </option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthaveappropriatecontrols2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanationifanswered_q7'>ST_Please provide an explanation if answered_Q7  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanationifanswered_q7' name='dfsa_st_pleaseprovideanexplanationifanswered_q7'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanationifanswered_q7</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthaveprocessesinplacetoe'>ST_Will the applicant have processes in place to e  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthaveprocessesinplacetoe' name='dfsa_st_willtheapplicanthaveprocessesinplacetoe'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthaveprocessesinplacetoe</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q15'>ST_Please provide an explanation_Q15  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q15' name='dfsa_st_pleaseprovideanexplanation_q15'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q15</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthaveadocumentedorderexec'>ST_Will the applicant have a documented order exec <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthaveadocumentedorderexec' name='dfsa_st_willtheapplicanthaveadocumentedorderexec'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthaveadocumentedorderexec</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q27'>ST_Please provide an explanation_Q27  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q27' name='dfsa_st_pleaseprovideanexplanation_q27'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q27</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthaveadocumentedprocessfo'>ST_Will the applicant have a documented process fo <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthaveadocumentedprocessfo' name='dfsa_st_willtheapplicanthaveadocumentedprocessfo'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthaveadocumentedprocessfo</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_qq'>ST_Please provide an explanation_QQ  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_qq' name='dfsa_st_pleaseprovideanexplanation_qq'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_qq</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicantreviewandescalateerrortr'>ST_Will the applicant review and escalate error tr <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicantreviewandescalateerrortr' name='dfsa_st_willtheapplicantreviewandescalateerrortr'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicantreviewandescalateerrortr</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q17'>ST_Please provide an explanation_Q17  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q17' name='dfsa_st_pleaseprovideanexplanation_q17'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q17</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicantmonitorsettlementstatusan'>ST_Will the applicant monitor settlement status an  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicantmonitorsettlementstatusan' name='dfsa_st_willtheapplicantmonitorsettlementstatusan'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicantmonitorsettlementstatusan</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q11'>ST_Please provide an explanation_Q11  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q11' name='dfsa_st_pleaseprovideanexplanation_q11'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q11</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthaveprocedurestoescalate'>ST_Will the applicant have procedures to escalate  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthaveprocedurestoescalate' name='dfsa_st_willtheapplicanthaveprocedurestoescalate'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthaveprocedurestoescalate</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q13'>ST_Please provide an explanation_Q13  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q13' name='dfsa_st_pleaseprovideanexplanation_q13'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q13</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_name2'>Name:2 <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_name2' name='dfsa_name2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_name2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_position2'>Position:2 <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_position2' name='dfsa_position2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_position2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthavecontrolstoidentifyan'>ST_Will the applicant have controls to identify an <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthavecontrolstoidentifyan' name='dfsa_st_willtheapplicanthavecontrolstoidentifyan'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthavecontrolstoidentifyan</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q29'>ST_Please provide an explanation_Q29  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q29' name='dfsa_st_pleaseprovideanexplanation_q29'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q29</code> | Type: MemoType</div>
+            </div>
+            <div class='section'><strong>Systems</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicantuseestablishedsystemsorv'>ST_Will the applicant use established systems or v  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicantuseestablishedsystemsorv' name='dfsa_st_willtheapplicantuseestablishedsystemsorv'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicantuseestablishedsystemsorv</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q19'>ST_Please provide an explanation_Q19  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q19' name='dfsa_st_pleaseprovideanexplanation_q19'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q19</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthavecontrolsinplacetoen'>ST_Will the applicant have controls in place to en  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthavecontrolsinplacetoen' name='dfsa_st_willtheapplicanthavecontrolsinplacetoen'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Yes</option>
+                    <option value='356960001'>No</option>
+                    <option value='356960002'>Not Applicable</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthavecontrolsinplacetoen</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q21'>ST_Please provide an explanation_Q21  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q21' name='dfsa_st_pleaseprovideanexplanation_q21'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q21</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_willtheapplicanthavesystemsandcontrolsto'>ST_Will the applicant have systems and controls to  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_st_willtheapplicanthavesystemsandcontrolsto' name='dfsa_st_willtheapplicanthavesystemsandcontrolsto'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_willtheapplicanthavesystemsandcontrolsto</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_st_pleaseprovideanexplanation_q31'>ST_Please provide an explanation_Q31  </label>
+                <textarea class='field-input' id='dfsa_st_pleaseprovideanexplanation_q31' name='dfsa_st_pleaseprovideanexplanation_q31'></textarea>
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_st_pleaseprovideanexplanation_q31</code> | Type: MemoType</div>
+            </div>
+            <div class='section'><strong>Self certifications</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_st_tocomplywithcobrule664aggregationofo'>ST_To comply with COB Rule 6.6.4, aggregation of o <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_st_tocomplywithcobrule664aggregationofo' name='cr5f7_st_tocomplywithcobrule664aggregationofo'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_st_tocomplywithcobrule664aggregationofo</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_st_tocomplywithcobrule673voiceandelectr'>ST_To comply with COB Rule 6.7.3, voice and electr <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_st_tocomplywithcobrule673voiceandelectr' name='cr5f7_st_tocomplywithcobrule673voiceandelectr'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_st_tocomplywithcobrule673voiceandelectr</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_st_tocomplywithrecordsofordersandtransactio'>ST_To comply with records of orders and transactio <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_st_tocomplywithrecordsofordersandtransactio' name='cr5f7_st_tocomplywithrecordsofordersandtransactio'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_st_tocomplywithrecordsofordersandtransactio</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_st_tocomplywithrecordsofordersandtransacti2'>ST_To comply with records of orders and transacti2 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_st_tocomplywithrecordsofordersandtransacti2' name='cr5f7_st_tocomplywithrecordsofordersandtransacti2'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_st_tocomplywithrecordsofordersandtransacti2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_st_tocomplywithrecordsofordersandtransacti3'>ST_To comply with records of orders and transacti3 <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_st_tocomplywithrecordsofordersandtransacti3' name='cr5f7_st_tocomplywithrecordsofordersandtransacti3'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_st_tocomplywithrecordsofordersandtransacti3</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_st_tocomplywithapplicableconfirmationnotesru'>ST_To comply with applicable confirmation notes ru <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='cr5f7_st_tocomplywithapplicableconfirmationnotesru' name='cr5f7_st_tocomplywithapplicableconfirmationnotesru'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>cr5f7_st_tocomplywithapplicableconfirmationnotesru</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Visibility Control</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr27'>Data Sync - GR 2.7 Visbility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr27' name='dfsa_datasyncgr27'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr27</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr210visibility'>Data Sync - GR 2.10 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr210visibility' name='dfsa_datasyncgr210visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr210visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr211visibility'>Data Sync - GR 2.11 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr211visibility' name='dfsa_datasyncgr211visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr211visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr213visibility'>Data Sync - GR 2.13 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr213visibility' name='dfsa_datasyncgr213visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr213visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr214visibility'>Data Sync - GR 2.14 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr214visibility' name='dfsa_datasyncgr214visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr214visibility</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_datasyncgr221visibility'>Data Sync - GR 2.21 Visibility  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_datasyncgr221visibility' name='dfsa_datasyncgr221visibility'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_datasyncgr221visibility</code> | Type: BooleanType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,35 +1,29 @@
 /**
- * OprFormMaterialLogic.js
+ * OperationalReadinessFormNewLogic.js
  * 
- * Dynamics 365 CRM Show/Hide Logic for OPR Form Material
- * Entity: dfsa_oprformmaterial
+ * Dynamics 365 CRM Show/Hide Logic for Operational Readiness Form_New
  * 
- * Source: Power Pages "Operational Readiness Form_New"
- * Generated: 2025-12-07
+ * Generated: 2025-12-18T12:24:37.038Z
+ * Source: Power Pages Multi-step Form
  * 
- * Show/Hide Rules:
- * 1. When "Alternatively is an uploaded file containing..." = Yes
- *    → Show the upload signature section/field
+ * IMPORTANT: This is a generated starting point. Review and adjust as needed.
  * 
- * Deployment:
- * 1. Upload as Web Resource
+ * To use:
+ * 1. Upload as Web Resource in CRM
  * 2. Add to form libraries
- * 3. Set OnLoad: OprFormMaterialHandler.onLoad
- * 4. Check "Pass execution context as first parameter"
+ * 3. Set OnLoad event: OperationalReadinessFormNewHandler.onLoad
+ * 4. Pass execution context as first parameter
  */
 
-var OprFormMaterialHandler = (function() {
+var OperationalReadinessFormNewHandler = (function() {
     "use strict";
     
-    // Set to true for console logging during testing
+    // Debug mode - set to true for console logging
     var DEBUG = false;
     
-    /**
-     * Debug logging helper
-     */
     function log() {
         if (DEBUG) {
-            console.log.apply(console, ["[OprFormMaterial]"].concat(Array.prototype.slice.call(arguments)));
+            console.log.apply(console, ["[OperationalReadinessFormNewHandler]"].concat(Array.prototype.slice.call(arguments)));
         }
     }
     
@@ -48,7 +42,7 @@ var OprFormMaterialHandler = (function() {
         if (attr) {
             return attr.getValue();
         }
-        log("Warning: Field not found:", fieldName);
+        log("Field not found:", fieldName);
         return null;
     }
     
@@ -66,7 +60,7 @@ var OprFormMaterialHandler = (function() {
             });
             log("setFieldVisible:", fieldName, "=", visible);
         } else {
-            log("Warning: Cannot set visibility - field not found:", fieldName);
+            log("Field not found for visibility:", fieldName);
         }
     }
     
@@ -85,10 +79,10 @@ var OprFormMaterialHandler = (function() {
                 section.setVisible(visible);
                 log("setSectionVisible:", tabName + "/" + sectionName, "=", visible);
             } else {
-                log("Warning: Section not found:", sectionName, "in tab", tabName);
+                log("Section not found:", sectionName, "in tab", tabName);
             }
         } else {
-            log("Warning: Tab not found:", tabName);
+            log("Tab not found:", tabName);
         }
     }
     
@@ -104,7 +98,7 @@ var OprFormMaterialHandler = (function() {
             tab.setVisible(visible);
             log("setTabVisible:", tabName, "=", visible);
         } else {
-            log("Warning: Tab not found:", tabName);
+            log("Tab not found:", tabName);
         }
     }
     
@@ -132,67 +126,48 @@ var OprFormMaterialHandler = (function() {
         var attr = formContext.getAttribute(fieldName);
         if (attr) {
             attr.addOnChange(handler);
-            log("addOnChange registered:", fieldName);
+            log("addOnChange:", fieldName);
         } else {
-            log("Warning: Cannot add OnChange - field not found:", fieldName);
+            log("Cannot add OnChange - field not found:", fieldName);
         }
     }
     
     // ============================================
-    // FIELD NAME CONFIGURATION
+    // VALUE MAPPINGS (From Portal Logic)
+    // ============================================
+    
+    // ============================================
+    // SHOW/HIDE HANDLER FUNCTIONS
     // ============================================
     
     /**
-     * Field names verified from CRM form discovery
-     * Form: OPR Form Material (Authorisation Hub)
-     * Entity: dfsa_oprformmaterial
-     */
-    var FIELD_CONFIG = {
-        // Trigger field: "Alternatively, is an uploaded file containing..."
-        // Type: Boolean (Two Options)
-        signatureOptionField: "cr5f7_sig_alternativelyisanuploadedfilecontaini",
-        
-        // Target field to show/hide: Upload Signature file field
-        // Type: File
-        uploadSignatureField: "dfsa_uploadsignature",
-        
-        // Section containing the upload signature (for section-level visibility if needed)
-        uploadSignatureTab: "tab_5",           // 1.2 Declarations
-        uploadSignatureSection: "tab_5_section_3"  // Signature section
-    };
-    
-    // ============================================
-    // SHOW/HIDE RULE HANDLERS
-    // ============================================
-    
-    /**
-     * Rule: Upload Signature Visibility
+     * Handler for 1.2 Declarations - Upload Signature Visibility
      * 
-     * Logic (from Power Pages):
-     * - Trigger: cr5f7_sig_alternativelyisanuploadedfilecontaini (Boolean/Two Options)
-     * - When TRUE (Yes): Show dfsa_uploadsignature file upload field
-     * - When FALSE (No): Hide dfsa_uploadsignature file upload field
-     * 
-     * Location: Tab "1.2 Declarations" > Section "Signature"
+     * Original Portal Logic:
+     * When radio button cr5f7_sig_alternativelyisanuploadedfilecontaini = 1 (Yes)
+     *   → Show the 'uploadsignature' section
+     * Otherwise
+     *   → Hide the 'uploadsignature' section
      */
-    function handleSignatureUploadVisibility(executionContext) {
+    function handle12Declarations(executionContext) {
         var formContext = executionContext.getFormContext();
         
-        // Get the trigger field value (Boolean field)
-        var signatureOption = getFieldValue(formContext, FIELD_CONFIG.signatureOptionField);
+        // Get the radio button value
+        // In CRM, Two Options (boolean) field returns true/false
+        // OptionSet would return the numeric value
+        var signatureOption = getFieldValue(formContext, "cr5f7_sig_alternativelyisanuploadedfilecontaini");
+        log("cr5f7_sig_alternativelyisanuploadedfilecontaini =", signatureOption);
+
+        // Determine if we should show the upload signature field
+        // cr5f7_sig_alternativelyisanuploadedfilecontaini is a Boolean field
+        // true = Yes (show upload), false = No (hide upload)
+        var showUploadSignature = (signatureOption === true);
         
-        log("Signature option value:", signatureOption, "Type:", typeof signatureOption);
+        // Show/Hide the Upload Signature field
+        // Field: dfsa_uploadsignature (Upload Signature)
+        setFieldVisible(formContext, "dfsa_uploadsignature", showUploadSignature);
         
-        // Determine visibility - Boolean field returns true/false
-        var shouldShow = (signatureOption === true);
-        
-        // Apply field visibility
-        setFieldVisible(formContext, FIELD_CONFIG.uploadSignatureField, shouldShow);
-        
-        // Optionally also control the section visibility (uncomment if needed)
-        // setSectionVisible(formContext, FIELD_CONFIG.uploadSignatureTab, FIELD_CONFIG.uploadSignatureSection, shouldShow);
-        
-        log("Upload signature visibility:", shouldShow);
+        log("Upload signature field visible:", showUploadSignature);
     }
     
     // ============================================
@@ -201,33 +176,30 @@ var OprFormMaterialHandler = (function() {
     
     /**
      * Form OnLoad handler
+     * Attach this to the form's OnLoad event
      * 
-     * Attach to form OnLoad event:
-     * - Library: new_/scripts/OprFormMaterialLogic.js
-     * - Function: OprFormMaterialHandler.onLoad
-     * - Pass execution context: ✓ Checked
+     * @param {Object} executionContext - CRM execution context
      */
     function onLoad(executionContext) {
-        log("========================================");
-        log("OprFormMaterialHandler.onLoad triggered");
-        log("========================================");
+        log("onLoad triggered");
         
         var formContext = executionContext.getFormContext();
         
-        // Wire up OnChange event handlers
-        log("Registering OnChange handlers...");
-        addOnChange(formContext, FIELD_CONFIG.signatureOptionField, handleSignatureUploadVisibility);
-        
-        // Evaluate initial visibility state
-        log("Evaluating initial visibility...");
-        handleSignatureUploadVisibility(executionContext);
+        // Wire up OnChange handlers
+        addOnChange(formContext, "cr5f7_sig_alternativelyisanuploadedfilecontaini", function(ctx) {
+            handle12Declarations(ctx);
+        });
+
+        // Evaluate initial state
+        log("Evaluating initial visibility state");
+        handle12Declarations(executionContext);
         
         log("onLoad complete");
     }
     
     /**
      * Form OnSave handler (optional)
-     * Add if you need save-time validation
+     * Attach if you need save-time validation
      */
     function onSave(executionContext) {
         log("onSave triggered");
@@ -236,32 +208,11 @@ var OprFormMaterialHandler = (function() {
     
     /**
      * Enable/disable debug mode
-     * Run in browser console: OprFormMaterialHandler.setDebugMode(true)
+     * @param {boolean} enabled - Debug state
      */
     function setDebugMode(enabled) {
         DEBUG = enabled;
-        console.log("[OprFormMaterial] Debug mode:", enabled ? "ENABLED" : "DISABLED");
-        if (enabled) {
-            console.log("[OprFormMaterial] Field configuration:", FIELD_CONFIG);
-        }
-    }
-    
-    /**
-     * Lists all fields on the form (for debugging)
-     * Run in browser console: OprFormMaterialHandler.listFields()
-     */
-    function listFields(executionContext) {
-        if (!executionContext) {
-            console.log("Usage: Call from form context or use Xrm.Page");
-            return;
-        }
-        var formContext = executionContext.getFormContext ? 
-            executionContext.getFormContext() : executionContext;
-            
-        console.log("=== Fields on Form ===");
-        formContext.data.entity.attributes.forEach(function(attr) {
-            console.log(attr.getName(), "=", attr.getValue());
-        });
+        log("Debug mode:", enabled ? "enabled" : "disabled");
     }
     
     // ============================================
@@ -269,51 +220,53 @@ var OprFormMaterialHandler = (function() {
     // ============================================
     
     return {
-        // Event handlers (attach to form)
         onLoad: onLoad,
         onSave: onSave,
-        
-        // Debugging tools
         setDebugMode: setDebugMode,
-        listFields: listFields,
         
-        // Rule handlers (for manual testing)
-        handleSignatureUploadVisibility: handleSignatureUploadVisibility,
-        
-        // Utility functions (for extending)
-        utils: {
-            getFieldValue: getFieldValue,
-            setFieldVisible: setFieldVisible,
-            setSectionVisible: setSectionVisible,
-            setTabVisible: setTabVisible,
-            setFieldRequired: setFieldRequired
-        }
+        // Expose utility functions for custom use
+        getFieldValue: getFieldValue,
+        setFieldVisible: setFieldVisible,
+        setSectionVisible: setSectionVisible,
+        setTabVisible: setTabVisible,
+        setFieldRequired: setFieldRequired
     };
     
 })();
 
 /*
  * ============================================
- * DEPLOYMENT CHECKLIST
+ * FIELD REFERENCE
  * ============================================
  * 
- * ✅ 1. Field names verified:
- *       - Trigger: cr5f7_sig_alternativelyisanuploadedfilecontaini (Boolean)
- *       - Target: dfsa_uploadsignature (File)
- *       - Tab: tab_5 (1.2 Declarations)
- *       - Section: tab_5_section_3 (Signature)
+ * TRIGGER FIELDS:
+ *   - cr5f7_sig_alternativelyisanuploadedfilecontaini
+ *     Type: Two Options (Yes/No) or OptionSet
+ *     Purpose: Controls visibility of signature upload section
  * 
- * □ 2. Upload as Web Resource in CRM (Authorisation Hub solution)
- * □ 3. Add to "OPR Form Material" form libraries
- * □ 4. Configure OnLoad event:
- *       - Function: OprFormMaterialHandler.onLoad
- *       - Pass execution context: ✓
- * □ 5. Optionally set dfsa_uploadsignature to hidden by default in form designer
- * □ 6. Test with debug mode: OprFormMaterialHandler.setDebugMode(true)
- * □ 7. Save and Publish form
+ * TARGET SECTIONS/FIELDS:
+ *   - 'uploadsignature' section (Portal name)
+ *     → Update with actual CRM section/field names
  * 
- * TROUBLESHOOTING:
- * - Enable debug: OprFormMaterialHandler.setDebugMode(true)
- * - Check trigger field: Xrm.Page.getAttribute("cr5f7_sig_alternativelyisanuploadedfilecontaini").getValue()
- * - Check target field: Xrm.Page.getControl("dfsa_uploadsignature").getVisible()
+ * OTHER FIELDS FROM FORM (from entity dfsa_oprformmaterial):
+ *   - dfsa_opr_pleaseuploadacopyoftheleaseagreement (file upload, from 1.1 Conditions)
+ * 
+ * CRM FORM TABS (update these to match your actual form tab names):
+ *   - 0.1 Application Guidelines  → tab_application_guidelines (example)
+ *   - 0.2 DIFC Disclosure         → tab_difc_disclosure
+ *   - 0.3 Applicant Details       → tab_applicant_details
+ *   - 1.1 Conditions              → tab_conditions
+ *   - 1.2 Declarations            → tab_declarations
+ * 
+ * TO FIND ACTUAL TAB/SECTION NAMES:
+ *   1. Open form in CRM Form Designer
+ *   2. Click on tab/section
+ *   3. Check 'Name' property in properties panel
+ *   Or use browser console: Xrm.Page.ui.tabs.get().forEach(t => console.log(t.getName()))
+ * 
+ * PORTAL LOGIC SUMMARY:
+ *   Form Step 1.2 Declarations has one show/hide rule:
+ *   - When "Alternatively, is an uploaded file containing..." = Yes (1)
+ *   - Show the upload signature section
+ *   - Otherwise hide it
  */

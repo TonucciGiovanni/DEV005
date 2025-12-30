@@ -1,0 +1,199 @@
+$(document).ready(function() {
+    // Set placeholders
+    $('#dfsa_approximatenostaff')
+        .attr('placeholder', 'Approximate no. of staff');
+    $('#dfsa_hr_dfsa_pleaseprovidethecappercentageamount')
+        .attr('placeholder', 'Please provide the cap percentage/amount');
+
+    // Initial toggle
+    toggleHRRelatedFields();
+
+    // Event listeners
+    $('#dfsa_howwherewillstaffberecruitedfrom, #dfsa_hr_willtheexternaladvisorsconsultantsbehire, #dfsa_hr_willtheapplicantfirmpayreferralfeestoth, #dfsa_hr_whatisthetypicalpercentageofadvisoryrefe, #dfsa_hr_willtheapplicantfirmapplyanymonetarycap, #dfsa_hr_dfsa_pleaseprovidethecappercentageamount').on('change', function () {
+        toggleHRRelatedFields();
+    });
+
+
+    /**
+     * Toggle various HR related fields if the value is '356960004'.
+     */
+    function toggleHRRelatedFields() {
+        const isExternal = $('#dfsa_howwherewillstaffberecruitedfrom').val();
+        console.log(`isExt = ${isExternal}`)
+        if (isExternal == '356960004') {
+            $('tr').has('#dfsa_hr_willtheexternaladvisorsconsultantsbehire').show();
+            if ($('#dfsa_hr_willtheexternaladvisorsconsultantsbehire_1').is(':checked')) {
+                $('tr').has('#dfsa_hr_willtheapplicantfirmpayreferralfeestoth').show();
+                if ($('#dfsa_hr_willtheapplicantfirmpayreferralfeestoth_1').is(':checked')) {
+                    $('tr').has('#dfsa_hr_whatisthetypicalpercentageofadvisoryrefe').show();
+                    const selectedValue = $('#dfsa_hr_whatisthetypicalpercentageofadvisoryrefe').val();
+                    console.log('This is the selected value',selectedValue);
+                    if(selectedValue == '356960002' || selectedValue == '356960003' || selectedValue == '356960004') {
+                        $('tr').has('#dfsa_hr_willtheapplicantfirmapplyanymonetarycap').show();
+                        if ($('#dfsa_hr_willtheapplicantfirmapplyanymonetarycap_1').is(':checked')) {
+                            $('tr').has('#dfsa_hr_dfsa_pleaseprovidethecappercentageamount').show();
+                        }
+                        else {
+                            $('tr').has('#dfsa_hr_dfsa_pleaseprovidethecappercentageamount').hide();
+                        }
+                    }
+                    else {
+                        $('tr').has('#dfsa_hr_willtheapplicantfirmapplyanymonetarycap').hide();
+                        $('tr').has('#dfsa_hr_dfsa_pleaseprovidethecappercentageamount').hide();
+                    }
+                }
+                else {
+                    $('tr').has('#dfsa_hr_whatisthetypicalpercentageofadvisoryrefe').hide();
+                    $('tr').has('#dfsa_hr_willtheapplicantfirmapplyanymonetarycap').hide();
+                    $('tr').has('#dfsa_hr_dfsa_pleaseprovidethecappercentageamount').hide(); 
+                }
+            }
+            else {
+                $('tr').has('#dfsa_hr_willtheapplicantfirmpayreferralfeestoth').hide();
+                $('tr').has('#dfsa_hr_whatisthetypicalpercentageofadvisoryrefe').hide();
+                $('tr').has('#dfsa_hr_willtheapplicantfirmapplyanymonetarycap').hide();
+                $('tr').has('#dfsa_hr_dfsa_pleaseprovidethecappercentageamount').hide();
+            }
+        }
+        else {
+            $('tr').has('#dfsa_hr_willtheexternaladvisorsconsultantsbehire').hide();
+            $('tr').has('#dfsa_hr_willtheapplicantfirmpayreferralfeestoth').hide();
+            $('tr').has('#dfsa_hr_whatisthetypicalpercentageofadvisoryrefe').hide();
+            $('tr').has('#dfsa_hr_willtheapplicantfirmapplyanymonetarycap').hide();
+            $('tr').has('#dfsa_hr_dfsa_pleaseprovidethecappercentageamount').hide();
+        }
+    }    
+});
+
+
+var script1 = document.createElement('script');
+script1.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+document.head.appendChild(script1);
+
+$(document).ready(function () {
+  const insertBtn = document.getElementById("InsertButton");
+  if (!insertBtn) return;
+
+  const nativeClone = insertBtn.cloneNode(true);
+  insertBtn.removeAttribute("onclick");
+
+  insertBtn.addEventListener("mousedown", async function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    try {
+      await captureMatrixSnapshotFromBody();
+      nativeClone.style.display = "none";
+      document.body.appendChild(nativeClone);
+      nativeClone.click();
+    } catch (err) {
+      // Silent error handling
+    }
+  });
+});
+
+function getStoredEntityId() {
+  return localStorage.getItem('currentEntityId');
+}
+
+async function captureMatrixSnapshotFromBody() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const IntialRefId = urlParams.get('refid');
+  const refRel = urlParams.get('refrel');
+  const entityFormId = urlParams.get('entityformid');
+  const parentEntityId = localStorage.getItem('currentEntityId');
+  
+  if (!IntialRefId || !refRel || !entityFormId || !parentEntityId) {
+    return;
+  }
+
+  const refId = IntialRefId !== parentEntityId ? parentEntityId : IntialRefId;
+  const matrixKey = `${refRel}__${entityFormId}`;
+  const matrixElement = document.querySelector("div#content-container.container.wrapper-body");
+  
+  if (!matrixElement || typeof html2canvas === "undefined") return;
+
+  const validationSummary = document.querySelector("#ValidationSummaryEntityFormControl_EntityFormView");
+  if (validationSummary) validationSummary.style.visibility = "hidden";
+
+  const canvas = await html2canvas(matrixElement, {
+    scale: 2,
+    useCORS: true,
+    scrollX: 0,
+    scrollY: -window.scrollY,
+    windowWidth: matrixElement.scrollWidth,
+    windowHeight: matrixElement.scrollHeight,
+  });
+
+  if (validationSummary) validationSummary.style.visibility = "visible";
+
+  const imgData = canvas.toDataURL("image/png");
+  const db = await openDB();
+  const tx = db.transaction("snapshots", "readwrite");
+  const store = tx.objectStore("snapshots");
+  const snapshot = await findSnapshot(store, refId);
+
+  if (!snapshot) {
+    db.close();
+    return;
+  }
+
+  if (!snapshot.matrices) snapshot.matrices = {};
+
+  const hasValidationErrors = !!document.querySelector(
+    "#ValidationSummaryEntityFormControl_EntityFormView ul li"
+  );
+
+  if (!Array.isArray(snapshot.matrices[matrixKey])) {
+    snapshot.matrices[matrixKey] = snapshot.matrices[matrixKey]
+      ? [snapshot.matrices[matrixKey]]
+      : [];
+  }
+
+  if (hasValidationErrors) {
+    snapshot.matrices[matrixKey].pop();
+  }
+
+  snapshot.matrices[matrixKey].push({
+    timestamp: new Date().toISOString(),
+    dataUrl: imgData,
+  });
+
+  await storePut(store, snapshot);
+  db.close();
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("FormSnapshotsDB", 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => resolve(request.result);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("snapshots")) {
+        db.createObjectStore("snapshots", { keyPath: "id" });
+      }
+    };
+  });
+}
+
+function findSnapshot(store, refId) {
+  return new Promise((resolve, reject) => {
+    const request = store.openCursor();
+    request.onerror = () => reject(request.error);
+    request.onsuccess = (event) => {
+      const cursor = event.target.result;
+      if (!cursor) return resolve(null);
+      if (cursor.key.includes(refId)) return resolve(cursor.value);
+      cursor.continue();
+    };
+  });
+}
+
+function storePut(store, snapshot) {
+  return new Promise((resolve, reject) => {
+    const request = store.put(snapshot);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}

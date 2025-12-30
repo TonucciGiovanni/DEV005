@@ -1,0 +1,353 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span> <br><span class='stepnumber'>(8/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+    $('#dfsa_pleaseprovideanoverviewofhowthesystemfunct').attr('placeholder','Please provide an overview of how the system functions');
+    $('#dfsa_pleaseexplainwhyanappropriateriskmanagement').attr('placeholder','Please explain why an appropriate risk management system is not in place.');
+    $('#dfsa_pleaseexplainwhyanactuaryactuarieshavenotb').attr('placeholder','Please explain why an Actuary/Actuaries have not been identified or appointed.');
+
+   onChangeEventQ1();
+   $('#dfsa_doestheinsurerhaveariskmanagementsystemtha').on('change', onChangeEventQ1);
+
+   onChangeEventQ2();
+   $('#dfsa_11doyouintendtoestablishacaptiveinsurer').on('change', onChangeEventQ2);
+
+   onChangeEventQ3();
+   $('#dfsa_11hasacaptivemanagementcompanybeenused').on('change', onChangeEventQ3);
+
+   onChangeEventQ4();
+   $('#cr5f7_insurance_doyoucurrentlyhavethepoliciesandp').on('change', onChangeEventQ4);
+});
+
+function onChangeEventQ1() {
+    if ($("#dfsa_doestheinsurerhaveariskmanagementsystemtha_1").prop("checked")) {
+        // Show the row with "dfsa_pleaseprovideanoverviewofhowthesystemfunct"
+        $("#dfsa_pleaseprovideanoverviewofhowthesystemfunct").closest("tr").show();
+        $("#dfsa_pleaseexplainwhyanappropriateriskmanagement").closest("tr").hide();
+    } else if ($("#dfsa_doestheinsurerhaveariskmanagementsystemtha_0").prop("checked")) {
+        // Show the row with "dfsa_pleaseexplainwhyanappropriateriskmanagement"
+        $("#dfsa_pleaseexplainwhyanappropriateriskmanagement").closest("tr").show();
+         $("#dfsa_pleaseprovideanoverviewofhowthesystemfunct").closest("tr").hide();
+    }
+}
+
+function onChangeEventQ2() {
+    if ($("#dfsa_11doyouintendtoestablishacaptiveinsurer_1").prop("checked")) {
+        $("#cr5f7_insurance_whatclassofcaptiveinsurerdoyouint").closest("tr").show();
+        $("#dfsa_11willthecaptiveoperatethroughaprotected").closest("tr").show();
+        $("#cr5f7_insurance_pleaseprovidefurtherinformationonth").closest("tr").show();
+        $("#dfsa_11hasacaptivemanagementcompanybeenused").closest("tr").show();
+        $("#cr5f7_insurance_pleaseprovidedetailsofthecaptivem").closest("tr").hide();
+        $("#").closest("tr").show();
+    } else {
+        $("#cr5f7_insurance_whatclassofcaptiveinsurerdoyouint").closest("tr").hide();
+        $("#dfsa_11willthecaptiveoperatethroughaprotected").closest("tr").hide();
+        $("#cr5f7_insurance_pleaseprovidefurtherinformationonth").closest("tr").hide();
+        $("#dfsa_11hasacaptivemanagementcompanybeenused").closest("tr").hide();
+        $("#cr5f7_insurance_pleaseprovidedetailsofthecaptivem").closest("tr").hide();
+    } 
+}
+
+function onChangeEventQ3() {
+    if ($("#dfsa_11hasacaptivemanagementcompanybeenused_1").prop("checked")) {
+        $("#cr5f7_insurance_pleaseprovidedetailsofthecaptivem").closest("tr").show();
+    } else {
+        $("#cr5f7_insurance_pleaseprovidedetailsofthecaptivem").closest("tr").hide();
+    }
+}
+
+$(document).ready(function() {
+
+    toggleProposedApproach();
+
+    $("#cr5f7_insurance_whichofthefollowingbestdescribesth_Container").on(
+    'change',
+    function () {
+        
+      toggleProposedApproach();
+    }
+  );
+    function toggleProposedApproach() {
+        var isLTISelected = false;
+        
+        $('#cr5f7_insurance_whichofthefollowingbestdescribesth_Container input[type="checkbox"]').each(function () {
+            if ($(this).is(':checked')) {
+                if ($(this).val() === '612320002') {
+                    isLTISelected = true;
+                }
+                
+            }
+        });
+
+        if (isLTISelected) {
+            $("tr").has("#cr5f7_pleaseexplain").show();
+        } 
+        else {
+            $("tr").has("#cr5f7_pleaseexplain").hide();
+        }
+    }
+});
+
+$(document).ready(function () {
+    toggleActuaries();
+
+    $("#dfsa_whatisthestatusofanactuaryactuariesthat").on(
+        "change",
+        function () {
+            toggleActuaries();
+        }
+    );
+
+    function toggleActuaries() {
+        var selectedVal = $("#dfsa_whatisthestatusofanactuaryactuariesthat").val();
+
+        var $explanationRow = $("#dfsa_pleaseexplainwhyanactuaryactuarieshavenotb").closest("tr");
+        // var $gridSection = $("#dfsa_whatisthestatusofanactuaryactuariesthat").closest("tr").nextUntil($explanationRow);
+        var $gridSection = $("td.subgrid-cell").closest("tr")
+
+        if (selectedVal === "356960000" || selectedVal === "356960001") {
+            // Identified or appointed
+            $gridSection.show();
+            $explanationRow.hide();
+        } else if (selectedVal === "356960002") {
+            // Neither
+            $gridSection.hide();
+            $explanationRow.show();
+        } else {
+            // Nothing selected
+            $gridSection.hide();
+            $explanationRow.hide();
+        }
+    }
+});
+
+
+
+
+function onChangeEventQ4() {
+    if ($("#cr5f7_insurance_doyoucurrentlyhavethepoliciesandp_0").prop("checked")) {
+        $("#cr5f7_insurance_pleaseexplain").closest("tr").show();
+    } else {
+        $("#cr5f7_insurance_pleaseexplain").closest("tr").hide();
+    }
+}
+
+// Cross-Step Logic - 1.3 Permissions to 2.8 Money Services
+ 
+// Cross-step Conditional logic based on selection in step 1.3 permission
+$(document).ready(function () {
+    var entityId = getQueryParam("id"); // Get record ID from URL
+
+    if (!entityId) {
+        
+        // Optionally, you might want to hide all conditional sections by default here
+        // if no ID is present, or show a message.
+        $("fieldset[aria-label='Capital']").hide();
+        $("fieldset[aria-label='Life Insurance']").hide();
+        $("fieldset[aria-label='Surety insurance, Class 7(b)']").hide();
+        return;
+    }
+
+    // Define all columns needed across all UI update functions
+    var allColumnsToSelect = [
+        "dfsa_3_financialservicesbusinesssectors", // Sectors
+        "cr5f7_pleaseselectthelegalstatusoftheapplicant",
+        "dfsa_3_insgen_carryingoutcontractsofinsurance",
+        "dfsa_3_insgen_effectingcontractsofinsurance",
+        
+    ].join(',');
+
+    var fetchUrl = "/_api/dfsa_general_requirements_fomrs(" + entityId + ")?$select=" + allColumnsToSelect;
+
+    
+
+    safeAjax({
+        type: "GET",
+        url: fetchUrl,
+        contentType: "application/json",
+        dataType: "json",
+        success: function (data) {
+            
+            if (data) {
+                // Call individual UI update functions, passing the fetched data
+                updateCapitalFieldset(data);
+                updateLifeInsuranceFieldset(data);
+                updateSuretyInsuranceFieldset(data);
+                
+            } else {
+                console.warn("Received empty data object from main API call for entity ID " + entityId + ".");
+                // Optionally, hide all sections if data is empty/null
+                $("fieldset[aria-label='Capital']").hide();
+                $("fieldset[aria-label='Life Insurance']").hide();
+                $("fieldset[aria-label='Surety insurance, Class 7(b)']").hide();
+            }
+        },
+        error: function (xhr, textStatus, errorThrown) {
+            console.error("Fatal Error fetching main data for entity ID " + entityId + ":", { status: textStatus, error: errorThrown, response: xhr ? xhr.responseText : 'N/A' });
+            // Consider hiding all conditional sections or showing an error message to the user
+            $("fieldset[aria-label='Capital']").hide();
+            $("fieldset[aria-label='Life Insurance']").hide();
+            $("fieldset[aria-label='Surety insurance, Class 7(b)']").hide();
+        }
+    });
+});
+
+// Function to update Fieldset visibility
+function updateCapitalFieldset(data) {
+    var legalStatusValue = data["cr5f7_pleaseselectthelegalstatusoftheapplicant"];
+    
+    var targetLegalStatusValue = 612320000;
+
+    var isCorrectLegalStatus = (legalStatusValue === targetLegalStatusValue);
+
+    var shouldShowFieldset = isCorrectLegalStatus;
+
+    var $fieldset = $("fieldset[aria-label='Capital']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to update Fieldset visibility
+function updateLifeInsuranceFieldset(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    
+    var targetLifeSectorValue = 356960002;
+
+    var isLifeSectorMatch = (sectorsValue === targetLifeSectorValue);
+
+    var shouldShowFieldset = isLifeSectorMatch;
+
+    var $fieldset = $("fieldset[aria-label='Life Insurance']"); // Ensure this aria-label EXACTLY matches your HTML
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+
+// Function to update the Fieldset visibility
+function updateSuretyInsuranceFieldset(data) {
+    var sectorsValue = data["dfsa_3_financialservicesbusinesssectors"];
+    var insGenA1ValueString = data["dfsa_3_insgen_carryingoutcontractsofinsurance"];
+    var insGenA2ValueString = data["dfsa_3_insgen_effectingcontractsofinsurance"];
+
+    var targetSectorValue = 356960001;
+    var validInsGenA1Value = ["356960007"];
+    var validInsGenA2Value = ["356960007"];
+
+    var isCorrectSector = (sectorsValue === targetSectorValue);
+
+    var isInsGenA1Match = false; // Default to false
+    if (insGenA1ValueString !== null && insGenA1ValueString !== undefined) {
+        var selectedinsGenA1Values = String(insGenA1ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isInsGenA1Match = selectedinsGenA1Values.some(function(selectedValue) {
+            return validInsGenA1Value.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+
+    var isInsGenA2Match = false; // Default to false
+    if (insGenA2ValueString !== null && insGenA2ValueString !== undefined) {
+        var selectedinsGenA2Values = String(insGenA2ValueString).split(','); // Split the string into an array of selected values
+
+        // Check if ANY of the selected values exist in our validFsa4CustodyValuesForStructured array
+        isInsGenA2Match = selectedinsGenA2Values.some(function(selectedValue) {
+            return validInsGenA2Value.includes(selectedValue.trim()); // .trim() to remove potential spaces
+        });
+    }
+   
+    var shouldShowFieldset = isCorrectSector && (isInsGenA1Match || isInsGenA2Match);
+    
+
+    var $fieldset = $("fieldset[aria-label='Surety insurance, Class 7(b)']");
+
+    if ($fieldset.length === 0) {
+        console.warn("Could not find fieldset. Check selector.");
+        return;
+    }
+
+    if (shouldShowFieldset) {
+        
+        $fieldset.show();
+    } else {
+        
+        $fieldset.hide();
+    }
+}
+ 
+// Function to safely execute AJAX requests with token
+ 
+function safeAjax(ajaxOptions) {
+ 
+    var deferredAjax = $.Deferred();
+ 
+ 
+    shell.getTokenDeferred().done(function (token) {
+ 
+        if (!ajaxOptions.headers) {
+ 
+            $.extend(ajaxOptions, {
+ 
+                headers: { "__RequestVerificationToken": token }
+ 
+            });
+ 
+        } else {
+ 
+            ajaxOptions.headers["__RequestVerificationToken"] = token;
+ 
+        }
+ 
+        $.ajax(ajaxOptions)
+ 
+            .done(function (data, textStatus, jqXHR) {
+ 
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+ 
+            })
+ 
+            .fail(deferredAjax.reject);
+ 
+    }).fail(function () {
+ 
+        deferredAjax.rejectWith(this, arguments);
+ 
+    });
+ 
+ 
+ 
+    return deferredAjax.promise();
+ 
+}
+ 
+ 
+ 
+// Function to get query parameters from the URL
+ 
+function getQueryParam(param) {
+ 
+    var urlParams = new URLSearchParams(window.location.search);
+ 
+    return urlParams.get(param);
+ 
+}

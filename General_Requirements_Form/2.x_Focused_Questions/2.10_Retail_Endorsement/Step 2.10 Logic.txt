@@ -1,0 +1,849 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span> <br><span class='stepnumber'>(9/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+   onChangeEventQ2();
+   $('#dfsa_rsi5furthertosection15wheretheselection').on('change', onChangeEventQ2);
+
+    // Restricted Speculative Investments Overall logic
+    dealingInRestrictedSpeculativeInvestments();
+    $('#dfsa_restrictedspeculativeinvestments').on('change', dealingInRestrictedSpeculativeInvestments);
+
+   onChangeEventQ1();
+   $('#dfsa_furthertosection15wheretheselectionofper').on('change', onChangeEventQ1);
+
+   onChangeEventQ3();
+   $('#dfsa_re_willtheapplicantprovideadvisingandarrangi').on('change', onChangeEventQ3);
+
+   onChangeEventQ5();
+   $('#dfsa_aa5willfeesarrangementbedisclosed').on('change', onChangeEventQ5);
+   
+   onChangeEventQ4();
+   $('#dfsa_advisingandarranginghighcommissionproducts').on('change', onChangeEventQ4);
+
+   toggleFeesCommission();
+
+    $("#dfsa_howwillclientspayforfeescommissions_Container").on(
+    'change',
+    function () {
+      toggleFeesCommission();
+    }
+  );
+
+
+   $('#dfsa_pleaseexplaintheapplicantsrationaleforseeki').attr('placeholder',"Please explain the Applicant's rationale for seeking this endorsement")
+   $('#dfsa_pleasedetailtherequestedpermissionsthatwill').attr('placeholder',"Please detail the requested permissions that will not be used with Retail Clients.")
+   $('#dfsa_re_asmorethanasingleproductproviderhasbeen').attr('placeholder',"As more than a single product provider has been selected for a product classification, please describe how best  execution will be managed? .")
+   $('#dfsa_req133pleaseprovidethedetails').attr('placeholder',"Please provide the details")
+   $('#dfsa_describetheproductandhowitwillworkandthe').attr('placeholder',"Describe the product and how it will work and the associated fee structure.")
+   $('#dfsa_re_describetheproductandhowitwillworkandt').attr('placeholder',"Describe the product and how it will work and the associated fee structure.")
+   $('#dfsa_aa4pleaseprovideanoverviewofapplicantfirm').attr('placeholder',"Please provide an overview of applicant firm's fees and/or commissions arrangement in relation to initial investments.")
+   $('#dfsa_pleaseprovidetherationalefornotincludingfee').attr('placeholder',"Please provide the rationale for not including fees arrangements in the client agreement.")
+   $('#dfsa_provideanoverview').attr('placeholder',"Provide an overview")
+
+   
+});
+
+function dealingInRestrictedSpeculativeInvestments() {
+    if ($("#dfsa_restrictedspeculativeinvestments_1").prop("checked")) {        
+        $("tr").has("#dfsa_pleaseuploadthefollowingitems2").show();
+        $("tr").has("#dfsa_re_theliabilityofaretailclientdealinginres").show();
+        $("tr").has("#dfsa_re_retailclientswillnotbeofferedincentivest").show();
+        $("tr").has("#dfsa_re_reasonablestepswillbetakentoensurethatr").show();
+        $("tr").has("#dfsa_re_referralsofretailclientsbyunregulatedpers").show();
+        $("tr").has("#dfsa_re_reasonablestepswillbetakentoensurethatt").show();
+        $("tr").has("#dfsa_re_whereregulatedentitiesbasedoutsidethedifc").show();
+        $("tr").has("#Subgrid_new_2").show();
+        $("tr").has("#dfsa_rsi5furthertosection15wheretheselection").show();
+
+       onChangeEventQ2();
+    } else {
+        $("tr").has("#dfsa_pleaseuploadthefollowingitems2").hide();
+        $("tr").has("#dfsa_re_theliabilityofaretailclientdealinginres").hide();
+        $("tr").has("#dfsa_re_retailclientswillnotbeofferedincentivest").hide();
+        $("tr").has("#dfsa_re_reasonablestepswillbetakentoensurethatr").hide();
+        $("tr").has("#dfsa_re_referralsofretailclientsbyunregulatedpers").hide();
+        $("tr").has("#dfsa_re_reasonablestepswillbetakentoensurethatt").hide();
+        $("tr").has("#dfsa_re_whereregulatedentitiesbasedoutsidethedifc").hide();
+        $("tr").has("#Subgrid_new_2").hide();
+        $("tr").has("#dfsa_rsi5furthertosection15wheretheselection").hide();
+        $("tr").has("#dfsa_pleasedetailtherequestedpermissionsrsi5").hide();
+    }
+}
+
+function onChangeEventQ1() {
+        if ($("#dfsa_furthertosection15wheretheselectionofper_0").prop("checked")) {        
+            $("tr").has("#dfsa_pleasedetailtherequestedpermissionsthatwill").show();
+        } else {
+            $("tr").has("#dfsa_pleasedetailtherequestedpermissionsthatwill").hide();
+        }
+}
+
+function onChangeEventQ2() {
+        if ($("#dfsa_rsi5furthertosection15wheretheselection_0").prop("checked")) {
+            $("tr").has("#dfsa_pleasedetailtherequestedpermissionsrsi5").show();
+        } else {
+            $("tr").has("#dfsa_pleasedetailtherequestedpermissionsrsi5").hide();
+        }
+}
+
+function onChangeEventQ3() {
+        if ($("#dfsa_re_willtheapplicantprovideadvisingandarrangi_1").prop("checked")) {
+            $("tr").has("#dfsa_re_pleaseticktoconfirmthattherequirementssp").show();
+            $("tr").has("#dfsa_pleaseselecttoindicatethetypicalpercen").show();
+            $("tr").has("#dfsa_re_pleaseselecttoindicatetheexpectednumbero").show();
+        } else {
+            $("tr").has("#dfsa_re_pleaseticktoconfirmthattherequirementssp").hide();
+            $("tr").has("#dfsa_pleaseselecttoindicatethetypicalpercen").hide();
+            $("tr").has("#dfsa_re_pleaseselecttoindicatetheexpectednumbero").hide();
+        }
+}
+
+function onChangeEventQ4() {
+        if ($("#dfsa_advisingandarranginghighcommissionproducts_1").prop("checked")) {
+            $("tr").has("#dfsa_aa2pleaseselectwhichofthefollowingproduct").show();
+            $("tr").has("#dfsa_req133pleaseprovidethedetails").show();
+            $("tr").has("#dfsa_describetheproductandhowitwillworkandthe").show();
+            $("tr").has("#dfsa_re_feesbreakdownwillbedisclosedintheclient").show(); 
+            $("tr").has("#dfsa_re_appropriatesuitabilityandapprovalmeasuresw").show();
+            $("tr").has("#dfsa_re_describetheproductandhowitwillworkandt").show();
+            $("tr").has("#dfsa_pleaseticktoconfirmthefollowingreq135").show();
+            $("tr").has("#dfsa_repleaseuploadsamplesoftheinsurancepolicies").show();
+            $("tr").has("#dfsa_aa4pleaseprovideanoverviewofapplicantfirm").show();
+            $("tr").has("#dfsa_aa5willfeesarrangementbedisclosed").show();
+            $("tr").has("#dfsa_howwillclientspayforfeescommissions").show();
+            $("tr").has("#dfsa_re_pleaseuploadaclientagreement").show();
+            $("tr").has("#dfsa_aa8howwillclientinsurancemoniespremiums").show();
+            $("tr").has("#dfsa_aa9pleaseticktheboxesbelowtocertifythe").show();
+            $("tr").has("#dfsa_howwillfeesbedisclosedintheagreement").show();
+            $("tr").has("#dfsa_provideanoverview").show();
+            $("tr").has("#Subgrid_new_1").show(); 
+            // $("tr").has("#dfsa_re_asmorethanasingleproductproviderhasbeen").show(); 
+            $("tr").has("#dfsa_pleaseprovidetherationalefornotincludingfee").show(); 
+            $("tr").has("#dfsa_theapplicantfirmsremunerationpolicywillcomp").show(); 
+            $("tr").has("#dfsa_re_theapplicantfirmsremunerationpolicywillc").show(); 
+            $("tr").has("#dfsa_re_theexternaladvisorsconsultantswillbesubje").show(); 
+            $("tr").has("#dfsa_re_theapplicantfirmacceptsandwillcomplywith").show(); 
+            $("tr").has("#dfsa_re_theapplicantfirmunderstandsthatthedfsaha").show(); 
+            $("tr").has("#dfsa_re_theapplicantwillnotprovideadvisingandarr").show();
+            $("tr").has("#dfsa_re_appropriatesuitabilityandapprovalmeasures").show();
+
+            onChangeEventQ5();
+            toggleFeesCommission()
+        } else {
+            $("tr").has("#dfsa_aa2pleaseselectwhichofthefollowingproduct").hide();
+            $("tr").has("#dfsa_req133pleaseprovidethedetails").hide();
+            $("tr").has("#dfsa_describetheproductandhowitwillworkandthe").hide();
+            $("tr").has("#dfsa_re_feesbreakdownwillbedisclosedintheclient").hide();
+            $("tr").has("#dfsa_re_appropriatesuitabilityandapprovalmeasuresw").hide(); 
+            $("tr").has("#dfsa_re_describetheproductandhowitwillworkandt").hide();
+            $("tr").has("#dfsa_pleaseticktoconfirmthefollowingreq135").hide();
+            $("tr").has("#dfsa_repleaseuploadsamplesoftheinsurancepolicies").hide();
+            $("tr").has("#dfsa_aa4pleaseprovideanoverviewofapplicantfirm").hide();
+            $("tr").has("#dfsa_aa5willfeesarrangementbedisclosed").hide();
+            $("tr").has("#dfsa_howwillclientspayforfeescommissions").hide();
+            $("tr").has("#dfsa_re_pleaseuploadaclientagreement").hide();
+            $("tr").has("#dfsa_aa8howwillclientinsurancemoniespremiums").hide();
+            $("tr").has("#dfsa_aa9pleaseticktheboxesbelowtocertifythe").hide();
+            $("tr").has("#dfsa_howwillfeesbedisclosedintheagreement").hide();
+            $("tr").has("#dfsa_provideanoverview").hide();
+            $("tr").has("#Subgrid_new_1").hide();
+            // $("tr").has("#dfsa_re_asmorethanasingleproductproviderhasbeen").hide(); 
+            $("tr").has("#dfsa_pleaseprovidetherationalefornotincludingfee").hide();
+            $("tr").has("#dfsa_theapplicantfirmsremunerationpolicywillcomp").hide();
+            $("tr").has("#dfsa_re_theapplicantfirmsremunerationpolicywillc").hide(); 
+            $("tr").has("#dfsa_re_theexternaladvisorsconsultantswillbesubje").hide(); 
+            $("tr").has("#dfsa_re_theapplicantfirmacceptsandwillcomplywith").hide(); 
+            $("tr").has("#dfsa_re_theapplicantfirmunderstandsthatthedfsaha").hide(); 
+            $("tr").has("#dfsa_re_theapplicantwillnotprovideadvisingandarr").hide();
+            $("tr").has("#dfsa_re_appropriatesuitabilityandapprovalmeasures").hide();
+        }
+}
+
+function onChangeEventQ5() {
+//    $("tr").has("#dfsa_pleaseprovidetherationalefornotincludingfee_label").hide();
+        if ($("#dfsa_aa5willfeesarrangementbedisclosed_1").prop("checked")) {
+            $("tr").has("#dfsa_pleaseprovidetherationalefornotincludingfee").hide();
+            $("tr").has("#dfsa_howwillfeesbedisclosedintheagreement").show();
+        } else {
+            $("tr").has("#dfsa_pleaseprovidetherationalefornotincludingfee").show();
+            $("tr").has("#dfsa_howwillfeesbedisclosedintheagreement").hide();
+        } 
+}
+
+
+$(document).ready(function() {
+    $("tr").has("#dfsa_req133pleaseprovidethedetails_label").hide();
+
+    toggleAdviseArrange();
+
+    $("#dfsa_aa2pleaseselectwhichofthefollowingproduct_Container").on(
+    'change',
+    function () {
+      toggleAdviseArrange();
+    }
+  );
+    function toggleAdviseArrange() {
+        var isotherSelected = false;
+        var ifOption1Selected = false;
+        
+        $('#dfsa_aa2pleaseselectwhichofthefollowingproduct_Container input[type="checkbox"]').each(function () {
+            if ($(this).is(':checked')) {
+                if ($(this).val() === '356960007') {
+                    isotherSelected = true;
+                }
+                
+            }
+            if ($(this).is(':checked')) {
+                if ($(this).val() === '356960000') {
+                    ifOption1Selected = true;
+                }
+                
+            }
+        });
+
+        if (isotherSelected) {
+            $("tr").has("#dfsa_req133pleaseprovidethedetails").show();
+        } 
+        else if (ifOption1Selected){
+            $("tr").has("#dfsa_req133pleaseprovidethedetails").hide();
+        }
+        else {
+         $("tr").has("#dfsa_req133pleaseprovidethedetails").hide();
+        }
+    }
+});
+
+
+    // Function to show/hide the related field
+    function toggleFeesCommission() {
+        // Use the specific class of the selected option's list item to check for "Other"
+        // The value '356960004' is on a list item with a data-value attribute
+        var isOtherSelected = $('#dfsa_howwillclientspayforfeescommissions_ControlView li[data-value="356960004"]').length > 0;
+
+        console.log("isOtherSelected", isOtherSelected)
+
+        if (isOtherSelected) {
+            $("tr").has("#dfsa_provideanoverview").show();
+        } else {
+            $("tr").has("#dfsa_provideanoverview").hide();
+        }
+    }
+
+
+    
+
+
+// Cross-step Conditional logic based on selection in step 1.3 permission
+$(document).ready(function () {
+  var entityId = getQueryParam('id'); // Get record ID from URL
+
+  if (!entityId) {
+    // Optionally, you might want to hide all conditional sections by default here
+    // if no ID is present, or show a message.
+    console.log("No id present")
+    return;
+  }
+
+  // Define all columns needed across all UI update functions
+  var allColumnsToSelect = [
+    'dfsa_3_financialservicesbusinesssectors', // Sectors
+    'dfsa_3_banking_advisingonfinancialproducts', // FSA2 - Advising on Financial Products
+    'dfsa_3_banking_arrangingdealsininvestments', // FSA5 - Arranging Deals in Investments
+    'dfsa_3_banking_insuranceintermediation', // FSA8 - Insurance Intermediation
+    'dfsa_3_banking_insurancemanagement', // FSA9 - Insurance Management
+    'dfsa_3_banking_managingacollectiveinvestmentfund', // FSA10 - Managing a Collective Investment Fund
+    'dfsa_3_banking_managingassets', // FSA12 - Managing Assets
+    'dfsa_3_banking_operatingacrowdfundingplatform', // FSA14 - Operating a Crowdfunding Platform
+    'dfsa_3_banking_providingcredit', // FSA16 - Providing Credit
+    'cr5f7_doyouwanttoaddalicenseendorsement', // Endorsement1 Yes/No
+    'cr5f7_licenceendorsementselection', // Endorsement2 Selection
+  ].join(',');
+
+  var fetchUrl =
+    '/_api/dfsa_general_requirements_fomrs(' +
+    entityId +
+    ')?$select=' +
+    allColumnsToSelect;
+
+  safeAjax({
+    type: 'GET',
+    url: fetchUrl,
+    contentType: 'application/json',
+    dataType: 'json',
+    success: function (data) {
+      if (data) {
+        for (var key in data) {
+          console.log(`${key}: "${data[key]}"`);
+        }
+        // Call individual UI update functions, passing the fetched data
+        updateAdditionalInformationRows(data)
+        updateSpecificBusinessLineQuestionsFieldset(data);
+        updateCrowdfundingPlatformFieldset(data)
+        updateManagingCollectiveInvestmentFundFieldset(data);
+        updateManagingAssetsFieldset(data);
+        updateProvidingCreditFieldset(data);
+        updateInsuranceActivitiesFieldset(data);
+        updateRestrictedSpeculativeInvestmentsFieldset(data);
+        updateAdvisingArrangingFieldset(data);
+      } else {
+        console.warn(
+          'Received empty data object from main API call for entity ID ' +
+            entityId +
+            '.'
+        );
+        
+      }
+    },
+    error: function (xhr, textStatus, errorThrown) {
+      console.error(
+        'Fatal Error fetching main data for entity ID ' + entityId + ':',
+        {
+          status: textStatus,
+          error: errorThrown,
+          response: xhr ? xhr.responseText : 'N/A',
+        }
+      );
+      
+    },
+  });
+});
+
+/**
+ * Shows or hides various additional information rows based on the selected sector and other financial activities.
+ * This function handles four distinct visibility rules.
+ * @param {object} data The data object fetched from the Dataverse API.
+ */
+function updateAdditionalInformationRows(data) {
+  // --- 1. Extract all required values from the data object at once ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa8ValueString = data['dfsa_3_banking_insuranceintermediation']; // Insurance Intermediation
+  var fsa9ValueString = data['dfsa_3_banking_insurancemanagement']; // Insurance Management
+  var fsa12ValueString = data['dfsa_3_banking_managingassets']; // Managing Assets
+  var fsa14ValueString = data['dfsa_3_banking_operatingacrowdfundingplatform']; // Operating a Crowdfunding Platform
+
+  // A small helper to avoid repeating the show/hide code
+  function toggleRowVisibility(selector, shouldShow) {
+    var $row = $(selector);
+    // You can add a warning here if the element is not found, e.g.,
+    // if ($row.length === 0) { console.warn("Row not found:", selector); }
+    if (shouldShow) {
+      $row.show();
+    } else {
+      $row.hide();
+    }
+  }
+
+  // --- 2. Apply each visibility rule sequentially ---
+
+  // Rule 1: Show "Additional Information for Investment Business"
+  // Logic: sectorsValue is 356960000 AND both FSA8 and FSA9 fields are empty.
+  var shouldShowInvestBusiness = (sectorsValue === 356960000) && (fsa8ValueString == null && fsa9ValueString == null);
+  toggleRowVisibility("tr:has(#dfsa_re_additionalinformationforinvestmentbusiness)", shouldShowInvestBusiness);
+
+  // Rule 2: Show "Additional Information for Investment Management"
+  // Logic: sectorsValue is 356960000 AND the FSA12 field is not empty.
+  var shouldShowInvestMgmt = (sectorsValue === 356960000) && (fsa12ValueString != null);
+  toggleRowVisibility("tr:has(#dfsa_re_additionalinformationforinvestmentmanagemen)", shouldShowInvestMgmt);
+
+  // Rule 3: Show "Additional Terms for Crowdfunding Platforms"
+  // Logic: sectorsValue is 356960000 AND the FSA14 field is not empty.
+  var shouldShowCrowdfunding = (sectorsValue === 356960000) && (fsa14ValueString != null);
+  toggleRowVisibility("tr:has(#dfsa_re_additionaltermsforcrowdfundingplatformsas)", shouldShowCrowdfunding);
+
+  // Rule 4: Show "Additional Information for Money Service Activities"
+  // Logic: sectorsValue is 356960004.
+  var shouldShowMoneySvc = (sectorsValue === 356960004);
+  toggleRowVisibility("tr:has(#dfsa_re_additionalinformationformoneyserviceactivi)", shouldShowMoneySvc);
+}
+
+/**
+ * Shows or hides the "Specific Business Line Questions" fieldset based on sector, specific activities,
+ * and license endorsement choices.
+ * @param {object} data The data object fetched from the Dataverse API.
+ */
+function updateSpecificBusinessLineQuestionsFieldset(data) {
+  // --- 1. Extract all required values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa2ValueString = data['dfsa_3_banking_advisingonfinancialproducts']; // FSA2 - Advising on Financial Products
+  var fsa5ValueString = data['dfsa_3_banking_arrangingdealsininvestments']; // FSA5 - Arranging Deals in Investments
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate each individual condition from the logic ---
+
+  // Condition 1: The main sector value must be 356960000.
+  var isCorrectSector = (sectorsValue === 356960000);
+
+  // Condition 2: The 'Advising on Financial Products' OR 'Arranging Deals in Investments' field must have a value.
+  var hasFsaValue = (fsa2ValueString != null || fsa5ValueString != null);
+
+  // Condition 3: The endorsement radio button must be selected as true.
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Condition 4: The endorsement multi-select must include the value '612320001'.
+  // This robustly checks for an exact match within the comma-separated string.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // --- 3. Make the final decision by combining all conditions ---
+  // The fieldset should be shown only if ALL of the above conditions are true.
+  var shouldShowFieldset = isCorrectSector && hasFsaValue && isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+  // --- 4. Find the fieldset in the HTML and apply the visibility change ---
+  var $fieldset = $("fieldset[aria-label='Specific Business Line Questions']");
+
+  // Safety check: Log a warning if the fieldset isn't found on the page.
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateSpecificBusinessLineQuestionsFieldset: Could not find fieldset with aria-label='Specific Business Line Questions'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final calculated logic.
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+/**
+ * Shows or hides the "Crowdfunding Platform" fieldset based on sector, a specific activity,
+ * and license endorsement choices.
+ * @param {object} data The data object fetched from the Dataverse API.
+ */
+function updateCrowdfundingPlatformFieldset(data) {
+  // --- 1. Extract all required values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa14ValueString = data['dfsa_3_banking_operatingacrowdfundingplatform']; // FSA14 - Operating a Crowdfunding Platform
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate each individual condition from the logic ---
+
+  // Condition 1: The main sector value must be 356960000.
+  var isCorrectSector = (sectorsValue === 356960000);
+
+  // Condition 2: The 'Operating a Crowdfunding Platform' (FSA14) field must have a value (not be null).
+  var hasFsa14Value = (fsa14ValueString != null);
+
+  // Condition 3: The endorsement radio button must be selected as true.
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Condition 4: The endorsement multi-select must include the value '612320001'.
+  // This robustly checks for an exact match within the comma-separated string.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // --- 3. Make the final decision by combining all conditions ---
+  // The fieldset should be shown only if ALL of the above conditions are true.
+  var shouldShowFieldset = isCorrectSector && hasFsa14Value && isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+  // --- 4. Find the fieldset in the HTML and apply the visibility change ---
+  var $fieldset = $("fieldset[aria-label='Crowdfunding Platform']");
+
+  // Safety check: Log a warning if the fieldset isn't found on the page.
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateCrowdfundingPlatformFieldset: Could not find fieldset with aria-label='Crowdfunding Platform'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final calculated logic.
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+/**
+ * Shows or hides the "Managing a Collective Investment Fund" fieldset based on sector, a specific activity,
+ * and license endorsement choices.
+ * @param {object} data The data object fetched from the Dataverse API.
+ */
+function updateManagingCollectiveInvestmentFundFieldset(data) {
+  // --- 1. Extract all required values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa10ValueString = data['dfsa_3_banking_managingacollectiveinvestmentfund']; // FSA10 - Managing a Collective Investment Fund
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate each individual condition from the logic ---
+
+  // Condition 1: The main sector value must be 356960000.
+  var isCorrectSector = (sectorsValue === 356960000);
+
+  // Condition 2: The 'Managing a Collective Investment Fund' (FSA10) field must have a value (not be null).
+  var hasFsa10Value = (fsa10ValueString != null);
+
+  // Condition 3: The endorsement radio button must be selected as true.
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Condition 4: The endorsement multi-select must include the value '612320001'.
+  // This robustly checks for an exact match within the comma-separated string.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // --- 3. Make the final decision by combining all conditions ---
+  // The fieldset should be shown only if ALL of the above conditions are true.
+  var shouldShowFieldset = isCorrectSector && hasFsa10Value && isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+  // --- 4. Find the fieldset in the HTML and apply the visibility change ---
+  var $fieldset = $("fieldset[aria-label='Managing a Collective Investment Fund']");
+
+  // Safety check: Log a warning if the fieldset isn't found on the page.
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateManagingCollectiveInvestmentFundFieldset: Could not find fieldset with aria-label='Managing a Collective Investment Fund'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final calculated logic.
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+/**
+ * Shows or hides the "Managing Assets" fieldset based on sector, a specific activity,
+ * and license endorsement choices.
+ * @param {object} data The data object fetched from the Dataverse API.
+ */
+function updateManagingAssetsFieldset(data) {
+  // --- 1. Extract all required values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa12ValueString = data['dfsa_3_banking_managingassets']; // FSA12 - Managing Assets
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate each individual condition from the logic ---
+
+  // Condition 1: The main sector value must be 356960000.
+  var isCorrectSector = (sectorsValue === 356960000);
+
+  // Condition 2: The 'Managing Assets' (FSA12) field must have a value (not be null).
+  var hasFsa12Value = (fsa12ValueString != null);
+
+  // Condition 3: The endorsement radio button must be selected as true.
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Condition 4: The endorsement multi-select must include the value '612320001'.
+  // This robustly checks for an exact match within the comma-separated string.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // --- 3. Make the final decision by combining all conditions ---
+  // The fieldset should be shown only if ALL of the above conditions are true.
+  var shouldShowFieldset = isCorrectSector && hasFsa12Value && isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+  // --- 4. Find the fieldset in the HTML and apply the visibility change ---
+  var $fieldset = $("fieldset[aria-label='Managing Assets']");
+
+  // Safety check: Log a warning if the fieldset isn't found on the page.
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateManagingAssetsFieldset: Could not find fieldset with aria-label='Managing Assets'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final calculated logic.
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+/**
+ * Shows or hides the "Providing credit" fieldset based on sector, a specific activity,
+ * and license endorsement choices.
+ * @param {object} data The data object fetched from the Dataverse API.
+ */
+function updateProvidingCreditFieldset(data) {
+  // --- 1. Extract all required values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa16ValueString = data['dfsa_3_banking_providingcredit']; // FSA16 - Providing Credit
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate each individual condition from the logic ---
+
+  // Condition 1: The main sector value must be 356960000.
+  var isCorrectSector = (sectorsValue === 356960000);
+
+  // Condition 2: The 'Providing Credit' (FSA16) field must have a value (not be null).
+  var hasFsa16Value = (fsa16ValueString != null);
+
+  // Condition 3: The endorsement radio button must be selected as true.
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Condition 4: The endorsement multi-select must include the value '612320001'.
+  // This robustly checks for an exact match within the comma-separated string.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // --- 3. Make the final decision by combining all conditions ---
+  // The fieldset should be shown only if ALL of the above conditions are true.
+  var shouldShowFieldset = isCorrectSector && hasFsa16Value && isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+  // --- 4. Find the fieldset in the HTML and apply the visibility change ---
+  var $fieldset = $("fieldset[aria-label='Providing credit']");
+
+  // Safety check: Log a warning if the fieldset isn't found on the page.
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateProvidingCreditFieldset: Could not find fieldset with aria-label='Providing credit'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final calculated logic.
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+/**
+ * Shows or hides the "Insurance and insurance related activities" fieldset based on a complex set of rules
+ * involving sector, specific financial activities, and license endorsements.
+ * @param {object} data The data object fetched from the Dataverse API.
+ */
+function updateInsuranceActivitiesFieldset(data) {
+  // --- 1. Extract all required values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa8ValueString = data['dfsa_3_banking_insuranceintermediation']; // Insurance Intermediation
+  var fsa9ValueString = data['dfsa_3_banking_insurancemanagement']; // Insurance Management
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate the main "trigger" conditions (the OR part of the logic) ---
+  // These are the three different scenarios that can initiate the visibility.
+
+  // Trigger A: Sector is 356960000 AND either FSA8 or FSA9 has a value.
+  var triggerA = (sectorsValue === 356960000) && (fsa8ValueString != null || fsa9ValueString != null);
+
+  // Trigger B: Sector is 356960001.
+  var triggerB = (sectorsValue === 356960001);
+
+  // Trigger C: Sector is 356960002.
+  var triggerC = (sectorsValue === 356960002);
+
+  // At least one of the above trigger conditions must be true.
+  var hasMetTriggerConditions = triggerA || triggerB || triggerC;
+
+
+  // --- 3. Evaluate the mandatory "base" conditions (the AND part of the logic) ---
+  // These conditions must ALWAYS be true, regardless of which trigger was met.
+
+  // Base Condition 1: The endorsement radio button must be selected as true.
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Base Condition 2: The endorsement multi-select must include the value '612320001'.
+  // This is a robust check to ensure an exact match.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // Both base conditions must be true.
+  var hasMetBaseConditions = isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+
+  // --- 4. Make the final decision by combining the trigger and base conditions ---
+  // The fieldset should be shown only if the base conditions AND at least one trigger condition are met.
+  var shouldShowFieldset = hasMetBaseConditions && hasMetTriggerConditions;
+
+
+  // --- 5. Find the fieldset in the HTML and apply the visibility change ---
+  var $fieldset = $("fieldset[aria-label='Insurance and insurance related activities']");
+
+  // Safety check: Log a warning if the fieldset isn't found on the page.
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateInsuranceActivitiesFieldset: Could not find fieldset with aria-label='Insurance and insurance related activities'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final calculated logic.
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+// Function to update the "Restricted Speculative Investments" fieldset visibility
+function updateRestrictedSpeculativeInvestmentsFieldset(data) {
+  // --- 1. Extract the required values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate each individual condition from the logic ---
+
+  // Condition 1: sectorsValue is 356960000
+  var isCorrectSector = (sectorsValue === 356960000);
+
+  // Condition 2: endorsementRadio is true
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Condition 3: endorsementSelect includes "612320001"
+  // This robustly checks the multi-select field for the exact value.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    // Split the comma-separated string into an array and check if it includes the target value.
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // --- 3. Combine all conditions to make the final decision ---
+  // The fieldset should only show if ALL conditions are true.
+  var shouldShowFieldset = isCorrectSector && isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+  // --- 4. Find the fieldset in the HTML and apply the visibility change ---
+  var $fieldset = $("fieldset[aria-label='Restricted Speculative Investments']");
+
+  // Safety check: Log a warning if the fieldset isn't found on the page.
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateRestrictedSpeculativeInvestmentsFieldset: Could not find fieldset with aria-label='Restricted Speculative Investments'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final logic.
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+
+// Function to update the "Advising and arranging high commission products" fieldset visibility
+function updateAdvisingArrangingFieldset(data) {
+  // --- 1. Extract values from the data object ---
+  var sectorsValue = data['dfsa_3_financialservicesbusinesssectors'];
+  var fsa2ValueString = data['dfsa_3_banking_advisingonfinancialproducts'];
+  var fsa5ValueString = data['dfsa_3_banking_arrangingdealsininvestments']; // Assuming this is the correct field for "arranging"
+  var endorsementRadio = data['cr5f7_doyouwanttoaddalicenseendorsement'];
+  var endorsementSelect = data['cr5f7_licenceendorsementselection'];
+
+  // --- 2. Evaluate each condition for the business logic ---
+
+  // Condition: sectorsValue is 356960000
+  var isCorrectSector = (sectorsValue === 356960000);
+
+  // Condition: fsa2ValueString is not null OR fsa5ValueString is not null
+  var hasFsaValue = (fsa2ValueString != null || fsa5ValueString != null);
+
+  // Condition: endorsementRadio is true
+  var isEndorsementRadioTrue = (endorsementRadio === true);
+
+  // Condition: endorsementSelect includes "612320001"
+  // This is a robust check for multi-select option sets.
+  var isEndorsementSelectMatch = false; // Default to false
+  if (endorsementSelect != null) {
+    // Split the comma-separated string into an array and check for the exact value.
+    // This prevents false positives, e.g., matching "61232000" in "612320001".
+    isEndorsementSelectMatch = String(endorsementSelect).split(',').includes('612320001');
+  }
+
+  // --- 3. Combine all conditions to make the final decision ---
+  var shouldShowFieldset = isCorrectSector && hasFsaValue && isEndorsementRadioTrue && isEndorsementSelectMatch;
+
+  // --- 4. Apply the visibility change to the UI ---
+  var $fieldset = $("fieldset[aria-label='Advising and arranging high commission products']");
+
+  if ($fieldset.length === 0) {
+    console.warn(
+      "updateAdvisingArrangingFieldset: Could not find fieldset with aria-label='Advising and arranging high commission products'. Check selector."
+    );
+    return;
+  }
+
+  // Show or hide the fieldset based on the final decision
+  if (shouldShowFieldset) {
+    $fieldset.show();
+  } else {
+    $fieldset.hide();
+  }
+}
+ 
+
+// Function to safely execute AJAX requests with token
+ 
+function safeAjax(ajaxOptions) {
+ 
+    var deferredAjax = $.Deferred();
+ 
+ 
+    shell.getTokenDeferred().done(function (token) {
+ 
+        if (!ajaxOptions.headers) {
+ 
+            $.extend(ajaxOptions, {
+ 
+                headers: { "__RequestVerificationToken": token }
+ 
+            });
+ 
+        } else {
+ 
+            ajaxOptions.headers["__RequestVerificationToken"] = token;
+ 
+        }
+ 
+        $.ajax(ajaxOptions)
+ 
+            .done(function (data, textStatus, jqXHR) {
+ 
+                validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+ 
+            })
+ 
+            .fail(deferredAjax.reject);
+ 
+    }).fail(function () {
+ 
+        deferredAjax.rejectWith(this, arguments);
+ 
+    });
+ 
+ 
+ 
+    return deferredAjax.promise();
+ 
+}
+ 
+ 
+ 
+// Function to get query parameters from the URL
+ 
+function getQueryParam(param) {
+ 
+    var urlParams = new URLSearchParams(window.location.search);
+ 
+    return urlParams.get(param);
+ 
+}

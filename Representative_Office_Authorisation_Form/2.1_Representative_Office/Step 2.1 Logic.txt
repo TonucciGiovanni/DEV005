@@ -1,0 +1,270 @@
+$(document).ready(function() {
+
+    $("table[data-name='ROAF_DIFC_proposed_operations_hr']").before("<div class='description desc-custom'><p><b>Please complete the table below and provide an overview of proposed staffing for the first 12 months after obtaining a DFSA Licence.</b></p></div>"); 
+    $("table[data-name='ROAF_applicant_will_function']").before("<div class='description desc-custom'><p>Please complete the table below to illustrate how the applicant will function and who will provide support.</p></div>");  
+    $("table[data-name='DPO_Anti_Money_Laundering_and_Counter_Terrorist_Financing']").before("<div class='description desc-custom'><p>Please self certify the following points.</p></div>");
+    $("table[data-name='ROAF_Marketing_activities']").before("<div class='description desc-custom'><p>The ‘marketing’ activities of a Rep Office can include one or more of the following:</p><ul><li>providing information about financial services or products offered by its head office or a Group member outside the DIFC;</li><li>engaging in Financial Promotions (such as holding events and seminars) relating to the financial products or financial services referred to above; and</li><li>making introductions or referrals to its head office or a member of its Group for the financial services or financial products offered by them outside the DIFC.</li></ul></div>");
+    $("table[data-name='ROAF_Mkting_significant_clients']").before("<div class='description desc-custom'><p>Please enter a minimum of 1 and maximum of five entries in the below table</p></div>");
+    $("table[data-name='ROAF_Mkting_significant_locations']").before("<div class='description desc-custom'><p>Please enter a minimum of 1 and maximum of five entries in the below table</p></div>");
+    $("table[data-name='ROAF_Designation_type']").before("<div class='description desc-custom'><p class='subtitle'>Fund Designation</p><p><b>Please select all Fund designations types that apply</b></p></div>");
+    $("table[data-name='ROAF_Mkting_Fund_marketing']").before("<div class='description desc-custom'><p class='subtitle'><u>Fund marketing</u></p><p>A Representative Office must not market a Unit of a Foreign Fund unless the Fund meets the criteria either for a Designated Fund under <a href='https://dfsaen.thomsonreuters.com/rulebook/rep-473' target='_blank' >Rule 4.7.2</a> or for a non-Designated Fund under <a href='https://dfsaen.thomsonreuters.com/rulebook/rep-472' target='_blank' >Rule 4.7.3</a>.</p><p>Please complete the table below and subsequent tables that will appear based upon the selections made.</p></div>");
+    $("table[data-name='ROAF_Designated_Fund']").before("<div class='description desc-custom'><p>Before completing this table, please review the <a href='https://dfsaen.thomsonreuters.com/rulebook/recognised-jurisdictions-and-funds' target='_blank' >Recognised Jurisdictions and Funds</a> section of the DFSA website. A Property Fund is a Foreign Fund in respect of which 60% or more of the Fund’s assets comprise Real Property, Property Related Assets or Units in another Property Fund.</p><br><p><b>Please complete the table below for Designated Funds</b></p></div>");
+    $("table[data-name='ROAF_Designated_Fund']").before("<div class='description' id='designated_fund'><button onclick='refreshPage()'>Refresh Designated Funds</button></div>");
+    $("table[data-name='ROAF_Non_Designated_Fund']").before("<div class='description desc-custom'><p>Before completing this section, please carefully read <a href='https://dfsaen.thomsonreuters.com/rulebook/recognised-jurisdictions-and-funds' target='_blank' >REP Rule 4.7.3</a>. Completion of the table below will make reference to the requirements of the above rule</p><br><p><b>Please complete the table below for Non-Designated Funds</b></p></div>");
+     $("table[data-name='ROAF_Non_Designated_Fund']").before("<div class='description' id='designated_fund'><button onclick='refreshPage()'>Refresh Non-Designated Funds</button></div>")
+    $("table[data-name='Please_self_certify_the_following_points']").before("<div class='description desc-custom'><p>Please self certify the following points:</p><p>DFSA requirements for RSI's can be located <a href='https://dfsaen.thomsonreuters.com/rulebook/cob-616-restricted-speculative-investments' target='_blank' >here</a>.</p></div>");
+    $("table[data-name='Please_complete_and_upload_COB_Rule']").before("<div class='description desc-custom'><p>Please complete and upload a document that provides a line by line analysis of <a href='https://dfsaen.thomsonreuters.com/rulebook/cob-616-restricted-speculative-investments' target='_blank' >COB Rule 6.16</a> and whether/how the applicant's home state regulations are equivalent.</p></div>");
+    $("table[data-name='Please_review_self_certify_following_points']").before("<div class='description desc-custom'><p><b>Please review and self certify the following points:</b></p></div>");
+    $("table[data-name='Title_Representative_Office']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Requirements</span><br><span class='stepnumber'>(2/2 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(0/1 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+    var tableSection = $("table[data-name='DOP_Oversight_and_support']");
+    var fieldsetSection = $("fieldset[aria-label='ROAF applicant will function']");
+    $(tableSection).after(fieldsetSection);
+});
+
+
+$(document).ready(function () {
+    onChangeEventQ91();
+    $('#dfsa_roaf_isitintendedthattheprincipal').on("change", onChangeEventQ91);
+});
+
+function onChangeEventQ91() {
+    var varChangeQ91 = $('#dfsa_roaf_isitintendedthattheprincipal').find("input[type='radio']:checked").val();
+    if (varChangeQ91 == 1) {
+           
+       $('#dfsa_roaf_pleaseprovidedetailshr').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovidedetailshr').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ93();
+$('#dfsa_roaf_willtheapplicantundertakeanyun').on("change", onChangeEventQ93);
+});
+ 
+function onChangeEventQ93() {
+    var varChangeQ93 = $('#dfsa_roaf_willtheapplicantundertakeanyun').find("input[type='radio']:checked").val();
+    if (varChangeQ93 == 1) {
+       $('#dfsa_roaf_pleaseprovideabriefoverviewof').parent().parent().show(); $('#dfsa_roaf_whatpercentageofactivitieswillbeun').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideabriefoverviewof').parent().parent().hide(); $('#dfsa_roaf_whatpercentageofactivitieswillbeun').parent().parent().hide();
+ 
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ97();
+$('#dfsa_roaf_howfrequentlywillthisindividual').on("change", onChangeEventQ97);
+});
+
+function onChangeEventQ97() {
+    var varChangeQ97 = $('#dfsa_roaf_howfrequentlywillthisindividual').find("input[type='radio']:checked").val();
+    if (varChangeQ97 == 356960004) {
+           
+       $('#dfsa_roaf_otherfrequentlyindividualcontact').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_otherfrequentlyindividualcontact').parent().parent().hide();
+
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ101();
+$('#dfsa_roaf_towhomwilltheapplicantprovide').on("change", onChangeEventQ101);
+});
+
+function onChangeEventQ101() {
+    var varChangeQ101 = $('#dfsa_roaf_towhomwilltheapplicantprovide').find("input[type='radio']:checked").val();
+	if (varChangeQ101 == 356960000 || varChangeQ101 == 356960002) {  
+       $("table[data-name='ROAF_Mkting_significant_clients']").parent().show();
+    }
+    else {
+       $("table[data-name='ROAF_Mkting_significant_clients']").parent().hide();
+    }
+	if (varChangeQ101 == 356960001 || varChangeQ101 == 356960002) {   
+       $("table[data-name='ROAF_Mkting_significant_locations']").parent().show();
+    }
+    else {
+       $("table[data-name='ROAF_Mkting_significant_locations']").parent().hide();
+    }
+	if (varChangeQ101 == 356960002) {   
+       $("table[data-name='ROAF_Marketing_activities_03']").parent().show(); /// and .hide();
+    }
+    else {
+       $("table[data-name='ROAF_Marketing_activities_03']").parent().hide(); /// and .hide();;
+    }
+
+};
+
+$(document).ready(function () {
+    onChangeEventQ106();
+$('#dfsa_roaf_willtheapplicantmarketinvestment').on("change", onChangeEventQ106);
+});
+
+function onChangeEventQ106() {
+    var varChangeQ106 = $('#dfsa_roaf_willtheapplicantmarketinvestment').find("input[type='radio']:checked").val();
+	if (varChangeQ106 == 1) {  
+       $("table[data-name='ROAF_Mkting_Fund_marketing']").parent().show();$("table[data-name='ROAF_Designation_type']").parent().show();$("table[data-name='ROAF_Designated_Fund']").parent().show();$("table[data-name='ROAF_Non_Designated_Fund']").parent().show();
+    }
+    else {
+       $("table[data-name='ROAF_Mkting_Fund_marketing']").parent().hide();$("table[data-name='ROAF_Designation_type']").parent().hide();$("table[data-name='ROAF_Designated_Fund']").parent().hide();$("table[data-name='ROAF_Non_Designated_Fund']").parent().hide();
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ110();
+$('#dfsa_roaf_willtheapplicantmarketrestricted').on("change", onChangeEventQ110);
+});
+
+function onChangeEventQ110() {
+    var varChangeQ110 = $('#dfsa_roaf_willtheapplicantmarketrestricted').find("input[type='radio']:checked").val();
+	if (varChangeQ110 == 1) {  
+       $("table[data-name='Please_complete_and_upload_COB_Rule']").parent().show();$("table[data-name='Please_self_certify_the_following_points']").parent().show();
+    }
+    else {
+       $("table[data-name='Please_complete_and_upload_COB_Rule']").parent().hide();$("table[data-name='Please_self_certify_the_following_points']").parent().hide();
+    }
+};
+
+$(document).ready(function() {
+    // Masque le champ B par défaut
+    $("#dfsa_roaf_willtheapplicantmarketinvestment").parent().parent().hide();
+
+    // Écouteur d'événement sur le changement de la case à cocher A1
+    $("#dfsa_roaf_wealthmanagement , #dfsa_roaf_advisoryandarranging").change(function() {
+        if ($("#dfsa_roaf_wealthmanagement").is(":checked") || $("#dfsa_roaf_advisoryandarranging").is(":checked")) {
+            // Affiche le champ B si A1 est coché
+            $("#dfsa_roaf_willtheapplicantmarketinvestment").parent().parent().show();
+        } else {
+            // Masque le champ B si A1 est décoché
+            $("#dfsa_roaf_willtheapplicantmarketinvestment").parent().parent().hide();
+        }
+    });
+});
+
+
+$(document).ready(function() {
+    // Masque le champ B par défaut
+    $("#dfsa_roaf_willtheapplicantmarketrestricted").parent().parent().hide();
+
+    // Écouteur d'événement sur le changement de la case à cocher A1
+    $("#dfsa_roaf_brokerage , #dfsa_roaf_advisoryandarranging").change(function() {
+        if ($("#dfsa_roaf_brokerage").is(":checked") || $("#dfsa_roaf_advisoryandarranging").is(":checked")) {
+            // Affiche le champ B si A1 est coché
+            $("#dfsa_roaf_willtheapplicantmarketrestricted").parent().parent().show();
+        } else {
+            // Masque le champ B si A1 est décoché
+            $("#dfsa_roaf_willtheapplicantmarketrestricted").parent().parent().hide();
+        }
+    });
+});
+
+//$(document).ready(function() {
+  //  $("#dfsa_roaf_otherfocusupon").parent().parent().hide();
+  //  $("#dfsa_roaf_other").change(function() {
+   //     if ($("#dfsa_roaf_other").is(":checked")) {       
+  //          $("#dfsa_roaf_otherfocusupon").parent().parent().show();
+  //      } else {
+  //          $("#dfsa_roaf_otherfocusupon").parent().parent().hide();
+ //       }
+ //   });
+//});
+
+
+
+
+
+
+$(document).ready(function() {
+    // Masquer initialement l'élément dfsa_roaf_otherfocusupon
+    $("#dfsa_roaf_otherfocusupon").parent().parent().hide();
+
+    // Masquer initialement l'élément dfsa_roaf_pleaseselfcertifythefollowinggood
+    $("#dfsa_roaf_sc_theapplicanthassatisfieditselfth_label").parent().parent().hide();
+    $("#dfsa_roaf_sc_rsismarketedareofferedbyarelate_label").parent().parent().hide();
+    $("#dfsa_roaf_sc_theapplicantwillnotofferorprovid_label").parent().parent().hide();
+
+    // Fonction pour gérer les changements de la case à cocher dfsa_roaf_other
+    $("#dfsa_roaf_other").change(function() {
+        if ($("#dfsa_roaf_other").is(":checked")) {       
+            $("#dfsa_roaf_otherfocusupon").parent().parent().show();
+        } else {
+            $("#dfsa_roaf_otherfocusupon").parent().parent().hide();
+        }
+    });
+
+    // Fonction pour gérer les changements des autres cases à cocher
+    $("#dfsa_roaf_advisoryandarranging").change(function() {
+        // Vérifier si l'une des cases à cocher est cochée
+        if (
+             //   $("#dfsa_roaf_exchange").is(":checked") ||
+              //  $("#dfsa_roaf_technologyprovider").is(":checked") ||
+              //  $("#dfsa_roaf_regulatorytechnologyregtech").is(":checked") ||
+             //   $("#dfsa_roaf_moneyservices").is(":checked") ||
+             //   $("#dfsa_roaf_crowdfunding").is(":checked") ||
+            //    $("#dfsa_roaf_creditratingagency").is(":checked") ||
+             //   $("#dfsa_roaf_financialtechnologyfintech").is(":checked") ||
+            //    $("#dfsa_roaf_brokerage").is(":checked") ||
+            $("#dfsa_roaf_advisoryandarranging").is(":checked") 
+            // $("#dfsa_roaf_wealthmanagement").is(":checked") ||
+            // $("#dfsa_roaf_insurance").is(":checked") ||
+           //  $("#dfsa_roaf_banking").is(":checked")
+            ) {
+
+            // Si l'une est cochée, afficher l'élément dfsa_roaf_pleaseselfcertifythefollowinggood
+            $("#dfsa_roaf_sc_rsismarketedareofferedbyarelate_label").parent().parent().show();
+            $("#dfsa_roaf_sc_theapplicanthassatisfieditselfth_label").parent().parent().show();
+            $("#dfsa_roaf_sc_theapplicantwillnotofferorprovid_label").parent().parent().show();
+        } else {
+            // Si aucune n'est cochée, masquer l'élément dfsa_roaf_pleaseselfcertifythefollowinggood
+            $("#dfsa_roaf_sc_rsismarketedareofferedbyarelate_label").parent().parent().hide();
+            $("#dfsa_roaf_sc_theapplicanthassatisfieditselfth_label").parent().parent().hide();
+            $("#dfsa_roaf_sc_theapplicantwillnotofferorprovid_label").parent().parent().hide();
+        }
+    });
+});
+
+
+/*
+
+$(document).ready(function() {
+    $("table[data-name='ROAF_Designated_Fund']").parent().hide();
+    $("#dfsa_roaf_designated_funds").change(function() {
+        if ($("#dfsa_roaf_designated_funds").is(":checked")) {       
+            $("table[data-name='ROAF_Designated_Fund']").parent().show();
+        } else {
+            $("table[data-name='ROAF_Designated_Fund']").parent().hide();
+        }
+    });
+});
+
+
+$(document).ready(function() {
+    $("table[data-name='ROAF_Non_Designated_Fund']").parent().hide();
+    $("#dfsa_roaf_non_designated_fund").change(function() {
+        if ($("#dfsa_roaf_non_designated_fund").is(":checked")) {       
+            $("table[data-name='ROAF_Non_Designated_Fund']").parent().show();
+        } else {
+            $("table[data-name='ROAF_Non_Designated_Fund']").parent().hide();
+        }
+    });
+});
+*/
+
+
+
+
+
+
+
+
+
+
+function refreshPage() {
+    window.location.reload();
+}

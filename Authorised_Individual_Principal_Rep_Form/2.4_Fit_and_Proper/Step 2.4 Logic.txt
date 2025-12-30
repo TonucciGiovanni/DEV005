@@ -1,0 +1,387 @@
+$(document).ready(function() {
+
+$("table[data-name='please_upload_any_relevant']").before("<div class='description desc-custom'><p><b>Please upload any relevant supporting documents to any disclosures made above</b></p></div>");
+
+});
+
+$(document).ready(function () {
+    onChangeEventQ119();
+$('#dfsa_aiprf_fpq_hasthecandidateever').on("change", onChangeEventQ119);
+});
+ 
+function onChangeEventQ119() {
+    var varChangeQ119 = $('#dfsa_aiprf_fpq_hasthecandidateever').find("input[type='radio']:checked").val();
+    if (varChangeQ119 == 1) {
+       $('#dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany').parent().parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany').parent().parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ120();
+$('#dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany').on("change", onChangeEventQ120);
+});
+ 
+function onChangeEventQ120() {
+    var varChangeQ120 = $('#dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany').find("input[type='radio']:checked").val();
+    if (varChangeQ120 == 1) {
+       $('#dfsa_aiprf_fpq_pleaseprovideadetailedexplce').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_pleaseprovideadetailedexplce').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ122();
+$('#dfsa_aiprf_fpq_beenthesubjectofdisciplinary').on("change", onChangeEventQ122);
+});
+ 
+function onChangeEventQ122() {
+    var varChangeQ122 = $('#dfsa_aiprf_fpq_beenthesubjectofdisciplinary').find("input[type='radio']:checked").val();
+    if (varChangeQ122 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce02').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce02').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ124();
+$('#dfsa_aiprf_fpq_contravenedanyprovisionoffina').on("change", onChangeEventQ124);
+});
+ 
+function onChangeEventQ124() {
+    var varChangeQ124 = $('#dfsa_aiprf_fpq_contravenedanyprovisionoffina').find("input[type='radio']:checked").val();
+    if (varChangeQ124 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce03').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce03').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ126();
+$('#dfsa_aiprf_fpq_beenrefusedorrestrictedtheright').on("change", onChangeEventQ126);
+});
+ 
+function onChangeEventQ126() {
+    var varChangeQ126 = $('#dfsa_aiprf_fpq_beenrefusedorrestrictedtheright').find("input[type='radio']:checked").val();
+    if (varChangeQ126 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce04').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce04').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ128();
+$('#dfsa_aiprf_fpq_beendismissedorrequestedtoresig').on("change", onChangeEventQ128);
+});
+ 
+function onChangeEventQ128() {
+    var varChangeQ128 = $('#dfsa_aiprf_fpq_beendismissedorrequestedtoresig').find("input[type='radio']:checked").val();
+    if (varChangeQ128 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce05').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce05').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ130();
+$('#dfsa_aiprf_fpq_beenconcernedwiththemanagement').on("change", onChangeEventQ130);
+});
+ 
+function onChangeEventQ130() {
+    var varChangeQ130 = $('#dfsa_aiprf_fpq_beenconcernedwiththemanagement').find("input[type='radio']:checked").val();
+    if (varChangeQ130 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce06').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce06').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ132();
+$('#dfsa_aiprf_fpq_beenthesubjectofanadversefind').on("change", onChangeEventQ132);
+});
+ 
+function onChangeEventQ132() {
+    var varChangeQ132 = $('#dfsa_aiprf_fpq_beenthesubjectofanadversefind').find("input[type='radio']:checked").val();
+    if (varChangeQ132 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce07').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce07').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ134();
+$('#dfsa_aiprf_fpq_beenthesubjectanadversefind').on("change", onChangeEventQ134);
+});
+ 
+function onChangeEventQ134() {
+    var varChangeQ134 = $('#dfsa_aiprf_fpq_beenthesubjectanadversefind').find("input[type='radio']:checked").val();
+    if (varChangeQ134 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce08').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce08').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ136();
+$('#dfsa_aiprf_fpq_beenthesubjectofanorderof').on("change", onChangeEventQ136);
+});
+ 
+function onChangeEventQ136() {
+    var varChangeQ136 = $('#dfsa_aiprf_fpq_beenthesubjectofanorderof').find("input[type='radio']:checked").val();
+    if (varChangeQ136 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce09').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce09').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ138();
+$('#dfsa_aiprf_fpq_beenadirectororconcernedin').on("change", onChangeEventQ138);
+});
+ 
+function onChangeEventQ138() {
+    var varChangeQ138 = $('#dfsa_aiprf_fpq_beenadirectororconcernedin').find("input[type='radio']:checked").val();
+    if (varChangeQ138 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce10').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce10').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ140();
+$('#dfsa_aiprf_fpq_beenapartnerorconcernedinthe').on("change", onChangeEventQ140);
+});
+ 
+function onChangeEventQ140() {
+    var varChangeQ140 = $('#dfsa_aiprf_fpq_beenapartnerorconcernedinthe').find("input[type='radio']:checked").val();
+    if (varChangeQ140 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce11').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce11').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ142();
+$('#dfsa_aiprf_fpq_beenthesubjectofacomplaintin').on("change", onChangeEventQ142);
+});
+ 
+function onChangeEventQ142() {
+    var varChangeQ142 = $('#dfsa_aiprf_fpq_beenthesubjectofacomplaintin').find("input[type='radio']:checked").val();
+    if (varChangeQ142 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce12').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce12').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ144();
+$('#dfsa_aiprf_fpq_beencensureddisciplinedcriticis').on("change", onChangeEventQ144);
+});
+ 
+function onChangeEventQ144() {
+    var varChangeQ144 = $('#dfsa_aiprf_fpq_beencensureddisciplinedcriticis').find("input[type='radio']:checked").val();
+    if (varChangeQ144 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce13').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce13').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ146();
+$('#dfsa_aiprf_fpq_receivedawarningwhetherpubli').on("change", onChangeEventQ146);
+});
+ 
+function onChangeEventQ146() {
+    var varChangeQ146 = $('#dfsa_aiprf_fpq_receivedawarningwhetherpubli').find("input[type='radio']:checked").val();
+    if (varChangeQ146 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce14').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationce14').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ148();
+$('#dfsa_aiprf_fpq_thesubjectofanycriminal').on("change", onChangeEventQ148);
+});
+ 
+function onChangeEventQ148() {
+    var varChangeQ148 = $('#dfsa_aiprf_fpq_thesubjectofanycriminal').find("input[type='radio']:checked").val();
+    if (varChangeQ148 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc01').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc01').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ150();
+$('#dfsa_aiprf_fpq_thesubjectofanyproceedings').on("change", onChangeEventQ150);
+});
+ 
+function onChangeEventQ150() {
+    var varChangeQ150 = $('#dfsa_aiprf_fpq_thesubjectofanyproceedings').find("input[type='radio']:checked").val();
+    if (varChangeQ150 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc02').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc02').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ152();
+$('#dfsa_aiprf_fpq_apartytoanycivilproceeding').on("change", onChangeEventQ152);
+});
+ 
+function onChangeEventQ152() {
+    var varChangeQ152 = $('#dfsa_aiprf_fpq_apartytoanycivilproceeding').find("input[type='radio']:checked").val();
+    if (varChangeQ152 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc03').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc03').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ154();
+$('#dfsa_aiprf_fpq_thesubjectofanyinvestigation').on("change", onChangeEventQ154);
+});
+ 
+function onChangeEventQ154() {
+    var varChangeQ154 = $('#dfsa_aiprf_fpq_thesubjectofanyinvestigation').find("input[type='radio']:checked").val();
+    if (varChangeQ154 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc04').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc04').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ156();
+$('#dfsa_aiprf_fpq_isthereanyotherinformation').on("change", onChangeEventQ156);
+});
+ 
+function onChangeEventQ156() {
+    var varChangeQ156 = $('#dfsa_aiprf_fpq_isthereanyotherinformation').find("input[type='radio']:checked").val();
+    if (varChangeQ156 == 1) {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc05').parent().parent().show();
+       $("table[data-name='please_upload_any_relevant']").parent().show();
+    }
+    else {
+       $('#dfsa_aiprf_fpq_provideadetailedexplanationcc05').parent().parent().hide();
+       $("table[data-name='please_upload_any_relevant']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function() {
+    $("table[data-name='title_specific_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(3/4 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+});

@@ -1,0 +1,223 @@
+$(document).ready(function() {
+$("table[data-name='declaration_by_the_candidate']").before("<div class='description desc-custom' id='outsourcing_int'><p>Declaration by the candidate:</p></div>");
+ if (window.location.search.indexOf('submitted') !== -1) {
+         $("#EntityFormView :input").prop("disabled", true);
+         $("button").hide();
+        }
+});
+
+$(document).ready(function () {
+    onChangeEventQ164();
+$('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').on("change", onChangeEventQ164);
+});
+ 
+function onChangeEventQ164() {
+    var varChangeQ164 = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').find("input[type='radio']:checked").val();
+    if (varChangeQ164 == 1) {
+      $("table[data-name='upload_a_file']").parent().show();
+    }
+    else {
+       $("table[data-name='upload_a_file']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ167();
+    $('#dfsa__aiprf_fpq_pleaseselectthebasisof').on("change", onChangeEventQ167);
+});
+ 
+function onChangeEventQ167() {
+    var varChangeQ167 = $('#dfsa__aiprf_fpq_pleaseselectthebasisof').val();
+    if (varChangeQ167 == "356960004") {
+       $('#dfsa_aiprf_d_pleaseprovidedetailsdaf').parent().parent().show();
+    } else {
+       $('#dfsa_aiprf_d_pleaseprovidedetailsdaf').parent().parent().hide();
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ171();
+$('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').on("change", onChangeEventQ171);
+});
+ 
+function onChangeEventQ171() {
+    var varChangeQ171 = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').find("input[type='radio']:checked").val();
+    if (varChangeQ171 == 1) {
+      $("table[data-name='upload_a_file_candidate']").parent().show();
+    }
+    else {
+       $("table[data-name='upload_a_file_candidate']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function() {
+    $("table[data-name='title_other_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(4/4 steps completed)</span></li><li class='stage active'><span>Other Information</span><br><span class='stepnumber'>(0/1 steps completed)</span></li></ol></div>");
+
+    const dfsa_aiprf_d_uploadafiilecandidate_input_file = document.getElementById('dfsa_aiprf_d_uploadafiilecandidate_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_aiprf_d_uploadafiilecandidate_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+    dfsa_aiprf_d_uploadafiilecandidate_input_file.value = null;
+   const  dfsa_aiprf_d_uploadafiilecandidate_delete_button = document.getElementById('dfsa_aiprf_d_uploadafiilecandidate_delete_button');
+
+     
+     deleteFile( dfsa_aiprf_d_uploadafiilecandidate_delete_button , 'dfsa_aiprf_d_uploadafiilecandidate');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+const dfsa_aiprf_d_uploadafilecandidated_input_file = document.getElementById('dfsa_aiprf_d_uploadafilecandidated_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_aiprf_d_uploadafilecandidated_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+    dfsa_aiprf_d_uploadafilecandidated_input_file.value = null;
+   const  dfsa_aiprf_d_uploadafilecandidated_delete_button = document.getElementById('dfsa_aiprf_d_uploadafilecandidated_delete_button');
+
+     
+     deleteFile( dfsa_aiprf_d_uploadafilecandidated_delete_button , 'dfsa_aiprf_d_uploadafilecandidated');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+
+
+ // Handle button visibility based on user type
+    // var button = $("#NextButton"); // Select button element with ID "NextButton"
+    // var baseUrl = window.location.origin + "/_api/contacts({{user.id}})";
+    // // debugger;
+    // // Hide button initially
+    // button.hide();
+  
+    // // Use $.getJSON for simpler JSON retrieval
+    // $.getJSON(baseUrl)
+    //   .done(function(response) {
+    //     if (response.dfsa_usertype && response.dfsa_usertype === 356960000) {
+    //       // User type matches, keep button hidden
+    //       return;
+    //     }
+  
+    //     // User type doesn't match, show the button
+    //     button.show();
+    //   })
+    //   .fail(function(error) {
+    //     console.error("Error fetching data:", error);
+    //   });
+  });
+
+$(document).ready(function () {
+    onChangeEvent1();
+    $('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').on("change", onChangeEvent1);
+});
+
+function onChangeEvent1() {
+    var varChange = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsigna').find("input[type='radio']:checked").val();
+    if (varChange == 1) {
+       $("table[data-name='upload_file_section_1']").parent().show();
+    } else {
+       $("table[data-name='upload_file_section_1']").parent().hide();
+    }
+};
+
+$(document).ready(function () {
+    onChangeEvent2();
+    $('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').on("change", onChangeEvent2);
+});
+
+function onChangeEvent2() {
+    var varChange = $('#dfsa_aiprf_d_ifnoisselectedanelectronicsig').find("input[type='radio']:checked").val();
+    if (varChange == 1) {
+       $("table[data-name='upload_file_2']").parent().show();
+    } else {
+       $("table[data-name='upload_file_2']").parent().hide();
+    }
+};
+
+// Download button
+$(document).ready(function () {
+  $('.actions .col-md-6').append(
+    '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;"><button type="button" class="btn button pdf-btn" style="background-color: #a29061; border-color: #a29061; color: #fff;"><i class="fa fa-download" aria-hidden="true"></i> Download PDF</button></div>'
+  );
+
+  // You can add cursor: not-allowed; to both rules below if you don't want user to submit
+  $('<style>')
+    .prop('type', 'text/css')
+    .html(
+      `
+    .pdf-btn {
+      background-color: #a29061 !important;
+      border-color: #a29061 !important;
+      color: #fff !important;
+    }
+    .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
+      background-color: #bf2e1a !important;
+      border-color: #bf2e1a !important;
+      color: #fff !important;
+    }
+  `
+    )
+    .appendTo('head');
+});

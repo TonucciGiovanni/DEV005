@@ -1,0 +1,13 @@
+//$(document).ready(function() {
+
+//$("table[data-name='form_guidelines']").before("<div class='description oprInformation'><ul><li>This checklist must be submitted by every applicant applying for a Licence. It is to be completed only when the <strong>In Principle</strong> conditions have been met and the firm is ready to be licensed.All sections must be completed, where appropriate.</li><li>Applicants are advised to retain a copy of the completed form and all relevant attachments for their records.</li><li>Upon completing this form, the applicant must complete and sign the declarations. This includes declarations that the applicant has made due enquiry, the information included in the form is complete and correct, and the applicant understands that it is an offence to provide the DFSA with any information which is false, misleading or deceptive or to conceal information where the concealment of such information is likely to mislead or deceive the DFSA.</li></ul></div>");
+
+//});
+$(document).ready(function() {
+    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage active'><span>Introduction</span><br><span class='stepnumber'>(0/3 steps completed)</span></li><li class='stage'><span>Specific Information</span></li></ol></div>");
+
+    // Charles - Place the catpcha under the same heading as the rest of the document.
+   let captcha = document.querySelector(".tr");
+   captcha.style.margin = "10px 20px";
+   $("table[data-name='form_guidelines']").after(captcha);
+});

@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.2 Representative Office - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.2 Representative Office <span class="step-type ">Form</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> dfsa_gr_repoffice | <strong>Model-Driven Form:</strong> 2.2 Representative_Office</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_newcolumn'>New column <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_newcolumn' name='dfsa_newcolumn' />
+                <div class='metadata-info'>Attribute: <code>dfsa_newcolumn</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>Self Certify</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_frequentlyaskedquestionforrepresenta'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_frequentlyaskedquestionforrepresenta' name='dfsa_ro_frequentlyaskedquestionforrepresenta'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_frequentlyaskedquestionforrepresenta</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_marketingactivitiescanonlybetheprovisionof'>Marketing activities can only be the provision of  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_marketingactivitiescanonlybetheprovisionof' name='dfsa_marketingactivitiescanonlybetheprovisionof'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_marketingactivitiescanonlybetheprovisionof</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_theapplicantmustnotholditselfoutasable'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_theapplicantmustnotholditselfoutasable' name='dfsa_ro_theapplicantmustnotholditselfoutasable'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_theapplicantmustnotholditselfoutasable</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_anappropriatedisclosurewillbedisplayedas'>RO_An appropriate disclosure will be displayed as  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_anappropriatedisclosurewillbedisplayedas' name='dfsa_ro_anappropriatedisclosurewillbedisplayedas'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_anappropriatedisclosurewillbedisplayedas</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_reasonablestepswillbetakentoensurethatm'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_reasonablestepswillbetakentoensurethatm' name='dfsa_ro_reasonablestepswillbetakentoensurethatm'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_reasonablestepswillbetakentoensurethatm</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_marketingmaterialwillcontaintheapplicants'>RO_Marketing material will contain the applicants  <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_marketingmaterialwillcontaintheapplicants' name='dfsa_ro_marketingmaterialwillcontaintheapplicants'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_marketingmaterialwillcontaintheapplicants</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_ifthemarketingmaterialisdirectedataspe'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_ifthemarketingmaterialisdirectedataspe' name='dfsa_ro_ifthemarketingmaterialisdirectedataspe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_ifthemarketingmaterialisdirectedataspe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_anymarketingmaterialcontaininginformationo'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_anymarketingmaterialcontaininginformationo' name='dfsa_ro_anymarketingmaterialcontaininginformationo'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_anymarketingmaterialcontaininginformationo</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_theestablishmentofadifcentityand'>RO_The establishment of a DIFC entity; and <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_theestablishmentofadifcentityand' name='dfsa_ro_theestablishmentofadifcentityand'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_theestablishmentofadifcentityand</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_thesubmissionofthisapplication'>RO_The submission of this application <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_thesubmissionofthisapplication' name='dfsa_ro_thesubmissionofthisapplication'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_thesubmissionofthisapplication</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadtheboardresolutionandanyassocia'>Please upload the Board resolution and any associa <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadtheboardresolutionandanyassocia' name='dfsa_pleaseuploadtheboardresolutionandanyassocia' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadtheboardresolutionandanyassocia</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadtheparentcompanyslatestfinancia'>Please upload the Parent company's latest financia <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadtheparentcompanyslatestfinancia' name='dfsa_pleaseuploadtheparentcompanyslatestfinancia' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadtheparentcompanyslatestfinancia</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Unregulated Activities</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_willtheapplicantundertakeanyunregulatedac'>RO_Will the applicant undertake any unregulated ac  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_willtheapplicantundertakeanyunregulatedac' name='dfsa_ro_willtheapplicantundertakeanyunregulatedac'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_willtheapplicantundertakeanyunregulatedac</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_whatpercentageofactivitieswillbeunregulat'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(6 options)</span></label>
+                <select class='field-input' id='dfsa_ro_whatpercentageofactivitieswillbeunregulat' name='dfsa_ro_whatpercentageofactivitieswillbeunregulat'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>0 - 10%</option>
+                    <option value='612320001'>11 - 20%</option>
+                    <option value='612320002'>21 - 30%</option>
+                    <option value='612320003'>31 - 40%</option>
+                    <option value='612320004'>41 - 50%</option>
+                    <option value='612320005'>&gt;50%</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_whatpercentageofactivitieswillbeunregulat</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ingeneralwhatwilltheseunregulatedactivitie'> In general, what will these unregulated activitie  </label>
+                <select class='field-input' id='dfsa_ingeneralwhatwilltheseunregulatedactivitie' name='dfsa_ingeneralwhatwilltheseunregulatedactivitie'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ingeneralwhatwilltheseunregulatedactivitie</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_pleasedetailtheunregulatedactivities'>TBD_RO_ Please detail the unregulated activities:  </label>
+                <input type='text' class='field-input' id='dfsa_ro_pleasedetailtheunregulatedactivities' name='dfsa_ro_pleasedetailtheunregulatedactivities' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_pleasedetailtheunregulatedactivities</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseconfirmthattheapplicantwillobtainprio'>Please confirm that the applicant will obtain prio  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseconfirmthattheapplicantwillobtainprio' name='dfsa_pleaseconfirmthattheapplicantwillobtainprio'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseconfirmthattheapplicantwillobtainprio</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Marketing</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_towhomwilltheapplicantprovidemarketing'>[{"LCID":1033,"Value":""}]  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_ro_towhomwilltheapplicantprovidemarketing' name='dfsa_ro_towhomwilltheapplicantprovidemarketing'>
+                    <option value=''>-- Select --</option>
+                    <option value='612320000'>Existing Group clients only</option>
+                    <option value='612320001'>New introductions for the Group only</option>
+                    <option value='612320002'>A mix of existing clients and new introductions </option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_towhomwilltheapplicantprovidemarketing</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_pleaseprovideanestimatedpercentagesplitfo'>RO_Please provide an estimated percentage split fo  </label>
+                <input type='text' class='field-input' id='dfsa_ro_pleaseprovideanestimatedpercentagesplitfo' name='dfsa_ro_pleaseprovideanestimatedpercentagesplitfo' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_pleaseprovideanestimatedpercentagesplitfo</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_pleaseprovideanestimatedpercentagesplit2'>RO_Please provide an estimated percentage split 2  </label>
+                <input type='text' class='field-input' id='dfsa_ro_pleaseprovideanestimatedpercentagesplit2' name='dfsa_ro_pleaseprovideanestimatedpercentagesplit2' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_pleaseprovideanestimatedpercentagesplit2</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='FS_RepOffQ119'>FS_RepOffQ119  </label>
+                <input type='text' class='field-input' id='FS_RepOffQ119' name='FS_RepOffQ119' />
+                <div class='metadata-info'>Attribute: <code>FS_RepOffQ119</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='FS_RepOffQ120'>FS_RepOffQ120  </label>
+                <input type='text' class='field-input' id='FS_RepOffQ120' name='FS_RepOffQ120' />
+                <div class='metadata-info'>Attribute: <code>FS_RepOffQ120</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_whatgeneralsectorswillmarketingfocusuponpl'>RO_What general sectors will marketing focus upon? <span class='required'>*</span> </label>
+                <select class='field-input' id='dfsa_whatgeneralsectorswillmarketingfocusuponpl' name='dfsa_whatgeneralsectorswillmarketingfocusuponpl'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_whatgeneralsectorswillmarketingfocusuponpl</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_pleasespecify'>RO_Please specify  </label>
+                <input type='text' class='field-input' id='dfsa_ro_pleasespecify' name='dfsa_ro_pleasespecify' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_pleasespecify</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_willtheapplicantmarketinvestmentmutualfu'>RO_ Will the applicant market investment/mutual fu  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_willtheapplicantmarketinvestmentmutualfu' name='dfsa_ro_willtheapplicantmarketinvestmentmutualfu'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_willtheapplicantmarketinvestmentmutualfu</code> | Type: BooleanType</div>
+            </div>
+            <div class='section'><strong>Fund Marketing</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='FS_RepOffQ123'>FS_RepOffQ123  </label>
+                <input type='text' class='field-input' id='FS_RepOffQ123' name='FS_RepOffQ123' />
+                <div class='metadata-info'>Attribute: <code>FS_RepOffQ123</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Restricted Speculative Investments (RSIs) Marketing</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_willtheapplicantmarketrestrictedspeculativ'>RO_Will the applicant market Restricted Speculativ  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_willtheapplicantmarketrestrictedspeculativ' name='dfsa_ro_willtheapplicantmarketrestrictedspeculativ'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_willtheapplicantmarketrestrictedspeculativ</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_rsismarketedareofferedbyarelatedpartyoft'>RSI's marketed are offered by a related party of t  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_rsismarketedareofferedbyarelatedpartyoft' name='dfsa_rsismarketedareofferedbyarelatedpartyoft'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_rsismarketedareofferedbyarelatedpartyoft</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_theapplicanthassatisfieditselfthattherel'>RO_The applicant has satisfied itself that the rel  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_theapplicanthassatisfieditselfthattherel' name='dfsa_ro_theapplicanthassatisfieditselfthattherel'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_theapplicanthassatisfieditselfthattherel</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_theapplicantwillnotofferorprovideanyinc'>RO_The applicant will not offer or provide any inc  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_theapplicantwillnotofferorprovideanyinc' name='dfsa_ro_theapplicantwillnotofferorprovideanyinc'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_theapplicantwillnotofferorprovideanyinc</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Designated Funds</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='FS_RepOffQ124'>FS_RepOffQ124  </label>
+                <input type='text' class='field-input' id='FS_RepOffQ124' name='FS_RepOffQ124' />
+                <div class='metadata-info'>Attribute: <code>FS_RepOffQ124</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Non-Designated Fund</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='FS_RepOffQ125'>FS_RepOffQ125  </label>
+                <input type='text' class='field-input' id='FS_RepOffQ125' name='FS_RepOffQ125' />
+                <div class='metadata-info'>Attribute: <code>FS_RepOffQ125</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>DIFC Proposed Operations (Human Resources)</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='FS_RepOffQ129'>FS_RepOffQ129  </label>
+                <input type='text' class='field-input' id='FS_RepOffQ129' name='FS_RepOffQ129' />
+                <div class='metadata-info'>Attribute: <code>FS_RepOffQ129</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_isitintendedthattheprincipalrepresentativ'>RO_Is it intended that the Principal Representativ  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_isitintendedthattheprincipalrepresentativ' name='dfsa_ro_isitintendedthattheprincipalrepresentativ'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_isitintendedthattheprincipalrepresentativ</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidedetails'>RO_Please provide details:  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidedetails' name='dfsa_pleaseprovidedetails' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidedetails</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong> Business Continuity Planning ("BCP")</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_businesscontinuityplanningbcppleasecon'>[{"LCID":1033,"Value":""}] <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_ro_businesscontinuityplanningbcppleasecon' name='dfsa_ro_businesscontinuityplanningbcppleasecon'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Yes - a DIFC BCP has been produced</option>
+                    <option value='356960001'>No - an appropriate BCP will be produced prior to licensing</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_businesscontinuityplanningbcppleasecon</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Oversight and support</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_individualsname'>RO_Individual's name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_ro_individualsname' name='dfsa_ro_individualsname' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_individualsname</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_individualsposition'>RO_Individual's position <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_ro_individualsposition' name='dfsa_ro_individualsposition' />
+                <div class='field-hint'>Validation: <code>^[\s\S]*$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_individualsposition</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_contacttelephonenumber'>RO_Contact telephone number <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_contacttelephonenumber' name='dfsa_contacttelephonenumber' />
+                <div class='field-hint'>Validation: <code>^\+?[0-9\s\-\(\)]+$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_contacttelephonenumber</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_contactemailaddress'>RO_Contact Email address <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_ro_contactemailaddress' name='dfsa_ro_contactemailaddress' />
+                <div class='field-hint'>Validation: <code>^[\w\.-]+@[\w\.-]+\.\w{2,}$</code></div>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_contactemailaddress</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_howfrequentlywillthisindividualcontactthe'>RO_How frequently will this individual contact the <span class='required'>*</span> <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_ro_howfrequentlywillthisindividualcontactthe' name='dfsa_ro_howfrequentlywillthisindividualcontactthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Daily</option>
+                    <option value='356960001'>Weekly</option>
+                    <option value='356960002'>Monthly</option>
+                    <option value='356960003'>Quarterly</option>
+                    <option value='356960004'>Other</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_howfrequentlywillthisindividualcontactthe</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_ro_howfrequently'>RO_How frequently?  </label>
+                <input type='text' class='field-input' id='dfsa_ro_howfrequently' name='dfsa_ro_howfrequently' />
+                <div class='metadata-info'>Attribute: <code>dfsa_ro_howfrequently</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='FS_RepOffQ135'>FS_RepOffQ135  </label>
+                <input type='text' class='field-input' id='FS_RepOffQ135' name='FS_RepOffQ135' />
+                <div class='metadata-info'>Attribute: <code>FS_RepOffQ135</code> | Type: String</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

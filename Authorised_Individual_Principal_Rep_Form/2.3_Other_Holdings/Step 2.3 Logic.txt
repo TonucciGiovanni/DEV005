@@ -1,0 +1,27 @@
+$(document).ready(function() {
+$("table[data-name='career_history_matrix']").before("<div class='description desc-custom' id='edu_pro_int'><p><b>Please complete the table below</b></p></div>");
+
+var fieldsetSection = $("fieldset[aria-label=' Please complete the table below:']");
+$("table[data-name='other_positions']").after(fieldsetSection);
+});
+
+$(document).ready(function () {
+    onChangeEventQ116();
+$('#dfsa_aiprf_oh_doesthecandidatecurrentlyhold').on("change", onChangeEventQ116);
+});
+ 
+function onChangeEventQ116() {
+    var varChangeQ116 = $('#dfsa_aiprf_oh_doesthecandidatecurrentlyhold').find("input[type='radio']:checked").val();
+    if (varChangeQ116 == 1) {
+      $("table[data-name='career_history_matrix']").parent().show();
+    }
+    else {
+       $("table[data-name='career_history_matrix']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function() {
+    $("table[data-name='title_specific_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(2/4 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+});

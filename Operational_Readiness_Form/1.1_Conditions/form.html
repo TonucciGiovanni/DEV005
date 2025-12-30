@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1.1 Conditions - Operational Readiness Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>1.1 Conditions</h1>
+        <p><strong>Form:</strong> Operational Readiness Form</p>
+        <p><strong>Entity:</strong> dfsa_oprformmaterial | <strong>Model-Driven Form:</strong> Conditions</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_opr_name' name='dfsa_opr_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='section'><strong>In principal Conditions</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_Principal_Condition'>Subgrid_Principal_Condition  </label>
+                <input type='text' class='field-input' id='Subgrid_Principal_Condition' name='Subgrid_Principal_Condition' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_Principal_Condition</code> | Type: String</div>
+            </div>
+            <div class='section'><strong>Other In Principal Conditions</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_pleasestatetheinprincipalconditionandhowit'>Please state the In Principal Condition and how it  </label>
+                <input type='text' class='field-input' id='cr5f7_pleasestatetheinprincipalconditionandhowit' name='cr5f7_pleasestatetheinprincipalconditionandhowit' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_pleasestatetheinprincipalconditionandhowit</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Self Certifications</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_whereapplicabletheinformationprovidedabovei'>Where applicable, the information provided above i  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_whereapplicabletheinformationprovidedabovei' name='dfsa_whereapplicabletheinformationprovidedabovei'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I Confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_whereapplicabletheinformationprovidedabovei</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_thepremisesaredeemedoperationaliefullyfit'>The premises are deemed operational i.e. fully fit  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_thepremisesaredeemedoperationaliefullyfit' name='dfsa_thepremisesaredeemedoperationaliefullyfit'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I Confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_thepremisesaredeemedoperationaliefullyfit</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aleaseagreementhasbeensignedandenacted'>A lease agreement has been signed and enacted  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aleaseagreementhasbeensignedandenacted' name='dfsa_aleaseagreementhasbeensignedandenacted'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I Confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aleaseagreementhasbeensignedandenacted</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_unlessotherwiseapprovedmandatoryfunctionsare'>Unless otherwise approved, Mandatory Functions are  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_unlessotherwiseapprovedmandatoryfunctionsare' name='dfsa_unlessotherwiseapprovedmandatoryfunctionsare'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I Confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_unlessotherwiseapprovedmandatoryfunctionsare</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_theapplicantunderstandsthatitmustmakeanapp'>The applicant understands that it must make an app  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_theapplicantunderstandsthatitmustmakeanapp' name='dfsa_theapplicantunderstandsthatitmustmakeanapp'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I Confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_theapplicantunderstandsthatitmustmakeanapp</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_pleaseuploadacopyoftheleaseagreement'>Please upload a copy of the lease agreement  </label>
+                <input type='text' class='field-input' id='dfsa_opr_pleaseuploadacopyoftheleaseagreement' name='dfsa_opr_pleaseuploadacopyoftheleaseagreement' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_pleaseuploadacopyoftheleaseagreement</code> | Type: FileType</div>
+            </div>
+            <div class='section'><strong>Additional Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_doyouhaveanyadditionalcommentstomakeo'>Do you have any additional comments to make on any  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_opr_doyouhaveanyadditionalcommentstomakeo' name='dfsa_opr_doyouhaveanyadditionalcommentstomakeo'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_doyouhaveanyadditionalcommentstomakeo</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_popr_leasenotebelowandbeginbyquotingthe'>Please note below and begin by quoting the questio  </label>
+                <input type='text' class='field-input' id='dfsa_popr_leasenotebelowandbeginbyquotingthe' name='dfsa_popr_leasenotebelowandbeginbyquotingthe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_popr_leasenotebelowandbeginbyquotingthe</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>In principal Conditions </strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_oprconfirmationthatdraftlicensenotice'>Confirmation that Draft License Notice/INPUT  </label>
+                <textarea class='field-input' id='dfsa_oprconfirmationthatdraftlicensenotice' name='dfsa_oprconfirmationthatdraftlicensenotice'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_oprconfirmationthatdraftlicensenotice</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_confirmationdraftlicensenoticeupload'>Confirmation that Draft License Notice/UPLOAD​  </label>
+                <input type='text' class='field-input' id='dfsa_opr_confirmationdraftlicensenoticeupload' name='dfsa_opr_confirmationdraftlicensenoticeupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_confirmationdraftlicensenoticeupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_registrationwiththerocinput'>Registration with the ROC/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_registrationwiththerocinput' name='dfsa_opr_registrationwiththerocinput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_registrationwiththerocinput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_registrationwiththerocupload'>Registration with the ROC/UPLOAD​  </label>
+                <input type='text' class='field-input' id='dfsa_opr_registrationwiththerocupload' name='dfsa_opr_registrationwiththerocupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_registrationwiththerocupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_evidenceofcapitalinput'>Evidence of Capital/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_evidenceofcapitalinput' name='dfsa_opr_evidenceofcapitalinput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_evidenceofcapitalinput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_evidenceofcapitalupload'>Evidence of Capital/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_evidenceofcapitalupload' name='dfsa_opr_evidenceofcapitalupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_evidenceofcapitalupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_operationalpremisesinput'>Operational Premises/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_operationalpremisesinput' name='dfsa_opr_operationalpremisesinput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_operationalpremisesinput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_operationalpremisesupload'>Operational Premises/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_operationalpremisesupload' name='dfsa_opr_operationalpremisesupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_operationalpremisesupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentofinternalauditorinput'>Appointment of Internal Auditor/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_appointmentofinternalauditorinput' name='dfsa_opr_appointmentofinternalauditorinput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentofinternalauditorinput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentofinternalauditorupload'>Appointment of Internal Auditor​/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_appointmentofinternalauditorupload' name='dfsa_opr_appointmentofinternalauditorupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentofinternalauditorupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentofexternalauditorinput'>Appointment of External Auditor/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_appointmentofexternalauditorinput' name='dfsa_opr_appointmentofexternalauditorinput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentofexternalauditorinput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentofexternalauditorupload'>Appointment of External Auditor/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_appointmentofexternalauditorupload' name='dfsa_opr_appointmentofexternalauditorupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentofexternalauditorupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentoffinanceofficer'>Appointment of Finance Officer/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_appointmentoffinanceofficer' name='dfsa_opr_appointmentoffinanceofficer'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentoffinanceofficer</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentoffinanceofficerupload'>Appointment of Finance Officer/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_appointmentoffinanceofficerupload' name='dfsa_opr_appointmentoffinanceofficerupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentoffinanceofficerupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentofcomplianceofficerinput'>Appointment of Compliance Officer/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_appointmentofcomplianceofficerinput' name='dfsa_opr_appointmentofcomplianceofficerinput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentofcomplianceofficerinput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_appointmentofcomplianceofficerupload'>Appointment of Compliance Officer/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_appointmentofcomplianceofficerupload' name='dfsa_appointmentofcomplianceofficerupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_appointmentofcomplianceofficerupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentofmlroinput'>Appointment of mlro/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_appointmentofmlroinput' name='dfsa_opr_appointmentofmlroinput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentofmlroinput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_appointmentofmlro'>Appointment of mlro/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_appointmentofmlro' name='dfsa_opr_appointmentofmlro' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_appointmentofmlro</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_letterofgoodstandinginput'>Letter of Good Standing/INPUT  </label>
+                <textarea class='field-input' id='dfsa_opr_letterofgoodstandinginput' name='dfsa_opr_letterofgoodstandinginput'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_letterofgoodstandinginput</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_letterofgoodstandingupload'>Letter of Good Standing/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_letterofgoodstandingupload' name='dfsa_opr_letterofgoodstandingupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_letterofgoodstandingupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_otherinput'>Other/INPUT  </label>
+                <input type='text' class='field-input' id='dfsa_otherinput' name='dfsa_otherinput' />
+                <div class='metadata-info'>Attribute: <code>dfsa_otherinput</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_otherupload'>Other/UPLOAD  </label>
+                <input type='text' class='field-input' id='dfsa_opr_otherupload' name='dfsa_opr_otherupload' />
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_otherupload</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_opr_otherdescription'>Other/DESCRIPTION  </label>
+                <textarea class='field-input' id='dfsa_opr_otherdescription' name='dfsa_opr_otherdescription'></textarea>
+                <div class='metadata-info'>Attribute: <code>dfsa_opr_otherdescription</code> | Type: MemoType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_generalcomments'>General Comments  </label>
+                <input type='text' class='field-input' id='cr5f7_generalcomments' name='cr5f7_generalcomments' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_generalcomments</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='cr5f7_ipr_pleaseuploadafilewhererelevant'>Please upload a file where relevant  </label>
+                <input type='text' class='field-input' id='cr5f7_ipr_pleaseuploadafilewhererelevant' name='cr5f7_ipr_pleaseuploadafilewhererelevant' />
+                <div class='metadata-info'>Attribute: <code>cr5f7_ipr_pleaseuploadafilewhererelevant</code> | Type: FileType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

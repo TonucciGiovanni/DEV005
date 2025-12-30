@@ -1,0 +1,236 @@
+$(document).ready(function() {
+    $("table[data-name='Attachments_supporting_documents']").before("<div class='description' id='fit_and_proper_1'><label class='field-label'>Please upload supporting documents, if applicable.</label></div>");
+    $("table[data-name='Title_Other_Information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Requirements</span><br><span class='stepnumber'>(2/2 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Other Information</span><br><span class='stepnumber'>(0/3 steps completed)</span></li></ol></div>");
+    const dfsa_roaf_pleaseuploadsupportingdocuments1_input_file = document.getElementById('dfsa_roaf_pleaseuploadsupportingdocuments1_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_pleaseuploadsupportingdocuments1_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+     dfsa_roaf_pleaseuploadsupportingdocuments1_input_file.value = null;
+   const   dfsa_roaf_pleaseuploadsupportingdocuments1_delete_button = document.getElementById('dfsa_roaf_pleaseuploadsupportingdocuments1_delete_button');
+
+     
+     deleteFile( dfsa_roaf_pleaseuploadsupportingdocuments1_delete_button , 'dfsa_roaf_pleaseuploadsupportingdocuments1');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+
+
+   
+
+
+
+});
+
+
+$(document).ready(function () {
+    onChangeEventQ13();
+$('#dfsa_roaf_istheapplicantoranymemberofup').on("change", onChangeEventQ13);
+});
+
+function onChangeEventQ13() {
+    var varChangeQ13 = $('#dfsa_roaf_istheapplicantoranymemberofup').find("input[type='radio']:checked").val();
+    if (varChangeQ13 == "356960001") {
+           
+       $('#dfsa_roaf_pleaseprovideadetailedexplanation').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailedexplanation').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ15();
+$('#dfsa_roaf_upbeenconvictedorfoundguiltybyany').on("change", onChangeEventQ15);
+});
+
+function onChangeEventQ15() {
+    var varChangeQ15 = $('#dfsa_roaf_upbeenconvictedorfoundguiltybyany').find("input[type='radio']:checked").val();
+    if (varChangeQ15 == "356960001") {
+           
+       $('#cr5f7_roaf_leaseprovidedetailedexplanatione').parent().parent().show();
+    }
+    else {
+       $('#cr5f7_roaf_leaseprovidedetailedexplanatione').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ17();
+$('#dfsa_roaf_upbeenthesubjectofdisciplinary').on("change", onChangeEventQ17);
+});
+
+function onChangeEventQ17() {
+    var varChangeQ17 = $('#dfsa_roaf_upbeenthesubjectofdisciplinary').find("input[type='radio']:checked").val();
+    if (varChangeQ17 == "356960001") {
+           
+       $('#dfsa_roaf_pleaseprovideadetailede').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailede').parent().parent().hide();
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ19();
+$('#dfsa_roaf_upcontravenedanyprovisionoffinancial').on("change", onChangeEventQ19);
+});
+function onChangeEventQ19() {
+    var varChangeQ19 = $('#dfsa_roaf_upcontravenedanyprovisionoffinancial').find("input[type='radio']:checked").val();
+    if (varChangeQ19 == "356960001") {
+           
+       $('#dfsa_roaf_provideadetailedexpcontravened').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_provideadetailedexpcontravened').parent().parent().hide();
+    }
+};
+
+
+
+$(document).ready(function () {
+    onChangeEventQ21();
+$('#dfsa_roaf_upbeenrefusedorhadarestrictionplaced').on("change", onChangeEventQ21);
+});
+function onChangeEventQ21() {
+    var varChangeQ21 = $('#dfsa_roaf_upbeenrefusedorhadarestrictionplaced').find("input[type='radio']:checked").val();
+    if (varChangeQ21 == "356960001") {
+           
+       $('#dfsa_roaf_pleaseprovideadetailedexprefused').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailedexprefused').parent().parent().hide();
+    }
+};
+
+
+
+$(document).ready(function () {
+    onChangeEventQ23();
+$('#dfsa_roaf_upbeenthesubjectofanadversefinding').on("change", onChangeEventQ23);
+});
+
+function onChangeEventQ23() {
+    var varChangeQ23 = $('#dfsa_roaf_upbeenthesubjectofanadversefinding').find("input[type='radio']:checked").val();
+    if (varChangeQ23 == "356960001") {
+           
+       $('#dfsa_roaf_pleaseprovideadetailedexpsubject').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailedexpsubject').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ25();
+$('#dfsa_roaf_upbeencensureddisciplinedcriticised').on("change", onChangeEventQ25);
+});
+function onChangeEventQ25() {
+    var varChangeQ25 = $('#dfsa_roaf_upbeencensureddisciplinedcriticised').find("input[type='radio']:checked").val();
+    if (varChangeQ25 == "356960001") {
+           
+       $('#dfsa_roaf_pleaseprovideadetailedexpcensured').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailedexpcensured').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ27();
+$('#dfsa_roaf_upreceivedawarningwhetherpublic').on("change", onChangeEventQ27);
+});
+function onChangeEventQ27() {
+    var varChangeQ27 = $('#dfsa_roaf_upreceivedawarningwhetherpublic').find("input[type='radio']:checked").val();
+    if (varChangeQ27 == "356960001") {
+           
+       $('#dfsa_roaf_pleaseprovideadetailedexpreceived').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailedexpreceived').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ29();
+$('#dfsa_roaf_upwithdrawnorbeenrequestedtowithdraw').on("change", onChangeEventQ29);
+});
+function onChangeEventQ29() {
+    var varChangeQ29 = $('#dfsa_roaf_upwithdrawnorbeenrequestedtowithdraw').find("input[type='radio']:checked").val();
+    if (varChangeQ29 == "356960001") {
+           
+       $('#dfsa_roaf_pleaseprovideadetailedexpwithdrawn').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailedexpwithdrawn').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ31();
+$('#dfsa_roaf_upthesubjectofanycomplaintsinthepast').on("change", onChangeEventQ31);
+});
+function onChangeEventQ31() {
+    var varChangeQ31 = $('#dfsa_roaf_upthesubjectofanycomplaintsinthepast').find("input[type='radio']:checked").val();
+    if (varChangeQ31 == "356960001") {
+           
+       $('#dfsa_roaf_pleasestatenumbercomplaintsreceived').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleasestatenumbercomplaintsreceived').parent().parent().hide();
+    }
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ33();
+$('#dfsa_roaf_isthereanyotherinformationapplicant').on("change", onChangeEventQ33);
+});
+function onChangeEventQ33() {
+    var varChangeQ33 = $('#dfsa_roaf_isthereanyotherinformationapplicant').find("input[type='radio']:checked").val();
+    if (varChangeQ33 == 1) {
+           
+       $('#dfsa_roaf_pleaseprovideadetailedexpother').parent().parent().show();
+       // $('#dfsa_roaf_pleaseuploadsupportingdocuments1_label').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_pleaseprovideadetailedexpother').parent().parent().hide();
+       // $('#dfsa_roaf_pleaseuploadsupportingdocuments1_label').parent().parent().hide();
+    }
+};

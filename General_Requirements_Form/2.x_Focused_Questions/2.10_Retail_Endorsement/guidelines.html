@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.10 Retail Endorsement (Guidelines) - General Requirements Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .step-type { display: inline-block; background: #0078d4; color: white; padding: 4px 12px; border-radius: 4px; font-size: 12px; margin-left: 10px; }
+        .step-type.guidelines { background: #107c10; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.10 Retail Endorsement (Guidelines) <span class="step-type guidelines">Guidelines</span></h1>
+        <p><strong>Parent Form:</strong> General Requirements Form (2.x Focused Questions)</p>
+        <p><strong>Entity:</strong> dfsa_retailendorsement | <strong>Model-Driven Form:</strong> 2.13. Introduction</p>
+        
+        <form id="WebFormPanel">
+            <h2>Retail Endorsement</h2>
+            <div class='section'><strong>title_introduction</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_name' name='dfsa_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_name</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseexplaintheapplicantsrationaleforseeki'>Please explain the Applicant's rationale for seeki <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_pleaseexplaintheapplicantsrationaleforseeki' name='dfsa_pleaseexplaintheapplicantsrationaleforseeki' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseexplaintheapplicantsrationaleforseeki</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_furthertosection15wheretheselectionofper'>Further to section 1-5, where the selection of per <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_furthertosection15wheretheselectionofper' name='dfsa_furthertosection15wheretheselectionofper'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_furthertosection15wheretheselectionofper</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasedetailtherequestedpermissionsthatwill'>Please detail the requested permissions that will   </label>
+                <input type='text' class='field-input' id='dfsa_pleasedetailtherequestedpermissionsthatwill' name='dfsa_pleasedetailtherequestedpermissionsthatwill' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasedetailtherequestedpermissionsthatwill</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseticktheboxesbelowtocertifythattheap'>Please tick the boxes below to certify that the ap  </label>
+                <select class='field-input' id='dfsa_pleaseticktheboxesbelowtocertifythattheap' name='dfsa_pleaseticktheboxesbelowtocertifythattheap'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseticktheboxesbelowtocertifythattheap</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseticktoconfirmthataspecificclientagre'>Please tick to confirm that a specific client agre  </label>
+                <select class='field-input' id='dfsa_pleaseticktoconfirmthataspecificclientagre' name='dfsa_pleaseticktoconfirmthataspecificclientagre'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseticktoconfirmthataspecificclientagre</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='section'><strong>Guidelines for Retail Endorsement Step</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_introduction_yesno'>Introduction_Yes/No  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_introduction_yesno' name='dfsa_introduction_yesno'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_introduction_yesno</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_introduction_confirm'>Introduction_Confirm <span class='required'>*</span> <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_introduction_confirm' name='dfsa_introduction_confirm'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                    <option value='356960001'>I do not confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_introduction_confirm</code> | Type: PicklistType</div>
+            </div>
+            <div class='section'><strong>Specific Business Line Questions​</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_re_willtheapplicantprovideadvisingandarrangi'>RE_Will the Applicant provide advising and arrangi  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_re_willtheapplicantprovideadvisingandarrangi' name='dfsa_re_willtheapplicantprovideadvisingandarrangi'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_re_willtheapplicantprovideadvisingandarrangi</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_re_pleaseticktoconfirmthattherequirementssp'>RE_Please tick to confirm that the requirements sp  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_re_pleaseticktoconfirmthattherequirementssp' name='dfsa_re_pleaseticktoconfirmthattherequirementssp'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_re_pleaseticktoconfirmthattherequirementssp</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseselecttoindicatethetypicalpercen'>Please select to indicate the typical percen  <span class='options-count'>(6 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseselecttoindicatethetypicalpercen' name='dfsa_pleaseselecttoindicatethetypicalpercen'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>0-10%</option>
+                    <option value='356960001'>10-20%</option>
+                    <option value='356960002'>20-30%</option>
+                    <option value='356960003'>30-40%</option>
+                    <option value='356960004'>40-50%</option>
+                    <option value='356960005'>50% and above</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseselecttoindicatethetypicalpercen</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_re_pleaseselecttoindicatetheexpectednumbero'>RE_Please select to indicate the expected number o  <span class='options-count'>(5 options)</span></label>
+                <select class='field-input' id='dfsa_re_pleaseselecttoindicatetheexpectednumbero' name='dfsa_re_pleaseselecttoindicatetheexpectednumbero'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>0-10</option>
+                    <option value='356960001'>11-25</option>
+                    <option value='356960002'>26-50</option>
+                    <option value='356960003'>51-100</option>
+                    <option value='356960004'>More than 100</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_re_pleaseselecttoindicatetheexpectednumbero</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseticktoconfirmthatyouhavereviewedand'>Please tick to confirm that you have reviewed and   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_pleaseticktoconfirmthatyouhavereviewedand' name='dfsa_pleaseticktoconfirmthatyouhavereviewedand'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseticktoconfirmthatyouhavereviewedand</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_re_pleaseticktoconfirmthatthisendorsementwi'>RE_Please tick to confirm that this endorsement wi  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_re_pleaseticktoconfirmthatthisendorsementwi' name='dfsa_re_pleaseticktoconfirmthatthisendorsementwi'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_re_pleaseticktoconfirmthatthisendorsementwi</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_re_pleaseticktoconfirmthatyouhaverevieweda'>RE_Please tick to confirm that you have reviewed a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_re_pleaseticktoconfirmthatyouhaverevieweda' name='dfsa_re_pleaseticktoconfirmthatyouhaverevieweda'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_re_pleaseticktoconfirmthatyouhaverevieweda</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_re_pleaseticktoconfirmthatyouhavereviewed2'>RE_Please tick to confirm that you have reviewed 2  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_re_pleaseticktoconfirmthatyouhavereviewed2' name='dfsa_re_pleaseticktoconfirmthatyouhavereviewed2'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_re_pleaseticktoconfirmthatyouhavereviewed2</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_insuranceandinsurancerelatedactivities'> Insurance and insurance related activities  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_insuranceandinsurancerelatedactivities' name='dfsa_insuranceandinsurancerelatedactivities'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>I confirm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_insuranceandinsurancerelatedactivities</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_restrictedspeculativeinvestments'>Restricted Speculative Investments  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_restrictedspeculativeinvestments' name='dfsa_restrictedspeculativeinvestments'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_restrictedspeculativeinvestments</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadthefollowingitems2'>Please upload the following items 2:   </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadthefollowingitems2' name='dfsa_pleaseuploadthefollowingitems2' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadthefollowingitems2</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadthefollowingitems'>Please upload the following items:  <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadthefollowingitems' name='dfsa_pleaseuploadthefollowingitems' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadthefollowingitems</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_2'>Subgrid_new_2  </label>
+                <input type='text' class='field-input' id='Subgrid_new_2' name='Subgrid_new_2' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_2</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_rsi5furthertosection15wheretheselection'>RSI-5. Further to section 1-5, where the selection  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_rsi5furthertosection15wheretheselection' name='dfsa_rsi5furthertosection15wheretheselection'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_rsi5furthertosection15wheretheselection</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleasedetailtherequestedpermissionsrsi5'>Please detail the requested permissions  RSI-5  </label>
+                <input type='text' class='field-input' id='dfsa_pleasedetailtherequestedpermissionsrsi5' name='dfsa_pleasedetailtherequestedpermissionsrsi5' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleasedetailtherequestedpermissionsrsi5</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_advisingandarranginghighcommissionproducts'>Advising and arranging high commission products  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_advisingandarranginghighcommissionproducts' name='dfsa_advisingandarranginghighcommissionproducts'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_advisingandarranginghighcommissionproducts</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa2pleaseselectwhichofthefollowingproduct'>AA-2. Please select which of the following product  </label>
+                <select class='field-input' id='dfsa_aa2pleaseselectwhichofthefollowingproduct' name='dfsa_aa2pleaseselectwhichofthefollowingproduct'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa2pleaseselectwhichofthefollowingproduct</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_req133pleaseprovidethedetails'>RE Q133 Please provide the details  </label>
+                <input type='text' class='field-input' id='dfsa_req133pleaseprovidethedetails' name='dfsa_req133pleaseprovidethedetails' />
+                <div class='metadata-info'>Attribute: <code>dfsa_req133pleaseprovidethedetails</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_describetheproductandhowitwillworkandthe'>Describe the product and how it will work and the   </label>
+                <input type='text' class='field-input' id='dfsa_describetheproductandhowitwillworkandthe' name='dfsa_describetheproductandhowitwillworkandthe' />
+                <div class='metadata-info'>Attribute: <code>dfsa_describetheproductandhowitwillworkandthe</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='Subgrid_new_1'>Subgrid_new_1  </label>
+                <input type='text' class='field-input' id='Subgrid_new_1' name='Subgrid_new_1' />
+                <div class='metadata-info'>Attribute: <code>Subgrid_new_1</code> | Type: String</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_asmorethanasingleproductproviderhasbeense'>TBD_As more than a single product provider has bee  </label>
+                <input type='text' class='field-input' id='dfsa_asmorethanasingleproductproviderhasbeense' name='dfsa_asmorethanasingleproductproviderhasbeense' />
+                <div class='metadata-info'>Attribute: <code>dfsa_asmorethanasingleproductproviderhasbeense</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_repleaseuploadsamplesoftheinsurancepolicies'>REPlease upload samples of the insurance policies.  </label>
+                <input type='text' class='field-input' id='dfsa_repleaseuploadsamplesoftheinsurancepolicies' name='dfsa_repleaseuploadsamplesoftheinsurancepolicies' />
+                <div class='metadata-info'>Attribute: <code>dfsa_repleaseuploadsamplesoftheinsurancepolicies</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseuploadsamplesoftheinsurancepolicies'>Please upload samples of the insurance policies. <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_pleaseuploadsamplesoftheinsurancepolicies' name='dfsa_pleaseuploadsamplesoftheinsurancepolicies' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseuploadsamplesoftheinsurancepolicies</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa4pleaseprovideanoverviewofapplicantfirm'>AA-4. Please provide an overview of applicant firm  </label>
+                <input type='text' class='field-input' id='dfsa_aa4pleaseprovideanoverviewofapplicantfirm' name='dfsa_aa4pleaseprovideanoverviewofapplicantfirm' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aa4pleaseprovideanoverviewofapplicantfirm</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa5willfeesarrangementbedisclosed'>AA-5. Will fees arrangement be disclosed  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa5willfeesarrangementbedisclosed' name='dfsa_aa5willfeesarrangementbedisclosed'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa5willfeesarrangementbedisclosed</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_pleaseprovidetherationalefornotincludingfee'>Please provide the rationale for not including fee  </label>
+                <input type='text' class='field-input' id='dfsa_pleaseprovidetherationalefornotincludingfee' name='dfsa_pleaseprovidetherationalefornotincludingfee' />
+                <div class='metadata-info'>Attribute: <code>dfsa_pleaseprovidetherationalefornotincludingfee</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_howwillfeesbedisclosedintheagreement'>How will fees be disclosed in the agreement?  <span class='options-count'>(3 options)</span></label>
+                <select class='field-input' id='dfsa_howwillfeesbedisclosedintheagreement' name='dfsa_howwillfeesbedisclosedintheagreement'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Percentage</option>
+                    <option value='356960001'>Cash</option>
+                    <option value='356960002'>Percentage and Cash</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_howwillfeesbedisclosedintheagreement</code> | Type: PicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_howwillclientspayforfeescommissions'>How will clients pay for fees/commissions?  </label>
+                <select class='field-input' id='dfsa_howwillclientspayforfeescommissions' name='dfsa_howwillclientspayforfeescommissions'><option value=''>-- Select --</option></select>
+                <div class='metadata-info'>Attribute: <code>dfsa_howwillclientspayforfeescommissions</code> | Type: MultiSelectPicklistType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_provideanoverview'>Provide an overview  </label>
+                <input type='text' class='field-input' id='dfsa_provideanoverview' name='dfsa_provideanoverview' />
+                <div class='metadata-info'>Attribute: <code>dfsa_provideanoverview</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_re_pleaseuploadaclientagreement'>RE_Please upload a Client agreement:  </label>
+                <input type='text' class='field-input' id='dfsa_re_pleaseuploadaclientagreement' name='dfsa_re_pleaseuploadaclientagreement' />
+                <div class='metadata-info'>Attribute: <code>dfsa_re_pleaseuploadaclientagreement</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aa8howwillclientinsurancemoniespremiums'> AA-8. How will Client insurance monies (premiums   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aa8howwillclientinsurancemoniespremiums' name='dfsa_aa8howwillclientinsurancemoniespremiums'>
+                    <option value=''>-- Select --</option>
+                    <option value='356960000'>Directly to the Insurance Company</option>
+                    <option value='356960001'>Through the applicant firm</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aa8howwillclientinsurancemoniespremiums</code> | Type: PicklistType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

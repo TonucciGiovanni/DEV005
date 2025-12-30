@@ -1,0 +1,646 @@
+$(document).ready(function () {
+  //  $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(2/8 steps completed)</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+
+   $('#dfsa_new_financialyearend').attr('placeholder', 'Financial year end:');
+   $('#cr5f7_pi_pleasedescribethestresstestinghasbeencar').attr('placeholder', 'Please describe the stress testing has been carried out in relation to expected revenues and costs.');
+  onChangeEventQ1();
+  $('#cr5f7_willtheapplicantusetheinternationalfinancial').on(
+    'change',
+    onChangeEventQ1
+  );
+});
+
+function onChangeEventQ1() {
+  if (
+    $('#cr5f7_willtheapplicantusetheinternationalfinancial_0').prop('checked')
+  ) {
+    $('tr')
+      .has('#cr5f7_pi_pleasedescribethestresstestinghasbeencar_label')
+      .find('p')
+      .show();
+  } else {
+    $('tr')
+      .has('#cr5f7_pi_pleasedescribethestresstestinghasbeencar_label')
+      .find('p')
+      .hide();
+  }
+}
+
+// $(document).ready(function () {
+//   // Hide the input box within the specific tr
+//   $(
+//     'tr td.clearfix.cell.text.form-control-cell div.description div p:contains("PIB1D-2. Financial projections workbook template.")'
+//   )
+//     .closest('tr')
+//     .find('.control input')
+//     .hide();
+
+//   // Optionally, hide table-info and validators if needed
+//   $(
+//     'tr td.clearfix.cell.text.form-control-cell div.description div p:contains("PIB1D-2. Financial projections workbook template.")'
+//   )
+//     .closest('tr')
+//     .find('.table-info')
+//     .hide();
+// });
+
+// $(document).ready(function () {
+//   // Hide the input box within the specific td for PIB1B-2
+//   $(
+//     'td.clearfix.cell.text.form-control-cell div.description div p:contains("PIB1B-2.  Financial projections workbook template.")'
+//   )
+//     .closest('td')
+//     .find('.control input')
+//     .hide();
+
+//   // Optionally, hide table-info and validators if needed
+//   $(
+//     'td.clearfix.cell.text.form-control-cell div.description div p:contains("PIB1B-2.  Financial projections workbook template.")'
+//   )
+//     .closest('td')
+//     .find('.table-info')
+//     .hide();
+// });
+
+// $(document).ready(function () {
+//   // Hide inputs for all specified columns
+//   hideColumnInput('PIB2D-2');
+//   hideColumnInput('PIB2B-2');
+//   hideColumnInput('PIB3AD-2');
+//   hideColumnInput('PIB3AB-2');
+//   hideColumnInput('PIB5D-2');
+//   hideColumnInput('PIB5B-2');
+//   hideColumnInput('PIND-2');
+//   hideColumnInput('PINB-2');
+
+//   function hideColumnInput(columnText) {
+//     $(
+//       'td.clearfix.cell.text.form-control-cell div.description div p:contains("' +
+//         columnText +
+//         '. Financial projections workbook template.")'
+//     )
+//       .closest('td')
+//       .find('.control input')
+//       .hide();
+
+//     // Optionally, hide table-info and validators if needed
+//     $(
+//       'td.clearfix.cell.text.form-control-cell div.description div p:contains("' +
+//         columnText +
+//         '. Financial projections workbook template.")'
+//     )
+//       .closest('td')
+//       .find('.table-info')
+//       .hide();
+//   }
+// });
+
+
+// Prudential Logic
+$(document).ready(function () {
+  // Retrieve the saved Yes/No value and update the form UI
+  fetchPreviousVals();
+});
+
+// Function to fetch the saved value from Dataverse
+function fetchPreviousVals() {
+  var entityId = getQueryParam('id'); // Get record ID from URL
+
+  if (!entityId) {
+    
+    return;
+  }
+
+  // Adjust table name and column name as per current environment
+  var fieldMappings = {
+    SDLSAI: 'cr5f7_pleaseselectthelegalstatusoftheapplicant',
+    FS_P_S1: 'dfsa_3_financialservicesbusinesssectors',
+    FSA1: 'dfsa_3_banking_acceptingdeposits',
+    FSA2: 'dfsa_3_banking_advisingonfinancialproducts',
+    FSA3: 'dfsa_3_banking_arrangingcreditandadvisingoncredi',
+    FSA4: 'dfsa_3_banking_arrangingcustody',
+    FSA5: 'dfsa_3_banking_arrangingdealsininvestments',
+    FSA6: 'dfsa_3_banking_dealingininvestmentsasagent',
+    FSA7: 'dfsa_3_banking_dealingininvestmentsasprincipal',
+    FSA8: 'dfsa_3_banking_insuranceintermediation',
+    FSA9: 'dfsa_3_banking_insurancemanagement',
+    FSA10: 'dfsa_3_banking_managingacollectiveinvestmentfund',
+    FSA11C1: 'dfsa_3_banking_managingaprofitsharinginvestment',
+    FSA12: 'dfsa_3_banking_managingassets',
+    FSA14: 'dfsa_3_banking_operatingacrowdfundingplatform',
+    FSA16: 'dfsa_3_banking_providingcredit',
+    FSA17: 'dfsa_3_banking_providingcustody',
+    FSA18: 'dfsa_3_banking_providingfundadministration',
+    FSA19: 'dfsa_3_banking_providingtrustservices',
+    FSA20: 'dfsa_3_banking_actingasthetrusteeofafund',
+    FS_P_RS1: 'cr5f7_doyouwanttoaddarestriction',
+    FS_P_RS2: 'cr5f7_doyouconsidertheproposedrestrictiontobesta',
+    FS_P_RS3: 'cr5f7_permissions_pleaseselectthestandardrestrictio',
+    FS_P_EMPSA1: 'dfsa_3_emps_actingastheadministratorofanemploye',
+    FS_P_EMPSA2: 'dfsa_3_emps_operatinganemployeemoneypurchasesche',
+    FS_P_EMPSA3: 'dfsa_3_emps_advisingonfinancialproductsemp',
+    FS_P_MSBA1: 'dfsa_3_msb_arrangingoradvisingonmoneyservices',
+    FS_P_MSBA2: 'dfsa_3_msb_providingmoneyservices',
+    Endorsement1A: 'cr5f7_doyouwanttoaddalicenseendorsement',
+    Endorsement2A: 'cr5f7_licenceendorsementselection',
+  };
+
+  // Get the field names from the object values
+  var selectFields = Object.values(fieldMappings);
+  var fetchUrl =
+    '/_api/dfsa_general_requirements_fomrs(' +
+    entityId +
+    ')?$select=' +
+    selectFields.join(',');
+
+  safeAjax({
+    type: 'GET',
+    url: fetchUrl,
+    contentType: 'application/json',
+    dataType: 'json',
+    success: function (data) {
+      // Assign values to variables dynamically
+      var SDLSAI = data[fieldMappings.SDLSAI];
+      var FS_P_S1 = data[fieldMappings.FS_P_S1];
+      var FSA1 = data[fieldMappings.FSA1];
+      var FSA2 = data[fieldMappings.FSA2];
+      var FSA3 = data[fieldMappings.FSA3];
+      var FSA4 = data[fieldMappings.FSA4];
+      var FSA5 = data[fieldMappings.FSA5];
+      var FSA6 = data[fieldMappings.FSA6];
+      var FSA7 = data[fieldMappings.FSA7];
+      var FSA8 = data[fieldMappings.FSA8];
+      var FSA9 = data[fieldMappings.FSA9];
+      var FSA10 = data[fieldMappings.FSA10];
+      var FSA11C1 = data[fieldMappings.FSA11C1];
+      var FSA12 = data[fieldMappings.FSA12];
+      var FSA14 = data[fieldMappings.FSA14];
+      var FSA16 = data[fieldMappings.FSA16];
+      var FSA17 = data[fieldMappings.FSA17];
+      var FSA18 = data[fieldMappings.FSA18];
+      var FSA19 = data[fieldMappings.FSA19];
+      var FSA20 = data[fieldMappings.FSA20];
+      var FS_P_RS1 = data[fieldMappings.FS_P_RS1];
+      var FS_P_RS2 = data[fieldMappings.FS_P_RS2];
+      var FS_P_RS3 = data[fieldMappings.FS_P_RS3];
+      var FS_P_EMPSA1 = data[fieldMappings.FS_P_EMPSA1];
+      var FS_P_EMPSA2 = data[fieldMappings.FS_P_EMPSA2];
+      var FS_P_EMPSA3 = data[fieldMappings.FS_P_EMPSA3];
+      var FS_P_MSBA1 = data[fieldMappings.FS_P_MSBA1];
+      var FS_P_MSBA2 = data[fieldMappings.FS_P_MSBA2];
+      var Endorsement1A = data[fieldMappings.Endorsement1A];
+      var Endorsement2A = data[fieldMappings.Endorsement2A];
+
+      console.log(`Field mappings...`);
+      for (var key in fieldMappings) {
+        console.log(`${key}: "${data[fieldMappings[key]]}"`);
+      }
+
+      // Hide all categories initially
+      $("fieldset[aria-label^='Prudential Category']").hide();
+      $("fieldset[aria-label='Insurance – DIFC entity']").hide();
+      $("fieldset[aria-label='Insurance – Non-DIFC entity']").hide();
+
+      var firstShown = false; // Flag to track the first fieldset shown
+
+      // Prudential Category 1 – DIFC entity
+      if (
+        FS_P_S1 == '356960000' &&
+        (FSA1 == '356960000' || (FSA11C1 == '356960000' &&           
+           !((FS_P_RS1 == '1' || FS_P_RS1 == 'true') &&
+             FS_P_RS2 == '612320000' &&
+             FS_P_RS3 == '612320009') && 
+           !(Endorsement1A == '1' &&
+             Endorsement2A == '612320000'))) &&
+        SDLSAI == '612320000' &&
+        !firstShown
+      ) {
+          $(
+            "fieldset[aria-label='Prudential Category 1 – DIFC entity']").show();
+            firstShown = true;
+            prudentialPostRequest(firstShown, 'Prudential Category 1 – DIFC entity');
+      } 
+
+      // Prudential Category 1 – Non - DIFC entity
+      if (
+        FS_P_S1 == '356960000' &&
+        (FSA1 == '356960000' || (FSA11C1 == '356960000' &&           
+           !((FS_P_RS1 == '1' || FS_P_RS1 == 'true') &&
+             FS_P_RS2 == '612320000' &&
+             FS_P_RS3 == '612320009') && 
+           !(Endorsement1A == '1' &&
+             Endorsement2A == '612320000'))) &&
+        SDLSAI == '612320001' &&
+        !firstShown
+      ) {
+          $(
+            "fieldset[aria-label='Prudential Category 1 – Non-DIFC entity']").show();
+            firstShown = true;
+            prudentialPostRequest(firstShown, 'Prudential Category 1 – Non-DIFC entity');
+        }
+
+      // Prudential Category 5 – DIFC/Non-DIFC entities
+      if (
+        SDLSAI == '612320000' &&
+        FS_P_S1 == '356960000' &&
+        FSA11C1 == '356960000' &&
+        Endorsement1A == '1' &&
+        Endorsement2A == '612320000' &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 5 – DIFC entity']").show();
+        firstShown = true;
+      }
+
+      if (
+        SDLSAI == '612320001' &&
+        FS_P_S1 == '356960000' &&
+        FSA11C1 == '356960000' &&
+        Endorsement1A == '1' &&
+        Endorsement2A == '612320000' &&
+        !firstShown
+      ) {
+        $(
+          "fieldset[aria-label='Prudential Category 5 – Non-DIFC entity']"
+        ).show();
+        firstShown = true;
+        prudentialPostRequest(
+          firstShown,
+          'Prudential Category 5 – Non-DIFC entity'
+        );
+      }
+
+      // Prudential Category 2 – DIFC entity
+      if (
+        FS_P_S1 == '356960000' &&
+        (FSA7 || FSA16 == '356960000') &&
+        SDLSAI == '612320000' &&
+        !firstShown
+      )
+       {
+        $("fieldset[aria-label='Prudential Category 2 – DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 2 – DIFC entity');
+      }
+
+      // Prudential Category 2 – Non-DIFC entity 
+      if (
+        FS_P_S1 == '356960000' &&
+        (FSA7 || FSA16 == '356960000') &&
+        SDLSAI == '612320001' &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 2 – Non-DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 2 – Non-DIFC entity');
+      }
+      
+
+      // Prudential Category 3A – DIFC Entity
+      if (
+        // (
+        // FS_P_S1 == '356960000' &&
+        // (FSA7 || FSA16 == '356960000') &&
+        // SDLSAI == '612320000' &&
+        // !firstShown
+        // ) &&
+        ((FS_P_S1 == '356960000' && 
+        // (
+          FSA6 
+          // || (FSA7 &&
+          // (FS_P_RS1 == '1' &&
+          // FS_P_RS2 == '612320000' &&
+          // FS_P_RS3 == '612320000'))
+          // ) 
+        //   ||
+        // (FSA6 &&
+        //   FSA7 &&
+        //   FS_P_RS1 == '1' &&
+        //   FS_P_RS2 == '612320000' &&
+        //   FS_P_RS3 == '612320000')
+          ) &&
+      SDLSAI == '612320000' &&
+      !firstShown
+    )) {
+        $("fieldset[aria-label='Prudential Category 3A – DIFC Entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 3A – DIFC entity');
+      }
+
+      // Prudential Category 3A – Non-DIFC Entity
+      if (
+        // (
+        // FS_P_S1 == '356960000' &&
+        // (FSA7 || FSA16 == '356960000') &&
+        // SDLSAI == '612320000' &&
+        // !firstShown
+        // ) &&
+        ((FS_P_S1 == '356960000' && 
+        // (
+          FSA6 
+          // || (FSA7 &&
+          // (FS_P_RS1 == '1' &&
+          // FS_P_RS2 == '612320000' &&
+          // FS_P_RS3 == '612320000'))
+          // ) 
+        //   ||
+        // (FSA6 &&
+        //   FSA7 &&
+        //   FS_P_RS1 == '1' &&
+        //   FS_P_RS2 == '612320000' &&
+        //   FS_P_RS3 == '612320000')
+          ) &&
+      SDLSAI == '612320001' &&
+      !firstShown
+    )) {
+      $("fieldset[aria-label='Prudential Category 3A – Non-DIFC Entity']").show();
+      firstShown = true;
+      prudentialPostRequest(firstShown, 'Prudential Category 3A – Non-DIFC entity');
+      }
+
+      // Prudential Category 3B – DIFC entity
+      if (
+        ((FS_P_S1 == '356960000' &&
+          FSA17 &&
+          (FS_P_RS1 == '1' || FS_P_RS1 == 'true') &&
+          FS_P_RS2 == '612320000' &&
+          FS_P_RS3 == '612320010') ||
+          (FS_P_S1 == '356960000' && FSA20 == '356960000') ||
+          (FS_P_S1 == '356960003' && FS_P_EMPSA1 == '356960000') ||
+          (FS_P_S1 == '356960003' && FS_P_EMPSA2 == '356960000')) &&
+        SDLSAI == '612320000' &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 3B – DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 3B – DIFC entity');
+      }
+
+      // Prudential Category 3B – Non-DIFC entity
+      if (
+        ((FS_P_S1 == '356960000' &&
+          FSA17 &&
+          (FS_P_RS1 == '1' || FS_P_RS1 == 'true') &&
+          FS_P_RS2 == '612320000' &&
+          FS_P_RS3 == '612320010') ||
+          (FS_P_S1 == '356960000' && FSA20 == '356960000') ||
+          (FS_P_S1 == '612320003' && FS_P_EMPSA1 == '356960000') ||
+          (FS_P_S1 == '612320003' && FS_P_EMPSA2 == '356960000')) &&
+        SDLSAI == '612320001' &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 3B – Non-DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 3B – Non-DIFC entity');
+      }
+
+      // Prudential Category 3C – DIFC entity
+      if ( SDLSAI == '612320000' &&
+        ((FS_P_S1 == '356960000' && FSA10 == '356960000') ||
+          (FS_P_S1 == '356960000' && FSA12) ||
+          (FS_P_S1 == '356960000' &&
+            FSA11C1 == '356960000' &&
+            FS_P_RS1 == '1' &&
+            FS_P_RS2 == '612320000' &&
+            FS_P_RS3 == '612320009') ||
+          (FS_P_S1 == '356960000' && FSA17 
+          // &&
+          //   FS_P_RS1 == '1' &&
+          //   FS_P_RS2 == '612320000' &&
+          //   (FS_P_RS3 == '612320010'||FS_P_RS3 == '612320011' )
+            ) ||
+          (FS_P_S1 == '356960000' &&
+            FSA19 == '356960000' &&
+            !(FS_P_RS1 == '1' &&
+            FS_P_RS2 == '612320000' &&
+            FS_P_RS3 == '612320011')) ||
+          (FS_P_S1 == '356960004' && (FS_P_MSBA2 == '356960004' || FS_P_MSBA2.includes('356960004')))) &&
+        !firstShown)
+      {
+        $("fieldset[aria-label='Prudential Category 3C – DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 3C – DIFC entity');
+      }
+
+      // Prudential Category 3C – Non-DIFC entity
+      if ( SDLSAI == '612320001' &&
+        ((FS_P_S1 == '356960000' && FSA10 == '356960000') ||
+          (FS_P_S1 == '356960000' && FSA12) ||
+          (FS_P_S1 == '356960000' &&
+            FSA11C1 == '356960000' &&
+            FS_P_RS1 == '1' &&
+            FS_P_RS2 == '612320000' &&
+            FS_P_RS3 == '612320009') ||
+          (FS_P_S1 == '356960000' && FSA17 
+          // &&
+          //   FS_P_RS1 == '1' &&
+          //   FS_P_RS2 == '612320000' &&
+          //   (FS_P_RS3 == '612320010'||FS_P_RS3 == '612320011' )
+            ) ||
+          (FS_P_S1 == '356960000' &&
+            FSA19 == '356960000' &&
+            !(FS_P_RS1 == '1' &&
+            FS_P_RS2 == '612320000' &&
+            FS_P_RS3 == '612320011')) ||
+          (FS_P_S1 == '356960004' && (FS_P_MSBA2 == '356960004' || FS_P_MSBA2.includes('356960004')))) &&
+        !firstShown)
+      {
+        $("fieldset[aria-label='Prudential Category 3C – Non-DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 3C – Non-DIFC entity');
+      }
+
+      // Prudential Category 3D – DIFC/Non-DIFC entity
+      if (
+        SDLSAI == '612320000' &&
+        (FS_P_S1 == '356960004' && (FS_P_MSBA2 >= '356960000' && FS_P_MSBA2 <= '356960003')) &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 3D – DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 3D – DIFC entity');
+      }
+
+      if (
+        SDLSAI == '612320001' &&
+        (FS_P_S1 == '356960004' && (FS_P_MSBA2 >= '356960000' && FS_P_MSBA2 <= '356960003')) &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 3D – Non-DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 3D – Non-DIFC entity');
+      }
+
+      // Prudential Category 4 – DIFC entity
+      if (
+        ((FS_P_S1 == '356960000' && FSA5) ||
+          FSA2 ||
+          FSA4 ||
+          FSA8 == '356960000' ||
+          FSA9 == '356960000' ||
+          FSA18 == '356960000' ||
+          (FS_P_S1 == '356960000' &&
+            FSA19 == '356960000' &&
+            (FS_P_RS1 == '1' &&
+            FS_P_RS2 == '612320000' &&
+            FS_P_RS3 == '612320011')) ||
+          FSA3 == '356960000' ||
+          FSA14 == '356960000' ||
+          (FS_P_S1 == '356960006') ||
+          (FS_P_S1 == '356960004' && FS_P_MSBA1) ||
+          (FS_P_S1 == '356960003' && FS_P_EMPSA3)) &&
+        SDLSAI == '612320000' &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 4 – DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 4 – DIFC entity');
+      }
+
+      // Prudential Category 4 – Non-DIFC entity
+      if (
+        ((FS_P_S1 == '356960000' && FSA5) ||
+          FSA2 ||
+          FSA4 ||
+          FSA8 == '356960000' ||
+          FSA9 == '356960000' ||
+          FSA18 == '356960000' ||
+          (FS_P_S1 == '356960000' &&
+            FSA19 == '356960000' &&
+            (FS_P_RS1 == '1' &&
+            FS_P_RS2 == '612320000' &&
+            FS_P_RS3 == '612320011')) ||
+          FSA3 == '356960000' ||
+          FSA14 == '356960000' ||
+          (FS_P_S1 == '356960006') ||
+          (FS_P_S1 == '356960004' && FS_P_MSBA1) ||
+          (FS_P_S1 == '356960003' && FS_P_EMPSA3)) &&
+        SDLSAI == '612320001' &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Prudential Category 4 – Non-DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Prudential Category 4 – Non-DIFC entity');
+      }
+
+      // Insurance – DIFC/Non-DIFC entities
+      if (
+        SDLSAI == '612320000' &&
+        (FS_P_S1 == '356960001' || FS_P_S1 == '356960002') &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Insurance – DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Insurance – DIFC entity');
+      }
+
+      if (
+        SDLSAI == '612320001' &&
+        (FS_P_S1 == '356960001' || FS_P_S1 == '356960002') &&
+        !firstShown
+      ) {
+        $("fieldset[aria-label='Insurance – Non-DIFC entity']").show();
+        firstShown = true;
+        prudentialPostRequest(firstShown, 'Insurance – Non-DIFC entity');
+      }
+    },
+
+    error: function (xhr, textStatus, errorThrown) {
+      console.log('Error fetching value:', errorThrown);
+    },
+  });
+}
+
+// Function to get query parameters from the URL
+function getQueryParam(param) {
+  var urlParams = new URLSearchParams(window.location.search);
+
+  return urlParams.get(param);
+}
+
+// Function to safely execute AJAX requests with token
+function safeAjax(ajaxOptions) {
+  var deferredAjax = $.Deferred();
+
+  shell
+    .getTokenDeferred()
+    .done(function (token) {
+      if (!ajaxOptions.headers) {
+        $.extend(ajaxOptions, {
+          headers: { __RequestVerificationToken: token },
+        });
+      } else {
+        ajaxOptions.headers['__RequestVerificationToken'] = token;
+      }
+
+      $.ajax(ajaxOptions)
+
+        .done(function (data, textStatus, jqXHR) {
+          validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+        })
+
+        .fail(deferredAjax.reject);
+    })
+    .fail(function () {
+      deferredAjax.rejectWith(this, arguments);
+    });
+
+  return deferredAjax.promise();
+}
+
+
+function prudentialPostRequest(firstShown, categoryData) {
+
+  // Retrieve the record ID from the URL query parameters
+  var entityId = getQueryParam('id'); // 'id' is assumed to be the query parameter in the URL
+  // var loginid = '{{user.id}}'; // Current logged-in user's ID
+  // var currentTimestamp = new Date().getTime(); // Current timestamp to ensure uniqueness
+
+  if (!entityId) {
+    console.log('Record ID not found in URL.');
+    return; // Exit if no record ID in the URL
+  }
+
+  const posturl = '/_api/dfsa_general_requirements_fomrs(' + entityId + ')';
+
+  if (firstShown) {
+    (function (webapi) {
+      webapi.safeAjax = safeAjax;
+
+      // Retrieve the record ID from the URL query parameters
+      var recordId = getQueryParam('id'); // 'id' is assumed to be the query parameter in the URL
+      // var loginid = '{{user.id}}'; // Current logged-in user's ID
+      // var currentTimestamp = new Date().getTime(); // Current timestamp to ensure uniqueness
+
+      if (!recordId) {
+        console.log('Record ID not found in URL.');
+        return; // Exit if no record ID in the URL
+      }
+
+      // Proceed to make the Dataverse API call to write the record
+      webapi.safeAjax({
+        type: 'PATCH', // POST request to create a new record
+        url: posturl, // Dataverse endpoint for the general requirements table
+        contentType: 'application/json', // Sending data in JSON format
+        data: JSON.stringify({
+          dfsa_prudentialcategoryvalue: categoryData, // Set the column with the category from the form
+        }),
+        success: function (res, status, xhr) {
+          // Upon success, just log the status
+          console.log('Status:', status); // Log the status of the request
+          console.log('Record updated successfully.');
+          console.log(`Choice: ${categoryData}`);
+        },
+        error: function (xhr, status, error) {
+          console.log('Error:', error); // Handle any errors during the request
+          console.log('Status Code:', xhr.status);
+          console.log('Response Text:', xhr.responseText);
+        },
+      });
+    })((window.webapi = window.webapi || {}), jQuery);
+  } else {
+    return;
+  }
+}

@@ -1,0 +1,164 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(1/8 steps completed)</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+
+   onChangeEventQ1();
+   $('#dfsa_areanyoftheproposedclientspoliticallyexpose').on('change', onChangeEventQ1);
+
+   onChangeEventQ6();
+   $('#dfsa_co_arethereassignedclientssourcedfromarela').on('change', onChangeEventQ6);
+
+   onChangeEventQ2();
+   $('#dfsa_areanyoftheproposedclientsfromjurisdictions').on('change', onChangeEventQ2);
+
+   onChangeEventQ3();
+   $('#dfsa_co_doestheapplicantfirmexpecttomaintaino').on('change', onChangeEventQ3);
+
+   onChangeEventQ4();
+   $('#dfsa_doestheapplicantfirmexpecttoconductbu').on('change', onChangeEventQ4);
+
+   onChangeEventQ5();
+   $('#dfsa_2cq_arethereassignedclientssourcedfromar').on('change', onChangeEventQ5);
+    onChangeEventQ7()
+   $('#dfsa_co_howistheapplicantfirmchargingitsclients').on('change', onChangeEventQ7);
+
+});
+
+
+$(document).ready(function() {
+
+    // Finally, hide h2.tab-title
+   $("h2.tab-title").hide();
+
+    togglerow();
+
+    $("#dfsa_co_howistheapplicantfirmchargingitsclients_Container").on(
+    'change',
+    function () {    
+      togglerow();
+      togglerow2();
+    }
+  );
+    function togglerow() {
+        var isotherSelected = false;
+
+        $('#dfsa_co_howistheapplicantfirmchargingitsclients_Container input[type="checkbox"]').each(function () {
+            if ($(this).is(':checked')) {
+                if ($(this).val() === '356960006') {
+                    isotherSelected = true;
+                } else{
+
+                }
+            }
+        });
+
+        if (isotherSelected) {
+            $("tr").has("#dfsa_co_pleasespecify").show();
+
+        }
+        else {
+         $("tr").has("#dfsa_co_pleasespecify").hide();
+
+
+        }
+    }
+function togglerow2() {
+    var isoanySelected = false;
+    
+    // Check if any option in the specified range is selected
+    $('#dfsa_co_howistheapplicantfirmchargingitsclients_Container input[type="checkbox"]').each(function () {
+        if ($(this).is(':checked')) {
+            if ($(this).val() >= '356960000' && $(this).val() <= '356960006') {
+                isoanySelected = true;
+            }
+        }
+    });
+    
+    console.log(isoanySelected);
+    
+    var infoField = $("#dfsa_pleaseprovidemoreinformationoneachofthecha");
+    var infoFieldRow = $("tr").has(infoField);
+    
+    if (isoanySelected) {
+        // Show the row
+        infoFieldRow.show();
+        
+        // Make the field mandatory
+       // infoField.attr("required", "required");
+        //infoField.attr("aria-required", "true");
+               
+
+    }
+    else {
+        // Hide the row
+        infoFieldRow.hide();
+        
+        // Make the field optional
+        infoField.removeAttr("required");
+        infoField.attr("aria-required", "false");
+        
+
+    }
+}
+});
+
+function onChangeEventQ1() {
+        if ($("#dfsa_areanyoftheproposedclientspoliticallyexpose_1").prop("checked")) {
+            $("tr").has("#dfsa_pleaseprovidedetailedoverview").show();
+        } else {
+            $("tr").has("#dfsa_pleaseprovidedetailedoverview").hide();
+        }
+}
+
+function onChangeEventQ6() {
+        if ($("#dfsa_co_arethereassignedclientssourcedfromarela_1").prop("checked")) {
+            $("tr").has("#dfsa_co_pleaseprovidefurtherdetailsincludingname").show();
+        } else {
+            $("tr").has("#dfsa_co_pleaseprovidefurtherdetailsincludingname").hide();
+        }
+}
+
+
+function onChangeEventQ2() {
+        if ($("#dfsa_areanyoftheproposedclientsfromjurisdictions_1").prop("checked")) {
+            $("tr").has("#dfsa_providedetailsforclientsfromhighriskjurisdi").show();
+        } else {
+            $("tr").has("#dfsa_providedetailsforclientsfromhighriskjurisdi").hide();
+        }
+}
+
+function onChangeEventQ3() {
+        if ($("#dfsa_co_doestheapplicantfirmexpecttomaintaino_1").prop("checked")) {
+            $("tr").has("#dfsa_pleaseprovidefurtherdetailsincludingnamenat").show();
+        } else {
+            $("tr").has("#dfsa_pleaseprovidefurtherdetailsincludingnamenat").hide();
+        }
+}
+
+function onChangeEventQ4() {
+        if ($("#dfsa_doestheapplicantfirmexpecttoconductbu_1").prop("checked")) {
+            $("tr").has("#dfsa_providedetailsforpoliticallyexposedpersonsif").show();
+        } else {
+            $("tr").has("#dfsa_providedetailsforpoliticallyexposedpersonsif").hide();
+        }
+}
+
+function onChangeEventQ5() {
+    var q5Value = $('#dfsa_2cq_arethereassignedclientssourcedfromar').find("input[type='radio']:checked").val();
+    if (q5Value == 1){
+        $("tr").has("#dfsa_2cq_pleaseprovidefurtherdetailsincludingna").show();
+    } else{
+        $("tr").has("#dfsa_2cq_pleaseprovidefurtherdetailsincludingna").hide();
+    }
+}
+
+$(document).ready(function () {
+//Placeholders
+
+
+$('#dfsa_pleaseprovidemoreinformationoneachofthecha').attr('placeholder', 'Please provide more information on each of the charges selected above, including examples');
+$('#dfsa_howwilltheapplicantfirmdeterminewhichjurisd').attr('placeholder', 'How will the applicant firm determine which jurisdictions it will accept Clients from?');
+$('#dfsa_listjurisdictionstheapplicantfirmwillnotacc').attr('placeholder', 'Please list the jurisdictions that the applicant firm will not accept Clients from and the controls in place to ensure clients are not onboarded from these jurisdictions');
+$('#dfsa_pleasebrieflydescribethecomplaintsrights').attr('placeholder', 'Please briefly describe the Complaints rights');
+});

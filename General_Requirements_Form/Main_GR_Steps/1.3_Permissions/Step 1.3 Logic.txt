@@ -1,0 +1,696 @@
+$(document).ready(function () {
+  
+  
+  // $("table[data-name='title_introductio']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(2/3 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+
+  $("table[data-name='title_introductio']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage active'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+
+  $('#cr5f7_whichfirmprovidedthelegaladvice').attr('placeholder', 'Enter the firm that provided legal advice');
+  $('#cr5f7_legaladviceauthor').attr('placeholder', 'Enter the legal advice author');
+  $('#cr5f7_pleaseaddtheproposednonstandardrestriction').attr('placeholder', 'Add the proposed non-standard restriction.');
+
+
+
+
+
+    // Configuration for sector column qs
+  const sectorColumnConfig = {
+    fieldId: 'dfsa_3_financialservicesbusinesssectors',
+    labelId: 'cr5f7_pleaseselectfromthelistbelowageneraldescri_label',
+    triggerId: false, // mostly the yes radio / other button is the trigger but can be adjusted if necessary --- for this case it will be if rep is no
+    radioNoId: true, // for hide/show -- for this case it will be if rep is yes since we only want to do validation when the the section is visible, and that happens when answer is no
+    validatorId: 'cr5f7_pleaseselectfromthelistbelowageneraldescriValidator',
+    errorMessage:
+      'Please select from the list below a general description of the sector in which you are applying to conduct Financial Services business is a required field.',
+  };
+
+  var repOfficeValue = undefined;
+
+  
+
+  
+
+  // const fieldId = sectorColumnConfig.fieldId;
+  // let labelId = sectorColumnConfig.labelId; // Existing labelId if provided
+
+  // // If labelId isn't already set, do processing
+  // if (!labelId) {
+  //   // Find the label associated with the field using 'for' attribute
+  //   const label = $('label[for="' + fieldId.replace('#', '') + '"]');
+  // }
+
+  // if (label.length > 0) {
+  //   // Generate a new label ID
+  //   labelId = fieldId.replace('#', '') + '_label';
+  //   sectorColumnConfig.labelId = '#' + labelId; // Store it properly formatted in the config
+
+  //   // Set the ID for the label
+  //   label.attr('id', labelId);
+    
+  // }
+
+  // Function to toggle visibility and validation of the sector qs
+  function toggleSectorColumn(fieldId, labelId, triggerId) {
+    
+    
+    var targetTr = $('tr:has(#dfsa_3_financialservicesbusinesssectors)');
+
+    if (targetTr.length > 0 && (repOfficeValue === triggerId)) {
+        // Add 'required' class to the table-info div
+        targetTr.find('.table-info').addClass('required');
+        
+
+        // Add the validator span element inside the validators div (display inline)
+        targetTr
+        .find('.validators')
+        .html(
+            '<span id="RequiredFieldValidatorcr5f7_pleaseselectfromthelistbelowageneraldescri" style="display: inline;">*</span>'
+        );
+        
+
+        // Add 'data-required="true"', 'aria-invalid="false"' and 'title' attribute to the control span
+        targetTr
+        .find('.control span')
+        .attr('data-required', 'true')
+        
+    }
+  }
+
+  // Initialize validation for sector column
+  function initializeColumnValidation(
+    columnFieldId,
+    validatorId,
+    triggerId,
+    errorMessage
+  ) {
+    
+
+    if (typeof Page_Validators == 'undefined') return;
+
+    var newValidator = document.createElement('span');
+    newValidator.style.display = 'none';
+    newValidator.id = validatorId;
+    newValidator.controltovalidate = columnFieldId.substring(1);
+    newValidator.errormessage = errorMessage;
+    newValidator.evaluationfunction = function () {
+      if (repOfficeValue === triggerId && !$(columnFieldId).is('.subgrid')) {
+        
+        return $(columnFieldId).val() !== '';
+      }
+      return true;
+    };
+    Page_Validators.push(newValidator);
+
+    console.log("Start");
+
+setTimeout(function() {
+    console.log("3 seconds later");
+}, 10000);
+
+console.log("End");
+  }
+
+  // Function to add/remove asterisks
+  function addAsterisk(labelSelector) {
+    if (!$(labelSelector).find('.required-asterisk').length) {
+      
+      $(labelSelector).append(
+        '<span class="required-asterisk" style="color: #bf2e1a;"> *</span>'
+      );
+    }
+  }
+
+  // function removeAsterisk(labelSelector) {
+  
+  //   $(labelSelector).find('.required-asterisk').remove();
+  // }
+
+  // Form validation on submit with correct error messages
+  // $('form').on('submit', function (e) {
+    
+
+  //   var errors = [];
+  //   if (repOfficeValue === sectorColumnConfig.triggerId && !$(sectorColumnConfig.fieldId).val()) {
+      
+  //     errors.push(sectorColumnConfig.errorMessage);
+  //   }
+
+  //   if (errors.length > 0) {
+  //     console.log('Errors found during form submission:', errors);
+  //     alert(errors.join('\n'));
+  //     e.preventDefault();
+  //   } else {
+  //     console.log('Form submitted successfully without errors.');
+  //   }
+  // });
+
+
+// --- Function to Apply Visibility Based on Rep Office Status ---
+  function applyRepOfficeVisibility(isRepOffice) {
+    const $sectorSelectionSection = $("fieldset[aria-label='Sector']");
+    const $bankingSection = $("fieldset[aria-label='Banking / Investment Business']");
+    const $insGeneralSection = $("fieldset[aria-label='Insurance Business (General)']");
+    const $insLifeSection = $("fieldset[aria-label='Insurance Business (Life)']");
+    const $eMPSSection = $("fieldset[aria-label='Employee Money Purchase Scheme']");
+    const $moneyServicesSection = $("fieldset[aria-label='Money Services Business']");
+    const $restrictionsSection = $("fieldset[aria-label='Restrictions to a Licence']");
+    const $endorsementSection = $("fieldset[aria-label='Licence Endorsement']");
+
+    if (isRepOffice === true) {
+      // If 'Yes', hide all the related sections. This behavior is correct.
+      $sectorSelectionSection.hide();
+      $bankingSection.hide();
+      $insGeneralSection.hide();
+      $insLifeSection.hide();
+      $eMPSSection.hide();
+      $moneyServicesSection.hide();
+      $restrictionsSection.hide();
+      $endorsementSection.hide();
+    } else {
+      // --- THIS BLOCK IS THE KEY CHANGE ---
+      // If 'No', we show the main containers and then let the
+      // existing sector-specific logic decide which sub-section to show.
+
+      // 1. Show the sections that should always be visible when it's not a Rep Office.
+      $sectorSelectionSection.show();
+      $restrictionsSection.show();
+      $endorsementSection.show();
+
+      // 2. Instead of showing all sub-sections, we now call your existing
+      // functions. Each function will check the current value of the Sector
+      // dropdown and correctly show/hide its corresponding fieldset.
+      onChangeEventQ99();
+      onChangeEventQ100();
+      onChangeEventQ101();
+      onChangeEventQ102();
+      onChangeEventQ103();
+    }
+  }
+
+  // --- Function to Fetch Rep Office Status ---
+  function fetchRepOfficeStatus() {
+    var entityId = getQueryParam('id'); // Get record ID from URL
+
+    if (!entityId) {
+      applyRepOfficeVisibility(false);
+      return;
+    }
+
+    var fetchUrl = '/_api/dfsa_general_requirements_fomrs(' + entityId + ')?$select=cr5f7_willtheapplicantbeapplyingforthefinancials';
+
+    safeAjax({
+      type: 'GET',
+      url: fetchUrl,
+      contentType: 'application/json',
+      dataType: 'json',
+    })
+      .done(function (data) {
+        var repOfficeValue = data['cr5f7_willtheapplicantbeapplyingforthefinancials'];
+        applyRepOfficeVisibility(repOfficeValue === true);
+      })
+      .fail(function (xhr, textStatus, errorThrown) {
+        console.error('Error fetching Rep Office value:', errorThrown);
+        applyRepOfficeVisibility(false); // Default to 'No' on failure
+      });
+  }
+
+  // --- NEW: Add an event listener for the 'Rep Office' question itself ---
+  // This ensures the logic runs if the user changes the answer on the form.
+  // IMPORTANT: You may need to adjust this selector to match your Yes/No radio buttons.
+  $('input[name="cr5f7_willtheapplicantbeapplyingforthefinancials"]').on('change', function () {
+    // Check if the selected value is 'true' (for Yes)
+    var isRepOffice = $(this).val() === 'true';
+    applyRepOfficeVisibility(isRepOffice);
+  });
+
+
+  // --- Initial Execution ---
+  // Fetch the Rep Office status and apply the corresponding visibility rules on page load.
+  fetchRepOfficeStatus();
+
+  // --- Helper Functions (Unchanged) ---
+  function safeAjax(ajaxOptions) {
+    var deferredAjax = $.Deferred();
+    shell.getTokenDeferred().done(function (token) {
+      if (!ajaxOptions.headers) {
+        $.extend(ajaxOptions, { headers: { "__RequestVerificationToken": token } });
+      } else {
+        ajaxOptions.headers["__RequestVerificationToken"] = token;
+      }
+      $.ajax(ajaxOptions)
+        .done(function (data, textStatus, jqXHR) {
+          validateLoginSession(data, textStatus, jqXHR, deferredAjax.resolve);
+        })
+        .fail(deferredAjax.reject);
+    }).fail(function () {
+      deferredAjax.rejectWith(this, arguments);
+    });
+    return deferredAjax.promise();
+  }
+
+  function getQueryParam(param) {
+    var urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get(param);
+  }
+
+  
+});
+
+
+
+
+$(document).ready(function () {
+   onChangeEventQ96();
+  $('#cr5f7_hastheapplicantreceivedlegaladviceinrelatio').on(
+    'change',
+    onChangeEventQ96
+  );
+
+  onChangeEventQ97();
+  $('#cr5f7_hastheapplicantreceivedlegaladviceinrelatio').on(
+    'change',
+    onChangeEventQ97
+  );
+
+  onChangeEventQ114();
+  $('#cr5f7_doyouwanttoaddalicenseendorsement').on('change', onChangeEventQ114);
+  
+
+  onChangeEventQ99();
+  $('#dfsa_3_financialservicesbusinesssectors').on(
+    'change',
+    onChangeEventQ99
+  );
+
+  onChangeEventQ100();
+  $('#dfsa_3_financialservicesbusinesssectors').on(
+    'change',
+    onChangeEventQ100
+  );
+
+  onChangeEventQ101();
+  $('#dfsa_3_financialservicesbusinesssectors').on(
+    'change',
+    onChangeEventQ101
+  );
+
+  onChangeEventQ102();
+  $('#dfsa_3_financialservicesbusinesssectors').on(
+    'change',
+    onChangeEventQ102
+  );
+
+  onChangeEventQ103();
+  $('#dfsa_3_financialservicesbusinesssectors').on(
+    'change',
+    onChangeEventQ103
+  );
+  $('#cr5f7_pleaseaddtheproposednonstandardrestriction').attr('placeholder', 'Please add the proposed non-standard restriction.');
+  
+});
+
+
+
+// Legal Advice //
+function onChangeEventQ96() {
+  var Q95 = $('#cr5f7_hastheapplicantreceivedlegaladviceinrelatio')
+    .find("input[type='radio']:checked")
+    .val();
+  if (Q95 === '1') {
+    $(
+      "table[data-name='Legal_Advice'] tr:eq(2), table[data-name='Legal_Advice'] tr:eq(3), table[data-name='Legal_Advice'] tr:eq(4)"
+    ).show();
+  } else {
+    $(
+      "table[data-name='Legal_Advice'] tr:eq(2), table[data-name='Legal_Advice'] tr:eq(3), table[data-name='Legal_Advice'] tr:eq(4)"
+    ).hide();
+  }
+}
+
+function onChangeEventQ97() {
+  var varChangeQ95 = $('#cr5f7_hastheapplicantreceivedlegaladviceinrelatio')
+    .find("input[type='radio']:checked")
+    .val();
+  if (varChangeQ95 == '1') {
+    $(
+      "table[data-name='Legal_Advice'] tr:eq(5), table[data-name='Legal_Advice'] tr:eq(6), table[data-name='Legal_Advice'] tr:eq(7)"
+    ).show();
+  } else {
+    $(
+      "table[data-name='Legal_Advice'] tr:eq(5), table[data-name='Legal_Advice'] tr:eq(6), table[data-name='Legal_Advice'] tr:eq(7)"
+    ).hide();
+  }
+}
+
+// Sector //
+function onChangeEventQ99() {
+  var Q98 = $('#dfsa_3_financialservicesbusinesssectors')
+    .find("input[type='radio']:checked")
+    .val();
+  if (Q98 == '356960000') {
+    $("table[data-name='Banking_and_investment_business']").parent().show();
+  } else {
+    $("table[data-name='Banking_and_investment_business']").parent().hide();
+  }
+}
+function onChangeEventQ100() {
+  var Q98 = $('#dfsa_3_financialservicesbusinesssectors')
+    .find("input[type='radio']:checked")
+    .val();
+  if (Q98 == '356960001') {
+    $("table[data-name='Insurance_business_General']").parent().show();
+  } else {
+    $("table[data-name='Insurance_business_General']").parent().hide();
+  }
+}
+function onChangeEventQ101() {
+  var Q98 = $('#dfsa_3_financialservicesbusinesssectors')
+    .find("input[type='radio']:checked")
+    .val();
+  if (Q98 == '356960002') {
+    $("table[data-name='Insurance_business_Life']").parent().show();
+  } else {
+    $("table[data-name='Insurance_business_Life']").parent().hide();
+  }
+}
+function onChangeEventQ102() {
+  var Q98 = $('#dfsa_3_financialservicesbusinesssectors')
+    .find("input[type='radio']:checked")
+    .val();
+  if (Q98 == '356960003') {
+    $("table[data-name='EMPS']").parent().show();
+  } else {
+    $("table[data-name='EMPS']").parent().hide();
+  }
+}
+
+function onChangeEventQ103() {
+  var Q98 = $('#dfsa_3_financialservicesbusinesssectors')
+    .find("input[type='radio']:checked")
+    .val();
+  if (Q98 == '356960004') {
+    $("table[data-name='Money_Services_Business']").parent().show();
+  } else {
+    $("table[data-name='Money_Services_Business']").parent().hide();
+  }
+}
+
+// Restrictions to a Licence
+$(document).ready(function () {
+  onChangeEventQ104();
+  // Run once on page load in case a value is already selected
+  toggleRestrictionsRow();
+
+  $('#cr5f7_doyouwanttoaddarestriction').on('change', onChangeEventQ104);
+  // Attach event listener to detect changes in the multi-select field
+  $(document).on(
+    'change',
+    '#cr5f7_doyouconsidertheproposedrestrictiontobesta_Container',
+    function () {
+      toggleRestrictionsRow(); // Call function when selection changes
+    }
+  );
+
+  function onChangeEventQ104() {
+    var Q103 = $('#cr5f7_doyouwanttoaddarestriction')
+      .find("input[type='radio']:checked")
+      .val();
+    if (Q103 == '1') {
+      $('tr').has('#cr5f7_doyouconsidertheproposedrestrictiontobesta').show();
+      toggleRestrictionsRow();
+    } else {
+      $('tr').has('#cr5f7_doyouconsidertheproposedrestrictiontobesta').hide();
+      $('tr')
+        .has('#cr5f7_permissions_pleaseselectthestandardrestrictio')
+        .hide();
+      $('tr').has('#cr5f7_pleaseaddtheproposednonstandardrestriction').hide();
+    }
+  }
+
+  // Function to show/hide sections based on selected values
+  function toggleRestrictionsRow() {
+    var standardValue = false; // "Standard"
+    var nonStandardValue = false; // "Non-standard"
+    // Iterate over the checkboxes inside the container to check which options are selected
+    $(
+      '#cr5f7_doyouconsidertheproposedrestrictiontobesta_Container input[type="checkbox"]'
+    ).each(function () {
+      if ($(this).is(':checked')) {
+        // Check the value of the selected checkboxes
+        if ($(this).val() === '612320000') {
+          standardValue = true;//std
+        }
+        if ($(this).val() === '612320001') {
+          nonStandardValue = true;//non-std
+        }
+      }
+    });
+    
+
+    if (standardValue) {
+      $('tr')
+        .has('#cr5f7_permissions_pleaseselectthestandardrestrictio')
+        .show();
+    } else {
+      $('tr')
+        .has('#cr5f7_permissions_pleaseselectthestandardrestrictio')
+        .hide();
+    }
+    
+    if (nonStandardValue) {
+      $('tr').has('#cr5f7_pleaseaddtheproposednonstandardrestriction').show();
+    } else {
+      $('tr').has('#cr5f7_pleaseaddtheproposednonstandardrestriction').hide();
+    }
+
+  }
+});
+
+// License_Endorsement //
+function onChangeEventQ114() {
+  var varChangeQ114 = $('#cr5f7_doyouwanttoaddalicenseendorsement')
+    .find("input[type='radio']:checked")
+    .val();
+    
+  if (varChangeQ114 == '1') {
+    $('tr').has('#cr5f7_licenceendorsementselection').show();
+    console.log('shown_tr');
+  } else {
+    $('tr').has('#cr5f7_licenceendorsementselection').hide();
+    console.log('hidden_tr');
+  }
+}
+
+// Wait until the DOM is fully loaded
+$(document).ready(function () {
+  // Call the function on page load to set the initial visibility state
+  toggleIslamicBusinessRows();
+  
+  // Attach change event listener to checkboxes in all 4 containers
+  $(
+    '#dfsa_3_banking_insuranceintermediation_Container, #dfsa_3_banking_insurancemanagement_Container, #dfsa_3_banking_managingacollectiveinvestmentfund_Container, #cr5f7_licenceendorsementselection_Container'
+  ).change(function () {
+    console.log('Change event triggered on containers');
+    toggleIslamicBusinessRows(); // Updating visibility whenever any checkbox changes
+  });
+});
+
+// Function to toggle visibility of specific rows based on selected checkboxes
+function toggleIslamicBusinessRows() {
+  var isFSA8Selected = false;
+  var isFSA9Selected = false;
+  var isFSA10Selected = false;
+  
+  // Check for Islamic Financial Business selections in the three banking containers
+  $(
+    '#dfsa_3_banking_insuranceintermediation_Container input[type="checkbox"]'
+  ).each(function () {
+    if ($(this).is(':checked') && $(this).val() === '356960000') {
+      isFSA8Selected = true;
+    }
+  });
+  
+  $(
+    '#dfsa_3_banking_insurancemanagement_Container input[type="checkbox"]'
+  ).each(function () {
+    if ($(this).is(':checked') && $(this).val() === '356960000') {
+      isFSA9Selected = true;
+    }
+  });
+  
+  $(
+    '#dfsa_3_banking_managingacollectiveinvestmentfund_Container input[type="checkbox"]'
+  ).each(function () {
+    if ($(this).is(':checked') && $(this).val() === '356960000') {
+      isFSA10Selected = true;
+    }
+  });
+  
+  console.log('FSA Selection Status:', {
+    isFSA8Selected: isFSA8Selected,
+    isFSA9Selected: isFSA9Selected,
+    isFSA10Selected: isFSA10Selected,
+  });
+  
+  // Wait for the license endorsement container to be fully loaded
+  const checkAndToggle = () => {
+    const item5 = $('#cr5f7_licenceendorsementselection_item5').closest('li');
+    const item6 = $('#cr5f7_licenceendorsementselection_item6').closest('li');
+    
+    console.log('Item5 found:', item5.length > 0);
+    console.log('Item6 found:', item6.length > 0);
+    
+    if (item5.length === 0 || item6.length === 0) {
+      console.log('Items not found yet, retrying...');
+      setTimeout(checkAndToggle, 100);
+      return;
+    }
+    
+    // Logic for showing/hiding license endorsement options
+    if (isFSA8Selected || isFSA9Selected) {
+      item5.show();
+      console.log('Showing item5 (FSA8 or FSA9 selected)');
+    } else {
+      item5.hide();
+      console.log('Hiding item5 (FSA8 and FSA9 not selected)');
+    }
+    
+    if (isFSA10Selected) {
+      item6.show();
+      console.log('Showing item6 (FSA10 selected)');
+    } else {
+      item6.hide();
+      console.log('Hiding item6 (FSA10 not selected)');
+    }
+    
+    // If none are selected, hide both options
+    if (!(isFSA8Selected || isFSA9Selected) && !isFSA10Selected) {
+      item5.hide();
+      item6.hide();
+      console.log('Hiding both items (no FSA selected)');
+    }
+  };
+  
+  // Start the check and toggle process
+  checkAndToggle();
+}
+
+// Function to enable or disable pointer-events for the specific license endorsement selection
+function togglePointerEvents(isExpanded) {
+  // Remove the "Select all" element if it exists (specific to license endorsement)
+  $('#cr5f7_licenceendorsementselection_selectAll')
+    .closest('label.msos-selectall')
+    .remove();
+  
+  // Select the specific container by looking for elements with the unique ID prefix
+  const container = $('.msos-selection-container').filter(function () {
+    return (
+      $(this).find('#cr5f7_licenceendorsementselection_selectAll').length > 0 ||
+      $(this).find('#cr5f7_licenceendorsementselection_item1').length > 0
+    );
+  });
+  
+  if (container.length) {
+    // Find the action buttons div (contains the select all)
+    const actionButtonsDiv = container.find('.msos-action-buttons');
+    // FIXED: Don't disable the actual selection items - only disable select all
+    // const selectionLabels = container.find('.msos-selected-items .msos-label');
+    
+    if (isExpanded) {
+      // When expanded, only disable select all button, keep items clickable
+      actionButtonsDiv.css('pointer-events', 'none');
+      // selectionLabels.css('pointer-events', 'none'); // REMOVED - This was making choices unclickable
+      console.log(
+        'License endorsement select-all disabled - dropdown expanded'
+      );
+    } else {
+      // When collapsed, re-enable select all
+      actionButtonsDiv.css('pointer-events', '');
+      // selectionLabels.css('pointer-events', ''); // REMOVED
+      console.log(
+        'License endorsement select-all enabled - dropdown collapsed'
+      );
+    }
+  } else {
+    console.log('License endorsement selection container not found');
+  }
+}
+
+// Function to find and monitor the parent element with aria-expanded for license endorsement
+function setupAriaExpandedMonitoring() {
+  // Look for a parent element that has aria-expanded and contains our specific license endorsement elements
+  const parentWithAriaExpanded = $('[aria-expanded]').filter(function () {
+    return (
+      $(this).find('#cr5f7_licenceendorsementselection_item1').length > 0
+    );
+  });
+  
+  if (parentWithAriaExpanded.length) {
+    console.log('Found parent with aria-expanded for license endorsement');
+    const isExpanded = parentWithAriaExpanded.attr('aria-expanded') === 'true';
+    togglePointerEvents(isExpanded);
+    
+    // Set up observer for this specific parent element
+    const observer = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        if (
+          mutation.type === 'attributes' &&
+          mutation.attributeName === 'aria-expanded'
+        ) {
+          const isExpanded =
+            parentWithAriaExpanded.attr('aria-expanded') === 'true';
+          togglePointerEvents(isExpanded);
+        }
+      });
+    });
+    
+    observer.observe(parentWithAriaExpanded[0], { attributes: true });
+    return true;
+  }
+  return false;
+}
+
+// Enhanced document ready block with better element detection
+$(document).ready(function () {
+  // Enhanced polling function to wait for license endorsement elements
+  function waitForLicenseEndorsementElements() {
+    const checkForElements = () => {
+      const hasElements = $('#cr5f7_licenceendorsementselection_item1').length > 0;
+      
+      if (hasElements) {
+        console.log('License endorsement elements found');
+        
+        // Try to set up aria-expanded monitoring
+        if (!setupAriaExpandedMonitoring()) {
+          // If no parent with aria-expanded found, apply disabled state immediately
+          togglePointerEvents(true);
+        }
+        
+        // Also trigger the Islamic business rows toggle after elements are loaded
+        setTimeout(toggleIslamicBusinessRows, 500);
+        
+        return true;
+      }
+      return false;
+    };
+    
+    if (!checkForElements()) {
+      console.log('License endorsement elements not found, starting polling...');
+      let attempts = 0;
+      const maxAttempts = 20; // 10 seconds maximum
+      
+      const checkInterval = setInterval(function () {
+        attempts++;
+        if (checkForElements() || attempts >= maxAttempts) {
+          clearInterval(checkInterval);
+          if (attempts >= maxAttempts) {
+            console.log('Stopped polling for license endorsement elements after maximum attempts');
+          }
+        }
+      }, 500);
+    }
+  }
+  
+  // Start waiting for elements
+  waitForLicenseEndorsementElements();
+});

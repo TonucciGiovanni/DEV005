@@ -1,0 +1,58 @@
+// $(document).ready(function() {
+//     // Target the <tr> containing the signature control
+//     var targetRow = $("tr:has(#cr5f7_signature)");
+
+//     // Define the numbered paragraphs
+//     var numberedText = `
+//         <div class='description desc-custom'>
+//             <p><b>1. I declare that, to the best of my knowledge and belief, having made due and careful enquiry, the information contained in this application, including any supplementary or supporting information and attachments, is complete, current, and correct.</b></p>
+//             <p><b>2. I understand that it is a contravention of Article 66 of the Regulatory Law 2004 (as amended) to provide to the DFSA any information which is false, misleading, or deceptive, or to conceal information where the concealment of such information is likely to mislead or deceive the DFSA.</b></p>
+//             <p><b>3. I agree to provide to the DFSA more detailed information upon request where the DFSA considers such information to be necessary to adequately assess this application.</b></p>
+//             <p><b>4. I consent to the DFSA contacting any professional organisations or any other body, authority, or organisation, to verify any information contained in this application.</b></p>
+//             <p><b>5. I confirm that I have the legal capacity and authority to complete this application, to make these declarations as specified, and sign this application for, or on behalf of, the applicant named in this application.</b></p>
+//             <p><b>6. I also confirm that I have the authority to give any consent specified above, if applicable.</b></p>
+//             <p><b>7. For the purposes of complying with DIFC Data Protection Law 2020 (as amended) (the DIFC DP Law), I understand that any Personal Data or Special Categories of Personal Data (as defined in the DIFC DP Law) provided to the DFSA will be used to discharge its regulatory functions under the Regulatory Law 2004 (as amended) and other relevant legislation and may be disclosed to third parties for those purposes, or otherwise as permitted by the DIFC DP Law.</b></p>
+//         </div>
+//     `;
+
+//     // Append the numbered text below the target row
+//     targetRow.before(numberedText);
+// });
+
+$(document).ready(function () {
+    //  $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(2/2 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(0/2 steps completed)</span></li></ol></div>");
+     $("table[data-name='title_general_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li></ol></div>");
+    
+    // Target the radio buttons
+    const radioGroup = $("#cr5f7_pleasecheckifyouwanttouploadanonelectroni");
+    
+    // Attach a change event listener
+    radioGroup.on("change", function () {
+        // Check the selected value of the radio button
+        const selectedValue = $(
+            "input[name='ctl00$ContentContainer$WebFormControl_dabc70da57ceef118ee96045bd1480b0$EntityFormView$cr5f7_pleasecheckifyouwanttouploadanonelectroni']:checked"
+        ).val();
+
+        // Get the previous <tr> and next <tr> relative to the current one
+        const currentRow = radioGroup.closest("tr");
+        const prevRow = currentRow.prev("tr");
+        const nextRow = currentRow.next("tr");
+
+        // Toggle the visibility of the previous and next rows based on the selection
+        if (selectedValue === "0") { // "No" is selected
+            prevRow.show(); // Show the previous row
+            nextRow.hide(); // Hide the next row
+        } else if (selectedValue === "1") { // "Yes" is selected
+            // prevRow.hide(); // Hide the previous row
+            nextRow.show(); // Show the next row
+        }
+    });
+
+    // Trigger the change event on page load to ensure proper state
+    radioGroup.trigger("change");
+
+    //Placeholders
+    $('#dfsa_nameofsignatory').attr('placeholder', 'Name of signatory');
+    $('#dfsa_position').attr('placeholder', 'Position');
+
+});

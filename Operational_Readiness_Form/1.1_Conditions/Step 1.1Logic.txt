@@ -1,0 +1,48 @@
+$(document).ready(function() {
+    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage active'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(1/2 steps completed)</span></li></ol></div>");
+    const dfsa_opr_pleaseuploadacopyoftheleaseagreement_input_file = document.getElementById('dfsa_opr_pleaseuploadacopyoftheleaseagreement_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_opr_pleaseuploadacopyoftheleaseagreement_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+     dfsa_opr_pleaseuploadacopyoftheleaseagreement_input_file.value = null;
+   const   dfsa_opr_pleaseuploadacopyoftheleaseagreement_delete_button = document.getElementById('dfsa_opr_pleaseuploadacopyoftheleaseagreement_delete_button');
+
+     
+     deleteFile( dfsa_opr_pleaseuploadacopyoftheleaseagreement_delete_button , 'dfsa_opr_pleaseuploadacopyoftheleaseagreement');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+
+
+});

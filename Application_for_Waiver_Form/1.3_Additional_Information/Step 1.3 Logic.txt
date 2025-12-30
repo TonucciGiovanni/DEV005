@@ -1,0 +1,32 @@
+$(document).ready(function() {
+    // Target the specific fieldset by its aria-label attribute
+    var fieldset = $("fieldset[aria-label='Renewal or amendment of an existing waiver/modification']");
+
+    // Append the bolded text below the fieldset
+    fieldset.append("<div class='description desc-custom'><p><b>Please click 'next' to continue onto the next page.</p></div>");
+});
+
+$(document).ready(function(){
+    // 1. Hide all textarea rows initially
+    $('td.clearfix.cell.textarea.form-control-cell').closest('tr').hide();
+
+    // 2. Attach change event to all Yes/No radio buttons
+    $('.boolean-radio input[type="radio"]').on('change', function(){
+        var selectedValue = $(this).val(); // "0" for No, "1" for Yes
+        var radioTr = $(this).closest('tr'); // The <tr> containing the radio buttons
+        var textareaTr = radioTr.next('tr').find('td.clearfix.cell.textarea.form-control-cell').closest('tr'); // The corresponding textarea row
+
+        if(selectedValue === '1'){ // If "Yes" is selected
+            textareaTr.slideDown(); // Smoothly show the textarea row
+        } else { // If "No" is selected
+            textareaTr.slideUp(); // Smoothly hide the textarea row
+            // Optionally, clear the textarea value when hiding
+            textareaTr.find('textarea').val('');
+        }
+    });
+
+    // 3. Set the initial state based on default radio selections
+    $('.boolean-radio input[type="radio"]:checked').each(function(){
+        $(this).trigger('change');
+    });
+});

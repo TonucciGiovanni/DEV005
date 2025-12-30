@@ -1,0 +1,131 @@
+$(document).ready(function() {
+$("table[data-name='career_history_matrix']").before("<div class='description desc-custom' id='edu_pro_int'><p><b>Please complete the table below</b></p></div>");
+
+var fieldsetSection = $("fieldset[aria-label='Q93 Please complete the table below']");
+$("table[data-name='higher_education']").after(fieldsetSection);
+});
+
+$(document).ready(function() {
+$("table[data-name='career_history_matrix_2']").before("<div class='description desc-custom' id='edu_pro_int'><p><b>Please complete the table below</b></p></div>");
+
+var fieldsetSection = $("fieldset[aria-label='Q96 Please complete the table below']");
+$("table[data-name='professional_qualification']").after(fieldsetSection);
+});
+
+$(document).ready(function() {
+$("table[data-name='career_history_matrix_3']").before("<div class='description desc-custom' id='edu_pro_int'><p><b>Please complete the table below</b></p></div>");
+
+var fieldsetSection = $("fieldset[aria-label='Q99 Please complete the table below']");
+$("table[data-name='other_qualifications']").after(fieldsetSection);
+});
+
+$(document).ready(function() {
+$("table[data-name='career_history_matrix_4']").before("<div class='description desc-custom' id='edu_pro_int'><p><b>Please complete the table below</b></p></div>");
+
+var fieldsetSection = $("fieldset[aria-label='Q102 Please complete the table below']");
+$("table[data-name='current_professional_memberships']").after(fieldsetSection);
+});
+
+$(document).ready(function () {
+    onChangeEventQ92();
+$('#dfsa_aiprf_epqe_doesthecandidatehaveanyhighere').on("change", onChangeEventQ92);
+});
+ 
+function onChangeEventQ92() {
+    var varChangeQ92 = $('#dfsa_aiprf_epqe_doesthecandidatehaveanyhighere').find("input[type='radio']:checked").val();
+    if (varChangeQ92 == 1) {
+      $("table[data-name='career_history_matrix']").parent().show();
+    }
+    else {
+       $("table[data-name='career_history_matrix']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ95();
+$('#dfsa_aiprf_epqe_professionalqualifications').on("change", onChangeEventQ95);
+});
+ 
+function onChangeEventQ95() {
+    var varChangeQ95 = $('#dfsa_aiprf_epqe_professionalqualifications').find("input[type='radio']:checked").val();
+    if (varChangeQ95 == 1) {
+      $("table[data-name='career_history_matrix_2']").parent().show();
+    }
+    else {
+       $("table[data-name='career_history_matrix_2']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ98();
+$('#dfsa_aiprf_epqe_otherrelevantqualifications').on("change", onChangeEventQ98);
+});
+ 
+function onChangeEventQ98() {
+    var varChangeQ98 = $('#dfsa_aiprf_epqe_otherrelevantqualifications').find("input[type='radio']:checked").val();
+    if (varChangeQ98 == 1) {
+      $("table[data-name='career_history_matrix_3']").parent().show();
+    }
+    else {
+       $("table[data-name='career_history_matrix_3']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ101();
+$('#dfsa_aiprf_epqe_currentprofessionalmembership').on("change", onChangeEventQ101);
+});
+ 
+function onChangeEventQ101() {
+    var varChangeQ101 = $('#dfsa_aiprf_epqe_currentprofessionalmembership').find("input[type='radio']:checked").val();
+    if (varChangeQ101 == 1) {
+      $("table[data-name='career_history_matrix_4']").parent().show();
+    }
+    else {
+       $("table[data-name='career_history_matrix_4']").parent().hide();
+ 
+    }
+ 
+};
+
+$(document).ready(function () {
+    onChangeEventQ104();
+    $('#dfsa_aiprf_epqe_hasthecandidatepreviouslyworke').on("change", onChangeEventQ104);
+});
+ 
+function onChangeEventQ104() {
+    var varChangeQ104 = $('#dfsa_aiprf_epqe_hasthecandidatepreviouslyworke').find("input[type='radio']:checked").val();
+    if (varChangeQ104 == 1) {
+        $('#dfsa_aiprf_epqe_overviewofdifcexperience').parent().parent().show();
+        $('#dfsa_aiprf_epqe_howthecandidatewillobtainrelev').parent().parent().hide(); // Hide Q105
+    } else {
+        $('#dfsa_aiprf_epqe_overviewofdifcexperience').parent().parent().hide();
+        $('#dfsa_aiprf_epqe_howthecandidatewillobtainrelev').parent().parent().show(); // Show Q105
+    }
+}
+
+$(document).ready(function () {
+    onChangeEventQ107();
+    $('#dfsa_aiprf_epqe_hasthecandidatepreviouslywork').on("change", onChangeEventQ107);
+});
+ 
+function onChangeEventQ107() {
+    var varChangeQ107 = $('#dfsa_aiprf_epqe_hasthecandidatepreviouslywork').find("input[type='radio']:checked").val();
+    if (varChangeQ107 == 1) {
+        $('#dfsa_aiprf_epqe_yearsexperiencedoesthecandidat').parent().parent().show();
+        $('#dfsa_aiprf_epqe_candidateobtaintherelevant').parent().parent().hide(); // Hide Q108
+    } else {
+        $('#dfsa_aiprf_epqe_yearsexperiencedoesthecandidat').parent().parent().hide();
+        $('#dfsa_aiprf_epqe_candidateobtaintherelevant').parent().parent().show(); // Show Q108
+    }
+}
+
+$(document).ready(function() {
+    $("table[data-name='title_specific_information']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(1/1 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(1/4 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+});

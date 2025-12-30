@@ -1,0 +1,306 @@
+function convertSelectToRadio(selectElementId) {
+    try {
+        const selectElement = document.getElementById(selectElementId);
+        if (!selectElement) {
+            console.error('Select element with ID "' + selectElementId + '" not found.');
+            return;
+        }
+
+        const parentElement = selectElement.parentElement;
+        if (!parentElement) {
+            console.error('Parent element not found for select element.');
+            return;
+        }
+
+        // Create a container for the radio buttons.
+        const radioContainer = document.createElement('div');
+        radioContainer.style.display = 'flex';
+        radioContainer.style.flexDirection = 'column';
+        radioContainer.style.gap = '10px'; // Add some vertical spacing
+
+        // Store the original select's name and ID for the radio buttons.
+        const selectName = selectElement.name;
+        const selectId = selectElement.id; // Keep the original ID if needed
+
+        // Get the options from the select element.
+        const options = Array.from(selectElement.options);
+
+        let defaultSelectedValue = ""; // Store the default selected value
+
+        // Loop through the options and create radio buttons.
+        options.forEach((option, index) => {
+            if (option.value === "") return; // Skip the "Select" option
+
+            // Create the radio button element.
+            const radio = document.createElement('input');
+            radio.type = 'radio';
+            radio.name = selectName; // Use the original select's name
+            radio.value = option.value;
+            radio.classList.add('form-check-input');  // Add Bootstrap classes if available in Power Apps
+
+            // Create the label for the radio button.
+            const label = document.createElement('label');
+            label.classList.add('form-check-label'); // Add Bootstrap classes if available
+            label.textContent = option.text;
+            label.style.display = 'block'; // Ensure label is on its own line
+            label.style.marginLeft = '5px';
+
+            // Create a div to wrap radio and label
+            const radioLabelDiv = document.createElement('div');
+            radioLabelDiv.style.display = 'flex';
+            radioLabelDiv.style.alignItems = 'center';
+
+            radioLabelDiv.appendChild(radio);
+            radioLabelDiv.appendChild(label);
+
+            // Append the radio button and label to the container.
+            radioContainer.appendChild(radioLabelDiv);
+
+            // Set the selected attribute,
+            if (option.selected) {
+                radio.checked = true;
+                defaultSelectedValue = option.value; // Store default value
+            }
+
+            // Forward the onchange event.  Important for Power Apps functionality.
+            radio.addEventListener('change', () => {
+                // Create a new 'change' event
+                const changeEvent = new Event('change', {
+                    bubbles: true, // Allow the event to bubble up the DOM tree
+                    cancelable: true
+                });
+                // Dispatch the event on the original select element
+                selectElement.dispatchEvent(changeEvent);
+                // Manually trigger the setIsDirty function.
+                if (typeof setIsDirty === 'function') {
+                    setIsDirty(selectId);
+                }
+            });
+        });
+
+        // Replace the select element with the radio button container.
+        parentElement.replaceChild(radioContainer, selectElement);
+
+        // Set the aria-required and aria-invalid attributes to the radio container
+        if (selectElement.getAttribute('aria-required') === 'true') {
+            radioContainer.setAttribute('aria-required', 'true');
+        }
+        if (selectElement.getAttribute('aria-invalid') === 'true') {
+            radioContainer.setAttribute('aria-invalid', 'true');
+        }
+
+         // Create a hidden input to store the selected value, for form submission
+        const hiddenInput = document.createElement('input');
+        hiddenInput.type = 'hidden';
+        hiddenInput.name = selectName; // Use the original select's name
+        hiddenInput.value = defaultSelectedValue;  // Initialize with default
+
+        // Update hidden input on radio change
+        const radioButtons = radioContainer.querySelectorAll('input[type="radio"]');
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.checked) {
+                    hiddenInput.value = this.value;
+                }
+            });
+        });
+        radioContainer.appendChild(hiddenInput); //add hidden input
+
+    } catch (error) {
+        console.error('Error in convertSelectToRadio:', error);
+    }
+}
+
+// Example usage:  Call this function with the ID of your select element.
+convertSelectToRadio("dfsa_selfcertification");
+
+var script1 = document.createElement('script');
+script1.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+document.head.appendChild(script1);
+
+$(document).ready(function () {
+  const insertBtn = document.getElementById("InsertButton");
+  if (!insertBtn) return;
+
+  const nativeClone = insertBtn.cloneNode(true);
+  insertBtn.removeAttribute("onclick");
+
+  insertBtn.addEventListener("mousedown", async function (e) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+
+    try {
+      await captureMatrixSnapshotFromBody();
+      nativeClone.style.display = "none";
+      document.body.appendChild(nativeClone);
+      nativeClone.click();
+    } catch (err) {
+      nativeClone.style.display = "none";
+      document.body.appendChild(nativeClone);
+      nativeClone.click();
+    }
+  });
+});
+
+function getStoredEntityId() {
+  return localStorage.getItem('currentEntityId');
+}
+
+async function captureMatrixSnapshotFromBody() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const IntialRefId = urlParams.get('refid');
+  const refRel = urlParams.get('refrel');
+  const entityFormId = urlParams.get('entityformid');
+  const parentEntityId = localStorage.getItem('currentEntityId');
+  
+  if (!IntialRefId || !refRel || !entityFormId || !parentEntityId) {
+    return;
+  }
+
+  const refId = IntialRefId !== parentEntityId ? parentEntityId : IntialRefId;
+  const matrixKey = `${refRel}__${entityFormId}`;
+  const matrixElement = document.querySelector("div#content-container.container.wrapper-body");
+  
+  if (!matrixElement || typeof html2canvas === "undefined") return;
+
+  // Store and apply text wrapping styles
+  const textElements = matrixElement.querySelectorAll('input, textarea, p, div, span, label');
+  const originalStyles = [];
+  
+  textElements.forEach((el, index) => {
+    originalStyles[index] = {
+      whiteSpace: el.style.whiteSpace,
+      overflow: el.style.overflow,
+      textOverflow: el.style.textOverflow,
+      wordWrap: el.style.wordWrap,
+      overflowWrap: el.style.overflowWrap
+    };
+    
+    el.style.whiteSpace = 'normal';
+    el.style.overflow = 'visible';
+    el.style.textOverflow = 'clip';
+    el.style.wordWrap = 'break-word';
+    el.style.overflowWrap = 'break-word';
+  });
+
+  const validationSummary = document.querySelector("#ValidationSummaryEntityFormControl_EntityFormView");
+  if (validationSummary) validationSummary.style.visibility = "hidden";
+
+  const canvas = await html2canvas(matrixElement, {
+    scale: 2,
+    useCORS: true,
+    scrollX: 0,
+    scrollY: -window.scrollY,
+    windowWidth: document.documentElement.clientWidth,
+    windowHeight: matrixElement.scrollHeight,
+    onclone: function(clonedDoc) {
+      const clonedInputs = clonedDoc.querySelectorAll('input[type="text"], textarea');
+      
+      clonedInputs.forEach(input => {
+        const value = input.value;
+        if (value) {
+          const div = clonedDoc.createElement('div');
+          div.textContent = value;
+          
+          const computedStyle = window.getComputedStyle(input);
+          
+          div.style.width = computedStyle.width;
+          div.style.minWidth = computedStyle.width;
+          div.style.boxSizing = 'border-box';
+          div.style.cssText = computedStyle.cssText;
+          div.style.whiteSpace = 'pre-wrap';
+          div.style.wordWrap = 'break-word';
+          div.style.overflowWrap = 'break-word';
+          div.style.border = computedStyle.border;
+          div.style.padding = computedStyle.padding;
+          div.style.fontSize = computedStyle.fontSize;
+          div.style.fontFamily = computedStyle.fontFamily;
+          div.style.lineHeight = computedStyle.lineHeight;
+          
+          input.parentNode.replaceChild(div, input);
+        }
+      });
+    }
+  });
+
+  // Restore original styles
+  textElements.forEach((el, index) => {
+    el.style.whiteSpace = originalStyles[index].whiteSpace;
+    el.style.overflow = originalStyles[index].overflow;
+    el.style.textOverflow = originalStyles[index].textOverflow;
+    el.style.wordWrap = originalStyles[index].wordWrap;
+    el.style.overflowWrap = originalStyles[index].overflowWrap;
+  });
+
+  if (validationSummary) validationSummary.style.visibility = "visible";
+
+  const imgData = canvas.toDataURL("image/png");
+  const db = await openDB();
+  const tx = db.transaction("snapshots", "readwrite");
+  const store = tx.objectStore("snapshots");
+  const snapshot = await findSnapshot(store, refId);
+
+  if (!snapshot) {
+    db.close();
+    return;
+  }
+
+  if (!snapshot.matrices) snapshot.matrices = {};
+
+  const hasValidationErrors = !!document.querySelector(
+    "#ValidationSummaryEntityFormControl_EntityFormView ul li"
+  );
+
+  if (!Array.isArray(snapshot.matrices[matrixKey])) {
+    snapshot.matrices[matrixKey] = snapshot.matrices[matrixKey]
+      ? [snapshot.matrices[matrixKey]]
+      : [];
+  }
+
+  if (hasValidationErrors) {
+    snapshot.matrices[matrixKey].pop();
+  }
+
+  snapshot.matrices[matrixKey].push({
+    timestamp: new Date().toISOString(),
+    dataUrl: imgData,
+  });
+
+  await storePut(store, snapshot);
+  db.close();
+}
+
+function openDB() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open("FormSnapshotsDB", 1);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => resolve(request.result);
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains("snapshots")) {
+        db.createObjectStore("snapshots", { keyPath: "id" });
+      }
+    };
+  });
+}
+
+function findSnapshot(store, refId) {
+  return new Promise((resolve, reject) => {
+    const request = store.openCursor();
+    request.onerror = () => reject(request.error);
+    request.onsuccess = (event) => {
+      const cursor = event.target.result;
+      if (!cursor) return resolve(null);
+      if (cursor.key.includes(refId)) return resolve(cursor.value);
+      cursor.continue();
+    };
+  });
+}
+
+function storePut(store, snapshot) {
+  return new Promise((resolve, reject) => {
+    const request = store.put(snapshot);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}

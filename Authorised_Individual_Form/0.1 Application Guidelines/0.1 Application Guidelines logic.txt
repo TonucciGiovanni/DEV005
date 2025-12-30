@@ -1,0 +1,44 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage active'><span>Introduction</span><br><span class='stepnumber'>(0/3 steps completed)</span></li><li class='stage'><span>General Information</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+  
+  $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage active'><span>Introduction</span><br></li><li class='stage'><span>General Information</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
+  
+   // Charles - Place the catpcha under the same heading as the rest of the document.
+   let captcha = document.querySelector(".tr");
+   captcha.style.margin = "10px 20px";
+   $("table[data-name='Person_making_submission_details']").after(captcha);
+   
+function customNextClick() {
+    
+    // Your custom functionality goes here: data validation, calculations, etc.
+    return true; // Return true to proceed to the next step, false to prevent it
+}
+
+$(document).ready(function () {
+    $("#nextButton").click(function (event) {
+        if (!customNextClick()) {
+            event.preventDefault(); // Prevent default "Next" button behavior if needed
+        }
+    });
+});
+
+//  // Function to handle redirection on form submission success
+//     function onSuccessHandler() {
+//         // Get the record ID dynamically from the form context
+//         let recordId = '{{ record.dfsa_general_requirements_fomrid }}'; // Use the logical name of your GUID column
+
+//         if (recordId) {
+//             // Redirect to the next step with the record ID as a query string parameter
+//             window.location.href = '/next-step-page?id=' + recordId;
+//         } else {
+//             console.log('Record ID not available.');
+//         }
+//     }
+
+//     // Attach form submit event to trigger redirection on success
+//     $('form').on('submit', function(e) {
+//         e.preventDefault(); // Prevent default form submission
+//         onSuccessHandler(); // Call the redirect function
+//     });
+
+});

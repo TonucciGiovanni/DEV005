@@ -1,0 +1,486 @@
+$(document).ready(function() {
+  
+    $("table[data-name='Please_upload_Board_resolution_any_associated_documents']").before("<div class='description' id='app_info_1'><label class='field-label label-left'>Please upload the Board resolution and any associated documents:</label></div>");
+    $("table[data-name='Please_upload_organisational_chart_head_office']").before("<div class='description' id='app_info_2'><label class='field-label label-left'>Please also upload an organisational chart for the head office that displays the key individuals/functions.</label></div>");
+    $("table[data-name='Title_General_Requirements']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Requirements</span><br><span class='stepnumber'>(0/2 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+    $("table[data-name='please_contact_the_DFSA_before_submitting']").before("<div class='description desc-custom'><p>Please contact the DFSA before submitting this application.</p></div>");
+    // Charles
+    // Board of Directors Approval part of the same heading
+    let approval = document.querySelector("fieldset[aria-label='Please upload the Board resolution and any associated documents']")
+    $("table[data-name='Board_of_Directors_approval']").after(approval)
+    // - Modification or disapplication (waiver) of DFSA rules part be part of the same heading
+    let description = document.querySelector("fieldset[aria-label='Please contact the DFSA before submitting this application']")
+    $("table[data-name='Modification_disapplication_waiver']").after(description);
+
+    const dfsa_roaf_sd_ihog_uploadorganisationaldoc1_input_file = document.getElementById('dfsa_roaf_sd_ihog_uploadorganisationaldoc1_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_sd_ihog_uploadorganisationaldoc1_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+    dfsa_roaf_sd_ihog_uploadorganisationaldoc1_input_file.value = null;
+   const  dfsa_roaf_sd_ihog_uploadorganisationaldoc1_delete_button = document.getElementById('dfsa_roaf_sd_ihog_uploadorganisationaldoc1_delete_button');
+
+     
+     deleteFile( dfsa_roaf_sd_ihog_uploadorganisationaldoc1_delete_button , 'dfsa_roaf_sd_ihog_uploadorganisationaldoc1');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+const dfsa_roaf_sd_ri_applicantfinservregdoc1_input_file = document.getElementById('dfsa_roaf_sd_ri_applicantfinservregdoc1_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_sd_ri_applicantfinservregdoc1_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+    dfsa_roaf_sd_ri_applicantfinservregdoc1_input_file.value = null;
+   const  dfsa_roaf_sd_ri_applicantfinservregdoc1_delete_button = document.getElementById('dfsa_roaf_sd_ri_applicantfinservregdoc1_delete_button');
+
+     
+     deleteFile( dfsa_roaf_sd_ri_applicantfinservregdoc1_delete_button , 'dfsa_roaf_sd_ri_applicantfinservregdoc1');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+const dfsa_roaf_upload2_input_file = document.getElementById('dfsa_roaf_upload2_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_upload2_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+    dfsa_roaf_upload2_input_file.value = null;
+   const  dfsa_roaf_upload2_delete_button = document.getElementById('dfsa_roaf_upload2_delete_button');
+
+     
+     deleteFile( dfsa_roaf_upload2_delete_button , 'dfsa_roaf_upload2');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+const dfsa_roaf_upload3_input_file = document.getElementById('dfsa_roaf_upload3_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_upload3_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+    dfsa_roaf_upload3_input_file.value = null;
+   const  dfsa_roaf_upload3_delete_button = document.getElementById('dfsa_roaf_upload3_delete_button');
+
+     
+     deleteFile(dfsa_roaf_upload3_delete_button , 'dfsa_roaf_upload3');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+const dfsa_roaf_upload1_input_file = document.getElementById('dfsa_roaf_upload1_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_upload1_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+    dfsa_roaf_upload1_input_file.value = null;
+   const  dfsa_roaf_upload1_delete_button = document.getElementById('dfsa_roaf_upload1_delete_button');
+
+     
+     deleteFile(dfsa_roaf_upload1_delete_button , 'dfsa_roaf_upload1');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+
+const dfsa_roaf_sd_fi_uploadcompanyslatestfinancial_input_file = document.getElementById('dfsa_roaf_sd_fi_uploadcompanyslatestfinancial_input_file');
+ // Set the desired file types for the accept attribute
+
+dfsa_roaf_sd_fi_uploadcompanyslatestfinancial_input_file.addEventListener('change', (event) => {
+  const file = event.target.files[0];
+
+  if (!file) {
+    return; // No file selected
+  }
+
+  const allowedExtensions = [
+    'jpg',
+    'jpeg',
+    'png',
+    'gif',
+    'mp4',
+    'mov',
+    'wmv',
+    'doc',
+    'docx',
+    'xls',
+    'txt',
+    'xlsx',
+    'pdf'
+  ];
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  if (!allowedExtensions.includes(extension)) {
+      event.preventDefault();
+    alert('Invalid file type! Please select only images, videos, documents, xls, or pdf files.');
+    event.target.value = null;
+   dfsa_roaf_sd_fi_uploadcompanyslatestfinancial_input_file.value = null;
+   const dfsa_roaf_sd_fi_uploadcompanyslatestfinancial_delete_button = document.getElementById('dfsa_roaf_sd_fi_uploadcompanyslatestfinancial_delete_button');
+
+     
+     deleteFile(dfsa_roaf_sd_fi_uploadcompanyslatestfinancial_delete_button , 'dfsa_roaf_sd_fi_uploadcompanyslatestfinancial');
+    // Clear file selection
+    return;
+  }
+
+  // Process the valid file (e.g., upload to server)
+});
+
+});
+$(document).ready(function () {
+    onChangeEventQ38();
+$('#dfsa_roaf_sd_ci_avetheboarddirectorsapproved').on("change", onChangeEventQ38);
+});
+function onChangeEventQ38() {
+    var varChangeQ38 = $('#dfsa_roaf_sd_ci_avetheboarddirectorsapproved').find("input[type='radio']:checked").val();
+    if (varChangeQ38 == 1) {
+           
+       $("table[data-name='Please_upload_Board_resolution_any_associated_documents']").parent().show(); /// and .hide();
+    }
+    else {
+       $("table[data-name='Please_upload_Board_resolution_any_associated_documents']").parent().hide(); /// and .hide();;
+    }
+};
+$(document).ready(function () {
+    onChangeEventQ47();
+$('#dfsa_roaf_sd_ihog_repofficeestablished').on("change", onChangeEventQ47);
+});
+function onChangeEventQ47() {
+    var varChangeQ47 = $('#dfsa_roaf_sd_ihog_repofficeestablished').find("input[type='radio']:checked").val();
+    if (varChangeQ47 == 0) {
+           
+       $('#dfsa_roaf_sd_ihog_providorepofficejurisdiction').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_sd_ihog_providorepofficejurisdiction').parent().parent().hide();
+    }
+};
+$(document).ready(function () {
+    onChangeEventQ49();
+$('#dfsa_roaf_sd_ri_applicantfromajurisdiction').on("change", onChangeEventQ49);
+});
+function onChangeEventQ49() {
+    var varChangeQ49 = $('#dfsa_roaf_sd_ri_applicantfromajurisdiction').find("input[type='radio']:checked").val();
+    if (varChangeQ49 == 1) {
+           
+       $('#dfsa_roaf_sd_ri_pleaseselectaregulatorfromthe').parent().parent().show();
+       $('#dfsa_roaf_sd_ri_applicantregabovefinancial').parent().parent().show();
+       $('#dfsa_roaf_sd_ri_detailswhomregapplicant').parent().parent().hide();
+    }
+    else {
+       $('#dfsa_roaf_sd_ri_pleaseselectaregulatorfromthe').parent().parent().hide();
+       $('#dfsa_roaf_sd_ri_applicantregabovefinancial').parent().parent().hide();
+       $('#dfsa_roaf_sd_ri_detailswhomregapplicant').parent().parent().show();
+    }
+};
+
+
+
+
+$(document).ready(function () {
+    // Attach change events to all relevant fields
+    $('#dfsa_roaf_sd_fi_financialstatementsaudited, #dfsa_roaf_sd_fi_auditorhasgivenanunqualified, #dfsa_roaf_sd_fi_representrecentlyconcludedfin, #dfsa_roaf_sd_fi_firmconsideredgoingconcern, #dfsa_roaf_sd_fi_statementfinancialposition, #dfsa_roaf_sd_fi_sufficientfundsexisttosupport')
+        .on("change", function () {
+            // Check if any of the fields are '0' (non)
+            var anyNonSelected = false;
+
+            if ($('#dfsa_roaf_sd_fi_financialstatementsaudited input[type="radio"]:checked').val() == 0 ||
+                $('#dfsa_roaf_sd_fi_auditorhasgivenanunqualified input[type="radio"]:checked').val() == 0 ||
+                $('#dfsa_roaf_sd_fi_representrecentlyconcludedfin input[type="radio"]:checked').val() == 0 ||
+                $('#dfsa_roaf_sd_fi_firmconsideredgoingconcern input[type="radio"]:checked').val() == 0 ||
+                $('#dfsa_roaf_sd_fi_statementfinancialposition input[type="radio"]:checked').val() == 0 ||
+                $('#dfsa_roaf_sd_fi_sufficientfundsexisttosupport input[type="radio"]:checked').val() == 0) {
+                anyNonSelected = true;
+            }
+
+            // Show or hide dfsa_roaf_sd_fi_finstatoverviewselected based on the result
+            if (anyNonSelected) {
+                $('#dfsa_roaf_sd_fi_finstatoverviewselected').closest('tr').show();
+            } else {
+                $('#dfsa_roaf_sd_fi_finstatoverviewselected').closest('tr').hide();
+            }
+        });
+
+    // Trigger the change event initially to set the initial visibility
+    $('#dfsa_roaf_sd_fi_financialstatementsaudited').trigger('change');
+});
+
+
+
+
+
+
+
+$(document).ready(function () {
+    onChangeEventQ58();
+$('#dfsa_roaf_sd_dp_dapplicantalready').on("change", onChangeEventQ58);
+});
+function onChangeEventQ58() {
+    var varChangeQ58 = $('#dfsa_roaf_sd_dp_dapplicantalready').find("input[type='radio']:checked").val();
+    if (varChangeQ58 == 1) {
+           
+       $('#dfsa_roaf_sd_dp_officenumber').parent().parent().show();
+       $('#dfsa_roaf_sd_dp_building').parent().parent().show();
+       $('#dfsa_roaf_sd_dp_difcdistrict').parent().parent().show();
+       $('#dfsa_roaf_sd_dp_officetelephonenumber').parent().parent().show();
+       $('#dfsa_roaf_sd_dp_willofficesharedentity').parent().parent().show();
+    }
+    else {
+       $('#dfsa_roaf_sd_dp_officenumber').parent().parent().hide();
+       $('#dfsa_roaf_sd_dp_building').parent().parent().hide();
+       $('#dfsa_roaf_sd_dp_difcdistrict').parent().parent().hide();
+       $('#dfsa_roaf_sd_dp_officetelephonenumber').parent().parent().hide();
+       $('#dfsa_roaf_sd_dp_willofficesharedentity').parent().parent().hide();
+
+    }
+
+};
+
+
+$(document).ready(function () {
+    onChangeEventQ60();
+$('#dfsa_roaf_sd_dp_willofficesharedentity').on("change", onChangeEventQ60);
+});
+function onChangeEventQ60() {
+    var varChangeQ60 = $('#dfsa_roaf_sd_dp_willofficesharedentity').find("input[type='radio']:checked").val();
+    if (varChangeQ60 == 1) {
+           
+       $('#dfsa_roaf_sd_dp_willofficesharedgroupentity').parent().parent().show();
+       $('#dfsa_roaf_sd_dp_objectionletterreceivedfrom').parent().parent().show();
+
+    }
+    else {
+       $('#dfsa_roaf_sd_dp_willofficesharedgroupentity').parent().parent().hide();
+       $('#dfsa_roaf_sd_dp_objectionletterreceivedfrom').parent().parent().hide();
+
+
+    }
+
+};
+
+$(document).ready(function () {
+    onChangeEventQ62();
+$('#dfsa_roaf_sd_dp_objectionletterreceivedfrom').on("change", onChangeEventQ62);
+});
+function onChangeEventQ62() {
+    var varChangeQ62 = $('#dfsa_roaf_sd_dp_objectionletterreceivedfrom').find("input[type='radio']:checked").val();
+    if (varChangeQ62 == 1) {
+           
+       $('#dfsa_roaf_sd_dp_uploadthenoobjectionletter_label').parent().parent().show();
+       $('#dfsa_roaf_sd_dp_uploadthenoobjectionletter').parent().parent().show();
+       
+    }
+    else {
+       $('#dfsa_roaf_sd_dp_uploadthenoobjectionletter_label').parent().parent().hide();
+       $('#dfsa_roaf_sd_dp_uploadthenoobjectionletter').parent().parent().hide();
+
+    }
+
+};
+
+$(document).ready(function () {
+    onChangeEventQ64();
+$('#dfsa_roaf_sd_pa_firmusingprofessionaladviser').on("change", onChangeEventQ64);
+});
+function onChangeEventQ64() {
+    var varChangeQ64 = $('#dfsa_roaf_sd_pa_firmusingprofessionaladviser').find("input[type='radio']:checked").val();
+    if (varChangeQ64 == 1) {
+           
+       $('#dfsa_roaf_sd_pa_selectotheriftheadvisersdetail').parent().parent().show();
+       $('#dfsa_roaf_sd_pa_contactname').parent().parent().show();
+       $('#dfsa_roaf_sd_pa_contactemail').parent().parent().show();
+       $('#dfsa_roaf_sd_pa_contacttelephonenumber').parent().parent().show();
+       $('#dfsa_roaf_sd_pa_wouldlikecopycorrespondence').parent().parent().show();
+	   $('#dfsa_roaf_sd_pa_otherpleasespecify').parent().parent().show();
+       
+    }
+    else {
+       $('#dfsa_roaf_sd_pa_selectotheriftheadvisersdetail').parent().parent().hide();
+       $('#dfsa_roaf_sd_pa_contactname').parent().parent().hide();
+       $('#dfsa_roaf_sd_pa_contactemail').parent().parent().hide();
+       $('#dfsa_roaf_sd_pa_contacttelephonenumber').parent().parent().hide();
+       $('#dfsa_roaf_sd_pa_wouldlikecopycorrespondence').parent().parent().hide();
+	   $('#dfsa_roaf_sd_pa_otherpleasespecify').parent().parent().hide();
+
+    }
+
+};
+
+$(document).ready(function () {
+    onChangeEventQ69();
+    $('#dfsa_roaf_sd_mddr_willapplicantrequireanydfsa').on("change", onChangeEventQ69);
+   
+});
+ 
+function onChangeEventQ69() {
+    var varChangeQ69 = $('#dfsa_roaf_sd_mddr_willapplicantrequireanydfsa').find("input[type='radio']:checked").val();
+    if (varChangeQ69 == 1) {
+           
+        $("table[data-name='dfsa_roaf_sd_mddr_willapplicantrequireanydfsa']").parent().show(); /// and .hide();
+    }
+    else {
+       $("table[data-name='dfsa_roaf_sd_mddr_willapplicantrequireanydfsa']").parent().hide(); /// and .hide();;
+    }
+};
+
+$(document).ready(function () {
+    onChangeEventQ69();
+    $('#dfsa_roaf_sd_mddr_willapplicantrequireanydfsa').on("change", onChangeEventQ69);
+   
+});
+ 
+function onChangeEventQ69() {
+    var varChangeQ69 = $('#dfsa_roaf_sd_mddr_willapplicantrequireanydfsa').find("input[type='radio']:checked").val();
+    if (varChangeQ69 == 1) {
+           
+        $("table[data-name='please_contact_the_DFSA_before_submitting']").parent().show(); /// and .hide();
+    }
+    else {
+       $("table[data-name='please_contact_the_DFSA_before_submitting']").parent().hide(); /// and .hide();;
+    }
+};

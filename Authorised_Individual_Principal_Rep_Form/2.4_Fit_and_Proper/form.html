@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.4 Fit and Proper - Authorised Individual Principal Rep Form</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 20px; background: #f5f5f5; }
+        .form-container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #0078d4; border-bottom: 2px solid #0078d4; padding-bottom: 10px; }
+        h2 { color: #323130; margin-top: 30px; }
+        .field-group { margin-bottom: 20px; }
+        .field-label { display: block; font-weight: 600; margin-bottom: 5px; color: #323130; }
+        .field-label .required { color: #d13438; }
+        .field-input { width: 100%; padding: 8px 12px; border: 1px solid #8a8886; border-radius: 4px; font-size: 14px; box-sizing: border-box; }
+        textarea.field-input { min-height: 80px; resize: vertical; }
+        select.field-input { background: white; }
+        .field-hint { font-size: 12px; color: #605e5c; margin-top: 4px; }
+        .radio-group, .checkbox-group { display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+        .radio-group.horizontal, .checkbox-group.horizontal { flex-direction: row; flex-wrap: wrap; gap: 15px; }
+        .radio-option, .checkbox-option { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+        .section { background: #faf9f8; padding: 15px 20px; border-radius: 4px; margin: 20px 0; border-left: 4px solid #0078d4; }
+        .metadata-info { background: #fff4ce; padding: 10px; border-radius: 4px; margin-top: 5px; font-size: 12px; }
+        .metadata-info code { background: #f3f2f1; padding: 2px 6px; border-radius: 3px; }
+        .options-count { color: #0078d4; font-weight: normal; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h1>2.4 Fit and Proper</h1>
+        <p><strong>Form:</strong> Authorised Individual Principal Rep Form</p>
+        <p><strong>Entity:</strong> dfsa_authorisedindividualprincipalrepform | <strong>Model-Driven Form:</strong> Authorised Individual Principal Rep Form7</p>
+        
+        <form id="WebFormPanel">
+            <h2>General</h2>
+            <div class='section'><strong>General</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_name'>Name <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_name' name='dfsa_aiprf_name' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_name</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='ownerid'>Owner <span class='required'>*</span> </label>
+                <input type='text' class='field-input' id='ownerid' name='ownerid' />
+                <div class='metadata-info'>Attribute: <code>ownerid</code> | Type: OwnerType</div>
+            </div>
+            <div class='section'><strong>multistep_stages</strong></div>
+            <div class='section'><strong>Regulatory Disclosures</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_hasthecandidateever'>Has the candidate ever  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_hasthecandidateever' name='dfsa_aiprf_fpq_hasthecandidateever'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_hasthecandidateever</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany'>been convicted or found guilty by any court of com  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany' name='dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenconvictedorfoundguiltybyany</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_pleaseprovideadetailedexplce'>Please provide a detailed explanation: CE01  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_pleaseprovideadetailedexplce' name='dfsa_aiprf_fpq_pleaseprovideadetailedexplce' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_pleaseprovideadetailedexplce</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenthesubjectofdisciplinary'>been the subject of disciplinary procedures by a g  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenthesubjectofdisciplinary' name='dfsa_aiprf_fpq_beenthesubjectofdisciplinary'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenthesubjectofdisciplinary</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce02'>Please provide a detailed explanation: CE02  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce02' name='dfsa_aiprf_fpq_provideadetailedexplanationce02' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce02</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_contravenedanyprovisionoffina'>contravened any provision of financial services   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_contravenedanyprovisionoffina' name='dfsa_aiprf_fpq_contravenedanyprovisionoffina'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_contravenedanyprovisionoffina</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce03'>Please provide a detailed explanation: CE03  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce03' name='dfsa_aiprf_fpq_provideadetailedexplanationce03' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce03</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenrefusedorrestrictedtheright'>been refused or restricted the right to carry on a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenrefusedorrestrictedtheright' name='dfsa_aiprf_fpq_beenrefusedorrestrictedtheright'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenrefusedorrestrictedtheright</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce04'>Please provide a detailed explanation: CE04  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce04' name='dfsa_aiprf_fpq_provideadetailedexplanationce04' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce04</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beendismissedorrequestedtoresig'>been dismissed or requested to resign from any off  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beendismissedorrequestedtoresig' name='dfsa_aiprf_fpq_beendismissedorrequestedtoresig'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beendismissedorrequestedtoresig</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce05'>Please provide a detailed explanation: CE05  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce05' name='dfsa_aiprf_fpq_provideadetailedexplanationce05' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce05</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenconcernedwiththemanagement'>been concerned with the management of a Body Corpo  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenconcernedwiththemanagement' name='dfsa_aiprf_fpq_beenconcernedwiththemanagement'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenconcernedwiththemanagement</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce06'>Please provide a detailed explanation: CE06  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce06' name='dfsa_aiprf_fpq_provideadetailedexplanationce06' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce06</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenthesubjectofanadversefind'>Been the subject of an adverse finding in a civil   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenthesubjectofanadversefind' name='dfsa_aiprf_fpq_beenthesubjectofanadversefind'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenthesubjectofanadversefind</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce07'>Please provide a detailed explanation: CE07  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce07' name='dfsa_aiprf_fpq_provideadetailedexplanationce07' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce07</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenthesubjectanadversefind'>been the subject an adverse finding or an agreed s  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenthesubjectanadversefind' name='dfsa_aiprf_fpq_beenthesubjectanadversefind'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenthesubjectanadversefind</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce08'>Please provide a detailed explanation: CE08  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce08' name='dfsa_aiprf_fpq_provideadetailedexplanationce08' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce08</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenthesubjectofanorderof'>been the subject of an order of disqualification a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenthesubjectofanorderof' name='dfsa_aiprf_fpq_beenthesubjectofanorderof'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenthesubjectofanorderof</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce09'>Please provide a detailed explanation: CE09  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce09' name='dfsa_aiprf_fpq_provideadetailedexplanationce09' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce09</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenadirectororconcernedin'>been a director, or concerned in the managemen  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenadirectororconcernedin' name='dfsa_aiprf_fpq_beenadirectororconcernedin'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenadirectororconcernedin</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce10'>Please provide a detailed explanation: CE10  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce10' name='dfsa_aiprf_fpq_provideadetailedexplanationce10' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce10</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenapartnerorconcernedinthe'>been a partner or concerned in the management of a  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenapartnerorconcernedinthe' name='dfsa_aiprf_fpq_beenapartnerorconcernedinthe'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenapartnerorconcernedinthe</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce11'>Please provide a detailed explanation: CE11  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce11' name='dfsa_aiprf_fpq_provideadetailedexplanationce11' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce11</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beenthesubjectofacomplaintin'> been the subject of a complaint in connection wit  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beenthesubjectofacomplaintin' name='dfsa_aiprf_fpq_beenthesubjectofacomplaintin'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beenthesubjectofacomplaintin</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce12'>Please provide a detailed explanation: CE12  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce12' name='dfsa_aiprf_fpq_provideadetailedexplanationce12' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce12</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_beencensureddisciplinedcriticis'>been censured, disciplined, criticised by, or been  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_beencensureddisciplinedcriticis' name='dfsa_aiprf_fpq_beencensureddisciplinedcriticis'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_beencensureddisciplinedcriticis</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce13'>Please provide a detailed explanation: CE13  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce13' name='dfsa_aiprf_fpq_provideadetailedexplanationce13' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce13</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_receivedawarningwhetherpubli'>received a warning (whether public or private) tha  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_receivedawarningwhetherpubli' name='dfsa_aiprf_fpq_receivedawarningwhetherpubli'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_receivedawarningwhetherpubli</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationce14'>Please provide a detailed explanation: CE14  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationce14' name='dfsa_aiprf_fpq_provideadetailedexplanationce14' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationce14</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Legal Disclosures</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_thesubjectofanycriminal'>the subject of any criminal investigation?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_thesubjectofanycriminal' name='dfsa_aiprf_fpq_thesubjectofanycriminal'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_thesubjectofanycriminal</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationcc01'>Please provide a detailed explanation: CC01  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationcc01' name='dfsa_aiprf_fpq_provideadetailedexplanationcc01' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationcc01</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_thesubjectofanyproceedings'>the subject of any proceedings relating to any cri  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_thesubjectofanyproceedings' name='dfsa_aiprf_fpq_thesubjectofanyproceedings'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_thesubjectofanyproceedings</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationcc02'>Please provide a detailed explanation: CC02  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationcc02' name='dfsa_aiprf_fpq_provideadetailedexplanationcc02' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationcc02</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_apartytoanycivilproceeding'>a party to any civil proceeding?  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_apartytoanycivilproceeding' name='dfsa_aiprf_fpq_apartytoanycivilproceeding'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_apartytoanycivilproceeding</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationcc03'>Please provide a detailed explanation: CC03  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationcc03' name='dfsa_aiprf_fpq_provideadetailedexplanationcc03' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationcc03</code> | Type: StringType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_thesubjectofanyinvestigation'>the subject of any investigation, review or discip  <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_thesubjectofanyinvestigation' name='dfsa_aiprf_fpq_thesubjectofanyinvestigation'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_thesubjectofanyinvestigation</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationcc04'>Please provide a detailed explanation: CC04  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationcc04' name='dfsa_aiprf_fpq_provideadetailedexplanationcc04' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationcc04</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Other Relevant Information</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_isthereanyotherinformation'>Is there any other information that the candidate   <span class='options-count'>(2 options)</span></label>
+                <select class='field-input' id='dfsa_aiprf_fpq_isthereanyotherinformation' name='dfsa_aiprf_fpq_isthereanyotherinformation'>
+                    <option value=''>-- Select --</option>
+                    <option value='1'>Yes</option>
+                    <option value='0'>No</option>
+                </select>
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_isthereanyotherinformation</code> | Type: BooleanType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_provideadetailedexplanationcc05'>Please provide a detailed explanation: CC05  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_provideadetailedexplanationcc05' name='dfsa_aiprf_fpq_provideadetailedexplanationcc05' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_provideadetailedexplanationcc05</code> | Type: StringType</div>
+            </div>
+            <div class='section'><strong>Disclosure Documents</strong></div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_documents1'>Document 1  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_documents1' name='dfsa_aiprf_fpq_documents1' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_documents1</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_document2'>Document 2  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_document2' name='dfsa_aiprf_fpq_document2' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_document2</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_document3'>Document 3  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_document3' name='dfsa_aiprf_fpq_document3' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_document3</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_document4'>Document 4  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_document4' name='dfsa_aiprf_fpq_document4' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_document4</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_document5'>Document 5  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_document5' name='dfsa_aiprf_fpq_document5' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_document5</code> | Type: FileType</div>
+            </div>
+            <div class='field-group'>
+                <label class='field-label' for='dfsa_aiprf_fpq_document6'>Document 6  </label>
+                <input type='text' class='field-input' id='dfsa_aiprf_fpq_document6' name='dfsa_aiprf_fpq_document6' />
+                <div class='metadata-info'>Attribute: <code>dfsa_aiprf_fpq_document6</code> | Type: FileType</div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
