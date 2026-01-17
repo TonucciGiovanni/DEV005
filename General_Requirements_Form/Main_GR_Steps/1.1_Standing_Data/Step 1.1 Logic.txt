@@ -3,6 +3,15 @@ $(document).ready(function () {
     // $("table[data-name='title_introduction']").before(
     //  "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(0/3 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>"
     // );
+    
+    // Unified Warning Banner - P.N 01.01.26 | 04.01.26
+    $("table[data-name='title_introduction']").before(
+            "<div class='info-banner' style='background-color: #e8f4fd; border-left: 4px solid #0078d4; padding: 12px 16px; margin-bottom: 20px; border-radius: 4px;'>" +
+            "<strong style='color: #0078d4;'>ℹ️</strong> " +
+            "<span style='color: #333;'>Please verify all fields and file attachments are complete before submitting if the page reloads.</span>" +
+            "</div>"
+        );;
+    // Warning Banner End
 
     $("table[data-name='title_introduction']").before(
     "<div id='pathStep'>" +
@@ -35,14 +44,20 @@ $(document).ready(function () {
     $("#dfsa_difcentitiesistheapplicantastartupentit_0, #dfsa_difcentitiesistheapplicantastartupentit_1").change(toggleFormSectionsVisibility);
 
     // Legal Status (The Please select the general structure of the applicant section)
-    $('input[id="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
+    //$('input[id="dfsa_pleaseselectthegeneralstructureoftheapplica"]').closest('tr').hide(); - P.N 01.01.26
+    $('[id$="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
+    
     $('input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_pleaseselectthegeneralstructureoftheapplica"]').change(function () {
         if ($(this).val() === "356960004") {
-            $('input[id="cr5f7_pleaseprovidethedetails2"]').closest('tr').show();
+            $('input[id$="cr5f7_pleaseprovidethedetails2"]').closest('tr').show();
         } else {
-            $('input[id="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
+            $('input[id$="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
         }
     });
+    
+    $('input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_pleaseselectthegeneralstructureoftheapplica"]:checked').trigger('change');
+    
+
  // --- Conditional Mandatory Logic By Sammy & Evans---
     // --- Conditional Mandatory Logic ---
     // Configuration for conditional mandatory fields
@@ -50,52 +65,336 @@ $(document).ready(function () {
       {
         fieldId: 'cr5f7_pleaseselectthelegalstatusoftheapplicant',
         labelId: 'cr5f7_pleaseselectthelegalstatusoftheapplicant_label',
-        triggerId: 'cr5f7_willtheapplicantbeapplyingforthefinancials_0',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0'],
         validatorId: 'RequiredFieldValidatorcr5f7_pleaseselectthelegalstatusoftheapplicant',
         errorMessage: "Please select the legal status of the applicants: is a required field.",
       },
       {
         fieldId: 'dfsa_difcentitiesistheapplicantastartupentit',
         labelId: 'dfsa_difcentitiesistheapplicantastartupentit_label',
-        triggerId: 'cr5f7_pleaseselectthelegalstatusoftheapplicant_0',
+        triggerSet1: ['cr5f7_pleaseselectthelegalstatusoftheapplicant_0'],
         validatorId: 'RequiredFieldValidatordfsa_difcentitiesistheapplicantastartupentit',
         errorMessage: "DIFC entities. Is the applicant a 'Start Up' entity? is a required field.",
       },
       {
         fieldId: 'cr5f7_pleasereadthedfsasriskbasedapproachtostar',
         labelId: 'cr5f7_pleasereadthedfsasriskbasedapproachtostar_label',
-        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        triggerSet1: ['dfsa_difcentitiesistheapplicantastartupentit_1'],
         validatorId: 'RequiredFieldValidatorcr5f7_pleasereadthedfsasriskbasedapproachtostar',
         errorMessage: "Please read the DFSA's Risk-Based Approach to Start Up Entities is a required field.",
       },
       {
         fieldId: 'dfsa_sd_mainpointofcontact',
         labelId: 'dfsa_sd_mainpointofcontact_label',
-        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        triggerSet1: ['dfsa_difcentitiesistheapplicantastartupentit_1'],
         validatorId: 'RequiredFieldValidatordfsa_sd_mainpointofcontact',
         errorMessage: "Main point of contact is a required field.",
       },
       {
         fieldId: 'dfsa_sd_contactemailaddress',
         labelId: 'dfsa_sd_contactemailaddress_label',
-        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        triggerSet1: ['dfsa_difcentitiesistheapplicantastartupentit_1'],
         validatorId: 'RequiredFieldValidatordfsa_sd_contactemailaddress',
         errorMessage: "Contact Email address is a required field.",
       },
       {
         fieldId: 'dfsa_sd_contacttelephone',
         labelId: 'dfsa_sd_contacttelephone_label',
-        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        triggerSet1: ['dfsa_difcentitiesistheapplicantastartupentit_1'],
         validatorId: 'RequiredFieldValidatordfsa_sd_contacttelephone',
         errorMessage: "Contact telephone is a required field.",
       },
       {
         fieldId: 'dfsa_sd_proposedorgivenname',
         labelId: 'dfsa_sd_proposedorgivenname_label',
-        triggerId: 'dfsa_difcentitiesistheapplicantastartupentit_1',
+        triggerSet1: ['dfsa_difcentitiesistheapplicantastartupentit_1'],
         validatorId: 'RequiredFieldValidatordfsa_sd_proposedorgivenname',
         errorMessage: "Proposed or given name is a required field.",
       },
+         // --- Information about Head Office and Group (conditional mandatory when applicant applies for financials = Yes OR specific combination) ---
+       {
+        fieldId: 'cr5f7_headoffice',
+        labelId: 'cr5f7_headoffice_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_headoffice',
+        errorMessage: "Head office is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_wholegroup',
+        labelId: 'cr5f7_wholegroup_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_wholegroup',
+        errorMessage: "Whole group is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_whatgeneralfinancialservicessectorsisthehea',
+        labelId: 'cr5f7_whatgeneralfinancialservicessectorsisthehea_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_whatgeneralfinancialservicessectorsisthehea',
+        errorMessage: "General financial services sectors (head office) is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_doestheapplicantorparenthavealongtermcred',
+        labelId: 'cr5f7_doestheapplicantorparenthavealongtermcred_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_doestheapplicantorparenthavealongtermcred',
+        errorMessage: "Long-term credit rating question is a required field.",
+      },
+      {
+        fieldId: 'dfsa_sd_pleaseprovideanoverviewofbusinessconduct',
+        labelId: 'dfsa_sd_pleaseprovideanoverviewofbusinessconduct_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatordfsa_sd_pleaseprovideanoverviewofbusinessconduct',
+        errorMessage: "An overview of business conducted by the head office is a required field.",
+      },
+      // Regional presence flags
+      {
+        fieldId: 'cr5f7_europe',
+        labelId: 'cr5f7_europe_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_europe',
+        errorMessage: "Europe presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_northamerica',
+        labelId: 'cr5f7_northamerica_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_northamerica',
+        errorMessage: "North America presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_centralamericaandcaribbean',
+        labelId: 'cr5f7_centralamericaandcaribbean_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_centralamericaandcaribbean',
+        errorMessage: "Central America and Caribbean presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_southamerica',
+        labelId: 'cr5f7_southamerica_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_southamerica',
+        errorMessage: "South America presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_southasia',
+        labelId: 'cr5f7_southasia_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_southasia',
+        errorMessage: "South Asia presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_eastasia',
+        labelId: 'cr5f7_eastasia_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_eastasia',
+        errorMessage: "East Asia presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_australasia',
+        labelId: 'cr5f7_australasia_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_australasia',
+        errorMessage: "Australasia presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_africa',
+        labelId: 'cr5f7_africa_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_africa',
+        errorMessage: "Africa presence is a required field.",
+      },
+      {
+        fieldId: 'cr5f7_gulfcooperativecouncilgccstate',
+        labelId: 'cr5f7_gulfcooperativecouncilgccstate_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_gulfcooperativecouncilgccstate',
+        errorMessage: "GCC state presence is a required field.",
+      },
+      // Head office information, non-DIFC entities and subsidiaries
+      // Conditional mandatory when: repOffice=No AND legalStatus=EntityDIFC AND startup=No
+      ,{
+        fieldId: 'dfsa_sd_headoffice_fullnameasshownonincorporation',
+        labelId: 'dfsa_sd_headoffice_fullnameasshownonincorporation_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_fullnameasshownonincorporation',
+        errorMessage: 'Head office full name is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_generallegalstatuscompanypartne',
+        labelId: 'dfsa_sd_headoffice_generallegalstatuscompanypartne_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_generallegalstatuscompanypartne',
+        errorMessage: 'Company/partnership (general legal status) is a required field.'
+      },
+      // {
+      //   fieldId: 'dfsa_sd_headoffice_tradingnames',
+      //   labelId: 'dfsa_sd_headoffice_tradingnames_label',
+      //   triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+      //   validatorId: 'RequiredFieldValiddfsa_sd_headoffice_tradingnames',
+      //   errorMessage: 'Head office trading names is a required field.'
+      // },
+      {
+        fieldId: 'dfsa_sd_headoffice_dateofformationestablishmentofh',
+        labelId: 'dfsa_sd_headoffice_dateofformationestablishmentofh_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_dateofformationestablishmentofh',
+        errorMessage: 'Date of formation/establishment is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_placeofformationestablishment',
+        labelId: 'dfsa_sd_headoffice_placeofformationestablishment_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_placeofformationestablishment',
+        errorMessage: 'Place of formation/establishment is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_buildingnamenumber',
+        labelId: 'dfsa_sd_headoffice_buildingnamenumber_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_buildingnamenumber',
+        errorMessage: 'Building name/number is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_streetname',
+        labelId: 'dfsa_sd_headoffice_streetname_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_streetname',
+        errorMessage: 'Street name is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_district',
+        labelId: 'dfsa_sd_headoffice_district_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_district',
+        errorMessage: 'District is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_city',
+        labelId: 'dfsa_sd_headoffice_city_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_city',
+        errorMessage: 'City is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_country',
+        labelId: 'dfsa_sd_headoffice_country_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_country',
+        errorMessage: 'Country is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_mainpointofcontact',
+        labelId: 'dfsa_sd_headoffice_mainpointofcontact_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_mainpointofcontact',
+        errorMessage: 'Main point of contact is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_contactemailaddress',
+        labelId: 'dfsa_sd_headoffice_contactemailaddress_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_contactemailaddress',
+        errorMessage: 'Contact email address is a required field.'
+      },
+       // Regulatory Information conditional mandatory fields
+      {
+        fieldId: 'cr5f7_istheapplicantfromajurisdictionwheretherei',
+        labelId: 'cr5f7_istheapplicantfromajurisdictionwheretherei_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_istheapplicantfromajurisdictionwheretherei',
+        errorMessage: 'Jurisdiction question is a required field.'
+      },
+      
+
+       {
+        fieldId: 'cr5f7_regulatorname',
+        labelId: 'cr5f7_regulatorname_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet3: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','cr5f7_istheapplicantfromajurisdictionwheretherei_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_regulatorname',
+        errorMessage: 'Regulator name (Regulatory Information) is a required field..'
+      },
+      
+      {
+        fieldId: 'cr5f7_contactname',
+        labelId: 'cr5f7_contactname_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet3: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','cr5f7_istheapplicantfromajurisdictionwheretherei_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_contactname',
+        errorMessage: 'Contact name (regulatory) is a required field.'
+      },
+      {
+        fieldId: 'cr5f7_contactnumberregulatoryinfo',
+        labelId: 'cr5f7_contactnumberregulatoryinfo_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet3: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','cr5f7_istheapplicantfromajurisdictionwheretherei_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_contactnumberregulatoryinfo',
+        errorMessage: 'Contact number (regulatory) is a required field.'
+      },
+      {
+        fieldId: 'cr5f7_contactemailaddressregulatoryinformation',
+        labelId: 'cr5f7_contactemailaddressregulatoryinformation_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet3: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','cr5f7_istheapplicantfromajurisdictionwheretherei_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_contactemailaddressregulatoryinformation',
+        errorMessage: 'Contact email address (regulatory) is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_upload_certificateofincorporationformation',
+        labelId: 'dfsa_sd_upload_certificateofincorporationformation_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet3: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','cr5f7_istheapplicantfromajurisdictionwheretherei_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_sd_upload_certificateofincorporationformation',
+        errorMessage: 'Please upload a file (Regulator Infomration).'
+      },
+      {
+        fieldId: 'cr5f7_nondifccompanieswillyoubeusingadfsaregi',
+        labelId: 'cr5f7_nondifccompanieswillyoubeusingadfsaregi_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1'],
+        validatorId: 'RequiredFieldValidatorcr5f7_nondifccompanieswillyoubeusingadfsaregi',
+        errorMessage: 'Please confirm if Non-DIFC companies will be using a DFSA-registered auditor.'
+      },
+       // Applicant Regulator: conditional details when regulator question indicates 'No' for being regulated by the above noted financial authority
+      {
+        fieldId: 'cr5f7_pleaseprovidedetailsofwhomregulatestheappli',
+        labelId: 'cr5f7_pleaseprovidedetailsofwhomregulatestheappli_label',
+        triggerSet1: ['cr5f7_istheapplicantregulatedbytheabovenotedfina_0'],
+        validatorId: 'RequiredFieldValidatorcr5f7_pleaseprovidedetailsofwhomregulatestheappli',
+        errorMessage: 'Please provide details of whom regulates the applicant is a required field.'
+      },
+
+      // Regulator selection: required when applicant is from a jurisdiction where there is MOU
+      {
+        fieldId: 'dfsa_pleaseselecttheregulator',
+        labelId: 'dfsa_pleaseselecttheregulator_label',
+        triggerSet1: ['cr5f7_istheapplicantfromajurisdictionwheretherei_1'],
+        validatorId: 'RequiredFieldValidatordfsa_pleaseselecttheregulator',
+        errorMessage: 'Please select the regulator is a required field.'
+      },
+
+
+
     ];
 
     // Function to make a field mandatory
@@ -151,10 +450,79 @@ $(document).ready(function () {
       $('#' + config.validatorId).hide();
     }
 
+    // Helper to evaluate trigger activation for a config
+    // Supports:
+    // - triggerSet1, triggerSet2, triggerSet3 (each an array of trigger ids) -> OR-of-ANDs
+    // - triggerSets (array of arrays) -> OR-of-ANDs
+    // - triggerIds (array) -> AND
+    // - triggerId (single) -> single check
+    function isTriggerActive(config) {
+      // Helper to check a single trigger identifier (tid).
+      function checkSingleTrigger(tid) {
+        const $el = $('#' + tid);
+        if ($el.length > 0) return $el.is(':checked');
+
+        // Try id suffix heuristics (match inputs whose id ends with the last token)
+        const suffix = tid.split('_').pop();
+        const $byEnds = $(`input[id$='${suffix}']`);
+        if ($byEnds.length > 0) return $byEnds.is(':checked');
+
+        // Support 'name::value' or 'name=value' formats to match radios by name+value
+        if (tid.includes('::')) {
+          const [name, value] = tid.split('::');
+          return $(`input[name='${name}'][value='${value}']`).is(':checked');
+        }
+        if (tid.includes('=')) {
+          const [name, value] = tid.split('=');
+          return $(`input[name='${name}'][value='${value}']`).is(':checked');
+        }
+
+        return false;
+      }
+
+      // Collect trigger sets from named triggerSet1/2/3 or generic triggerSets
+      const triggerSets = [];
+      for (let i = 1; i <= 3; i++) {
+        const key = 'triggerSet' + i;
+        if (Array.isArray(config[key]) && config[key].length > 0) {
+          triggerSets.push(config[key]);
+        }
+      }
+      if (Array.isArray(config.triggerSets) && config.triggerSets.length > 0) {
+        config.triggerSets.forEach((set) => {
+          if (Array.isArray(set) && set.length > 0) triggerSets.push(set);
+        });
+      }
+
+      // If any trigger sets provided, evaluate as OR-of-ANDs
+      if (triggerSets.length > 0) {
+        return triggerSets.some((set) => {
+          return set.every((tid) => checkSingleTrigger(tid));
+        });
+      }
+
+      // Backward-compatible: if triggerIds is an array, require ALL entries to be active (AND)
+      if (Array.isArray(config.triggerIds) && config.triggerIds.length > 0) {
+        return config.triggerIds.every((tid) => checkSingleTrigger(tid));
+      }
+
+      // Fallback: check single triggerId
+      if (config.triggerId) {
+        return checkSingleTrigger(config.triggerId);
+      }
+
+      return false;
+    }
+
     // Function to check which radio is selected and update fields accordingly
+     // Function to check which radio is selected and update fields accordingly
     function updateFieldRequirements() {
       fieldsConfig.forEach((config) => {
-        if ($('#' + config.triggerId).is(':checked')) {
+        // Check if trigger is active AND field is visible
+        const triggerActive = isTriggerActive(config);
+        const isFieldVisible = $('#' + config.fieldId).closest('tr').is(':visible');
+        
+        if (triggerActive && isFieldVisible) {
           makeFieldMandatory(config);
         } else {
           makeFieldOptional(config);
@@ -163,6 +531,7 @@ $(document).ready(function () {
     }
 
     // Initialize validation for all fields
+      // Initialize validation for all fields
     function setupValidators() {
       if (typeof Page_Validators === 'undefined') return;
 
@@ -182,11 +551,18 @@ $(document).ready(function () {
         newValidator.controltovalidate = config.fieldId;
         newValidator.errormessage = config.errorMessage;
         newValidator.evaluationfunction = function () {
-          if ($('#' + config.triggerId).is(':checked')) {
+          // Only validate if trigger is active AND field is visible
+          if (isTriggerActive(config)) {
             const field = $('#' + config.fieldId);
+            const fieldRow = field.closest('tr');
+            
+            // Check if field is visible - if not, skip validation
+            if (!fieldRow.is(':visible')) {
+              return true; // Field is hidden, validation passes
+            }
             
             // Check if it's a text input field
-            if (field.is('input[type="text"], input[type="email"], input[type="tel"]')) {
+            if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
               const value = field.val();
               return value !== null && value !== undefined && value.trim() !== '';
             }
@@ -200,6 +576,11 @@ $(document).ready(function () {
             // Check if any radio button in the field is selected
             const selectedRadio = field.find('input[type="radio"]:checked');
             if (selectedRadio.length > 0) {
+              return true;
+            }
+             // Check if it's a file input (custom control: file input often has id = fieldId + '_input_file')
+            const fileInput = $('#' + config.fieldId + '_input_file');
+            if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
               return true;
             }
             
@@ -241,16 +622,25 @@ $(document).ready(function () {
     updateFieldRequirements();
 
     // Form validation on submit
+        // Form validation on submit
     $('form').on('submit', function (e) {
       let errors = [];
 
       fieldsConfig.forEach((config) => {
-        if ($('#' + config.triggerId).is(':checked')) {
+        const triggerActive = isTriggerActive(config);
+        if (triggerActive) {
           const field = $('#' + config.fieldId);
+          const fieldRow = field.closest('tr');
+          
+          // Only validate if field is visible
+          if (!fieldRow.is(':visible')) {
+            return; // Skip validation for hidden fields
+          }
+          
           let isValid = false;
           
           // Check if it's a text input field
-          if (field.is('input[type="text"], input[type="email"], input[type="tel"]')) {
+          if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
             const value = field.val();
             if (value !== null && value !== undefined && value.trim() !== '') {
               isValid = true;
@@ -269,6 +659,14 @@ $(document).ready(function () {
           if (!isValid) {
             const selectedRadio = field.find('input[type="radio"]:checked');
             if (selectedRadio.length > 0) {
+              isValid = true;
+            }
+          }
+          
+          // Check if it's a file input
+          if (!isValid) {
+            const fileInput = $('#' + config.fieldId + '_input_file');
+            if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
               isValid = true;
             }
           }
@@ -293,6 +691,7 @@ $(document).ready(function () {
         return false;
       }
     });
+
 
 
     /// END OF CONDITIONAL SHOW HIDE LOGIC
@@ -450,7 +849,7 @@ function toggleFormSectionsVisibility() {
     fieldsets.headOfficeInfoGeneral.show();
     fieldsets.headOfficeInfo.hide();
     fieldsets.headOfficeGroup.hide();
-    fieldsets.regulatoryInfo.show(); // Hide initially, show where needed
+    fieldsets.regulatoryInfo.show(); // Show by default, will be hidden if startup = Yes
     fieldsets.externalAudit.show();
     
 
@@ -460,7 +859,12 @@ function toggleFormSectionsVisibility() {
         // Show
         fieldsets.headOfficeInfo.show();
         fieldsets.headOfficeGroup.show();
-        fieldsets.regulatoryInfo.show();
+        // Hide Regulatory Information if Startup = Yes
+        if (isStartUpYes) {
+            fieldsets.regulatoryInfo.hide();
+        } else {
+            fieldsets.regulatoryInfo.show();
+        }
         // Hide (already hidden by step 1, but explicit)
         fieldsets.generalInfo.hide();
         fieldsets.headOfficeInfoGeneral.hide(); // Hide this too now
@@ -479,7 +883,12 @@ function toggleFormSectionsVisibility() {
         rows.legalStatus.show(); // Always show legal status if RepOffice=No
         rows.nonDIFCAuditor.show();
         fieldsets.headOfficeInfoGeneral.show();
-        fieldsets.regulatoryInfo.show(); // Always show Reg Info if RepOffice=No
+        // Hide Regulatory Information if Startup = Yes
+        if (isStartUpYes) {
+            fieldsets.regulatoryInfo.hide();
+        } else {
+            fieldsets.regulatoryInfo.show();
+        }
         fieldsets.externalAudit.show(); // Usually show Audit if RepOffice=No (overridden below if needed)
 
         // Now refine based on Legal Status
@@ -487,7 +896,12 @@ function toggleFormSectionsVisibility() {
             
             // Show
             fieldsets.headOfficeInfoGeneral.show(); 
-            fieldsets.regulatoryInfo.show();
+            // Hide Regulatory Information if Startup = Yes
+            if (isStartUpYes) {
+                fieldsets.regulatoryInfo.hide();
+            } else {
+                fieldsets.regulatoryInfo.show();
+            }
             fieldsets.externalAudit.show();
             rows.startUp.show();
             rows.selectAuditors.show(); 
@@ -511,6 +925,7 @@ function toggleFormSectionsVisibility() {
                 rows.riskBased.show();
                 fieldsets.generalInfo.show();
                 fieldsets.externalAudit.show();
+                fieldsets.regulatoryInfo.hide(); // Hide Regulatory Information when Startup = Yes
                 rows.selectAuditors.show(); 
                 rows.auditPrinciple.show(); 
                 // Hide
@@ -518,7 +933,6 @@ function toggleFormSectionsVisibility() {
                 fieldsets.headOfficeInfoGeneral.hide(); 
                 fieldsets.headOfficeInfo.hide();
                 fieldsets.headOfficeGroup.hide();
-                fieldsets.regulatoryInfo.hide();
                 rows.nonDIFCAuditor.hide(); 
                 rows.auditorName.hide(); 
                 rows.auditorContact.hide(); 
@@ -530,6 +944,7 @@ function toggleFormSectionsVisibility() {
                 fieldsets.headOfficeInfo.show();
                 fieldsets.headOfficeGroup.show();
                 fieldsets.externalAudit.show();
+                fieldsets.regulatoryInfo.show(); // Show Regulatory Information when Startup = No
                 rows.selectAuditors.show(); 
                 rows.auditPrinciple.show(); 
                 // Hide
@@ -537,7 +952,6 @@ function toggleFormSectionsVisibility() {
                 // rows.otherDetails.hide(); // Explicitly hide this
                 fieldsets.generalInfo.hide();
                 fieldsets.headOfficeInfoGeneral.hide();
-                fieldsets.regulatoryInfo.show();
                 rows.nonDIFCAuditor.hide(); 
                 rows.auditorName.hide(); 
                 rows.auditorContact.hide(); 
@@ -551,7 +965,12 @@ function toggleFormSectionsVisibility() {
             fieldsets.headOfficeInfo.show();
             fieldsets.headOfficeGroup.show();
             fieldsets.externalAudit.show(); // Already shown above, but confirm here
-            fieldsets.regulatoryInfo.show(); // Already shown above
+            // Hide Regulatory Information if Startup = Yes
+            if (isStartUpYes) {
+                fieldsets.regulatoryInfo.hide();
+            } else {
+                fieldsets.regulatoryInfo.show();
+            }
             rows.nonDIFCAuditor.show(); // Show this for Non-DIFC entities
             // Hide
             fieldsets.generalInfo.hide();
@@ -597,13 +1016,24 @@ function toggleFormSectionsVisibility() {
              // Keep Regulatory Info and External Audit visible as per base repOfficeNo logic? Or hide? Adjust as needed.
              fieldsets.headOfficeInfoGeneral.show(); 
              fieldsets.externalAudit.show(); // Keep visible
-            fieldsets.regulatoryInfo.show(); // Keep visible
+            // Hide Regulatory Information if Startup = Yes
+            if (isStartUpYes) {
+                fieldsets.regulatoryInfo.hide();
+            } else {
+                fieldsets.regulatoryInfo.show();
+            }
              
         }
 
     } else {
         
         // All conditional rows/fieldsets remain hidden (from Step 1)
+        // Hide Regulatory Information if Startup = Yes
+        if (isStartUpYes) {
+            fieldsets.regulatoryInfo.hide();
+        } else {
+            fieldsets.regulatoryInfo.show();
+        }
         // Consider if resetDependentFields() should be called here too if needed
     }
 
@@ -613,7 +1043,12 @@ function toggleFormSectionsVisibility() {
     fieldsets.itSystems.show();
     fieldsets.cyberSecurity.show();
     fieldsets.additionalComments.show();
-
+    // Final check: Hide Regulatory Information if Startup = Yes (regardless of other conditions)
+    if (isStartUpYes) {
+        fieldsets.regulatoryInfo.hide();
+    } else {
+        fieldsets.regulatoryInfo.show();
+    }
     
 }
 
@@ -692,6 +1127,8 @@ $(document).ready(function() {
             $('#cr5f7_istheapplicantregulatedbytheabovenotedfina').closest('tr').hide();
             $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').hide();
         }
+    
+    setTimeout(updateFieldRequirements, 100);
     });
 
     // Add change listener for the second radio button group (for direct interaction)
@@ -704,6 +1141,8 @@ $(document).ready(function() {
             // Hide the details row
             $('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').closest('tr').hide();
         }
+    
+    setTimeout(updateFieldRequirements, 100);
     });
 });
 
@@ -985,6 +1424,7 @@ function onChangeEventQ325() {
 
 
 // Additional comments
+/*
 $(document).ready(function() {
     // Initially hide the second <tr> (comment section) by default
     $("tr").has("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").next("tr").hide();
@@ -1001,6 +1441,29 @@ $(document).ready(function() {
             // Hide the next <tr> (the one containing the textarea)
             parentTr.next("tr").hide();
         }
+    });
+});*/
+
+// Additional comments P.N 5.1.26
+$(document).ready(function() {
+    var $parentTr = $("tr").has("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1");
+    var $nextTwoTrs = $parentTr.nextAll("tr").slice(0, 2);
+    
+    // Function to show/hide sections based on selection
+    function toggleSections() {
+        if ($("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            $nextTwoTrs.show();
+        } else {
+            $nextTwoTrs.hide();
+        }
+    }
+    
+    // Check initial state on page load
+    toggleSections();
+
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        toggleSections();
     });
 });
 

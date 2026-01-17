@@ -152,6 +152,15 @@ var AIPRFFormHandler = window.AIPRFFormHandler || {};
             { trigger: "dfsa_aiprf_fpq_apartytoanycivilproceeding", explanation: "dfsa_aiprf_fpq_provideadetailedexplanationcc03" },
             { trigger: "dfsa_aiprf_fpq_thesubjectofanyinvestigation", explanation: "dfsa_aiprf_fpq_provideadetailedexplanationcc04" },
             { trigger: "dfsa_aiprf_fpq_isthereanyotherinformation", explanation: "dfsa_aiprf_fpq_provideadetailedexplanationcc05" }
+        ],
+        // Upload document fields (show/hide based on any question = Yes)
+        UPLOAD_FIELDS: [
+            "dfsa_aiprf_fpq_documents1",
+            "dfsa_aiprf_fpq_document2",
+            "dfsa_aiprf_fpq_document3",
+            "dfsa_aiprf_fpq_document4",
+            "dfsa_aiprf_fpq_document5",
+            "dfsa_aiprf_fpq_document6"
         ]
     };
 
@@ -222,6 +231,66 @@ var AIPRFFormHandler = window.AIPRFFormHandler || {};
             log("Set subgrid " + subgridName + " visible: " + isVisible);
         } else {
             log("Warning: Subgrid not found or setVisible not available - " + subgridName);
+        }
+    }
+
+    function setSectionVisible(formContext, sectionName, isVisible) {
+        try {
+            var tabs = formContext.ui.tabs;
+            var sectionFound = false;
+            
+            log("Attempting to set section visibility: " + sectionName + " = " + isVisible);
+            
+            // Try to get section from all tabs
+            for (var i = 0; i < tabs.getLength(); i++) {
+                var tab = tabs.get(i);
+                var sections = tab.sections;
+                
+                for (var j = 0; j < sections.getLength(); j++) {
+                    try {
+                        var section = sections.get(j);
+                        var currentName = section.getName();
+                        
+                        if (currentName === sectionName) {
+                            section.setVisible(isVisible);
+                            log("✓ Successfully set section '" + sectionName + "' visible: " + isVisible);
+                            sectionFound = true;
+                            return;
+                        }
+                    } catch (sectionError) {
+                        // Skip sections that can't be accessed
+                        continue;
+                    }
+                }
+            }
+            
+            if (!sectionFound) {
+                log("⚠ Warning: Section '" + sectionName + "' not found. This may be normal if the section doesn't exist on this form.");
+                // Try alternative: search by label "Disclosure Documents"
+                try {
+                    for (var i = 0; i < tabs.getLength(); i++) {
+                        var tab = tabs.get(i);
+                        var sections = tab.sections;
+                        for (var j = 0; j < sections.getLength(); j++) {
+                            try {
+                                var section = sections.get(j);
+                                var label = section.getLabel();
+                                if (label && label.toLowerCase().indexOf("disclosure") !== -1) {
+                                    section.setVisible(isVisible);
+                                    log("✓ Found section by label 'Disclosure Documents' and set visible: " + isVisible);
+                                    return;
+                                }
+                            } catch (e) {
+                                continue;
+                            }
+                        }
+                    }
+                } catch (e) {
+                    log("⚠ Could not find section by label either: " + e.message);
+                }
+            }
+        } catch (e) {
+            log("⚠ Error setting section visibility for '" + sectionName + "': " + e.message);
         }
     }
 
@@ -421,6 +490,36 @@ var AIPRFFormHandler = window.AIPRFFormHandler || {};
     // ============================================
 
     /**
+     * Checks if ANY Fit & Proper question (excluding the first chained one) has value = Yes
+     * Returns true if at least one question is answered Yes
+     */
+    function checkAnyFitAndProperYes(formContext) {
+        // Skip index 0 (dfsa_aiprf_fpq_hasthecandidateever) as it's the chained question
+        // Check all questions from index 1 onwards
+        for (var i = 1; i < STEP_2_4.QUESTIONS.length; i++) {
+            var q = STEP_2_4.QUESTIONS[i];
+            var value = getFieldValue(formContext, q.trigger);
+            if (isYes(value)) {
+                log("Fit & Proper - Found Yes answer on: " + q.trigger);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Updates upload fields visibility based on whether ANY Fit & Proper question is Yes
+     */
+    function updateUploadFieldsVisibility(formContext) {
+        var showUpload = checkAnyFitAndProperYes(formContext);
+        log("Update upload fields visibility: " + showUpload);
+        
+        STEP_2_4.UPLOAD_FIELDS.forEach(function(fieldName) {
+            setFieldVisible(formContext, fieldName, showUpload);
+        });
+    }
+
+    /**
      * Generic handler for Fit and Proper Yes/No questions
      */
     function handleFitAndProperQuestion(formContext, triggerField, explanationField) {
@@ -430,6 +529,9 @@ var AIPRFFormHandler = window.AIPRFFormHandler || {};
         var show = isYes(value);
         setFieldVisible(formContext, explanationField, show);
         setFieldRequired(formContext, explanationField, show);
+
+        // Update upload fields visibility when any question changes
+        updateUploadFieldsVisibility(formContext);
     }
 
     /**
@@ -438,13 +540,40 @@ var AIPRFFormHandler = window.AIPRFFormHandler || {};
     function handleAllFitAndProper(executionContext) {
         var formContext = executionContext.getFormContext();
 
-        STEP_2_4.QUESTIONS.forEach(function (q) {
-            handleFitAndProperQuestion(formContext, q.trigger, q.explanation);
-        });
+        // Handle chained question (index 0) separately
+        var firstQ = STEP_2_4.QUESTIONS[0];
+        var firstValue = getFieldValue(formContext, firstQ.trigger);
+        var showChained = isYes(firstValue);
+        setFieldVisible(formContext, firstQ.explanation, showChained);
+
+        // Handle all other questions
+        for (var i = 1; i < STEP_2_4.QUESTIONS.length; i++) {
+            var q = STEP_2_4.QUESTIONS[i];
+            var value = getFieldValue(formContext, q.trigger);
+            var show = isYes(value);
+            setFieldVisible(formContext, q.explanation, show);
+            setFieldRequired(formContext, q.explanation, show);
+        }
+
+        // Update upload fields visibility once after evaluating all questions
+        updateUploadFieldsVisibility(formContext);
     }
 
     /**
-     * Create individual handler for each F&P question
+     * Handler for the first chained question
+     */
+    function handleFitAndProperChained(executionContext) {
+        var formContext = executionContext.getFormContext();
+        var q = STEP_2_4.QUESTIONS[0];
+        var value = getFieldValue(formContext, q.trigger);
+        log("Fit & Proper - Chained question " + q.trigger + ": " + value);
+
+        var show = isYes(value);
+        setFieldVisible(formContext, q.explanation, show);
+    }
+
+    /**
+     * Create individual handler for each F&P question (from index 1 onwards)
      */
     function createFitAndProperHandler(index) {
         return function (executionContext) {
@@ -544,6 +673,11 @@ var AIPRFFormHandler = window.AIPRFFormHandler || {};
         STEP_2_4.QUESTIONS.forEach(function (q) {
             setFieldVisible(formContext, q.explanation, false);
         });
+        
+        // Step 2.4 - Hide upload fields initially
+        STEP_2_4.UPLOAD_FIELDS.forEach(function (fieldName) {
+            setFieldVisible(formContext, fieldName, false);
+        });
 
         // Step 3.1
         setFieldVisible(formContext, STEP_3_1.UPLOAD_FILE_FIRM, false);
@@ -622,9 +756,13 @@ var AIPRFFormHandler = window.AIPRFFormHandler || {};
         ];
 
         // Register Step 2.4 Fit and Proper handlers
-        STEP_2_4.QUESTIONS.forEach(function (q, index) {
-            handlers.push({ field: q.trigger, handler: createFitAndProperHandler(index) });
-        });
+        // Index 0 is the chained question - use special handler
+        handlers.push({ field: STEP_2_4.QUESTIONS[0].trigger, handler: handleFitAndProperChained });
+        
+        // Index 1 onwards use the regular handlers
+        for (var i = 1; i < STEP_2_4.QUESTIONS.length; i++) {
+            handlers.push({ field: STEP_2_4.QUESTIONS[i].trigger, handler: createFitAndProperHandler(i) });
+        }
 
         handlers.forEach(function (h) {
             var attribute = formContext.getAttribute(h.field);

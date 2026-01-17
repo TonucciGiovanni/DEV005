@@ -1,5 +1,14 @@
 $(document).ready(function () {
     // $("table[data-name='title_introductio']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>General Information</span><br><span class='stepnumber'>(1/3 steps completed)</span></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Other Information</span></li></ol></div>");
+    
+    // Unified Warning Banner - P.N 01.01.26
+    $("table[data-name='title_introductio']").before(
+        "<div class='info-banner' style='background-color: #e8f4fd; border-left: 4px solid #0078d4; padding: 12px 16px; margin-bottom: 20px; border-radius: 4px;'>" +
+            "<strong style='color: #0078d4;'>ℹ️</strong> " +
+            "<span style='color: #333;'>Please verify all fields and file attachments are complete before submitting if the page reloads.</span>" +
+        "</div>"
+    );
+    // Warning Banner End
 
     $("table[data-name='title_introductio']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage active'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span></li><li class='stage'><span>Common Information</span></li></ol></div>");
 
@@ -36,8 +45,6 @@ $(document).ready(function() {
     // Inserting the text above the specific table <tr>
     $('tr:has(label#cr5f7_ownership_upload1_label)').before(text);
 });
-
-
 
 
 // New changes
@@ -274,7 +281,178 @@ $(document).ready(function() {
     
 });
 
+// Function to make the field mandatory/optional based on visibility
+function updateFinancialStatementsRequirement() {
+    var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
+    var field = $('#dfsa_oi_financialstatements');
+    var fieldRow = field.closest('tr');
+    var label = $('#dfsa_oi_financialstatements_label');
+    var validatorId = 'RequiredFieldValidatordfsa_oi_financialstatements';
+    var errorMessage = "Financial statements is a required field.";
+    
+    if (field.length === 0) {
+        console.warn('Field dfsa_oi_financialstatements not found');
+        return;
+    }
+    
+    // Check if the fieldset is visible
+    var isFieldsetVisible = fieldset.is(':visible');
+    
+    if (isFieldsetVisible && fieldRow.is(':visible')) {
+        // Make field mandatory
+        field.attr('aria-required', 'true');
+        field.attr('required', 'required');
+        field.attr('title', errorMessage);
+        
+        // Find table-info element (similar to code 1.1 pattern)
+        var tableInfo = label.length > 0 
+            ? label.closest('.table-info') 
+            : field.closest('tr').find('.table-info');
+        
+        if (tableInfo.length > 0) {
+            tableInfo.addClass('required');
+            
+            // Add asterisk if it doesn't exist - check if label is inside table-info
+            var labelInTableInfo = tableInfo.find('label');
+            if (labelInTableInfo.length > 0) {
+                var labelText = labelInTableInfo.first().html() || labelInTableInfo.first().text();
+                if (labelText && !labelText.includes('<span class="required-asterisk">') && !labelText.includes('*')) {
+                    labelInTableInfo.first().html(labelText + ' <span class="required-asterisk" style="color: red;">*</span>');
+                }
+            }
+        }
+        
+        // Also try to add asterisk directly to the label element
+        if (label.length > 0) {
+            var currentLabelHtml = label.html() || '';
+            var currentLabelText = label.text().trim();
+            
+            // Remove existing asterisk if any
+            label.find('.required-asterisk').remove();
+            label.find('span.required').remove();
+            
+            // Add asterisk if not present
+            if (currentLabelText && !currentLabelText.endsWith('*') && !currentLabelHtml.includes('required-asterisk')) {
+                if (label.is('label')) {
+                    label.html(currentLabelText + ' <span class="required-asterisk" style="color: red;">*</span>');
+                } else {
+                    var labelElement = label.find('label').first();
+                    if (labelElement.length > 0) {
+                        var labelText = labelElement.text().trim();
+                        labelElement.html(labelText + ' <span class="required-asterisk" style="color: red;">*</span>');
+                    } else {
+                        label.append(' <span class="required-asterisk" style="color: red;">*</span>');
+                    }
+                }
+            }
+        }
+        
+        // Show validator
+        var validator = $('#' + validatorId);
+        if (validator.length === 0) {
+            var validatorContainer = fieldRow.find('td').last();
+            if (validatorContainer.length === 0) {
+                validatorContainer = fieldRow;
+            }
+            
+            var newValidator = $('<span>')
+                .attr('id', validatorId)
+                .attr('controltovalidate', 'dfsa_oi_financialstatements')
+                .attr('errormessage', errorMessage)
+                .css('display', 'none')
+                .addClass('field-validation-error')
+                .text(errorMessage);
+            
+            validatorContainer.append(newValidator);
+        } else {
+            validator.show();
+        }
+        
+        console.log('Field made mandatory - Fieldset visible:', isFieldsetVisible, 'FieldRow visible:', fieldRow.is(':visible'));
+    } else {
+        // Make field optional
+        field.attr('aria-required', 'false');
+        field.removeAttr('required');
+        field.removeAttr('title');
+        
+        var tableInfo = label.length > 0 
+            ? label.closest('.table-info') 
+            : field.closest('tr').find('.table-info');
+        
+        if (tableInfo.length > 0) {
+            tableInfo.removeClass('required');
+        }
+        
+        // Remove asterisk
+        if (label.length > 0) {
+            label.find('.required-asterisk').remove();
+            label.find('span.required').remove();
+            
+            var labelText = label.text().trim();
+            if (labelText.endsWith('*')) {
+                label.text(labelText.replace(/\s*\*$/, ''));
+            }
+        }
+        
+        if (tableInfo.length > 0) {
+            tableInfo.find('.required-asterisk').remove();
+        }
+        
+        $('#' + validatorId).hide();
+        
+        console.log('Field made optional');
+    }
+}
 
+// Function to validate the field (only when visible)
+function validateFinancialStatements() {
+    var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
+    
+    if (!fieldset.is(':visible')) {
+        return true;
+    }
+    
+    var field = $('#dfsa_oi_financialstatements');
+    if (field.length === 0) {
+        return true;
+    }
+    
+    var fieldRow = field.closest('tr');
+    if (!fieldRow.is(':visible')) {
+        return true;
+    }
+    
+    // Check for file input
+    var fileInput = $('#dfsa_oi_financialstatements_input_file');
+    if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
+        return true;
+    }
+    
+    var fileInputByType = fieldRow.find('input[type="file"]');
+    if (fileInputByType.length && fileInputByType.val() && fileInputByType.val() !== '') {
+        return true;
+    }
+    
+    if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
+        var value = field.val();
+        if (value !== null && value !== undefined && value.trim() !== '') {
+            return true;
+        }
+    }
+    
+    if (field.is('input[type="hidden"]')) {
+        if (field.val() && field.val() !== '') {
+            return true;
+        }
+    }
+    
+    var fileIndicator = fieldRow.find('.file-name, .uploaded-file, [class*="file"]');
+    if (fileIndicator.length > 0 && fileIndicator.text().trim() !== '') {
+        return true;
+    }
+    
+    return false;
+}
 
  
 
@@ -359,7 +537,8 @@ function updateStartUpEntities(data) {
         
         $fieldset.hide();
     }
-}
+        setTimeout(updateFinancialStatementsRequirement, 200);
+    }
 
 // Function to show/hide Audited Accunts
 function updateAuditedAccounts(data) {
@@ -396,6 +575,50 @@ function updateAuditedAccounts(data) {
     }
 }
 
+// Function to validate the field (only when visible)
+function validateFinancialStatements() {
+    var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
+    
+    // If fieldset is not visible, validation passes
+    if (!fieldset.is(':visible')) {
+        return true;
+    }
+    
+    var field = $('#dfsa_oi_financialstatements');
+    if (field.length === 0) {
+        return true;
+    }
+    
+    // Check if field row is visible
+    var fieldRow = field.closest('tr');
+    if (!fieldRow.is(':visible')) {
+        return true;
+    }
+    
+    // Check if it's a file input (common pattern for file uploads)
+    var fileInput = $('#dfsa_oi_financialstatements_input_file');
+    if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
+        return true;
+    }
+    
+    // Check if it's a text input
+    if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
+        var value = field.val();
+        if (value !== null && value !== undefined && value.trim() !== '') {
+            return true;
+        }
+    }
+    
+    // Check if it's a hidden input (for file uploads)
+    if (field.is('input[type="hidden"]')) {
+        if (field.val() && field.val() !== '') {
+            return true;
+        }
+    }
+    
+    return false;
+}
+
 // Function to safely execute AJAX requests (Reused from your function)
 function safeAjax(ajaxOptions) {
     var deferredAjax = $.Deferred();
@@ -425,3 +648,46 @@ function getQueryParam(param) {
     var urlParams = new URLSearchParams(window.location.search);
     return urlParams.get(param);
 }
+
+$(document).ready(function() {
+    // Set up validator in Page_Validators if it exists
+    setTimeout(function() {
+        if (typeof Page_Validators !== 'undefined') {
+            // Remove existing validator if it exists
+            for (let i = 0; i < Page_Validators.length; i++) {
+                if (Page_Validators[i].id === 'RequiredFieldValidatordfsa_oi_financialstatements') {
+                    Page_Validators.splice(i, 1);
+                    break;
+                }
+            }
+            
+            // Create new validator
+            var newValidator = document.createElement('span');
+            newValidator.style.display = 'none';
+            newValidator.id = 'RequiredFieldValidatordfsa_oi_financialstatements';
+            newValidator.controltovalidate = 'dfsa_oi_financialstatements';
+            newValidator.errormessage = 'Financial statements is a required field.';
+            newValidator.evaluationfunction = function() {
+                return validateFinancialStatements();
+            };
+            
+            Page_Validators.push(newValidator);
+        }
+        
+        // Update requirement after API call completes
+        setTimeout(updateFinancialStatementsRequirement, 1500);
+    }, 500);
+    
+    // Form validation on submit
+    $('form').on('submit', function(e) {
+        var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
+        
+        if (fieldset.is(':visible')) {
+            if (!validateFinancialStatements()) {
+                alert('Financial statements is a required field.');
+                e.preventDefault();
+                return false;
+            }
+        }
+    });
+});

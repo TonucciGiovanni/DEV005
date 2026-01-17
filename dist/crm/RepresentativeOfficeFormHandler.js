@@ -74,7 +74,12 @@ var RepresentativeOfficeFormHandler = window.RepresentativeOfficeFormHandler || 
         DFSA_RULE_MOD: "dfsa_roaf_sd_mddr_willapplicantrequireanydfsa",
 
         // Conditional Fields
-        BOARD_RESOLUTION_UPLOAD: "dfsa_roaf_sd_ci_uploadboardresolutiondoc1", // May be a section/subgrid
+        BOARD_RESOLUTION_UPLOAD: "dfsa_roaf_sd_ci_ploadboardreslutassociateddoc1", // Board resolution upload field
+        // Regulatory Information upload fields (always visible)
+        REG_UPLOAD_DOC1: "dfsa_roaf_sd_ri_applicantfinservregdoc1",
+        REG_UPLOAD_1: "dfsa_roaf_upload1",
+        REG_UPLOAD_2: "dfsa_roaf_upload2",
+        REG_UPLOAD_3: "dfsa_roaf_upload3",
         REP_OFFICE_JURISDICTION: "dfsa_roaf_sd_ihog_providorepofficejurisdiction",
         REGULATOR_SELECT: "dfsa_roaf_sd_ri_pleaseselectaregulatorfromthe",
         REG_ABOVE_FINANCIAL: "dfsa_roaf_sd_ri_applicantregabovefinancial",
@@ -849,6 +854,9 @@ var RepresentativeOfficeFormHandler = window.RepresentativeOfficeFormHandler || 
 
         // Step 1.1 conditional fields
         setFieldVisible(formContext, STEP_1_1.BOARD_RESOLUTION_UPLOAD, false);
+        
+        // Regulatory Information upload fields - ALWAYS VISIBLE (do not hide)
+        // These fields should remain visible on load, so we don't hide them here
         setFieldVisible(formContext, STEP_1_1.REP_OFFICE_JURISDICTION, false);
         setFieldVisible(formContext, STEP_1_1.REGULATOR_SELECT, false);
         setFieldVisible(formContext, STEP_1_1.REG_ABOVE_FINANCIAL, false);
@@ -929,6 +937,21 @@ var RepresentativeOfficeFormHandler = window.RepresentativeOfficeFormHandler || 
     }
 
     /**
+     * Shows fields that should always be visible on load
+     */
+    function showAlwaysVisibleFields(formContext) {
+        log("Setting always-visible fields to visible...");
+        
+        // Regulatory Information upload fields - ALWAYS VISIBLE
+        setFieldVisible(formContext, STEP_1_1.REG_UPLOAD_DOC1, true);
+        setFieldVisible(formContext, STEP_1_1.REG_UPLOAD_1, true);
+        setFieldVisible(formContext, STEP_1_1.REG_UPLOAD_2, true);
+        setFieldVisible(formContext, STEP_1_1.REG_UPLOAD_3, true);
+        
+        log("Always-visible fields set to visible.");
+    }
+
+    /**
      * Evaluates all visibility rules based on current field values
      */
     function evaluateAllVisibility(formContext) {
@@ -970,6 +993,9 @@ var RepresentativeOfficeFormHandler = window.RepresentativeOfficeFormHandler || 
         // Step 3.2
         handleAuthorityBasis(executionContext);
         handleUploadPreference(executionContext);
+        
+        // Show fields that should always be visible (e.g., Regulatory Information uploads)
+        showAlwaysVisibleFields(formContext);
 
         log("All visibility rules evaluated.");
     }
@@ -1055,6 +1081,10 @@ var RepresentativeOfficeFormHandler = window.RepresentativeOfficeFormHandler || 
 
         // Hide all conditional fields first
         hideAllConditionalFields(formContext);
+
+        // Show fields that should always be visible (e.g., Regulatory Information uploads)
+        // Call this BEFORE evaluateAllVisibility to ensure they stay visible
+        showAlwaysVisibleFields(formContext);
 
         // Evaluate visibility based on current values
         evaluateAllVisibility(formContext);

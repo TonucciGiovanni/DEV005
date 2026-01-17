@@ -694,3 +694,23 @@ $(document).ready(function () {
   // Start waiting for elements
   waitForLicenseEndorsementElements();
 });
+
+// Additional comments
+$(document).ready(function() {
+    // Initially hide the second <tr> (comment section) by default
+    $("tr").has("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").next("tr").hide();
+
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        var parentTr = $(this).closest('tr');
+        
+        // Check if 'Yes' radio button is selected
+        if (parentTr.find("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            // Show the next <tr> (the one containing the textarea)
+            parentTr.next("tr").show();
+        } else {
+            // Hide the next <tr> (the one containing the textarea)
+            parentTr.next("tr").hide();
+        }
+    });
+});
