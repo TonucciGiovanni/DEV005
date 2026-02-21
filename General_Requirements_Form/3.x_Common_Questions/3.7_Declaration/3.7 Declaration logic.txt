@@ -1,0 +1,331 @@
+$(document).ready(function() {
+//    $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(3/4 steps completed)</span></li></ol></div>");
+
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+    $('#dfsa_declaration_name').attr('placeholder', 'Name');
+   $(".tab-title").hide(); 
+   //$('label[for="cr5f7_pleaseselectthebasisofyourauthoritytosign"]').css('font-weight', 'normal');
+   onChangeEventQ30();
+   $('#cr5f7_pleaseselectthebasisofyourauthoritytosign').on("change", onChangeEventQ30);
+
+    onChangeEventQ28();
+   $('#cr5f7_pleaseselectthebasisofyourauthoritytosign').on("change", onChangeEventQ28);
+
+   // onChangeEventQ32();
+   // $('#cr5f7_hastheapplicantfirmoranymemberoftheapplic').on("change", onChangeEventQ32);
+});
+
+// Conditional Manadatory Function
+// cr5f7_uploadafileheadofficerepresentative_label
+const fieldsConfig = [
+  {
+    fieldId: 'cr5f7_uploadafileheadofficerepresentative',
+    labelId: 'cr5f7_uploadafileheadofficerepresentative_label',
+    triggerSet1: ['cr5f7_alternativelypleaseselectyesbelowtouploada_1'],
+    validatorId: 'RequiredFieldValidatorcr5f7_uploadafileheadofficerepresentative',
+    errorMessage: "Please upload a signature",
+  },
+];
+
+function onChangeEventQ28() {
+    var Q11 = $('#cr5f7_pleaseselectthebasisofyourauthoritytosign').val();
+    if (Q11 == 612320004) {
+       $("tr").has("#cr5f7_pleaseprovideanexplanation").show();
+    }
+    else {
+       $("tr").has("#cr5f7_pleaseprovideanexplanation").hide();
+    } 
+};
+
+// Function to make a field mandatory
+function makeFieldMandatory(config) {
+  console.log('makeFieldMandatory called for:', config.fieldId);
+  const field = $('#' + config.fieldId);
+  console.log('Field found:', field.length > 0);
+  if (field.length === 0) {
+    console.log('Field not found, exiting');
+    return;
+  }
+
+  const tableInfo = field.closest('tr').find('.table-info');
+  console.log('tableInfo found:', tableInfo.length > 0);
+
+  field.attr('aria-required', 'true');
+  field.attr('title', config.errorMessage);
+
+  if (tableInfo.length > 0) {
+    tableInfo.addClass('required');
+    console.log('Added required class to tableInfo');
+  }
+
+  $('#' + config.validatorId).show();
+  console.log('Validator shown');
+}
+
+// Function to make a field optional
+function makeFieldOptional(config) {
+  const field = $('#' + config.fieldId);
+  if (field.length === 0) return;
+
+  const tableInfo = field.closest('tr').find('.table-info');
+  const label = $('#' + config.labelId);
+
+  field.attr('aria-required', 'false');
+  field.removeAttr('title');
+
+  if (tableInfo.length > 0) {
+    tableInfo.removeClass('required');
+  }
+  if (label.length > 0) {
+    label.find('.required-asterisk').remove();
+  }
+
+  $('#' + config.validatorId).hide();
+}
+
+// Function to check if trigger conditions are met
+function isTriggerActive(config) {
+  function checkSingleTrigger(tid) {
+    console.log('Checking trigger:', tid);
+    const $el = $('#' + tid);
+    if ($el.length > 0) {
+      const isChecked = $el.is(':checked');
+      console.log('Found by ID:', tid, 'Checked:', isChecked);
+      return isChecked;
+    }
+
+    const suffix = tid.split('_').pop();
+    const $byEnds = $(`input[id$='${suffix}']`);
+    if ($byEnds.length > 0) {
+      const isChecked = $byEnds.is(':checked');
+      console.log('Found by suffix:', suffix, 'Checked:', isChecked);
+      return isChecked;
+    }
+
+    if (tid.includes('::')) {
+      const [name, value] = tid.split('::');
+      return $(`input[name='${name}'][value='${value}']`).is(':checked');
+    }
+    if (tid.includes('=')) {
+      const [name, value] = tid.split('=');
+      return $(`input[name='${name}'][value='${value}']`).is(':checked');
+    }
+
+    console.log('Trigger not found:', tid);
+    return false;
+  }
+
+  const triggerSets = [];
+  for (let i = 1; i <= 3; i++) {
+    const key = 'triggerSet' + i;
+    if (Array.isArray(config[key]) && config[key].length > 0) {
+      triggerSets.push(config[key]);
+    }
+  }
+
+  if (triggerSets.length > 0) {
+    return triggerSets.some((set) => {
+      return set.every((tid) => checkSingleTrigger(tid));
+    });
+  }
+
+  if (Array.isArray(config.triggerIds) && config.triggerIds.length > 0) {
+    return config.triggerIds.every((tid) => checkSingleTrigger(tid));
+  }
+
+  if (config.triggerId) {
+    return checkSingleTrigger(config.triggerId);
+  }
+
+  return false;
+}
+
+// Function to update field requirements based on trigger state
+function updateFieldRequirements() {
+  console.log('=== updateFieldRequirements called ===');
+  fieldsConfig.forEach((config) => {
+    const triggerActive = isTriggerActive(config);
+    const isFieldVisible = $('#' + config.fieldId).closest('tr').is(':visible');
+    console.log('Field:', config.fieldId, '| Trigger Active:', triggerActive, '| Visible:', isFieldVisible);
+
+    if (triggerActive && isFieldVisible) {
+      makeFieldMandatory(config);
+    } else {
+      makeFieldOptional(config);
+    }
+  });
+  console.log('=== updateFieldRequirements complete ===');
+}
+
+// Initialize validation for all fields
+function setupValidators() {
+  if (typeof Page_Validators === 'undefined') return;
+
+  fieldsConfig.forEach((config) => {
+    // Remove existing validator if it exists
+    for (let i = 0; i < Page_Validators.length; i++) {
+      if (Page_Validators[i].id === config.validatorId) {
+        Page_Validators.splice(i, 1);
+        break;
+      }
+    }
+
+    // Create new validator
+    const newValidator = document.createElement('span');
+    newValidator.style.display = 'none';
+    newValidator.id = config.validatorId;
+    newValidator.controltovalidate = config.fieldId;
+    newValidator.errormessage = config.errorMessage;
+    newValidator.evaluationfunction = function () {
+      if (isTriggerActive(config)) {
+        const field = $('#' + config.fieldId);
+        const fieldRow = field.closest('tr');
+
+        if (!fieldRow.is(':visible')) {
+          return true;
+        }
+
+        // Check for file input
+        const fileInput = $('#' + config.fieldId + '_input_file');
+        if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
+          return true;
+        }
+
+        // Check if it's a text input field
+        if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
+          const value = field.val();
+          return value !== null && value !== undefined && value.trim() !== '';
+        }
+
+        // Check if the hidden input has a value
+        const hiddenInput = field.is('input[type="hidden"]') ? field : $('#' + config.fieldId);
+        if (hiddenInput.length && hiddenInput.val() && hiddenInput.val() !== '') {
+          return true;
+        }
+
+        return false;
+      }
+      return true;
+    };
+
+    Page_Validators.push(newValidator);
+  });
+}
+
+// Set up event listeners for trigger radio button changes
+$(document).ready(function() {
+  console.log('Setting up event listeners for conditional mandatory fields');
+
+  // Note: updateFieldRequirements is called from onChangeEventOprQ171 after show/hide
+  // to ensure proper timing with visibility changes
+
+  // Setup validators
+  setupValidators();
+
+  // Initialize field states on page load
+  console.log('Initializing field requirements on page load');
+  // Delay initial call to ensure DOM is fully ready
+  setTimeout(function() {
+    updateFieldRequirements();
+  }, 200);
+});
+
+
+function onChangeEventQ30() {
+    var Q5 = $('#cr5f7_pleaseselectthebasisofyourauthoritytosign').val(); // Get the selected value of the dropdown
+    if (Q5 === "612320004") { // Check if the selected value matches the one you're interested in
+       $("table[data-name='Declaration'] tr:eq(4)").show(); // Show the row if it matches
+    }
+    else {
+       $("table[data-name='Declaration'] tr:eq(4)").hide(); // Hide the row if it doesn't match.
+    } 
+}
+
+function onChangeEventQ32() { //needs revisit
+    var Q5 = $('#cr5f7_istheapplicantfirmoranymemberoftheapplica').find("input[type='radio']:checked").val();
+    if (Q5 === "1") {
+       $("table[data-name='Declaration'] tr:eq(2)").show();
+    }
+    else {
+       $("table[data-name='Declaration'] tr:eq(2)").hide();
+    } 
+};
+
+$(document).ready(function () {
+    $('#cr5f7_alternativelypleaseselectyesbelowtouploada input[type="radio"]').on('change', onChangeEventOprQ171);
+    onChangeEventOprQ171(); // Initial state.
+});
+// the logic on alternative...
+function onChangeEventOprQ171() {
+    var $radioGroup = $('#cr5f7_alternativelypleaseselectyesbelowtouploada');
+    var varChangeOprQ171 = $radioGroup.find("input[type='radio']:checked").val();
+
+
+
+    var $uploadSection = $("fieldset[aria-label='Upload Signature']");
+    if (varChangeOprQ171 == "1") {
+
+        $uploadSection.show();
+        // Call updateFieldRequirements after showing to ensure visibility check passes
+        setTimeout(function() {
+            updateFieldRequirements();
+        }, 100);
+    } else {
+
+        $uploadSection.hide();
+        // Call updateFieldRequirements after hiding
+        setTimeout(function() {
+            updateFieldRequirements();
+        }, 100);
+    }
+}
+
+// $(document).ready(function () {
+//   var button = $('#NextButton'); // Select button element with ID "NextButton"
+
+//   var baseUrl = window.location.origin + '/_api/contacts({{user.id}})';
+//   // debugger;
+//   // Hide button initially
+//   button.hide();
+
+//   // Use $.getJSON for simpler JSON retrieval
+//   $.getJSON(baseUrl)
+//     .done(function (response) {
+//       if (response.dfsa_usertype && response.dfsa_usertype === 356960000) {
+//         // User type matches, keep button hidden
+//         return;
+//       }
+//       // User type doesn't match, show the button
+//       button.show();
+//     })
+//     .fail(function (error) {
+//       console.error('Error fetching data:', error);
+//     });
+// });
+
+/* Download button
+$(document).ready(function () {
+  $('.actions .col-md-6').append(
+    '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;"><button type="button" class="btn button pdf-btn" style="background-color: #a29061; border-color: #a29061; color: #fff;"><i class="fa fa-download" aria-hidden="true"></i> Download PDF</button></div>'
+  );
+
+  // You can add cursor: not-allowed; to both rules below if you don't want user to submit
+  $('<style>')
+    .prop('type', 'text/css')
+    .html(
+      `
+    .pdf-btn {
+      background-color: #a29061 !important;
+      border-color: #a29061 !important;
+      color: #fff !important;
+    }
+    .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
+      background-color: #bf2e1a !important;
+      border-color: #bf2e1a !important;
+      color: #fff !important;
+    }
+  `
+    )
+    .appendTo('head');
+});
+*/

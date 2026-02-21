@@ -695,14 +695,42 @@ $(document).ready(function () {
   waitForLicenseEndorsementElements();
 });
 
+// Additional comments P.N 5.1.26
+$(document).ready(function() {
+    // Specify the rows to hide/show
+    var $rowsToToggle = $(
+        "tr:has(#dfsa_pleasenotebelowandbeginbyquotingthequestio), " +
+        "tr:has(#dfsa_additional_input_upload_13)"
+    );
+    
+    // Function to show/hide sections based on selection
+    function toggleSections() {
+        if ($("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            $rowsToToggle.show();
+        } else {
+            $rowsToToggle.hide();
+        }
+    }
+    
+    // Check initial state on page load
+    toggleSections();
+    
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        toggleSections();
+    });
+});
+
+
+/*
 // Additional comments
 $(document).ready(function() {
     // Initially hide the second <tr> (comment section) by default
     $("tr").has("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").next("tr").hide();
 
     // Listen for changes to the radio buttons
-    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
-        var parentTr = $(this).closest('tr');
+    $("input[name='']").change(function() {
+ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_doyouhaveanyadditionalcommentstomakeonany        var parentTr = $(this).closest('tr');
         
         // Check if 'Yes' radio button is selected
         if (parentTr.find("#cr5f7_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
@@ -714,3 +742,4 @@ $(document).ready(function() {
         }
     });
 });
+*/

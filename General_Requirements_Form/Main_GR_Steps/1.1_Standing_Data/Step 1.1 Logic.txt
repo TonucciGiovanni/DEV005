@@ -43,20 +43,33 @@ $(document).ready(function () {
     $("#cr5f7_pleaseselectthelegalstatusoftheapplicant_0, #cr5f7_pleaseselectthelegalstatusoftheapplicant_1").change(toggleFormSectionsVisibility);
     $("#dfsa_difcentitiesistheapplicantastartupentit_0, #dfsa_difcentitiesistheapplicantastartupentit_1").change(toggleFormSectionsVisibility);
 
-    // Legal Status (The Please select the general structure of the applicant section)
-    //$('input[id="dfsa_pleaseselectthegeneralstructureoftheapplica"]').closest('tr').hide(); - P.N 01.01.26
-    $('[id$="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
-    
-    $('input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_pleaseselectthegeneralstructureoftheapplica"]').change(function () {
-        if ($(this).val() === "356960004") {
-            $('input[id$="cr5f7_pleaseprovidethedetails2"]').closest('tr').show();
-        } else {
-            $('input[id$="cr5f7_pleaseprovidethedetails2"]').closest('tr').hide();
-        }
+    // // Legal Status (The Please select the general structure of the applicant section)
+    var generalStructureRadios =
+        'input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_pleaseselectthegeneralstructureoftheapplica"]';
+
+    var detailsRow =
+        $('tr:has(textarea#cr5f7_pleaseprovidethedetails2)');
+
+    // Ensure hidden on load
+    detailsRow.hide();
+
+    // Change handler
+    $(generalStructureRadios).on('change', function () {
+        toggleDetailsRow();
     });
-    
-    $('input[name="ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_pleaseselectthegeneralstructureoftheapplica"]:checked').trigger('change');
-    
+
+    // Initial evaluation (edit form support)
+    toggleDetailsRow();
+
+    function toggleDetailsRow() {
+        var selectedValue = $(generalStructureRadios + ':checked').val();
+
+        if (selectedValue === "356960004") {
+            detailsRow.show();
+        } else {
+            detailsRow.hide();
+        }
+    }
 
  // --- Conditional Mandatory Logic By Sammy & Evans---
     // --- Conditional Mandatory Logic ---
@@ -230,7 +243,8 @@ $(document).ready(function () {
       ,{
         fieldId: 'dfsa_sd_headoffice_fullnameasshownonincorporation',
         labelId: 'dfsa_sd_headoffice_fullnameasshownonincorporation_label',
-        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_fullnameasshownonincorporation',
         errorMessage: 'Head office full name is a required field.'
       },
@@ -238,20 +252,23 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_generallegalstatuscompanypartne',
         labelId: 'dfsa_sd_headoffice_generallegalstatuscompanypartne_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_generallegalstatuscompanypartne',
         errorMessage: 'Company/partnership (general legal status) is a required field.'
       },
-      // {
-      //   fieldId: 'dfsa_sd_headoffice_tradingnames',
-      //   labelId: 'dfsa_sd_headoffice_tradingnames_label',
-      //   triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
-      //   validatorId: 'RequiredFieldValiddfsa_sd_headoffice_tradingnames',
-      //   errorMessage: 'Head office trading names is a required field.'
-      // },
+      {
+        fieldId: 'dfsa_sd_headoffice_tradingnames',
+        labelId: 'dfsa_sd_headoffice_tradingnames_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_tradingnames',
+        errorMessage: 'Head office trading names is a required field.'
+      },
       {
         fieldId: 'dfsa_sd_headoffice_dateofformationestablishmentofh',
         labelId: 'dfsa_sd_headoffice_dateofformationestablishmentofh_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_dateofformationestablishmentofh',
         errorMessage: 'Date of formation/establishment is a required field.'
       },
@@ -259,6 +276,7 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_placeofformationestablishment',
         labelId: 'dfsa_sd_headoffice_placeofformationestablishment_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_placeofformationestablishment',
         errorMessage: 'Place of formation/establishment is a required field.'
       },
@@ -266,6 +284,7 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_buildingnamenumber',
         labelId: 'dfsa_sd_headoffice_buildingnamenumber_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_buildingnamenumber',
         errorMessage: 'Building name/number is a required field.'
       },
@@ -273,6 +292,7 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_streetname',
         labelId: 'dfsa_sd_headoffice_streetname_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_streetname',
         errorMessage: 'Street name is a required field.'
       },
@@ -280,6 +300,7 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_district',
         labelId: 'dfsa_sd_headoffice_district_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_district',
         errorMessage: 'District is a required field.'
       },
@@ -287,6 +308,7 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_city',
         labelId: 'dfsa_sd_headoffice_city_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_city',
         errorMessage: 'City is a required field.'
       },
@@ -294,13 +316,16 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_country',
         labelId: 'dfsa_sd_headoffice_country_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_country',
-        errorMessage: 'Country is a required field.'
+        errorMessage: '<a href="#" class="field-link" data-target="dfsa_sd_headoffice_country">Country is a required field.</a>'
+
       },
       {
         fieldId: 'dfsa_sd_headoffice_mainpointofcontact',
         labelId: 'dfsa_sd_headoffice_mainpointofcontact_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_mainpointofcontact',
         errorMessage: 'Main point of contact is a required field.'
       },
@@ -308,9 +333,42 @@ $(document).ready(function () {
         fieldId: 'dfsa_sd_headoffice_contactemailaddress',
         labelId: 'dfsa_sd_headoffice_contactemailaddress_label',
         triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
         validatorId: 'RequiredFieldValiddfsa_sd_headoffice_contactemailaddress',
         errorMessage: 'Contact email address is a required field.'
       },
+      // {
+      //   fieldId: 'dfsa_sd_headoffice_dateofformationestablishmentofg',
+      //   labelId: 'dfsa_sd_headoffice_dateofformationestablishmentofg_label',
+      //   triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+      //   triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+      //   validatorId: 'RequiredFieldValiddfsa_sd_headoffice_dateofformationestablishmentofg',
+      //   errorMessage: 'Date of formation/establishment of Group is a required field.'
+      // },
+      {
+        fieldId: 'dfsa_sd_headoffice_postcodepobox',
+        labelId: 'dfsa_sd_headoffice_postcodepobox_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_postcodepobox',
+        errorMessage: 'Postcode/PO Box is a required field.'
+      },
+      {
+        fieldId: 'dfsa_sd_headoffice_contacttelephone',
+        labelId: 'dfsa_sd_headoffice_contacttelephone_label',
+        triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+        triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+        validatorId: 'RequiredFieldValiddfsa_sd_headoffice_contacttelephone',
+        errorMessage: 'Contact telephone is a required field.'
+      },
+      // {
+      //   fieldId: 'dfsa_sd_headoffice_websiteaddress',
+      //   labelId: 'dfsa_sd_headoffice_websiteaddress_label',
+      //   triggerSet1: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
+      //   triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_1'],
+      //   validatorId: 'RequiredFieldValiddfsa_sd_headoffice_websiteaddress',
+      //   errorMessage: 'Website address is a required field.'
+      // },
        // Regulatory Information conditional mandatory fields
       {
         fieldId: 'cr5f7_istheapplicantfromajurisdictionwheretherei',
@@ -329,7 +387,8 @@ $(document).ready(function () {
         triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
         triggerSet3: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','cr5f7_istheapplicantfromajurisdictionwheretherei_0'],
         validatorId: 'RequiredFieldValidatorcr5f7_regulatorname',
-        errorMessage: 'Regulator name (Regulatory Information) is a required field..'
+        errorMessage: '<a href="#" class="field-link" data-target="cr5f7_regulatorname">Regulator name (Regulatory Information) is required</a>'
+
       },
       
       {
@@ -366,7 +425,9 @@ $(document).ready(function () {
         triggerSet2: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_0','dfsa_difcentitiesistheapplicantastartupentit_0'],
         triggerSet3: ['cr5f7_willtheapplicantbeapplyingforthefinancials_0','cr5f7_pleaseselectthelegalstatusoftheapplicant_1','cr5f7_istheapplicantfromajurisdictionwheretherei_0'],
         validatorId: 'RequiredFieldValidatorcr5f7_sd_upload_certificateofincorporationformation',
-        errorMessage: 'Please upload a file (Regulator Infomration).'
+        errorMessage: '<a href="#" class="field-link" data-target="dfsa_sd_upload_certificateofincorporationformation">Please upload a file (Regulator Information).</a>'
+        
+
       },
       {
         fieldId: 'cr5f7_nondifccompanieswillyoubeusingadfsaregi',
@@ -545,11 +606,20 @@ $(document).ready(function () {
         }
 
         // Create new validator
+        /*
         const newValidator = document.createElement('span');
         newValidator.style.display = 'none';
         newValidator.id = config.validatorId;
         newValidator.controltovalidate = config.fieldId;
+        newValidator.errormessage = config.errorMessage;*/
+
+        const newValidator = document.createElement('span');
+        newValidator.style.display = 'none';
+        newValidator.id = "RequiredFieldValidator" + config.fieldId;
+        newValidator.controltovalidate = config.fieldId;
         newValidator.errormessage = config.errorMessage;
+        newValidator.initialvalue = "";
+        newValidator.display = "Dynamic";
         newValidator.evaluationfunction = function () {
           // Only validate if trigger is active AND field is visible
           if (isTriggerActive(config)) {
@@ -717,28 +787,6 @@ $(document).ready(function () {
     // --- Call the visibility function on initial load ---
     toggleFormSectionsVisibility();
 
-    $('#dfsa_sd_headoffice_fullnameasshownonincorporation').attr('placeholder', 'Fullname');
-    $('#dfsa_sd_headoffice_tradingnames').attr('placeholder', 'Trading name');
-     $('#dfsa_sd_headoffice_placeofformationestablishment').attr('placeholder', 'Place of formation establishment');
-    $('#dfsa_sd_headoffice_generallegalstatuscompanypartne').attr('placeholder', 'Company/partnership');
-    $('#dfsa_sd_headoffice_buildingnamenumber').attr('placeholder', 'Building name/number');
-    $('#dfsa_sd_headoffice_streetname').attr('placeholder', 'Street name');
-    $('#dfsa_sd_headoffice_district').attr('placeholder', 'District');
-    $('#dfsa_sd_headoffice_city').attr('placeholder', 'City');
-    $('#dfsa_sd_headoffice_postcodepobox').attr('placeholder', 'Postcode\PO Box');
-    $('#dfsa_sd_headoffice_mainpointofcontact').attr('placeholder', 'Main point of contact');
-    $('#dfsa_sd_headoffice_contactemailaddress').attr('placeholder', 'Email address');
-    $('#dfsa_sd_headoffice_contacttelephone').attr('placeholder', 'Telephone');
-    $('#dfsa_sd_headoffice_websiteaddress').attr('placeholder', 'Website address');
-    $('#dfsa_sd_fullnameasshownonincorporationformation').attr('placeholder', 'Enter full name');
-    $('#dfsa_sd_tradingnames').attr('placeholder', 'Enter Trading name(s)');
-    $('#dfsa_sd_pleaseprovideanoverviewofbusinessconduct').attr('placeholder', 'Enter an overview of business conducted by the head office');
-    $('#cr5f7_regulatorname').attr('placeholder', 'Enter Regulator name');
-    $('#cr5f7_contactname').attr('placeholder', 'Enter Contact name');
-    $('#cr5f7_contactemailaddressregulatoryinformation').attr('placeholder', 'Enter Contact Email address');
-    $('#dfsa_sd_pleaseprovidethenameoftheauditor').attr('placeholder', 'Enter name of the Auditor');
-    $('#dfsa_sd_pleaseprovidethenameofthecontactperson').attr('placeholder', 'Enter name of the contact person at the Auditor');
-    $('#dfsa_sd_contactemailaddressforauditor').attr('placeholder', 'Enter Email address for Auditor');
     $('#dfsa_sd_pleaseexplain').attr('placeholder', 'Enter explanation');
     $('#dfsa_sd_pleaseexplain2').attr('placeholder', 'Enter explanation');
     $('#dfsa_sd_pleaseexplain3').attr('placeholder', 'Enter explanation');
@@ -752,33 +800,59 @@ $(document).ready(function () {
     $('#dfsa_sd_pleaseexplain11').attr('placeholder', 'Enter explanation');
     $('#dfsa_sd_pleaseexplain12').attr('placeholder', 'Enter explanation');
 
-    $('#cr5f7_officenumber').attr('placeholder', 'Office number');
-    $('#cr5f7_building').attr('placeholder', 'Building');
-    $('#cr5f7_difcdistrict').attr('placeholder', 'DIFC district');
-    $('#cr5f7_officetelephonenumber').attr('placeholder', 'Office telephone number');
-    $('#cr5f7_pleaseprovidethenameoftheauditor').attr('placeholder', 'Please provide the name of the proposed Audit Principal:');
-    $('#dfsa_sd_pleasenotebelowandbeginbyquotingtheques').attr('placeholder', 'Please note below and begin by quoting the question');
-
-$('#dfsa_sd_proposedorgivenname').attr('placeholder', 'Proposed or given name');
-$('#dfsa_sd_proposedtradingnames').attr('placeholder', 'Proposed trading name(s)');
-$('#dfsa_sd_mainpointofcontact').attr('placeholder', 'Main point of contact');
-$('#dfsa_sd_contactemailaddress').attr('placeholder', 'Contact Email Address');
-$('#dfsa_sd_websiteaddress').attr('placeholder', 'Website Address');
-$('#dfsa_sd_buildingnamenumber').attr('placeholder', 'Building name/number');
-$('#dfsa_sd_streetname').attr('placeholder', 'Street name');
-$('#dfsa_sd_district').attr('placeholder', 'District');
-$('#dfsa_sd_city').attr('placeholder', 'City');
-$('#dfsa_sd_postcodepobox').attr('placeholder', 'Postcode\PO Box');
-
-$('#cr5f7_pleaseprovidethedetails2').attr('placeholder', 'Please provide the details');
-$('#cr5f7_pleaseprovidedetailsofwhomregulatestheappli').attr('placeholder', 'Please provide details of whom regulates the applicant');
-
-
-
-
-    
+   
 });
 
+$(document).on('click', '.field-link', function (e) {
+    e.preventDefault();
+
+    var targetId = $(this).data('target');
+    var $field = $('#' + targetId);
+
+    if ($field.length) {
+        // Scroll to field
+        $('html, body').animate({
+            scrollTop: $field.offset().top - 100
+        }, 500);
+
+        // Focus the field
+        $field.focus();
+
+        // Optional: visually highlight it
+        $field.addClass('error-highlight');
+        setTimeout(() => $field.removeClass('error-highlight'), 2000);
+    }
+});
+
+
+$(document).ready(function() {
+    // Select the input field by its name attribute and set the placeholder
+    $("#dfsa_sd_headoffice_contactemailaddress").attr('placeholder', 'Provide the email address');
+    $('#dfsa_sd_headoffice_fullnameasshownonincorporation').attr('placeholder', 'Provide the Fullname');
+    $('#dfsa_sd_headoffice_tradingnames').attr('placeholder', 'Provide the Trading name');
+     $('#dfsa_sd_headoffice_placeofformationestablishment').attr('placeholder', 'Place of formation establishment');
+    $('#dfsa_sd_headoffice_generallegalstatuscompanypartne').attr('placeholder', 'Provide the legal status');
+    $('#dfsa_sd_headoffice_buildingnamenumber').attr('placeholder', 'Provide the building name/number');
+    $('#dfsa_sd_headoffice_streetname').attr('placeholder', 'Provide the street name');
+    $('#dfsa_sd_headoffice_district').attr('placeholder', 'Provide the district');
+    $('#dfsa_sd_headoffice_city').attr('placeholder', 'Provide the city name');
+    $('#dfsa_sd_headoffice_postcodepobox').attr('placeholder', 'Provide the Postcode\PO Box');
+    $('#dfsa_sd_headoffice_mainpointofcontact').attr('placeholder', 'Provide the Main point of contact');
+    $('#dfsa_sd_headoffice_contactemailaddress').attr('placeholder', 'Provide the email address');
+    $('#dfsa_sd_headoffice_contacttelephone').attr('placeholder', 'Provide the telephone');
+    $('#dfsa_sd_headoffice_websiteaddress').attr('placeholder', 'Provide the website address');
+    $('#dfsa_sd_fullnameasshownonincorporationformation').attr('placeholder', 'Enter full name');
+    $('#dfsa_sd_tradingnames').attr('placeholder', 'Enter Trading name(s)');
+    $('#dfsa_sd_pleaseprovideanoverviewofbusinessconduct').attr('placeholder', 'Enter an overview of business conducted by the head office');
+    $('#cr5f7_contactnumberregulatoryinfo').attr('placeholder', 'Provide the contact number');
+    $('#cr5f7_regulatorname').attr('placeholder', 'Provide the regulator name');
+    $('#cr5f7_contactname').attr('placeholder', 'Provide the contact name');
+    $('#cr5f7_contactemailaddressregulatoryinformation').attr('placeholder', 'Provide the contact Email address');
+    $('#dfsa_sd_pleaseprovidethenameoftheauditor').attr('placeholder', 'Provide the name of the Auditor');
+    $('#cr5f7_pleaseprovidethenameoftheauditor').attr('placeholder', 'Provide the name of the Audit principal');
+    $('#dfsa_sd_pleaseprovidethenameofthecontactperson').attr('placeholder', 'Provide the name of the contact person at the Auditor');
+    $('#dfsa_sd_contactemailaddressforauditor').attr('placeholder', 'Provide the Email address for Auditor');
+});
 
 
 function toggleFormSectionsVisibility() {
@@ -1062,7 +1136,7 @@ function resetDependentFields() {
     
 
     // Reset select dropdowns
-    $("select").each(function () {
+    $("select").not("fieldset[aria-label='Regulatory Information'] select").each(function () {
         this.selectedIndex = 0;
     });
 
@@ -1098,7 +1172,7 @@ $(document).ready(function() {
 
 
 // Regulatory Information Section
-$(document).ready(function() {
+/*$(document).ready(function() {
     // Initially hide the three rows
     $('#dfsa_pleaseselecttheregulator').closest('tr').hide();
     $('#cr5f7_istheapplicantregulatedbytheabovenotedfina').closest('tr').hide();
@@ -1144,7 +1218,61 @@ $(document).ready(function() {
     
     setTimeout(updateFieldRequirements, 100);
     });
+});*/
+
+
+// Regulatory Information Section (fixed for "Previous" navigation)
+$(document).ready(function () {
+  const q1Name =
+    "ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_istheapplicantfromajurisdictionwheretherei";
+
+  const q2Name =
+    "ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_istheapplicantregulatedbytheabovenotedfina";
+
+  const $regulatorRow = $("#dfsa_pleaseselecttheregulator").closest("tr");
+  const $regulatedByRow = $("#cr5f7_istheapplicantregulatedbytheabovenotedfina").closest("tr");
+  const $detailsRow = $("#cr5f7_pleaseprovidedetailsofwhomregulatestheappli").closest("tr");
+  const $manualRegNameRow = $("#cr5f7_regulatorname").closest("tr");
+
+  function applyRegulatoryInfoUI() {
+    const q1Val = $(`input[name='${q1Name}']:checked`).val(); // "1" yes, "0" no
+    const q2Val = $(`input[name='${q2Name}']:checked`).val(); // "1" yes, "0" no
+
+    if (q1Val === "1") {
+      // Q1 = YES (MOU exists)
+      $regulatorRow.show();
+      $regulatedByRow.show();
+      $manualRegNameRow.hide();
+
+      // If Q2 = NO show details
+      if (q2Val === "0") $detailsRow.show();
+      else $detailsRow.hide();
+    } else {
+      // Q1 = NO
+      // only clear regulator when Q1 becomes NO
+      $("#dfsa_pleaseselecttheregulator").val("");
+      $manualRegNameRow.show();
+      $regulatorRow.hide();
+      $regulatedByRow.hide();
+      $detailsRow.hide();
+    }
+
+    // keep your conditional-required logic synced
+    if (typeof updateFieldRequirements === "function") {
+      setTimeout(updateFieldRequirements, 50);
+    }
+  }
+
+  // 1) Run on initial load (this fixes the Previous button issue)
+  applyRegulatoryInfoUI();
+
+  // 2) Run whenever the radios change
+  $(document).on("change", `input[name='${q1Name}'], input[name='${q2Name}']`, applyRegulatoryInfoUI);
+
+  // 3) Power Pages sometimes hydrates controls after ready; this second pass prevents flicker/race conditions
+  setTimeout(applyRegulatoryInfoUI, 300);
 });
+
 
 
 // Regulatory Information metadata
@@ -1210,7 +1338,7 @@ $(document).ready(function() {
     // We select the input/control and find its parent table row (tr) to show/hide the whole line.
     
     // These are the rows that appear when the user has premises
-    var premiseDetailsRows = $("#cr5f7_officenumber, #cr5f7_building, #cr5f7_difcdistrict, #cr5f7_officetelephonenumber, #cr5f7_willthisofficebesharedwithanotherentit9").closest("tr");
+    var premiseDetailsRows = $("#cr5f7_officenumber, #cr5f7_building, #cr5f7_difcdistrict, #new_officetelephonenumber, #cr5f7_willthisofficebesharedwithanotherentit9").closest("tr");
     
     // This is the row for the 'no objection' question
     var nocQuestionRow = $("#dfsa_sd_hasanoobjectiontosharingofficeslette").closest("tr");

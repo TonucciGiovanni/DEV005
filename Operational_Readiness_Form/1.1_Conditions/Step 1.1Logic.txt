@@ -43,6 +43,7 @@ dfsa_opr_pleaseuploadacopyoftheleaseagreement_input_file.addEventListener('chang
   // Process the valid file (e.g., upload to server)
 });
 
-
+    // Select the paragraph or label containing the upload instructions
+    $("p:contains('maximum of 5 files')").text("You can upload a maximum of 5 files, each up to 30MB.");
 
 });

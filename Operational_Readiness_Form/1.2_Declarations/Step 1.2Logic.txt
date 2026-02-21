@@ -46,28 +46,28 @@ function onChangeEventOprQ171() {
  
 };
 
-// Download button
-$(document).ready(function () {
-  $('.actions .col-md-6').append(
-    '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;"><button type="button" class="btn button pdf-btn" style="background-color: #a29061; border-color: #a29061; color: #fff;"><i class="fa fa-download" aria-hidden="true"></i> Download PDF</button></div>'
-  );
+// // Download button
+// $(document).ready(function () {
+//   $('.actions .col-md-6').append(
+//     '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;"><button type="button" class="btn button pdf-btn" style="background-color: #a29061; border-color: #a29061; color: #fff;"><i class="fa fa-download" aria-hidden="true"></i> Download PDF</button></div>'
+//   );
 
-  // You can add cursor: not-allowed; to both rules below if you don't want user to submit
-  $('<style>')
-    .prop('type', 'text/css')
-    .html(
-      `
-    .pdf-btn {
-      background-color: #a29061 !important;
-      border-color: #a29061 !important;
-      color: #fff !important;
-    }
-    .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
-      background-color: #bf2e1a !important;
-      border-color: #bf2e1a !important;
-      color: #fff !important;
-    }
-  `
-    )
-    .appendTo('head');
-});
+//   // You can add cursor: not-allowed; to both rules below if you don't want user to submit
+//   $('<style>')
+//     .prop('type', 'text/css')
+//     .html(
+//       `
+//     .pdf-btn {
+//       background-color: #a29061 !important;
+//       border-color: #a29061 !important;
+//       color: #fff !important;
+//     }
+//     .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
+//       background-color: #bf2e1a !important;
+//       border-color: #bf2e1a !important;
+//       color: #fff !important;
+//     }
+//   `
+//     )
+//     .appendTo('head');
+// });

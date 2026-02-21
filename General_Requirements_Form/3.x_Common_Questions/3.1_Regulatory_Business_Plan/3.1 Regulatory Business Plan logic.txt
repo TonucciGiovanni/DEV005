@@ -241,9 +241,10 @@ function evaluateRegulatoryConditions() {
 
     // --- 1. HIDE aall target fields by default ---
     // This simplifies the logic to only showing fields if conditions are met.
-    // The .closest('tr') selector is robust for hiding the field label and control in a standard portal form.
-    $('#dfsa_rbp_theapplicantfirmconfirmsthatithasareg').closest('tr').hide();
-    $('#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory').closest('tr').hide();
+    $("tr").has("#dfsa_rbp_theapplicantfirmconfirmsthatithasareg").hide();
+    $("tr").has("#dfsa_rbp_inpreparingtheregulatorybusinessplanhav").hide();
+    $("tr").has("#dfsa_rbp_pleaseprovideanexplanationofwhyournotes").hide();
+    $("tr").has("#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory").hide();
     console.log("Target fields hidden by default. Awaiting data from API...");
 
     // --- 2. DEFINE all columns needed for the conditions ---
@@ -317,11 +318,17 @@ function evaluateRegulatoryConditions() {
             var condition1B = [356960001, 356960002, 356960003, 356960005, 356960006, 356960007].includes(sector);
 
             if (condition1A || condition1B) {
-                console.log("Condition MET for 'pleaseprovideuploadacopyoftheregulatory'. Showing field.");
-                $('#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory').closest('tr').show();
+                console.log("Condition MET for upload logic. Showing fields.");
+                $("tr").has("#dfsa_rbp_inpreparingtheregulatorybusinessplanhav").show();
+                $("tr").has("#dfsa_rbp_pleaseprovideanexplanationofwhyournotes").show();
+                $("tr").has("#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory").show();
             } else {
-                console.log("Condition NOT MET for 'pleaseprovideuploadacopyoftheregulatory'. Field remains hidden.");
+                console.log("Condition NOT MET for upload logic.Field remains hidden.");
+                $("tr").has("#dfsa_rbp_inpreparingtheregulatorybusinessplanhav").hide();
+                $("tr").has("#dfsa_rbp_pleaseprovideanexplanationofwhyournotes").hide();
+                $("tr").has("#dfsa_rbp_pleaseprovideuploadacopyoftheregulatory").hide();
             }
+            
 
             // LOGIC FOR: dfsa_rbp_theapplicantfirmconfirmsthatithasareg
             var condition2A = (sector === 356960000 && (
@@ -339,9 +346,11 @@ function evaluateRegulatoryConditions() {
 
             if (condition2A || condition2B) {
                 console.log("Condition MET for 'theapplicantfirmconfirmsthatithasareg'. Showing field.");
-                $('#dfsa_rbp_theapplicantfirmconfirmsthatithasareg').closest('tr').show();
+                $("tr").has("#dfsa_rbp_theapplicantfirmconfirmsthatithasareg").show();
             } else {
                 console.log("Condition NOT MET for 'theapplicantfirmconfirmsthatithasareg'. Field remains hidden.");
+                $("tr").has("#dfsa_rbp_theapplicantfirmconfirmsthatithasareg").hide();
+
             }
                 
         },
@@ -466,6 +475,48 @@ function toggleOtherRow() {
         $("tr").has("#cr5f7_pleaseconfirmthattheapplicantwillobtainprio").hide();
     }
 }
+
+// Additional comments
+//$(document).ready(function() {
+    // Initially hide the second <tr> (comment section) by default
+  //  $("tr").has("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").next("tr").hide();
+
+    // Listen for changes to the radio buttons
+    //$("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+      //  var parentTr = $(this).closest('tr');
+        
+        // Check if 'Yes' radio button is selected
+ //       if (parentTr.find("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            // Show the next <tr> (the one containing the textarea)
+ //           parentTr.next("tr").show();
+ //       } else {
+            // Hide the next <tr> (the one containing the textarea)
+ //           parentTr.next("tr").hide();
+ //       }
+ //   });
+//});
+
+$(document).ready(function() {
+    // Specify the rows to hide/show
+    var $rowsToToggle = $(
+        "tr:has(#dfsa_pleasenotebelowandbeginbyquotingthequestio), " +
+        "tr:has(#dfsa_additional_input_upload_31)"
+    );
+    // Function to show/hide sections based on selection
+    function toggleSections() {
+        if ($("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            $rowsToToggle.show();
+        } else {
+            $rowsToToggle.hide();
+        }
+    }
+    // Check initial state on page load
+    toggleSections();
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        toggleSections();
+    });
+});
 
 
 

@@ -36,194 +36,168 @@ $(document).ready(function () {
 // ============================================================
 // PDF Download Button Setup & Styling
 // ============================================================
-$(document).ready(function () {
-    // Add PDF button to page (renamed to "Email PDF")
-    $('.actions .col-md-6').append(
-        '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;">' +
-        '<button type="button" class="btn button pdf-btn">' +
-        '<i class="fa fa-envelope" aria-hidden="true"></i> Email PDF' +
-        '</button></div>'
-    );
- 
-    // Add button styles
-    $('<style>')
-        .prop('type', 'text/css')
-        .html(`
-            .pdf-btn {
-                background-color: #a29061 !important;
-                border-color: #a29061 !important;
-                color: #fff !important;
-            }
-            .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
-                background-color: #bf2e1a !important;
-                border-color: #bf2e1a !important;
-                color: #fff !important;
-            }
-            .pdf-btn:disabled {
-                opacity: 0.6;
-                cursor: not-allowed !important;
-            }
-            .pdf-success-message {
-                background-color: #d4edda;
-                border: 1px solid #c3e6cb;
-                color: #155724;
-                padding: 12px 20px;
-                margin: 15px 0;
-                border-radius: 4px;
-                font-size: 14px;
-            }
-            .pdf-error-message {
-                background-color: #f8d7da;
-                border: 1px solid #f5c6cb;
-                color: #721c24;
-                padding: 12px 20px;
-                margin: 15px 0;
-                border-radius: 4px;
-                font-size: 14px;
-            }
-        `)
-        .appendTo('head');
-});
- 
-// ============================================================
-// PDF Generation & Email Integration (Plan A)
-// ============================================================
-$(document).ready(function() {
-    console.log('[PDF Email] Integration script loaded');
-    console.log('[PDF Email] Config available:', typeof window.PDF_CONFIG !== 'undefined');
- 
-    // Get record ID from URL
-    function getRecordId() {
-        var urlParams = new URLSearchParams(window.location.search);
-        var id = urlParams.get('id');
-        console.log('[PDF Email] Record ID from URL:', id);
-        return id;
-    }
- 
-    // Show success message
-    function showSuccessMessage(message) {
-        // Remove any existing messages
-        $('.pdf-success-message, .pdf-error-message').remove();
-       
-        // Add success message above the form
-        $('.actions').before(
-            '<div class="pdf-success-message">' +
-            '<i class="fa fa-check-circle" aria-hidden="true"></i> ' +
-            message +
-            '</div>'
-        );
- 
-        // Scroll to message
-        $('html, body').animate({
-            scrollTop: $('.pdf-success-message').offset().top - 100
-        }, 500);
-    }
- 
-    // Show error message
-    function showErrorMessage(message) {
-        // Remove any existing messages
-        $('.pdf-success-message, .pdf-error-message').remove();
-       
-        // Add error message above the form
-        $('.actions').before(
-            '<div class="pdf-error-message">' +
-            '<i class="fa fa-exclamation-triangle" aria-hidden="true"></i> ' +
-            message +
-            '</div>'
-        );
- 
-        // Scroll to message
-        $('html, body').animate({
-            scrollTop: $('.pdf-error-message').offset().top - 100
-        }, 500);
-    }
- 
-    // Generate PDF and email to applicant (Plan A)
-    function generateAndEmailPdf(recordId, $button) {
-        console.log('[PDF Email] Starting PDF generation and email for:', recordId);
- 
-        var originalHtml = $button.html();
- 
-        $button.prop('disabled', true)
-               .html('<i class="fa fa-spinner fa-spin"></i> Generating & Emailing PDF...');
- 
-        // Remove any existing messages
-        $('.pdf-success-message, .pdf-error-message').remove();
- 
-        // Validate config
-        if (!window.PDF_CONFIG || !window.PDF_CONFIG.apiEndpoint) {
-            console.error('[PDF Email] Config missing');
-            showErrorMessage('PDF service not configured. Please contact administrator.');
-            $button.prop('disabled', false).html(originalHtml);
-            return;
-        }
- 
-        // Use Plan A email endpoint
-        var emailEndpoint = window.PDF_CONFIG.apiEndpoint.replace('/generate', '/generate-and-email');
-        console.log('[PDF Email] Calling endpoint:', emailEndpoint);
- 
-        fetch(emailEndpoint, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'Authorization': 'Bearer ' + window.PDF_CONFIG.apiKey
-            },
-            body: JSON.stringify({ recordId: recordId })
-        })
-        .then(function(response) {
-            console.log('[PDF Email] Response status:', response.status);
-           
-            // Parse JSON response
-            return response.json().then(function(data) {
-                if (!response.ok) {
-                    throw new Error(data.error || data.message || 'Failed to generate and email PDF');
-                }
-                return data;
-            });
-        })
-        .then(function(data) {
-            console.log('[PDF Email] Success:', data);
- 
-            // Show success message with recipient details
-            var successMsg =
-                '<strong>PDF Generated and Emailed Successfully!</strong><br>' +
-                'Applicant: <strong>' + (data.applicantName || 'N/A') + '</strong><br>' +
-                'Email sent to: <strong>' + (data.recipientEmail || 'N/A') + '</strong><br>' +
-                'Please check your inbox for the PDF attachment.';
- 
-            showSuccessMessage(successMsg);
-        })
-        .catch(function(error) {
-            console.error('[PDF Email] Error:', error);
-           
-            var errorMsg = 'Failed to generate and email PDF: ' + error.message;
-            showErrorMessage(errorMsg);
-           
-            // Also show browser alert for critical errors
-            alert(errorMsg);
-        })
-        .finally(function() {
-            $button.prop('disabled', false).html(originalHtml);
-        });
-    }
- 
-    // Attach click handler to PDF button
-    $(document).on('click', '.pdf-btn', function(e) {
-        e.preventDefault();
-        e.stopPropagation();
- 
-        console.log('[PDF Email] Button clicked');
- 
-        var recordId = getRecordId();
-        if (!recordId) {
-            console.error('[PDF Email] No record ID found');
-            showErrorMessage('Error: Could not find application record. Please try again.');
-            return;
-        }
- 
-        // Call Plan A email function
-        generateAndEmailPdf(recordId, $(this));
-    });
- 
-    console.log('[PDF Email] Click handlers attached');
-});
+// $(document).ready(function () {
+//     // Add PDF button to page
+//     $('.actions .col-md-6').append(
+//         '<div role="group" class="btn-group entity-action-button" style="margin-left: 20px;">' +
+//         '<button type="button" class="btn button pdf-btn">' +
+//         '<i class="fa fa-envelope" aria-hidden="true"></i> Email PDF' +
+//         '</button></div>'
+//     );
+
+//     // Add button styles
+//     $('<style>')
+//         .prop('type', 'text/css')
+//         .html(`
+//             .pdf-btn {
+//                 background-color: #a29061 !important;
+//                 border-color: #a29061 !important;
+//                 color: #fff !important;
+//             }
+//             .pdf-btn:hover, .pdf-btn:focus, .pdf-btn:active {
+//                 background-color: #bf2e1a !important;
+//                 border-color: #bf2e1a !important;
+//                 color: #fff !important;
+//             }
+//             .pdf-btn:disabled {
+//                 opacity: 0.6;
+//                 cursor: not-allowed !important;
+//             }
+//             .pdf-success-message {
+//                 background-color: #d4edda;
+//                 border: 1px solid #c3e6cb;
+//                 color: #155724;
+//                 padding: 12px 20px;
+//                 margin: 15px 0;
+//                 border-radius: 4px;
+//                 font-size: 14px;
+//             }
+//             .pdf-error-message {
+//                 background-color: #f8d7da;
+//                 border: 1px solid #f5c6cb;
+//                 color: #721c24;
+//                 padding: 12px 20px;
+//                 margin: 15px 0;
+//                 border-radius: 4px;
+//                 font-size: 14px;
+//             }
+//         `)
+//         .appendTo('head');
+// });
+
+// // ============================================================
+// // PDF Generation & Email Integration (OAuth Token)
+// // ============================================================
+// $(document).ready(function() {
+//     console.log('[PDF Email] Integration script loaded (OAuth mode)');
+
+//     // Get record ID from URL
+//     function getRecordId() {
+//         var urlParams = new URLSearchParams(window.location.search);
+//         var id = urlParams.get('id');
+//         console.log('[PDF Email] Record ID from URL:', id);
+//         return id;
+//     }
+
+//     // Show success message
+//     function showSuccessMessage(message) {
+//         $('.pdf-success-message, .pdf-error-message').remove();
+//         $('.actions').before(
+//             '<div class="pdf-success-message">' +
+//             '<i class="fa fa-check-circle" aria-hidden="true"></i> ' +
+//             message +
+//             '</div>'
+//         );
+//         $('html, body').animate({
+//             scrollTop: $('.pdf-success-message').offset().top - 100
+//         }, 500);
+//     }
+
+//     // Show error message
+//     function showErrorMessage(message) {
+//         $('.pdf-success-message, .pdf-error-message').remove();
+//         $('.actions').before(
+//             '<div class="pdf-error-message">' +
+//             '<i class="fa fa-exclamation-triangle" aria-hidden="true"></i> ' +
+//             message +
+//             '</div>'
+//         );
+//         $('html, body').animate({
+//             scrollTop: $('.pdf-error-message').offset().top - 100
+//         }, 500);
+//     }
+
+//     // Get OAuth token from Power Pages
+//     // Get OAuth token from Power Pages
+// async function getOAuthToken() {
+//     console.log('[PDF Email] Fetching OAuth token...');
+    
+//     const response = await fetch('/_services/auth/token', {
+//         method: 'POST',
+//         credentials: 'include'
+//     });
+    
+//     if (!response.ok) {
+//         throw new Error('Failed to obtain authentication token. Please ensure you are logged in.');
+//     }
+    
+//     const text = await response.text();
+    
+//     // Handle both raw token and JSON response
+//     try {
+//         const data = JSON.parse(text);
+//         console.log('[PDF Email] OAuth token obtained (JSON format)');
+//         return data.token || text;
+//     } catch (e) {
+//         // Response is raw token string
+//         console.log('[PDF Email] OAuth token obtained (raw format)');
+//         return text;
+//     }
+// }
+
+// // Call Cloud Flow from Power Pages
+// function generateAndEmailPdf(recordId, $button) {
+//     var originalHtml = $button.html();
+//     var flowTriggerUrl = '/_api/cloudflow/v1.0/trigger/5ceaa1cd-edef-f011-8406-70a8a5226036';
+    
+//     $button.prop('disabled', true)
+//            .html('<i class="fa fa-spinner fa-spin"></i> Generating...');
+    
+//     shell.ajaxSafePost({
+//     type: 'POST',
+//     url: flowTriggerUrl,
+//     data: {
+//         text: recordId
+//     },
+//     success: function(response) {
+//         console.log('[PDF Email] Success:', response);
+//         showSuccessMessage('PDF Generated and Emailed!');
+//         $button.prop('disabled', false).html(originalHtml);
+//     },
+//     error: function(xhr, status, error) {
+//         console.error('[PDF Email] Error:', error);
+//         showErrorMessage('Failed: ' + error);
+//         $button.prop('disabled', false).html(originalHtml);
+//     }
+// });
+// }
+
+//     // Attach click handler to PDF button
+//     $(document).on('click', '.pdf-btn', function(e) {
+//         e.preventDefault();
+//         e.stopPropagation();
+
+//         console.log('[PDF Email] Button clicked');
+
+//         var recordId = getRecordId();
+//         if (!recordId) {
+//             console.error('[PDF Email] No record ID found');
+//             showErrorMessage('Error: Could not find application record. Please try again.');
+//             return;
+//         }
+
+//         generateAndEmailPdf(recordId, $(this));
+//     });
+
+//     console.log('[PDF Email] Click handlers attached (OAuth mode)');
+// });

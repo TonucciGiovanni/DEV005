@@ -82,15 +82,19 @@ function onChangeEventQ101() {
     var varChangeQ101 = $('#dfsa_roaf_towhomwilltheapplicantprovide').find("input[type='radio']:checked").val();
 	if (varChangeQ101 == 356960000 || varChangeQ101 == 356960002) {  
        $("table[data-name='ROAF_Mkting_significant_clients']").parent().show();
+       $("table[data-name='ROAF_Mkting_significant_clients1']").parent().show();
     }
     else {
        $("table[data-name='ROAF_Mkting_significant_clients']").parent().hide();
+       $("table[data-name='ROAF_Mkting_significant_clients1']").parent().hide();
     }
 	if (varChangeQ101 == 356960001 || varChangeQ101 == 356960002) {   
        $("table[data-name='ROAF_Mkting_significant_locations']").parent().show();
+       $("table[data-name='ROAF_Mkting_significant_locations1']").parent().show();
     }
     else {
        $("table[data-name='ROAF_Mkting_significant_locations']").parent().hide();
+       $("table[data-name='ROAF_Mkting_significant_location1']").parent().hide();
     }
 	if (varChangeQ101 == 356960002) {   
        $("table[data-name='ROAF_Marketing_activities_03']").parent().show(); /// and .hide();
@@ -130,22 +134,22 @@ function onChangeEventQ110() {
        $("table[data-name='Please_complete_and_upload_COB_Rule']").parent().hide();$("table[data-name='Please_self_certify_the_following_points']").parent().hide();
     }
 };
-
 $(document).ready(function() {
-    // Masque le champ B par défaut
-    $("#dfsa_roaf_willtheapplicantmarketinvestment").parent().parent().hide();
+    // Masque la section par défaut
+    $("#dfsa_roaf_willtheapplicantmarketinvestment").closest('fieldset').hide();
 
     // Écouteur d'événement sur le changement de la case à cocher A1
     $("#dfsa_roaf_wealthmanagement , #dfsa_roaf_advisoryandarranging").change(function() {
         if ($("#dfsa_roaf_wealthmanagement").is(":checked") || $("#dfsa_roaf_advisoryandarranging").is(":checked")) {
-            // Affiche le champ B si A1 est coché
-            $("#dfsa_roaf_willtheapplicantmarketinvestment").parent().parent().show();
+            // Affiche la section entière si A1 est coché
+            $("#dfsa_roaf_willtheapplicantmarketinvestment").closest('fieldset').show();
         } else {
-            // Masque le champ B si A1 est décoché
-            $("#dfsa_roaf_willtheapplicantmarketinvestment").parent().parent().hide();
+            // Masque la section entière si A1 est décoché
+            $("#dfsa_roaf_willtheapplicantmarketinvestment").closest('fieldset').hide();
         }
     });
 });
+
 
 
 $(document).ready(function() {

@@ -28,7 +28,7 @@ $(document).ready(function () {
 
   //
   // 2) Main Reason logic
-  //
+  /*
   function onChangeMainReason() {
     const isOption1Or2 =
       $("#cr5f7_whatisthemainreasonforthisapplication_0").is(":checked") ||
@@ -61,6 +61,27 @@ $(document).ready(function () {
         .trigger("change");
     }
   }
+*/
+
+function onChangeMainReason() {
+    const isOption1Or2 =
+      $("#cr5f7_whatisthemainreasonforthisapplication_0").is(":checked") ||
+      $("#cr5f7_whatisthemainreasonforthisapplication_1").is(":checked");
+    const isOption3 = $("#cr5f7_whatisthemainreasonforthisapplication_2").is(":checked");
+
+    if (isOption1Or2) {
+      $mainReasonNextRow.show();
+      $desiredOutcomeNextRow.hide();
+      $waiverQuestionNextRow.hide();
+      $standardWaiverSelector.hide();
+      // REMOVED: The code forcing the waiver to "No"
+    } else if (isOption3) {
+      $mainReasonNextRow.hide();
+      $desiredOutcomeNextRow.show();
+      $waiverQuestionNextRow.show();
+      // REMOVED: The code forcing the waiver to "No"
+    }
+}
 
   //
   // 3) “Are you applying for one of the below waivers?” logic

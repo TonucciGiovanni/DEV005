@@ -25,6 +25,7 @@ $(document).ready(function() {
   //  $("table[data-name='title_introduction']").before(
   //   "<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage active'><span>Specific Information</span><br><span class='stepnumber'>(6/11 steps completed)</span></li><li class='stage'><span>Other Information</span></li></ol></div>"
   // );
+  
 
   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage active'><span>Specific Information</span><br></li><li class='stage'><span>Common Information</span></li></ol></div>");
 
@@ -892,3 +893,46 @@ function toggleExplanationFields() {
         $('#dfsa_st_pleaseprovideanexplanation_q29').closest('tr').show();  // Show for new question
     }
 }
+
+// Additional comments
+//$(document).ready(function() {
+    // Initially hide the second <tr> (comment section) by default
+//    $("tr").has("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").next("tr").hide();
+ 
+    // Listen for changes to the radio buttons
+//    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+//        var parentTr = $(this).closest('tr');
+       
+        // Check if 'Yes' radio button is selected
+//        if (parentTr.find("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            // Show the next <tr> (the one containing the textarea)
+//            parentTr.next("tr").show();
+//        } else {
+            // Hide the next <tr> (the one containing the textarea)
+//            parentTr.next("tr").hide();
+ //       }
+//    });
+//});
+
+$(document).ready(function() {
+    // Specify the rows to hide/show
+    var $rowsToToggle = $(
+        "tr:has(#dfsa_st_pleasenotebelowandbeginbyquotingtheques), " +
+        "tr:has(#dfsa_additional_input_upload_27)"
+    );
+    // Function to show/hide sections based on selection
+    function toggleSections() {
+        if ($("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            $rowsToToggle.show();
+        } else {
+            $rowsToToggle.hide();
+        }
+    }
+    // Check initial state on page load
+    toggleSections();
+
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        toggleSections();
+    });
+});

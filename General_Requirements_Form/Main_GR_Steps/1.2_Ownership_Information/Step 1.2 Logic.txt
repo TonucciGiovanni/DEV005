@@ -55,8 +55,26 @@ $(document).ready(function() {
     );
 
      //Calculate button
-    $("div[id='gr_shareholder']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total shareholders percentage</button></div>");
-    $("div[id='Beneficial_Owners_Subgrid']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total beneficial owner\'s percentage</button></div>");
+    /*$("div[id='gr_shareholder']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total shareholders percentage</button></div>");
+    $("div[id='Beneficial_Owners_Subgrid']").after("<div class='description' id='calculatetotalpercentage'><button onclick='refreshPage()'>Calculate total beneficial owner\'s percentage</button></div>");*/
+    // Calculate buttons (no reload)
+$("div[id='gr_shareholder']").after(
+  "<div class='description' id='calc_total_shareholders_wrap'>" +
+    "<button id='calc_total_shareholders_btn' class='btn btn-primary'>" +
+      "Calculate total shareholders percentage" +
+    "</button>" +
+  "</div>"
+);
+
+$("div[id='Beneficial_Owners_Subgrid']").after(
+  "<div class='description' id='calc_total_beneficial_wrap'>" +
+    "<button id='calc_total_beneficial_btn' class='btn btn-primary'>" +
+      "Calculate total beneficial owner's percentage" +
+    "</button>" +
+  "</div>"
+);
+
+
 
 
 });
@@ -115,14 +133,14 @@ var totalRenderInterval = setInterval(function(){
 // );
 
 var totalRenderIntervalBO = setInterval(function() {
-    if ($("[data-attribute='cr5f7_percentageofholding']").length > 0) {
+    if ($("[data-attribute='dfsa_percentageofholding']").length > 0) {
         var totalAmountBO = 0;
-        $("[data-attribute='cr5f7_percentageofholding']").each(function() {
+        $("[data-attribute='dfsa_percentageofholding']").each(function() {
             totalAmountBO += Number($(this).attr("data-value"));
         });
 
         // Round down to the nearest whole number
-        var roundedTotalAmountBO = Math.floor(totalAmountBO);
+        var roundedTotalAmountBO = totalAmountBO;
 
         $("#dfsa_oi_totalbeneficialownerspercentage").val(roundedTotalAmountBO);
         clearInterval(totalRenderIntervalBO);
@@ -281,24 +299,30 @@ $(document).ready(function() {
     
 });
 
-// Function to make the field mandatory/optional based on visibility
-function updateFinancialStatementsRequirement() {
-    var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
+// Function to make the field mandatory/optional based on Start Up value from previous page
+// Parameter: isStartUp - boolean value from API indicating if entity is a Start Up
+function updateFinancialStatementsRequirement(isStartUp) {
     var field = $('#dfsa_oi_financialstatements');
     var fieldRow = field.closest('tr');
     var label = $('#dfsa_oi_financialstatements_label');
     var validatorId = 'RequiredFieldValidatordfsa_oi_financialstatements';
-    var errorMessage = "Financial statements is a required field.";
-    
+    var errorMessage = "The applicant must provide a detailed breakdown of origin of the initial capital including percentages received from each source/contributor. is a required field";
+
     if (field.length === 0) {
         console.warn('Field dfsa_oi_financialstatements not found');
         return;
     }
-    
-    // Check if the fieldset is visible
-    var isFieldsetVisible = fieldset.is(':visible');
-    
-    if (isFieldsetVisible && fieldRow.is(':visible')) {
+
+    // If no parameter passed, try to determine from fieldset visibility (backward compatibility)
+    if (typeof isStartUp === 'undefined') {
+        var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
+        isStartUp = fieldset.is(':visible');
+    }
+
+    console.log('updateFinancialStatementsRequirement called with isStartUp =', isStartUp);
+
+    // Field is mandatory ONLY when Start Up = Yes (true)
+    if (isStartUp === true && fieldRow.is(':visible')) {
         // Make field mandatory
         field.attr('aria-required', 'true');
         field.attr('required', 'required');
@@ -367,8 +391,9 @@ function updateFinancialStatementsRequirement() {
         } else {
             validator.show();
         }
-        
-        console.log('Field made mandatory - Fieldset visible:', isFieldsetVisible, 'FieldRow visible:', fieldRow.is(':visible'));
+
+
+        console.log('Field made mandatory - Start Up = Yes:', isStartUp, 'FieldRow visible:', fieldRow.is(':visible'));
     } else {
         // Make field optional
         field.attr('aria-required', 'false');
@@ -404,53 +429,82 @@ function updateFinancialStatementsRequirement() {
     }
 }
 
-// Function to validate the field (only when visible)
+// Function to validate the field (only when required)
 function validateFinancialStatements() {
-    var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
-    
-    if (!fieldset.is(':visible')) {
-        return true;
-    }
-    
+    console.log('=== validateFinancialStatements called ===');
+
     var field = $('#dfsa_oi_financialstatements');
+
     if (field.length === 0) {
-        return true;
+        console.log('Field not found, validation passes');
+        return true; // Field not found, skip validation
     }
-    
+
+    // FIXED: Check if field is required (aria-required="true") instead of fieldset visibility
+    var isFieldRequired = field.attr('aria-required') === 'true';
+    console.log('Field aria-required:', isFieldRequired);
+
+    if (!isFieldRequired) {
+        console.log('Field is not required, validation passes');
+        return true; // Field is not required, validation passes
+    }
+
     var fieldRow = field.closest('tr');
     if (!fieldRow.is(':visible')) {
-        return true;
+        console.log('Field row is hidden, validation passes');
+        return true; // Field is hidden, validation passes
     }
+
+    console.log('Field is required and visible, checking for file...');
     
-    // Check for file input
+    // Check for file input by ID (common pattern: fieldId + '_input_file')
     var fileInput = $('#dfsa_oi_financialstatements_input_file');
     if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
+        console.log('File validation passed: file input has value');
         return true;
     }
-    
+
+    // Check for any file input within the field row
     var fileInputByType = fieldRow.find('input[type="file"]');
     if (fileInputByType.length && fileInputByType.val() && fileInputByType.val() !== '') {
+        console.log('File validation passed: file input (by type) has value');
         return true;
     }
-    
+
+    // Check if it's a text input with value
     if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
         var value = field.val();
         if (value !== null && value !== undefined && value.trim() !== '') {
+            console.log('File validation passed: text field has value');
             return true;
         }
     }
-    
+
+    // Check if it's a hidden input with value (for file upload controls)
     if (field.is('input[type="hidden"]')) {
         if (field.val() && field.val() !== '') {
+            console.log('File validation passed: hidden field has value');
             return true;
         }
     }
-    
-    var fileIndicator = fieldRow.find('.file-name, .uploaded-file, [class*="file"]');
-    if (fileIndicator.length > 0 && fileIndicator.text().trim() !== '') {
-        return true;
+
+    // Check for file indicator text (uploaded file name display)
+    // FIXED: More specific selectors to avoid matching the "Choose File" button itself
+    var fileIndicator = fieldRow.find('.file-name, .uploaded-file, .file-link, a[class*="file"]');
+    if (fileIndicator.length > 0) {
+        var indicatorText = fileIndicator.text().trim();
+        console.log('File indicator found with text:', indicatorText);
+
+        // Exclude generic button text like "Choose File"
+        if (indicatorText !== '' &&
+            indicatorText.toLowerCase() !== 'choose file' &&
+            indicatorText.toLowerCase() !== 'no file selected') {
+            console.log('File validation passed: file indicator found with actual filename');
+            return true;
+        }
     }
-    
+
+    console.log('File validation FAILED: no file selected');
     return false;
 }
 
@@ -531,14 +585,18 @@ function updateStartUpEntities(data) {
     }
 
     if (shouldShowFieldset) {
-        
+
         $fieldset.show();
     } else {
-        
+
         $fieldset.hide();
     }
-        setTimeout(updateFinancialStatementsRequirement, 200);
-    }
+
+    // Update financial statements requirement based on Start Up value ONLY
+    setTimeout(function() {
+        updateFinancialStatementsRequirement(startUpValue);
+    }, 200);
+}
 
 // Function to show/hide Audited Accunts
 function updateAuditedAccounts(data) {
@@ -575,50 +633,6 @@ function updateAuditedAccounts(data) {
     }
 }
 
-// Function to validate the field (only when visible)
-function validateFinancialStatements() {
-    var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
-    
-    // If fieldset is not visible, validation passes
-    if (!fieldset.is(':visible')) {
-        return true;
-    }
-    
-    var field = $('#dfsa_oi_financialstatements');
-    if (field.length === 0) {
-        return true;
-    }
-    
-    // Check if field row is visible
-    var fieldRow = field.closest('tr');
-    if (!fieldRow.is(':visible')) {
-        return true;
-    }
-    
-    // Check if it's a file input (common pattern for file uploads)
-    var fileInput = $('#dfsa_oi_financialstatements_input_file');
-    if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
-        return true;
-    }
-    
-    // Check if it's a text input
-    if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
-        var value = field.val();
-        if (value !== null && value !== undefined && value.trim() !== '') {
-            return true;
-        }
-    }
-    
-    // Check if it's a hidden input (for file uploads)
-    if (field.is('input[type="hidden"]')) {
-        if (field.val() && field.val() !== '') {
-            return true;
-        }
-    }
-    
-    return false;
-}
-
 // Function to safely execute AJAX requests (Reused from your function)
 function safeAjax(ajaxOptions) {
     var deferredAjax = $.Deferred();
@@ -649,7 +663,7 @@ function getQueryParam(param) {
     return urlParams.get(param);
 }
 
-$(document).ready(function() {
+/*$(document).ready(function() {
     // Set up validator in Page_Validators if it exists
     setTimeout(function() {
         if (typeof Page_Validators !== 'undefined') {
@@ -666,28 +680,412 @@ $(document).ready(function() {
             newValidator.style.display = 'none';
             newValidator.id = 'RequiredFieldValidatordfsa_oi_financialstatements';
             newValidator.controltovalidate = 'dfsa_oi_financialstatements';
-            newValidator.errormessage = 'Financial statements is a required field.';
+            // Use HTML error message with clickable link (same pattern as other Power Apps validators)
+            newValidator.errormessage = "<a href='#dfsa_oi_financialstatements_label' onclick='javascript:scrollToAndFocus(\"dfsa_oi_financialstatements_label\",\"dfsa_oi_financialstatements\");return false;' referenceControlId=dfsa_oi_financialstatements>'The applicant must provide a detailed breakdown of origin of the initial capital including percentages received from each source/contributor.' is a required field. </a>";
             newValidator.evaluationfunction = function() {
                 return validateFinancialStatements();
             };
-            
+
             Page_Validators.push(newValidator);
         }
-        
-        // Update requirement after API call completes
-        setTimeout(updateFinancialStatementsRequirement, 1500);
+
+        // Note: updateFinancialStatementsRequirement is called from updateStartUpEntities()
+        // with the correct startUpValue parameter, so no need to call it here
+        // setTimeout(updateFinancialStatementsRequirement, 1500);
     }, 500);
+
+    // Note: Form validation is now handled by Power Apps' native Page_Validators system
+    // The validator added above will automatically be called on form submit
+    // and the ValidationSummary will display clickable error links
+});*/
+
+//===============//
+/* Ian's Fixes */
+//===============//
+
+function calculateShareholdersTotal() {
+  var total = 0;
+
+  // Restrict to the shareholder grid so we don’t accidentally sum other grids
+  $("#gr_shareholder")
+    .find("[data-attribute='dfsa_percentageofholding']")
+    .each(function () {
+      total += Number($(this).attr("data-value")) || 0;
+    });
+
+  $("#dfsa_oi_totalshareholderspercentage").val(total);
+
+  // Refresh validators UI (optional but helpful)
+  if (typeof Page_ClientValidate === "function") {
+    Page_ClientValidate();
+  }
+}
+
+function calculateBeneficialOwnersTotal() {
+  var total = 0;
+
+  $("#Beneficial_Owners_Subgrid")
+    .find("[data-attribute='dfsa_percentageofholding']")
+    .each(function () {
+      total += Number($(this).attr("data-value")) || 0;
+    });
+
+  $("#dfsa_oi_totalbeneficialownerspercentage").val(total);
+
+  if (typeof Page_ClientValidate === "function") {
+    Page_ClientValidate();
+  }
+}
+
+$(document).ready(function () {
+  // Shareholders
+  $(document).on("click", "#calc_total_shareholders_btn", function () {
+    calculateShareholdersTotal();
+  });
+
+  // Beneficial owners
+  $(document).on("click", "#calc_total_beneficial_btn", function () {
+    calculateBeneficialOwnersTotal();
+  });
+});
+
+
+function validateBeneficialOwnersTotalIs100() {
+  var $field = $("#dfsa_oi_totalbeneficialownerspercentage");
+  if ($field.length === 0) return true; // not on this step
+
+  var $row = $field.closest("tr");
+  if ($row.length && !$row.is(":visible")) return true;
+
+  var raw = ($field.val() || "").toString().trim();
+  if (raw === "") return false;
+
+  var num = Number(raw.replace(/,/g, ""));
+  if (Number.isNaN(num)) return false;
+
+  return Math.abs(num - 100) < 0.0001;
+}
+
+
+function validateShareholdersTotalIs100() {
+  var $field = $("#dfsa_oi_totalshareholderspercentage");
+  if ($field.length === 0) return true; // not on this step
+
+  var $row = $field.closest("tr");
+  if ($row.length && !$row.is(":visible")) return true;
+
+  var raw = ($field.val() || "").toString().trim();
+  if (raw === "") return false;
+
+  var num = Number(raw.replace(/,/g, ""));
+  if (Number.isNaN(num)) return false;
+
+  return Math.abs(num - 100) < 0.0001;
+}
+
+$(document).ready(function() {
+  setTimeout(function() {
+    if (typeof Page_Validators !== 'undefined') {
+
+      // =========================
+      // 1) Financial statements validator (your existing one)
+      // =========================
+      for (let i = Page_Validators.length - 1; i >= 0; i--) {
+        if (Page_Validators[i].id === 'RequiredFieldValidatordfsa_oi_financialstatements') {
+          Page_Validators.splice(i, 1);
+        }
+      }
+
+      var newValidator = document.createElement('span');
+      newValidator.style.display = 'none';
+      newValidator.id = 'RequiredFieldValidatordfsa_oi_financialstatements';
+      newValidator.controltovalidate = 'dfsa_oi_financialstatements';
+      newValidator.errormessage =
+        "<a href='#dfsa_oi_financialstatements_label' onclick='javascript:scrollToAndFocus(\"dfsa_oi_financialstatements_label\",\"dfsa_oi_financialstatements\");return false;' referenceControlId=dfsa_oi_financialstatements>" +
+        "'The applicant must provide a detailed breakdown of origin of the initial capital including percentages received from each source/contributor.' is a required field." +
+        "</a>";
+      newValidator.evaluationfunction = function() {
+        return validateFinancialStatements();
+      };
+      Page_Validators.push(newValidator);
+
+      // =========================
+      // 2) Shareholders total must equal 100 (add this)
+      // =========================
+      for (let i = Page_Validators.length - 1; i >= 0; i--) {
+        if (Page_Validators[i].id === 'ShareholdersTotal100Validator') {
+          Page_Validators.splice(i, 1);
+        }
+      }
+
+      var shValidator = document.createElement("span");
+      shValidator.style.display = "none";
+      shValidator.id = "ShareholdersTotal100Validator";
+      shValidator.controltovalidate = "dfsa_oi_totalshareholderspercentage";
+      shValidator.errormessage =
+        "<a href='#dfsa_oi_totalshareholderspercentage_label' " +
+        "onclick='javascript:scrollToAndFocus(\"dfsa_oi_totalshareholderspercentage_label\",\"dfsa_oi_totalshareholderspercentage\");return false;'>" +
+        "Total Shareholders Percentage must equal 100." +
+        "</a>";
+      shValidator.evaluationfunction = function () {
+        return validateShareholdersTotalIs100();
+      };
+      Page_Validators.push(shValidator);
+
+      // =========================
+      // 3) Beneficial owners total must equal 100
+      // =========================
+      for (let i = Page_Validators.length - 1; i >= 0; i--) {
+        if (Page_Validators[i].id === 'BeneficialOwnersTotal100Validator') {
+           Page_Validators.splice(i, 1);
+        }
+      }
+
+var boValidator = document.createElement("span");
+boValidator.style.display = "none";
+boValidator.id = "BeneficialOwnersTotal100Validator";
+boValidator.controltovalidate = "dfsa_oi_totalbeneficialownerspercentage";
+boValidator.errormessage =
+  "<a href='#dfsa_oi_totalbeneficialownerspercentage_label' " +
+  "onclick='javascript:scrollToAndFocus(\"dfsa_oi_totalbeneficialownerspercentage_label\",\"dfsa_oi_totalbeneficialownerspercentage\");return false;'>" +
+  "Total Beneficial owners Percentage must equal 100." +
+  "</a>";
+boValidator.evaluationfunction = function () {
+  return validateBeneficialOwnersTotalIs100();
+};
+Page_Validators.push(boValidator);
+
+    }
+  }, 500);
+});
+
+//===========End of Ian's Fixes========//
+
+
+// Additional comments for cr5f7_wouldyouliketomakeanyadditionalcommentsrel P.N 06.1.25
+$(document).ready(function() {
+    // Specify the rows to hide/show
+    var $rowsToToggle = $(
+        "tr:has(#dfsa_sd_pleasenotebelowandbeginbyquotingtheques), " +
+        "tr:has(#dfsa_additional_input_upload_12)"
+    );
     
-    // Form validation on submit
-    $('form').on('submit', function(e) {
-        var fieldset = $("fieldset[aria-label='Start up Entities - Initial Capital ']");
-        
-        if (fieldset.is(':visible')) {
-            if (!validateFinancialStatements()) {
-                alert('Financial statements is a required field.');
-                e.preventDefault();
+    // Function to show/hide sections based on selection
+    function toggleSections() {
+        if ($("#cr5f7_wouldyouliketomakeanyadditionalcommentsrel_1").prop("checked")) {
+            $rowsToToggle.show();
+        } else {
+            $rowsToToggle.hide();
+        }
+    }
+    
+    // Check initial state on page load
+    toggleSections();
+    
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$cr5f7_wouldyouliketomakeanyadditionalcommentsrel']").change(function() {
+        toggleSections();
+    });
+});
+
+// ============================================================================
+// PDF FILE TYPE VALIDATION FOR OWNERSHIP STRUCTURE UPLOAD
+
+// Field ID: dfsa_oi_copyofownershipstructure
+// ============================================================================
+
+/**
+ * Validates that the uploaded ownership structure file is a PDF format
+ * @returns {boolean} True if valid PDF file is uploaded, false otherwise
+ */
+function validateOwnershipStructurePDF() {
+    console.log('=== validateOwnershipStructurePDF called ===');
+
+    // Get the file input element using the common PowerApps pattern: fieldId + '_input_file'
+    var fileInput = $('#dfsa_oi_copyofownershipstructure_input_file');
+
+    // If file input doesn't exist, try finding it by type within the field row
+    if (fileInput.length === 0) {
+        var fieldRow = $('#dfsa_oi_copyofownershipstructure').closest('tr');
+        fileInput = fieldRow.find('input[type="file"]');
+    }
+
+    // If still no file input found, validation passes (field might not be rendered yet)
+    if (fileInput.length === 0) {
+        console.log('File input not found - skipping validation');
+        return true;
+    }
+
+    // Check if the field row is visible - only validate visible fields
+    var fieldRow = fileInput.closest('tr');
+    if (!fieldRow.is(':visible')) {
+        console.log('Field is hidden - validation passes');
+        return true;
+    }
+
+    // Get the selected file(s) from the file input
+    var files = fileInput[0].files;
+
+    // If no file is selected, check if there's already an uploaded file
+    if (!files || files.length === 0) {
+        console.log('No new file selected, checking for existing uploaded file');
+
+        // Check for existing file indicator (uploaded file name display)
+        var fileIndicator = fieldRow.find('.file-name, .uploaded-file, .file-link, a[href*="download"]');
+
+        if (fileIndicator.length > 0) {
+            var existingFileName = fileIndicator.text().trim();
+            console.log('Existing file found:', existingFileName);
+
+            // Validate the existing file name has .pdf extension
+            if (existingFileName && existingFileName.toLowerCase().endsWith('.pdf')) {
+                console.log('Existing file is a valid PDF');
+                return true;
+            } else if (existingFileName && !existingFileName.toLowerCase().endsWith('.pdf')) {
+                console.log('Existing file is NOT a PDF:', existingFileName);
+                showPDFValidationError();
                 return false;
             }
         }
-    });
+
+        // No file selected and no existing file found - validation passes
+        // (Required field validation is handled separately)
+        console.log('No file to validate - validation passes');
+        return true;
+    }
+
+    // Get the first selected file
+    var file = files[0];
+    console.log('File selected:', file.name, 'Type:', file.type, 'Size:', file.size);
+
+    // Extract the file extension from the file name
+    var fileName = file.name.toLowerCase();
+    var fileExtension = fileName.substring(fileName.lastIndexOf('.'));
+
+    console.log('File extension:', fileExtension);
+
+    // Validation Check 1: Verify file extension is .pdf
+    if (fileExtension !== '.pdf') {
+        console.log('Validation FAILED: File extension is not .pdf');
+        showPDFValidationError(fileName);
+        return false;
+    }
+
+    // Validation Check 2: Verify MIME type (if available)
+    // Note: MIME type can be spoofed, but provides an additional check
+    if (file.type && file.type !== '' && file.type !== 'application/pdf') {
+        console.log('Validation FAILED: MIME type is not application/pdf, got:', file.type);
+        showPDFValidationError(fileName);
+        return false;
+    }
+
+    // All validation checks passed
+    console.log('Validation PASSED: File is a valid PDF');
+    hidePDFValidationError();
+    return true;
+}
+
+/**
+ * Displays a user-friendly error message when non-PDF file is uploaded
+ * @param {string} fileName - The name of the invalid file (optional)
+ */
+function showPDFValidationError(fileName) {
+    var fieldRow = $('#dfsa_oi_copyofownershipstructure_input_file').closest('tr');
+    var errorId = 'pdf_validation_error_dfsa_oi_copyofownershipstructure';
+
+    // Remove existing error message if present
+    $('#' + errorId).remove();
+
+    // Create error message text
+    var errorText = fileName
+        ? 'Invalid file type: "' + fileName + '". Please upload a PDF file only.'
+        : 'Invalid file type. Please upload a PDF file only.';
+
+    // Create and insert error message element
+    var errorElement = $('<span>')
+        .attr('id', errorId)
+        .addClass('field-validation-error')
+        .css({
+            'color': 'red',
+            'display': 'block',
+            'margin-top': '5px',
+            'font-weight': 'bold'
+        })
+        .text(errorText);
+
+    // Insert error message after the file input
+    fieldRow.find('td').last().append(errorElement);
+
+    console.log('PDF validation error displayed');
+}
+
+/**
+ * Hides the PDF validation error message when a valid file is selected
+ */
+function hidePDFValidationError() {
+    var errorId = 'pdf_validation_error_dfsa_oi_copyofownershipstructure';
+    $('#' + errorId).remove();
+    console.log('PDF validation error hidden');
+}
+
+// ============================================================================
+// SETUP: Attach PDF validation to the file input change event
+// ============================================================================
+$(document).ready(function() {
+    console.log('Setting up PDF validation for ownership structure upload');
+
+    // Wait for DOM to be fully loaded, then attach event listener
+    setTimeout(function() {
+        // Find the file input element
+        var fileInput = $('#dfsa_oi_copyofownershipstructure_input_file');
+
+        if (fileInput.length === 0) {
+            // Try alternative selector if standard pattern doesn't work
+            var fieldRow = $('#dfsa_oi_copyofownershipstructure').closest('tr');
+            fileInput = fieldRow.find('input[type="file"]');
+        }
+
+        if (fileInput.length > 0) {
+            // Attach change event listener to validate on file selection
+            fileInput.on('change', function() {
+                console.log('File input changed, running PDF validation');
+                validateOwnershipStructurePDF();
+            });
+
+            console.log('PDF validation event listener attached successfully');
+        } else {
+            console.warn('Could not find file input for dfsa_oi_copyofownershipstructure');
+        }
+
+        // Add custom validator to PowerApps Page_Validators array
+        if (typeof Page_Validators !== 'undefined') {
+            // Check if validator already exists to avoid duplicates
+            var validatorExists = false;
+            for (var i = 0; i < Page_Validators.length; i++) {
+                if (Page_Validators[i].id === 'PDFValidatordfsa_oi_copyofownershipstructure') {
+                    validatorExists = true;
+                    break;
+                }
+            }
+
+            if (!validatorExists) {
+                // Create custom validator for PDF file type
+                var pdfValidator = document.createElement('span');
+                pdfValidator.style.display = 'none';
+                pdfValidator.id = 'PDFValidatordfsa_oi_copyofownershipstructure';
+                pdfValidator.controltovalidate = 'dfsa_oi_copyofownershipstructure';
+                pdfValidator.errormessage = "<a href='#dfsa_oi_copyofownershipstructure_label' onclick='javascript:scrollToAndFocus(\"dfsa_oi_copyofownershipstructure_label\",\"dfsa_oi_copyofownershipstructure\");return false;'>Ownership structure must be a PDF file.</a>";
+
+                // Set the validation function
+                pdfValidator.evaluationfunction = function() {
+                    return validateOwnershipStructurePDF();
+                };
+
+                // Add to Page_Validators array so it runs on form submission
+                Page_Validators.push(pdfValidator);
+
+                console.log('PDF validator added to Page_Validators');
+            }
+        }
+    }, 1000); // Delay to ensure PowerApps DOM is fully loaded
 });

@@ -1,0 +1,647 @@
+$(document).ready(function() {
+
+     // Check if it's a new session/first load
+    const isFirstLoad = !sessionStorage.getItem('formInitialized');
+
+
+   // $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>General Information</span><br><span class='stepnumber'>(3/3 steps completed)</span></li><li class='stage'><span>Specific Information</span><br><span class='stepnumber'>(11/11 steps completed)</span></li><li class='stage active'><span>Common Information</span><br><span class='stepnumber'>(2/4 steps completed)</span></li></ol></div>");
+   $("table[data-name='title_introduction']").before("<div id='pathStep'><ol start='0' class='stages'><li class='stage'><span>Introduction</span><br></li><li class='stage'><span>General Information</span><br></li><li class='stage'><span>Specific Information</span><br></li><li class='stage active'><span>Common Information</span></li></ol></div>");
+   $(".tab-title").hide(); 
+   
+   // default hiding..
+   $('#cr5f7_2pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_3pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_4pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_5pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_6pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_7pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_8pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_9pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#cr5f7_pleaseprovideadetailedexplanationoftheevent').closest('tr').css('display', 'none');
+   $('#cr5f7_pleasestatethenumberofcomplaintsreceivedand').closest('tr').css('display', 'none');
+   $('#cr5f7_2pleaseprovideadetailedexplanationofevent').closest('tr').css('display', 'none');
+   $('#dfsa_pleaseprovideadetailedexplanation').closest('tr').css('display', 'none');
+
+ // Uncheck radios ONLY on first load
+    if (isFirstLoad) {
+        const radioGroups = [
+            'cr5f7_istheapplicantfirmoranymemberoftheapplica',
+            'cr5f7_haveanyofthecontrollersshareholdersotherm',
+            'cr5f7_bbeenthesubjectofdisciplinaryproceduresby',
+            'cr5f7_ccontravenedanyprovisionoffinancialservices',
+            'cr5f7_dbeenrefusedorhadarestrictionplacedonthe',
+            'cr5f7_ebeenthesubjectofanadversefindingoranag',
+            'cr5f7_fbeencensureddisciplinedcriticisedorthes',
+            'cr5f7_greceivedawarningwhetherpublicorprivate',
+            'cr5f7_hwithdrawnorbeenrequestedtowithdrawanap',
+            'cr5f7_hastheapplicantfirmoranymemberoftheapplic',
+            'dfsa_isthereanyotherinformationthattheapplicant'
+        ];
+
+        radioGroups.forEach(id => {
+            $(`#${id} input[type="radio"]`).prop('checked', false);
+        });
+        
+        // Set session flag
+        sessionStorage.setItem('formInitialized', 'true');
+    }
+
+
+   onChangeEventQ6();
+   $('#cr5f7_istheapplicantfirmoranymemberoftheapplica').on("change", onChangeEventQ6);
+
+   onChangeEventQ8();
+   $('#cr5f7_haveanyofthecontrollersshareholdersotherm').on("change", onChangeEventQ8);
+
+   onChangeEventQ10();
+   $('#cr5f7_bbeenthesubjectofdisciplinaryproceduresby').on("change", onChangeEventQ10);
+
+   onChangeEventQ12();
+   $('#cr5f7_ccontravenedanyprovisionoffinancialservices').on("change", onChangeEventQ12);
+
+   onChangeEventQ14();
+   $('#cr5f7_dbeenrefusedorhadarestrictionplacedonthe').on("change", onChangeEventQ14);
+
+   onChangeEventQ16();
+   $('#cr5f7_ebeenthesubjectofanadversefindingoranag').on("change", onChangeEventQ16);
+
+   onChangeEventQ18();
+   $('#cr5f7_fbeencensureddisciplinedcriticisedorthes').on("change", onChangeEventQ18);
+
+   onChangeEventQ20();
+   $('#cr5f7_greceivedawarningwhetherpublicorprivate').on("change", onChangeEventQ20);
+
+   onChangeEventQ20();
+   $('#cr5f7_greceivedawarningwhetherpublicorprivate').on("change", onChangeEventQ20);
+
+   onChangeEventQ22();
+   $('#cr5f7_hwithdrawnorbeenrequestedtowithdrawanap').on("change", onChangeEventQ22);
+
+   onChangeEventQ25();
+   $('#cr5f7_hastheapplicantfirmoranymemberoftheapplic').on("change", onChangeEventQ25);
+
+   onChangeEventQ27();
+   $('#dfsa_isthereanyotherinformationthattheapplicant').on("change", onChangeEventQ27);
+
+
+
+ // this is for text on top of upload.
+   $("tr").has("#cr5f7_upload1_label").before("<div><p><b>Please upload supporting documents, if applicable.</b></p></div>");
+
+
+//placeholders
+$('#cr5f7_2pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_3pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_4pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_5pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_6pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_7pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_8pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_9pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_pleaseprovideadetailedexplanationoftheevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_pleasestatethenumberofcomplaintsreceivedand').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#cr5f7_2pleaseprovideadetailedexplanationofevent').attr('placeholder', 'Please provide detailed explanation of event');
+   $('#dfsa_pleaseprovideadetailedexplanation').attr('placeholder', 'Please provide detailed explanation');
+});
+
+// Add this to preserve selections when navigating away
+window.addEventListener('beforeunload', () => {
+    sessionStorage.setItem('preserveSelections', 'true');
+});
+
+// Add this to reset when form is submitted
+$(document).on('submit', 'form', () => {
+    sessionStorage.removeItem('formInitialized');
+    sessionStorage.removeItem('preserveSelections');
+});
+
+// =====================================================
+// CONDITIONAL MANDATORY FIELDS CONFIGURATION
+// =====================================================
+// This section implements dynamic field validation based on radio button selections.
+// When a user selects "Yes" on certain questions, related explanation fields become mandatory.
+
+/**
+ * Configuration array for conditional mandatory fields
+ * Each object defines:
+ * - fieldId: The ID of the field that becomes mandatory
+ * - labelId: The ID of the field's label (for adding asterisk)
+ * - triggerSet1: Array of radio button IDs that trigger this field to become mandatory
+ * - validatorId: Unique ID for the validator (must start with 'RequiredFieldValidator')
+ * - errorMessage: Message shown when validation fails
+ */
+const fieldsConfig = [
+  // Question 6: Has the applicant or any member been subject to investigation?
+  {
+    fieldId: 'cr5f7_2pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_2pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_istheapplicantfirmoranymemberoftheapplica_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_2pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 8: Have any controllers/shareholders/members been convicted?
+  {
+    fieldId: 'cr5f7_3pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_3pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_haveanyofthecontrollersshareholdersotherm_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_3pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 10: Been subject to disciplinary procedures?
+  {
+    fieldId: 'cr5f7_4pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_4pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_bbeenthesubjectofdisciplinaryproceduresby_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_4pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 12: Contravened any provision of financial services law?
+  {
+    fieldId: 'cr5f7_5pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_5pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_ccontravenedanyprovisionoffinancialservices_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_5pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 14: Been refused or had restriction placed?
+  {
+    fieldId: 'cr5f7_6pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_6pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_dbeenrefusedorhadarestrictionplacedonthe_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_6pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 16: Been subject to adverse finding?
+  {
+    fieldId: 'cr5f7_7pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_7pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_ebeenthesubjectofanadversefindingoranag_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_7pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 18: Been censured/disciplined/criticised?
+  {
+    fieldId: 'cr5f7_8pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_8pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_fbeencensureddisciplinedcriticisedorthes_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_8pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 20: Received a warning?
+  {
+    fieldId: 'cr5f7_9pleaseprovideadetailedexplanationofevent',
+    labelId: 'cr5f7_9pleaseprovideadetailedexplanationofevent_label',
+    triggerSet1: ['cr5f7_greceivedawarningwhetherpublicorprivate_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_9pleaseprovideadetailedexplanationofevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 22: Withdrawn or been requested to withdraw application?
+  {
+    fieldId: 'cr5f7_pleaseprovideadetailedexplanationoftheevent',
+    labelId: 'cr5f7_pleaseprovideadetailedexplanationoftheevent_label',
+    triggerSet1: ['cr5f7_hwithdrawnorbeenrequestedtowithdrawanap_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_pleaseprovideadetailedexplanationoftheevent',
+    errorMessage: "Please provide a detailed explanation of the event(s) and whether it/they have concluded. Please also add details about remedies, if determined.",
+  },
+  // Question 25: Received complaints?
+  {
+    fieldId: 'cr5f7_pleasestatethenumberofcomplaintsreceivedand',
+    labelId: 'cr5f7_pleasestatethenumberofcomplaintsreceivedand_label',
+    triggerSet1: ['cr5f7_hastheapplicantfirmoranymemberoftheapplic_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatorcr5f7_pleasestatethenumberofcomplaintsreceivedand',
+    errorMessage: "Please state the number of complaints received and provide a detailed explanation.",
+  },
+  // Question 27: Any other information?
+  {
+    fieldId: 'dfsa_pleaseprovideadetailedexplanation',
+    labelId: 'dfsa_pleaseprovideadetailedexplanation_label',
+    triggerSet1: ['dfsa_isthereanyotherinformationthattheapplicant_1'], // _1 = Yes
+    validatorId: 'RequiredFieldValidatordfsa_pleaseprovideadetailedexplanation',
+    errorMessage: "Please provide a detailed explanation.",
+  },
+];
+
+// =====================================================
+// HELPER FUNCTIONS FOR CONDITIONAL MANDATORY LOGIC
+// =====================================================
+
+/**
+ * Makes a field mandatory by:
+ * 1. Setting aria-required attribute to true
+ * 2. Adding 'required' class to the field's table-info element (shows red asterisk)
+ * 3. Setting the title attribute for error messages
+ * 4. Showing the validator element
+ *
+ * @param {Object} config - Field configuration object from fieldsConfig
+ */
+function makeFieldMandatory(config) {
+  // Get the field element
+  const field = $('#' + config.fieldId);
+
+  // Exit if field not found in DOM
+  if (field.length === 0) return;
+
+  // Find the label's table-info element (this is what gets the 'required' class to show asterisk)
+  const label = $('#' + config.labelId);
+  const tableInfo = label.length > 0
+    ? label.closest('.table-info')
+    : field.closest('tr').find('.table-info');
+
+  // Mark field as required for accessibility
+  field.attr('aria-required', 'true');
+
+  // Set error message as tooltip
+  field.attr('title', config.errorMessage);
+
+  // Add 'required' class to show red asterisk (*)
+  if (tableInfo.length > 0) {
+    tableInfo.addClass('required');
+  }
+
+  // Show the validator element (enables validation on form submit)
+  $('#' + config.validatorId).show();
+}
+
+/**
+ * Makes a field optional by:
+ * 1. Setting aria-required attribute to false
+ * 2. Removing 'required' class from table-info element (hides red asterisk)
+ * 3. Removing the title attribute
+ * 4. Hiding the validator element
+ *
+ * @param {Object} config - Field configuration object from fieldsConfig
+ */
+function makeFieldOptional(config) {
+  const field = $('#' + config.fieldId);
+
+  // Exit if field not found in DOM
+  if (field.length === 0) return;
+
+  // Find the table-info element
+  const tableInfo = field.closest('tr').find('.table-info');
+
+  // Mark field as not required
+  field.attr('aria-required', 'false');
+
+  // Remove error message tooltip
+  field.removeAttr('title');
+
+  // Remove 'required' class to hide red asterisk (*)
+  if (tableInfo.length > 0) {
+    tableInfo.removeClass('required');
+  }
+
+  // Hide the validator element (disables validation on form submit)
+  $('#' + config.validatorId).hide();
+}
+
+/**
+ * Checks if trigger conditions are met for a field to become mandatory
+ *
+ * Logic:
+ * - Supports multiple trigger sets (triggerSet1, triggerSet2, triggerSet3)
+ * - Within each set: ALL conditions must be met (AND logic)
+ * - Between sets: ANY set can trigger (OR logic)
+ * - Example: triggerSet1 OR triggerSet2 OR triggerSet3
+ *
+ * @param {Object} config - Field configuration object from fieldsConfig
+ * @returns {boolean} - True if any trigger set conditions are met
+ */
+function isTriggerActive(config) {
+  /**
+   * Checks if a single trigger (radio button) is checked
+   * Supports multiple ID formats:
+   * - Direct ID match: $('#id')
+   * - Suffix match: $('input[id$="suffix"]')
+   * - Name::value format: $('input[name="name"][value="value"]')
+   * - Name=value format: $('input[name="name"][value="value"]')
+   */
+  function checkSingleTrigger(triggerId) {
+    // Try direct ID match first
+    const $element = $('#' + triggerId);
+    if ($element.length > 0) {
+      return $element.is(':checked');
+    }
+
+    // Try suffix match (for fields with dynamic prefixes)
+    const suffix = triggerId.split('_').pop();
+    const $bySuffix = $(`input[id$='${suffix}']`);
+    if ($bySuffix.length > 0) {
+      return $bySuffix.is(':checked');
+    }
+
+    // Try name::value format
+    if (triggerId.includes('::')) {
+      const [name, value] = triggerId.split('::');
+      return $(`input[name='${name}'][value='${value}']`).is(':checked');
+    }
+
+    // Try name=value format
+    if (triggerId.includes('=')) {
+      const [name, value] = triggerId.split('=');
+      return $(`input[name='${name}'][value='${value}']`).is(':checked');
+    }
+
+    return false;
+  }
+
+  // Collect all trigger sets from config
+  const triggerSets = [];
+  for (let i = 1; i <= 3; i++) {
+    const key = 'triggerSet' + i;
+    if (Array.isArray(config[key]) && config[key].length > 0) {
+      triggerSets.push(config[key]);
+    }
+  }
+
+  // Check if ANY trigger set has ALL conditions met (OR-of-ANDs logic)
+  if (triggerSets.length > 0) {
+    return triggerSets.some((set) => {
+      return set.every((triggerId) => checkSingleTrigger(triggerId));
+    });
+  }
+
+  // Legacy support: check triggerIds array
+  if (Array.isArray(config.triggerIds) && config.triggerIds.length > 0) {
+    return config.triggerIds.every((triggerId) => checkSingleTrigger(triggerId));
+  }
+
+  // Legacy support: check single triggerId
+  if (config.triggerId) {
+    return checkSingleTrigger(config.triggerId);
+  }
+
+  return false;
+}
+
+/**
+ * Updates all fields' mandatory/optional status based on current trigger states
+ * Called when radio buttons change or on page load
+ *
+ * For each field in fieldsConfig:
+ * 1. Check if trigger conditions are met
+ * 2. Check if field is visible
+ * 3. Make field mandatory if both conditions true, otherwise optional
+ */
+function updateFieldRequirements() {
+  fieldsConfig.forEach((config) => {
+    const triggerActive = isTriggerActive(config);
+    const isFieldVisible = $('#' + config.fieldId).closest('tr').is(':visible');
+
+    // Field becomes mandatory only if trigger is active AND field is visible
+    if (triggerActive && isFieldVisible) {
+      makeFieldMandatory(config);
+    } else {
+      makeFieldOptional(config);
+    }
+  });
+}
+
+/**
+ * Sets up custom validators for all conditional mandatory fields
+ * Validators are added to the Page_Validators array used by PowerApps form validation
+ *
+ * Each validator:
+ * 1. Checks if trigger is active
+ * 2. Checks if field is visible
+ * 3. Validates field value based on field type (text, file upload, etc.)
+ */
+function setupValidators() {
+  // Exit if Page_Validators is not defined (PowerApps portal framework)
+  if (typeof Page_Validators === 'undefined') return;
+
+  fieldsConfig.forEach((config) => {
+    // Remove existing validator if it exists (prevents duplicates)
+    for (let i = 0; i < Page_Validators.length; i++) {
+      if (Page_Validators[i].id === config.validatorId) {
+        Page_Validators.splice(i, 1);
+        break;
+      }
+    }
+
+    // Create new validator element
+    const newValidator = document.createElement('span');
+    newValidator.style.display = 'none';
+    newValidator.id = config.validatorId;
+    newValidator.controltovalidate = config.fieldId;
+    newValidator.errormessage = config.errorMessage;
+
+    /**
+     * Validation function executed on form submit
+     * Returns true if field is valid, false otherwise
+     */
+    newValidator.evaluationfunction = function () {
+      // Only validate if trigger is active
+      if (isTriggerActive(config)) {
+        const field = $('#' + config.fieldId);
+        const fieldRow = field.closest('tr');
+
+        // If field is not visible, consider it valid
+        if (!fieldRow.is(':visible')) {
+          return true;
+        }
+
+        // Check for file input (fields with file upload)
+        const fileInput = $('#' + config.fieldId + '_input_file');
+        if (fileInput.length && fileInput.val() && fileInput.val() !== '') {
+          return true;
+        }
+
+        // Validate text input fields (textarea, text, email, tel)
+        if (field.is('input[type="text"], input[type="email"], input[type="tel"], textarea')) {
+          const value = field.val();
+          return value !== null && value !== undefined && value.trim() !== '';
+        }
+
+        // Validate hidden input fields
+        const hiddenInput = field.is('input[type="hidden"]') ? field : $('#' + config.fieldId);
+        if (hiddenInput.length && hiddenInput.val() && hiddenInput.val() !== '') {
+          return true;
+        }
+
+        // If no valid value found, validation fails
+        return false;
+      }
+
+      // If trigger is not active, field is always valid
+      return true;
+    };
+
+    // Add validator to PowerApps validation system
+    Page_Validators.push(newValidator);
+  });
+}
+
+// =====================================================
+// INITIALIZATION
+// =====================================================
+// Set up validators and initialize field states on page load
+$(document).ready(function() {
+  // Setup validators for all conditional mandatory fields
+  setupValidators();
+
+  // Initialize field requirements based on current radio button states
+  // Delay ensures DOM is fully ready
+  setTimeout(function() {
+    updateFieldRequirements();
+  }, 200);
+});
+
+// =====================================================
+// EXISTING EVENT HANDLERS (Modified to include updateFieldRequirements)
+// =====================================================
+
+function onChangeEventQ6() {
+    var Q5 = $('#cr5f7_istheapplicantfirmoranymemberoftheapplica').find("input[type='radio']:checked").val();
+    if (Q5 === "1") {
+       $("tr").has("#cr5f7_2pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_2pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ8() {
+    var Q7 = $('#cr5f7_haveanyofthecontrollersshareholdersotherm').find("input[type='radio']:checked").val();
+    if (Q7 == 1) {
+       $("tr").has("#cr5f7_3pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_3pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ10() {
+    var Q9 = $('#cr5f7_bbeenthesubjectofdisciplinaryproceduresby').find("input[type='radio']:checked").val();
+    if (Q9 == 1) {
+       $("tr").has("#cr5f7_4pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_4pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ12() {
+    var Q11 = $('#cr5f7_ccontravenedanyprovisionoffinancialservices').find("input[type='radio']:checked").val();
+    if (Q11 == 1) {
+       $("tr").has("#cr5f7_5pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_5pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+
+function onChangeEventQ14() {
+    var Q13 = $('#cr5f7_dbeenrefusedorhadarestrictionplacedonthe').find("input[type='radio']:checked").val();
+    if (Q13 == 1) {
+       $("tr").has("#cr5f7_6pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_6pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ16() {
+    var Q15 = $('#cr5f7_ebeenthesubjectofanadversefindingoranag').find("input[type='radio']:checked").val();
+    if (Q15 == 1) {
+       $("tr").has("#cr5f7_7pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_7pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ18() {
+    var Q17 = $('#cr5f7_fbeencensureddisciplinedcriticisedorthes').find("input[type='radio']:checked").val();
+    if (Q17 == 1) {
+       $("tr").has("#cr5f7_8pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_8pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ20() {
+    var Q19 = $('#cr5f7_greceivedawarningwhetherpublicorprivate').find("input[type='radio']:checked").val();
+    if (Q19 == 1) {
+       $("tr").has("#cr5f7_9pleaseprovideadetailedexplanationofevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_9pleaseprovideadetailedexplanationofevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ22() {
+    var Q21 = $('#cr5f7_hwithdrawnorbeenrequestedtowithdrawanap').find("input[type='radio']:checked").val();
+    if (Q21 == 1) {
+       $("tr").has("#cr5f7_pleaseprovideadetailedexplanationoftheevent").show();
+    }
+    else {
+       $("tr").has("#cr5f7_pleaseprovideadetailedexplanationoftheevent").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ25() {
+    var Q23 = $('#cr5f7_hastheapplicantfirmoranymemberoftheapplic').find("input[type='radio']:checked").val();
+    if (Q23 == 1) {
+       $("tr").has("#cr5f7_pleasestatethenumberofcomplaintsreceivedand").show();
+    }
+    else {
+       $("tr").has("#cr5f7_pleasestatethenumberofcomplaintsreceivedand").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};
+
+function onChangeEventQ27() {
+    var Q27 = $('#dfsa_isthereanyotherinformationthattheapplicant').find("input[type='radio']:checked").val();
+    if (Q27 == 1) {
+       $("tr").has("#dfsa_pleaseprovideadetailedexplanation").show();
+    }
+    else {
+       $("tr").has("#dfsa_pleaseprovideadetailedexplanation").hide();
+    }
+    // Update field requirements after visibility changes
+    setTimeout(function() {
+        updateFieldRequirements();
+    }, 100);
+};

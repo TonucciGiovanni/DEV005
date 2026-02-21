@@ -38,6 +38,222 @@ $(document).ready(function () {
     }
 
      $('#dfsa_pleaseselectthelicensedfunctiontobecarried').on("change", handleQ22Logic);
+
+     // ========================================================
+    // AUTO-SEARCH ENHANCEMENT FOR CANDIDATE LOOKUP
+    // Ticket: Stage 02 - Financial Services - Step 3.5
+    // Purpose: Auto-trigger search as user types (no Enter required)
+    // ========================================================
+    
+    console.log('[DFSA-AutoSearch] 🚀 Initializing auto-search enhancement...');
+    
+    // Configuration
+    var AUTO_SEARCH_CONFIG = {
+        minChars: 2,          // Minimum characters to trigger search
+        debounceMs: 600,      // Wait time after user stops typing
+        clearDebounceMs: 300, // Faster reset when clearing
+        debug: true           // Set to false in production
+    };
+    
+    // Debug logger
+    function logAutoSearch(message, data) {
+        if (AUTO_SEARCH_CONFIG.debug) {
+            if (data !== undefined) {
+                console.log('[DFSA-AutoSearch] ' + message, data);
+            } else {
+                console.log('[DFSA-AutoSearch] ' + message);
+            }
+        }
+    }
+    
+    // Debounce timer storage
+    var autoSearchTimer = null;
+    
+    // Step 1: Listen for lookup button clicks
+    $(document).on('click', '.launchentitylookup', function() {
+        logAutoSearch('📂 Step 1: Lookup button clicked');
+        
+        var lookupContainer = $(this).closest('.input-group').siblings('.lookup-modal');
+        logAutoSearch('📂 Step 2: Found lookup container:', lookupContainer.length > 0);
+        
+        // Wait for modal to fully render
+        setTimeout(function() {
+            initCandidateLookupAutoSearch();
+        }, 500);
+    });
+    
+    // Step 2: Also listen for Bootstrap modal show event
+    $(document).on('shown.bs.modal', '.modal-lookup', function() {
+        logAutoSearch('📂 Step 1B: Modal shown via Bootstrap event');
+        initCandidateLookupAutoSearch();
+    });
+    
+    function initCandidateLookupAutoSearch() {
+        logAutoSearch('🔍 Step 3: Searching for lookup modal...');
+        
+        // Find the visible modal
+        var modal = $('.modal-lookup:visible, .modal-lookup.show, .modal-lookup.in');
+        logAutoSearch('🔍 Step 4: Found visible modal:', modal.length > 0);
+        
+        if (modal.length === 0) {
+            // Fallback: try any modal that's displayed
+            modal = $('.modal-lookup').filter(function() {
+                return $(this).css('display') !== 'none';
+            });
+            logAutoSearch('🔍 Step 4B: Fallback modal search:', modal.length > 0);
+        }
+        
+        if (modal.length === 0) {
+            logAutoSearch('⚠️ ERROR: No visible modal found');
+            return;
+        }
+        
+        // Find search input - using exact selector from HTML
+        var searchInput = modal.find('.entitylist-search input.query');
+        logAutoSearch('🔍 Step 5: Found search input with .entitylist-search input.query:', searchInput.length > 0);
+        
+        if (searchInput.length === 0) {
+            // Fallback selectors
+            searchInput = modal.find('input.query.form-control');
+            logAutoSearch('🔍 Step 5B: Fallback search input:', searchInput.length > 0);
+        }
+        
+        if (searchInput.length === 0) {
+            searchInput = modal.find('.view-search input');
+            logAutoSearch('🔍 Step 5C: Second fallback:', searchInput.length > 0);
+        }
+        
+        if (searchInput.length === 0) {
+            logAutoSearch('❌ ERROR: Could not find search input');
+            logAutoSearch('Modal HTML structure:', modal.find('.view-toolbar').html());
+            return;
+        }
+        
+        // Find search button - using exact selector from HTML
+        var searchButton = modal.find('.entitylist-search .input-group-btn button');
+        logAutoSearch('🔍 Step 6: Found search button:', searchButton.length > 0);
+        
+        if (searchButton.length === 0) {
+            searchButton = modal.find('.view-search button');
+            logAutoSearch('🔍 Step 6B: Fallback button search:', searchButton.length > 0);
+        }
+        
+        // Check if already bound
+        if (searchInput.data('autoSearchBound')) {
+            logAutoSearch('ℹ️ Auto-search already bound to this input');
+            return;
+        }
+        
+        // Mark as bound
+        searchInput.data('autoSearchBound', true);
+        
+        logAutoSearch('✅ Step 7: Binding auto-search events');
+        logAutoSearch('   - Input element:', searchInput.attr('placeholder'));
+        logAutoSearch('   - Button found:', searchButton.length > 0);
+        
+        // Track last searched value to avoid duplicate searches
+        var lastSearchedValue = '';
+        
+        // Bind input event
+        searchInput.on('input.autoSearch keyup.autoSearch', function(e) {
+            var value = $(this).val().trim();
+            
+            logAutoSearch('⌨️ Step 8: User typed "' + value + '" (length: ' + value.length + ')');
+            
+            // Clear existing timer
+            if (autoSearchTimer) {
+                clearTimeout(autoSearchTimer);
+                logAutoSearch('⏱️ Step 9: Cleared previous timer');
+            }
+            
+            // Skip if Enter key (let default behavior work)
+            if (e.keyCode === 13 || e.which === 13) {
+                logAutoSearch('↩️ Enter key pressed - using default behavior');
+                lastSearchedValue = value;
+                return;
+            }
+            
+            // ============================================
+            // NEW: Handle CLEARED/EMPTY input - reset results
+            // ============================================
+            if (value.length === 0) {
+                logAutoSearch('🗑️ Step 10A: Input cleared - will reset results');
+                
+                // Only trigger if we had a previous search
+                if (lastSearchedValue !== '') {
+                    logAutoSearch('⏱️ Step 11A: Starting quick reset timer (' + AUTO_SEARCH_CONFIG.clearDebounceMs + 'ms)...');
+                    
+                    autoSearchTimer = setTimeout(function() {
+                        logAutoSearch('🔄 Step 12A: Triggering search reset (empty query)');
+                        lastSearchedValue = '';
+                        
+                        if (searchButton.length > 0) {
+                            logAutoSearch('🔘 Step 13A: Clicking search button to reset');
+                            searchButton.trigger('click');
+                            logAutoSearch('✅ Step 14A: Results reset triggered');
+                        } else {
+                            logAutoSearch('⌨️ Step 13B: Simulating Enter to reset');
+                            var enterEvent = $.Event('keydown', {
+                                key: 'Enter',
+                                keyCode: 13,
+                                which: 13
+                            });
+                            searchInput.trigger(enterEvent);
+                        }
+                    }, AUTO_SEARCH_CONFIG.clearDebounceMs);
+                } else {
+                    logAutoSearch('ℹ️ No previous search - skip reset');
+                }
+                return;
+            }
+            
+            // Check minimum characters for regular search
+            if (value.length < AUTO_SEARCH_CONFIG.minChars) {
+                logAutoSearch('⏳ Step 10: Waiting for ' + AUTO_SEARCH_CONFIG.minChars + '+ chars (current: ' + value.length + ')');
+                return;
+            }
+            
+            // Skip if same as last search
+            if (value === lastSearchedValue) {
+                logAutoSearch('ℹ️ Same as last search - skipping');
+                return;
+            }
+            
+            logAutoSearch('⏱️ Step 11: Starting ' + AUTO_SEARCH_CONFIG.debounceMs + 'ms debounce timer...');
+            
+            // Set debounce timer
+            autoSearchTimer = setTimeout(function() {
+                logAutoSearch('🚀 Step 12: Debounce complete - triggering search for "' + value + '"');
+                lastSearchedValue = value;
+                
+                if (searchButton.length > 0) {
+                    logAutoSearch('🔘 Step 13: Clicking search button');
+                    searchButton.trigger('click');
+                    logAutoSearch('✅ Step 14: Search button clicked successfully');
+                } else {
+                    logAutoSearch('⌨️ Step 13B: No button - simulating Enter key');
+                    var enterEvent = $.Event('keydown', {
+                        key: 'Enter',
+                        keyCode: 13,
+                        which: 13
+                    });
+                    searchInput.trigger(enterEvent);
+                    logAutoSearch('✅ Step 14B: Enter key simulated');
+                }
+            }, AUTO_SEARCH_CONFIG.debounceMs);
+        });
+        
+        logAutoSearch('✅ AUTO-SEARCH ENHANCEMENT ACTIVATED');
+        logAutoSearch('   Config: ' + JSON.stringify(AUTO_SEARCH_CONFIG));
+    }
+    
+    logAutoSearch('✅ Auto-search module loaded and waiting for lookup button click');
+    
+    // ========================================================
+    // END AUTO-SEARCH ENHANCEMENT
+    // ========================================================
+
+     
 });
 
 

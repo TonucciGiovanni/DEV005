@@ -222,7 +222,7 @@ var GeneralRequirementsFormHandler = window.GeneralRequirementsFormHandler || {}
         OFFICE_NUMBER: "cr5f7_officenumber",
         BUILDING: "cr5f7_building",
         DIFC_DISTRICT: "cr5f7_difcdistrict",
-        OFFICE_TELEPHONE: "cr5f7_officetelephonenumber",
+        OFFICE_TELEPHONE: "new_officetelephonenumber",
         OFFICE_SHARED: "cr5f7_willthisofficebesharedwithanotherentit9",
         NOC_RECEIVED: "dfsa_sd_hasanoobjectiontosharingofficeslette",
         NOC_UPLOAD: "dfsa_sd_pleaseuploadthenoobjectionletter",

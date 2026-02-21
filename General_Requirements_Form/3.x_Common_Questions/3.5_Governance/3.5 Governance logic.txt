@@ -177,3 +177,121 @@ $(document).ready(function () {
         }
     }
 });
+
+/* Additional comments
+$(document).ready(function() {
+    // Initially hide the second <tr> (comment section) by default
+    $("tr").has("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").next("tr").hide();
+
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        var parentTr = $(this).closest('tr');
+        
+        // Check if 'Yes' radio button is selected
+        if (parentTr.find("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            // Show the next <tr> (the one containing the textarea)
+            parentTr.next("tr").show();
+        } else {
+            // Hide the next <tr> (the one containing the textarea)
+            parentTr.next("tr").hide();
+        }
+    });
+});
+*/
+
+$(document).ready(function() {
+    // Specify the rows to hide/show
+    var $rowsToToggle = $(
+        "tr:has(#dfsa_pleasenotebelowandbeginbyquotingthequestio), " +
+        "tr:has(#dfsa_additional_input_upload_35)"
+    );
+    // Function to show/hide sections based on selection
+    function toggleSections() {
+        if ($("#dfsa_doyouhaveanyadditionalcommentstomakeonany_1").prop("checked")) {
+            $rowsToToggle.show();
+        } else {
+            $rowsToToggle.hide();
+        }
+    }
+    // Check initial state on page load
+    toggleSections();
+    // Listen for changes to the radio buttons
+    $("input[name='ctl00$ContentContainer$WebFormControl_57476448e6a7ef11b8e80022480cfee0$EntityFormView$dfsa_doyouhaveanyadditionalcommentstomakeonany']").change(function() {
+        toggleSections();
+    });
+});
+
+
+$(document).ready(function () {
+  const SUBGRID_SELECTOR = "#Subgrid_new_3";
+  const TABLE_SELECTOR = SUBGRID_SELECTOR + " table.table";
+
+  // Use a stable substring of the header (since it may be truncated)
+  const OTHER_HEADER_MATCH = "Please detail any other committees";
+
+  function getOtherColumnIndex($table) {
+    const $ths = $table.find("thead th");
+    let idx = -1;
+
+    $ths.each(function (i) {
+      const txt = ($(this).text() || "").trim();
+      if (txt.includes(OTHER_HEADER_MATCH)) {
+        idx = i;
+        return false; // break
+      }
+    });
+
+    return idx;
+  }
+
+  function rowHasOtherValue($row, colIdx) {
+    const $td = $row.find("td").eq(colIdx);
+    if (!$td.length) return false;
+
+    const text = ($td.text() || "").trim();
+    if (text) return true;
+
+    // sometimes portals put the value in aria-label or data-value
+    const aria = ($td.attr("aria-label") || "").trim();
+    if (aria) return true;
+
+    const dataVal = ($td.attr("data-value") || "").trim();
+    if (dataVal) return true;
+
+    return false;
+  }
+
+  function applyOtherColumnVisibility() {
+    const $table = $(TABLE_SELECTOR);
+    if (!$table.length) return;
+
+    const colIdx = getOtherColumnIndex($table);
+    if (colIdx === -1) return;
+
+    const $rows = $table.find("tbody tr");
+    const hasAnyData = $rows.toArray().some(tr => rowHasOtherValue($(tr), colIdx));
+
+    // toggle header + body cells
+    $table.find("thead th").eq(colIdx).toggle(hasAnyData);
+    $rows.each(function () {
+      $(this).find("td").eq(colIdx).toggle(hasAnyData);
+    });
+  }
+
+  // Run once on page load
+  applyOtherColumnVisibility();
+
+  // Re-run whenever the subgrid rerenders (create/edit/delete/refresh)
+  const gridNode = document.querySelector(SUBGRID_SELECTOR);
+  if (gridNode) {
+    const obs = new MutationObserver(function () {
+      applyOtherColumnVisibility();
+    });
+    obs.observe(gridNode, { childList: true, subtree: true });
+  }
+
+  // Optional: when modal closes, grid usually refreshes; this is a safety net
+  $(document).on("hidden.bs.modal", SUBGRID_SELECTOR + " .modal", function () {
+    applyOtherColumnVisibility();
+  });
+});
